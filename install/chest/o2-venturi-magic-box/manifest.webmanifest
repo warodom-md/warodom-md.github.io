@@ -1,0 +1,33 @@
+{
+  "id": "/chest/o2-venturi-magic-box",
+  "name": "O2 Venturi Magic Box",
+  "short_name": "O2 Venturi Magic Box",
+  "description": "Air-to-oxygen ratio and total flow. From MED Library by Mark_Antonee.",
+  "start_url": "/chest/o2-venturi-magic-box",
+  "scope": "/chest/o2-venturi-magic-box",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#ffffff",
+  "categories": [
+    "medical",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
