@@ -14,7 +14,7 @@
     en: {
       other: 'ไทย', otherHint: 'เปลี่ยนเป็นภาษาไทย', home: 'Home', search: 'Search apps', menu: 'Menu', all: 'All', full: 'Full page',
       dark: 'Dark mode', light: 'Light mode', lead: 'Bedside medical apps in one place.', care: 'Decision support for healthcare professionals',
-      install: 'Install app', save: 'Save for offline (25 MB)', none: 'No app matches.', clear: 'Show all apps', showing: 'Showing <b>{0}</b> of <b>{1}</b> apps',
+      solo: 'Install', soloHint: 'Install only this app', install: 'Install app', save: 'Save for offline (25 MB)', none: 'No app matches.', clear: 'Show all apps', showing: 'Showing <b>{0}</b> of <b>{1}</b> apps',
       soon: 'In progress', noApps: 'No apps here yet.', fav: 'Favourites', list: 'List', grid: 'Icons', wipe: 'Clear search', similar: 'No exact match for <b>{0}</b>. Closest:', recent: 'Recent', pin: 'Add {0} to favourites', open: 'Show {0} apps',
       ios: 'To install on iPhone or iPad: tap Share, then Add to Home Screen.', saving: 'Saving {0} of {1}…',
       saved: 'All apps are saved and open without internet. Pathogen Map pictures are saved as you view them.',
@@ -26,7 +26,7 @@
     th: {
       other: 'EN', otherHint: 'Switch to English', home: 'หน้าแรก', search: 'ค้นหาแอป', menu: 'เมนู', all: 'ทั้งหมด', full: 'เต็มหน้า',
       dark: 'โหมดมืด', light: 'โหมดสว่าง', lead: 'รวมแอปทางการแพทย์สำหรับใช้ข้างเตียง', care: 'เครื่องมือช่วยตัดสินใจสำหรับบุคลากรทางการแพทย์',
-      install: 'ติดตั้งแอป', save: 'บันทึกไว้ใช้ออฟไลน์ (25 MB)', none: 'ไม่พบแอปที่ค้นหา', clear: 'แสดงแอปทั้งหมด', showing: 'แสดง <b>{0}</b> จาก <b>{1}</b> แอป',
+      solo: 'ติดตั้ง', soloHint: 'ติดตั้งเฉพาะแอปนี้', install: 'ติดตั้งแอป', save: 'บันทึกไว้ใช้ออฟไลน์ (25 MB)', none: 'ไม่พบแอปที่ค้นหา', clear: 'แสดงแอปทั้งหมด', showing: 'แสดง <b>{0}</b> จาก <b>{1}</b> แอป',
       soon: 'กำลังพัฒนา', noApps: 'ยังไม่มีแอปในหมวดนี้', fav: 'รายการโปรด', list: 'รายการ', grid: 'ไอคอน', wipe: 'ล้างคำค้นหา', similar: 'ไม่พบ <b>{0}</b> ตรงตัว รายการที่ใกล้เคียง:', recent: 'เปิดล่าสุด', pin: 'เพิ่ม {0} ในรายการโปรด', open: 'แสดงแอปในหมวด {0}',
       ios: 'ติดตั้งบน iPhone หรือ iPad: แตะแชร์ แล้วเลือกเพิ่มไปยังหน้าจอโฮม', saving: 'กำลังบันทึก {0} จาก {1}…',
       saved: 'บันทึกครบทุกแอปแล้ว เปิดใช้ได้โดยไม่ต้องต่ออินเทอร์เน็ต ภาพใน Pathogen Map จะบันทึกเมื่อเปิดดู',
@@ -307,6 +307,8 @@
     leave(path);
     body.classList.toggle('inapp', !!app);
     $('full').hidden = !app;
+    $('solo').hidden = !app || MED.installable.indexOf(app.path) < 0 || standalone();
+    if (app) $('solo').href = '/' + app.path;
     var here = app || group;
     $('home').hidden = !here;
     $('pin').hidden = !app;
@@ -336,16 +338,16 @@
   // ---- Install, offline ----
   addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); installer = e; homeTools(); });
   addEventListener('appinstalled', function () { installer = null; homeTools(); });
+  function standalone() { return matchMedia('(display-mode: standalone)').matches || navigator.standalone; }
   function homeTools() {
     if (!$('install')) return;
-    var standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
     var ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     $('install').hidden = !installer;
     $('install').onclick = function () { installer.prompt(); installer = null; homeTools(); };
     $('save').hidden = !root;
     $('save').disabled = saving;
     $('save').onclick = saveAll;
-    $('note').textContent = note ? w.apply(null, note) : ios && !standalone ? w('ios') : '';
+    $('note').textContent = note ? w.apply(null, note) : ios && !standalone() ? w('ios') : '';
   }
   function tell() { note = arguments; homeTools(); } // kept as words + values, so it follows the language
   function saveAll() {
@@ -381,6 +383,7 @@
   function words() {
     document.documentElement.lang = lang;
     $('lang').textContent = w('other'); $('lang').title = w('otherHint'); $('lang').setAttribute('aria-label', w('otherHint'));
+    $('solo').lastChild.textContent = w('solo'); $('solo').title = w('soloHint'); $('solo').setAttribute('aria-label', w('soloHint'));
     $('full').lastChild.textContent = w('full'); $('full').title = w('full'); $('full').setAttribute('aria-label', w('full'));
     $('menu').setAttribute('aria-label', w('menu'));
     $('homelink').textContent = w('home'); $('home').title = w('home'); $('home').setAttribute('aria-label', w('home'));
