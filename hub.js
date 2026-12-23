@@ -336,6 +336,8 @@
       splash(app, f);
       page.replaceChildren(f);
       $('full').href = app.url;
+      // Google does not count a change of the #/ part by itself, so tell it which app was opened (its name and address only)
+      if (window.gtag) gtag('event', 'page_view', { page_title: app.name, page_location: location.origin + '/' + app.path });
     } else if (group) {
       page.innerHTML = '<div class="wrap"><h1>' + group.icon + ' ' + esc(group.name) + '</h1><p class="lead count">' + (group.apps.length ? '' : w('noApps')) + '</p>' +
         (group.apps.length ? '<div class="cards">' + card({ tint: group.tint }, group.apps) + '</div>' : '') + '</div>';
