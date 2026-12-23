@@ -124,13 +124,24 @@ h2.sec{margin:28px 2px 12px;font-size:20px}
 .about .tools{margin-top:10px}
 .support{margin-top:16px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--shadow);text-align:center}
 .support p{color:var(--ink);font-weight:600}
-.support img{width:min(100%,280px);height:auto;margin-top:12px;border-radius:10px;background:#fff}
+.support img,#gift img{width:min(100%,280px);height:auto;padding:6px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.support img{margin-top:12px}
+#donate svg{color:#f43f5e}
+#gift{width:min(384px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--body);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+#gift::backdrop{background:rgba(15,23,42,.7);backdrop-filter:blur(4px)}
+.gift-head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px 12px 16px;border-bottom:1px solid var(--line);background:var(--card)}
+.gift-head h2{font-size:17px}
+.gift-body{display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px;text-align:center;font-size:13px}
+.gift-body img{width:auto!important;max-width:100%;max-height:52dvh}
+#gift-scan{font-weight:600}
+#gift-note{color:var(--soft)}
 
 .inapp{overflow:hidden}
 .inapp #page{position:fixed;inset:0}
 .inapp #page iframe{display:block;width:100%;height:100%;border:0;background:var(--ground)}
 
-@media (max-width:480px){.inapp #lang,.inapp #theme{display:none}}
+.inapp #donate{display:none}
+@media (max-width:480px){#donate{width:36px;padding:0}#donate span{display:none}.inapp #lang,.inapp #theme{display:none}}
 @media (min-width:1000px){
   #bar{left:270px;padding-right:20px}
   #menu,#where .plate{display:none}

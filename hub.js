@@ -18,7 +18,10 @@
       soon: 'In progress', noApps: 'No apps here yet.', open: 'Show {0} apps',
       ios: 'To install on iPhone or iPad: tap Share, then Add to Home Screen.', saving: 'Saving {0} of {1}…',
       saved: 'All apps are saved and open without internet. Pathogen Map pictures are saved as you view them.',
-      partly: 'Not fully saved: {0}. Try again when the connection is better.', cannot: 'This browser could not save the apps.'
+      partly: 'Not fully saved: {0}. Try again when the connection is better.', cannot: 'This browser could not save the apps.',
+      donate: 'Donate', gift: 'Support MED Library', close: 'Close', qr: 'PromptPay QR code for donations',
+      intro: 'These apps are free to use. If they help your practice, you can support their development by scanning this PromptPay QR code with your banking app.',
+      scan: 'Scan with a Thai banking app (PromptPay / Thai QR Payment).', free: 'Donations are voluntary and do not change the content of the apps.'
     },
     th: {
       other: 'EN', otherHint: 'Switch to English', home: 'หน้าแรก', search: 'ค้นหาแอป', menu: 'เมนู', all: 'ทั้งหมด', full: 'เต็มหน้า',
@@ -27,7 +30,10 @@
       soon: 'กำลังพัฒนา', noApps: 'ยังไม่มีแอปในหมวดนี้', open: 'แสดงแอปในหมวด {0}',
       ios: 'ติดตั้งบน iPhone หรือ iPad: แตะแชร์ แล้วเลือกเพิ่มไปยังหน้าจอโฮม', saving: 'กำลังบันทึก {0} จาก {1}…',
       saved: 'บันทึกครบทุกแอปแล้ว เปิดใช้ได้โดยไม่ต้องต่ออินเทอร์เน็ต ภาพใน Pathogen Map จะบันทึกเมื่อเปิดดู',
-      partly: 'ยังบันทึกไม่ครบ: {0} ลองใหม่เมื่อสัญญาณดีขึ้น', cannot: 'เบราว์เซอร์นี้บันทึกแอปไม่ได้'
+      partly: 'ยังบันทึกไม่ครบ: {0} ลองใหม่เมื่อสัญญาณดีขึ้น', cannot: 'เบราว์เซอร์นี้บันทึกแอปไม่ได้',
+      donate: 'สนับสนุน', gift: 'สนับสนุน MED Library', close: 'ปิด', qr: 'QR พร้อมเพย์สำหรับสนับสนุนผู้พัฒนา',
+      intro: 'แอปเหล่านี้ใช้ได้ฟรี หากเป็นประโยชน์ต่อการทำงาน สามารถสนับสนุนการพัฒนาได้โดยสแกน QR พร้อมเพย์นี้ด้วยแอปธนาคาร',
+      scan: 'สแกนด้วยแอปธนาคารของไทย (พร้อมเพย์ / Thai QR Payment)', free: 'การสนับสนุนเป็นความสมัครใจ และไม่มีผลต่อเนื้อหาของแอป'
     }
   };
   var lang = recall('medlib-lang') === 'th' ? 'th' : 'en';
@@ -139,8 +145,7 @@
       '<h3 class="channel">' + ext('https://www.youtube.com/@medifluous', 'Medifluous') + '</h3><div class="videos">' +
       video('PL5-xyqO_aK0RGyKOxReJmJ1MMqXLxlmlY', 'Common Notify for Extern') +
       video('PL5-xyqO_aK0RucG9ABVvODi0qYF_zI-_Q', 'Random pearls') + '</div>' +
-      // The support section shows itself only once assets/support-qr.png exists
-      '<section id="support" class="support" hidden><p lang="th">ร่วมสนับสนุน ออกเงินค่าเลี้ยงชาเขียว Matcha ผมได้ที่ QR Code นี้</p><img id="qr" alt="QR code for supporting Mark_Antonee"></section>' +
+      '<section id="support" class="support"><p lang="th">ร่วมสนับสนุน ออกเงินค่าเลี้ยงชาเขียว Matcha ผมได้ที่ QR Code นี้</p><img src="assets/support-qr.jpg" alt="' + w('qr') + '" width="480" height="604" loading="lazy"></section>' +
       '<footer class="about"><img src="assets/photo.jpg" alt="Mark_Antonee" width="104" height="104" loading="lazy"><div><h2>Mark_Antonee</h2><p>Warodom Phaenthong, M.D.</p><div class="tools">' +
       ext('https://www.facebook.com/profile.php?id=61595802609997', 'Facebook', 'pill') + ext('https://www.youtube.com/@mark_antonee9592', 'YouTube', 'pill') + '</div></div></footer></div>';
   }
@@ -199,8 +204,6 @@
     $('save').disabled = saving;
     $('save').onclick = saveAll;
     $('note').textContent = note ? w.apply(null, note) : ios && !standalone ? w('ios') : '';
-    var qr = $('qr');
-    if (!qr.src) { qr.onload = function () { $('support').hidden = false; }; qr.src = 'assets/support-qr.png'; }
   }
   function tell() { note = arguments; homeTools(); } // kept as words + values, so it follows the language
   function saveAll() {
@@ -241,6 +244,9 @@
     $('homelink').textContent = w('home');
     $('find').placeholder = w('search'); $('find').setAttribute('aria-label', w('search'));
     $('none').textContent = w('none');
+    $('donate').lastChild.textContent = w('donate'); $('donate').title = w('gift'); $('donate').setAttribute('aria-label', w('gift'));
+    $('gift-title').textContent = w('gift'); $('gift-x').setAttribute('aria-label', w('close')); $('gift-qr').alt = w('qr');
+    $('gift-intro').textContent = w('intro'); $('gift-scan').textContent = w('scan'); $('gift-note').textContent = w('free');
     groups.forEach(function (g) { var b = tree.querySelector('[data-group="' + g.path + '"] button'); if (b) b.setAttribute('aria-label', w('open', g.name)); });
     paint();
   }
@@ -257,7 +263,12 @@
     keep('medlib-theme', document.documentElement.classList.toggle('dark') ? 'dark' : 'light'); paint();
   });
 
-  addEventListener('hashchange', function () { drawer(false); show(); });
+  // ---- Donate pop-up (Escape closes it by itself) ----
+  $('donate').addEventListener('click', function () { $('gift').showModal(); });
+  $('gift-x').addEventListener('click', function () { $('gift').close(); });
+  $('gift').addEventListener('click', function (e) { if (e.target === this) this.close(); });
+
+  addEventListener('hashchange', function () { drawer(false); if ($('gift').open) $('gift').close(); show(); });
   words();
   show();
 })();
