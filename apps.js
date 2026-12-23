@@ -154,6 +154,18 @@ MED.words = {
   'time-of-death': 'rigor livor algor mortis postmortem autopsy ชันสูตร'
 };
 
+// The Filter panel on the home page: topics under short headings (a new topic must be added here too, or it has no button),
+// and what kind of app each one is. An app in neither list is a guide.
+MED.filters = {
+  body: ['cardio', 'chest', 'gi', 'endocrine', 'hemato', 'neuro', 'air'],
+  general: ['ncd', 'id', 'nutrition', 'genetics'],
+  setting: ['icu', 'palliative', 'forensics']
+};
+MED.kinds = {
+  tool: ['cardio-helper', 'warfarin', 'rr-counter', 'o2-venturi-magic-box', 'dili-timeline', 'bac-calculator', 'genogram-maker', 'opiod-dose', 'time-of-death'],
+  sim: ['ekg-simulator', 'icd-simulator', 'gait-simulator']
+};
+
 // Size of each app in KB, for sorting by size: its own files, without shared fonts. Pathogen Map includes its pictures
 // (29 MB, loaded as they are viewed). Measured 2026-12-23; update a number when an app changes a lot.
 MED.sizes = {
@@ -162,7 +174,7 @@ MED.sizes = {
   'dld-guide': 1000, 'pathogen-map': 30060, 'tb-guide': 850, 'ekg-simulator': 790,
   'ht-guide': 690, 'genogram-maker': 660, 'diuretics': 650, 'travel-med-guide': 630,
   'iv-fluids': 620, 'icd-simulator': 540, 'warfarin': 440, 'opiod-dose': 440,
-  'procedures': 400, 'osa-guide': 390, 'cvs-exam': 390, 'adult-dz-screening': 380,
+  'procedures': 490, 'osa-guide': 390, 'cvs-exam': 390, 'adult-dz-screening': 380,
   'dili-timeline': 290, 'blood-products': 290, 'thyroid-guide': 210, 'time-of-death': 170,
-  'gait-simulator': 100, 'rr-counter': 90, 'o2-venturi-magic-box': 80, 'bac-calculator': 70
+  'gait-simulator': 120, 'bac-calculator': 100, 'o2-venturi-magic-box': 100, 'rr-counter': 90
 };
