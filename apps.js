@@ -178,12 +178,12 @@ MED.words = {
   'time-of-death': 'rigor livor algor mortis postmortem autopsy ชันสูตร'
 };
 
-// The Filter panel on the home page: topics under short headings (a new topic must be added here too, or it has no button),
-// and what kind of app each one is. An app in neither list is a guide.
+// The three headings that topics stand under, and their order, in the side menu and in the Filter panel on the home page.
+// Add a new topic here too. MED.kinds says what kind of app each one is; an app in neither list is a guide.
 MED.filters = {
-  body: ['cardio', 'chest', 'gi', 'endocrine', 'hemato', 'neuro', 'air', 'nephro', 'derm'],
-  general: ['ncd', 'id', 'nutrition', 'genetics', 'geriatrics', 'onco', 'psych'],
-  setting: ['icu', 'emergency', 'palliative', 'forensics']
+  body: ['cardio', 'chest', 'nephro', 'gi', 'endocrine', 'neuro', 'hemato', 'air', 'derm', 'psych'],
+  general: ['ncd', 'id', 'onco', 'geriatrics', 'nutrition', 'genetics'],
+  setting: ['emergency', 'icu', 'palliative', 'forensics']
 };
 MED.kinds = {
   tool: ['cardio-helper', 'warfarin', 'rr-counter', 'o2-venturi-magic-box', 'dili-timeline', 'bac-calculator', 'genogram-maker', 'opiod-dose', 'time-of-death', 'neuro-localizer'],
