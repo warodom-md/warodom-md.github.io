@@ -9,7 +9,7 @@ root address, because a service worker covers only the addresses below its own.
 - `apps.js`: the site map. Add, rename, move or remove an app here; the menu, home page and offline saving follow.
 - `hub.css`, `hub.js`: the page itself, in the Bedside UI style of the Adult Bronchodilator Device Guide (English and Thai, light and dark).
 - `apps/`: four apps that existed only as code pasted into the Google Site.
-- `assets/support-qr.png`: the support QR code. The section stays hidden until this file exists.
+- `assets/support-qr.jpg`: the PromptPay QR code, the same image as the Donate button in the other apps.
 - `sw.js`: offline support. The network comes first; the saved copy is used when it fails or takes over 5 seconds.
 
 Page addresses match the Google Site: `/chest/bronchodilator` is `#/chest/bronchodilator`.
