@@ -3,7 +3,7 @@
 const fs = require('fs'), path = require('path');
 const OPEN = '<!-- <bedside-motion> -->', CLOSE = '<!-- </bedside-motion> -->';
 const js = fs.readFileSync(path.join(__dirname, 'motion.js'), 'utf8').trim();
-const block = OPEN + '\n<script>\n' + js + '\n</script>\n' + CLOSE;
+const block = OPEN + '\n<script id="bedside-motion">\n' + js + '\n</script>\n' + CLOSE;
 for (const f of process.argv.slice(2)) {
   let s = fs.readFileSync(f, 'utf8');
   const a = s.indexOf(OPEN), b = s.indexOf(CLOSE);
