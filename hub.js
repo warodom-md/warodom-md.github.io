@@ -234,10 +234,13 @@
     $('cards').classList.toggle('grid', grid);
     $('view').innerHTML = (grid ? ROWS : GRID) + '<span>' + t + '</span>'; $('view').setAttribute('aria-label', t);
   }
-  function video(id, title) {
-    var list = id.indexOf('PL') === 0;
+  function video(id, title, cover) { // cover: for a playlist, the video whose picture stands for it
+    var list = id.indexOf('PL') === 0, pic = list ? cover : id;
     return '<a class="video" target="_blank" rel="noopener" href="https://www.youtube.com/' + (list ? 'playlist?list=' : 'watch?v=') + id + '"><span class="thumb">' + (list ? LIST : PLAY) +
-      (list ? '' : '<img src="https://i.ytimg.com/vi/' + id + '/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">') + '</span>' + esc(title) + '</a>'; // the icon shows when there is no picture
+      (pic ? '<img src="https://i.ytimg.com/vi/' + pic + '/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">' : '') + (list && pic ? '<i>' + LIST + '</i>' : '') + '</span><span>' + esc(title) + '</span></a>'; // the icon shows when there is no picture
+  }
+  function channel(handle, name, picture, videos) { // the channel's picture on the left, its links on the right
+    return '<section class="channel"><a class="face" target="_blank" rel="noopener" href="https://www.youtube.com/@' + handle + '"><span>' + esc(name.charAt(0)) + '<img src="/assets/' + picture + '" alt="" width="88" height="88" loading="lazy" onerror="this.remove()"></span><b>' + esc(name).replace('_', '_<wbr>') + '</b></a><div class="videos">' + videos.join('') + '</div></section>';
   }
   function ext(url, text, cls) { return '<a' + (cls ? ' class="' + cls + '"' : '') + ' target="_blank" rel="noopener" href="' + url + '">' + text + '</a>'; }
   function home() {
@@ -251,12 +254,13 @@
       '<div class="done"><button id="reset" class="pill">' + w('wipeAll') + '</button><button id="see" class="pill main"></button></div></div></div></div>' +
       '<div id="quick"></div><p class="count"><span id="count" role="status"></span> <button id="unfilter" hidden>' + w('unfilter') + '</button></p><div id="cards" class="cards"></div>' +
       '<div id="empty" class="empty" hidden><p>' + w('none') + '</p><button id="clear" class="pill">' + w('clear') + '</button></div>' +
-      '<h2 class="sec">YouTube</h2><h3 class="channel">' + ext('https://www.youtube.com/@mark_antonee9592', 'Mark_Antonee') + '</h3><div class="videos">' +
-      video('WJ-FLUp3FIM', 'Med in One Page - Sepsis [For นศพ./Extern/Intern]') +
-      video('JJOkwaUFgZI', 'Med Topic Review - Alcohol Drinking Part 1 - คนไข้กินเหล้าเท่าไร') + '</div>' +
-      '<h3 class="channel">' + ext('https://www.youtube.com/@medifluous', 'Medifluous') + '</h3><div class="videos">' +
-      video('PL5-xyqO_aK0RGyKOxReJmJ1MMqXLxlmlY', 'Common Notify for Extern') +
-      video('PL5-xyqO_aK0RucG9ABVvODi0qYF_zI-_Q', 'Random pearls') + '</div>' +
+      '<h2 class="sec">YouTube</h2><div class="channels">' +
+      channel('mark_antonee9592', 'Mark_Antonee', 'yt-mark-antonee.jpg', [
+        video('WJ-FLUp3FIM', 'Med in One Page - Sepsis [For นศพ./Extern/Intern]'),
+        video('JJOkwaUFgZI', 'Med Topic Review - Alcohol Drinking Part 1 - คนไข้กินเหล้าเท่าไร')]) +
+      channel('medifluous', 'Medifluous', 'yt-medifluous.jpg', [
+        video('PL5-xyqO_aK0RGyKOxReJmJ1MMqXLxlmlY', 'Common Notify for Extern', 'aNHsr1Hc2JI'),
+        video('PL5-xyqO_aK0RucG9ABVvODi0qYF_zI-_Q', 'Random pearls', 'uNZ7ocThMyk')]) + '</div>' +
       '<footer class="about"><img src="/assets/photo.jpg" alt="Mark_Antonee" width="104" height="104" loading="lazy"><div><h2>Mark_Antonee</h2><p>Warodom Phaenthong, M.D.</p><div class="tools">' +
       ext('https://www.facebook.com/profile.php?id=61595802609997', 'Facebook', 'pill') + ext('https://www.youtube.com/@mark_antonee9592', 'YouTube', 'pill') + '</div></div></footer></div>';
   }
