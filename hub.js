@@ -14,8 +14,8 @@
     en: {
       other: 'ไทย', otherHint: 'เปลี่ยนเป็นภาษาไทย', home: 'Home', search: 'Search apps', menu: 'Menu', all: 'All', full: 'Full page',
       dark: 'Dark mode', light: 'Light mode', lead: 'Bedside medical apps in one place.', care: 'Decision support for healthcare professionals',
-      install: 'Install app', save: 'Save for offline (25 MB)', none: 'No app matches.', clear: 'Show all apps', showing: 'Showing <b>{0}</b> of <b>{1}</b> apps',
-      soon: 'In progress', noApps: 'No apps here yet.', fav: 'Favourites', list: 'List', grid: 'Icons', wipe: 'Clear search', similar: 'No exact match for <b>{0}</b>. Closest:', recent: 'Recent', pin: 'Add {0} to favourites', open: 'Show {0} apps',
+      install: 'Install app', save: 'Save for offline (25 MB)', none: 'No app matches.', clear: 'Show all apps', showing: '<b>{0}</b> of <b>{1}</b> apps',
+      soon: 'In progress', noApps: 'No apps here yet.', fav: 'Favourites', list: 'List', grid: 'Icons', sort: 'Sort apps', topic: 'By topic', az: 'Name A–Z', big: 'Largest first', small: 'Smallest first', wipe: 'Clear search', similar: 'No exact match for <b>{0}</b>. Closest:', recent: 'Recent', pin: 'Add {0} to favourites', open: 'Show {0} apps',
       ios: 'To install on iPhone or iPad: tap Share, then Add to Home Screen.', saving: 'Saving {0} of {1}…',
       saved: 'All apps are saved and open without internet. Pathogen Map pictures are saved as you view them.',
       partly: 'Not fully saved: {0}. Try again when the connection is better.', cannot: 'This browser could not save the apps.',
@@ -27,7 +27,7 @@
       other: 'EN', otherHint: 'Switch to English', home: 'หน้าแรก', search: 'ค้นหาแอป', menu: 'เมนู', all: 'ทั้งหมด', full: 'เต็มหน้า',
       dark: 'โหมดมืด', light: 'โหมดสว่าง', lead: 'รวมแอปทางการแพทย์สำหรับใช้ข้างเตียง', care: 'เครื่องมือช่วยตัดสินใจสำหรับบุคลากรทางการแพทย์',
       install: 'ติดตั้งแอป', save: 'บันทึกไว้ใช้ออฟไลน์ (25 MB)', none: 'ไม่พบแอปที่ค้นหา', clear: 'แสดงแอปทั้งหมด', showing: 'แสดง <b>{0}</b> จาก <b>{1}</b> แอป',
-      soon: 'กำลังพัฒนา', noApps: 'ยังไม่มีแอปในหมวดนี้', fav: 'รายการโปรด', list: 'รายการ', grid: 'ไอคอน', wipe: 'ล้างคำค้นหา', similar: 'ไม่พบ <b>{0}</b> ตรงตัว รายการที่ใกล้เคียง:', recent: 'เปิดล่าสุด', pin: 'เพิ่ม {0} ในรายการโปรด', open: 'แสดงแอปในหมวด {0}',
+      soon: 'กำลังพัฒนา', noApps: 'ยังไม่มีแอปในหมวดนี้', fav: 'รายการโปรด', list: 'รายการ', grid: 'ไอคอน', sort: 'เรียงลำดับแอป', topic: 'ตามหมวด', az: 'ชื่อ A–Z', big: 'ใหญ่สุดก่อน', small: 'เล็กสุดก่อน', wipe: 'ล้างคำค้นหา', similar: 'ไม่พบ <b>{0}</b> ตรงตัว รายการที่ใกล้เคียง:', recent: 'เปิดล่าสุด', pin: 'เพิ่ม {0} ในรายการโปรด', open: 'แสดงแอปในหมวด {0}',
       ios: 'ติดตั้งบน iPhone หรือ iPad: แตะแชร์ แล้วเลือกเพิ่มไปยังหน้าจอโฮม', saving: 'กำลังบันทึก {0} จาก {1}…',
       saved: 'บันทึกครบทุกแอปแล้ว เปิดใช้ได้โดยไม่ต้องต่ออินเทอร์เน็ต ภาพใน Pathogen Map จะบันทึกเมื่อเปิดดู',
       partly: 'ยังบันทึกไม่ครบ: {0} ลองใหม่เมื่อสัญญาณดีขึ้น', cannot: 'เบราว์เซอร์นี้บันทึกแอปไม่ได้',
@@ -128,12 +128,21 @@
 
   // ---- Pages ----
   var query = '', only = null; // home page filters; kept while you visit an app
-  function row(a) {
-    return '<li><a class="app t-' + a.tint + '" href="#/' + a.path + '"><span class="ico" aria-hidden="true">' + a.icon + '</span><span class="txt"><strong>' + esc(a.opt.home || a.name) + '</strong>' +
-      (a.opt.beta ? '<span class="tag">BETA</span>' : '') + '<small>' + esc(a.opt[lang] || '') + '</small></span></a><button class="star t-' + a.tint + '" data-p="' + a.path + '" aria-pressed="' + (listOf('medlib-fav').indexOf(a) >= 0) + '" aria-label="' + esc(w('pin', a.name)) + '">' + STAR + '</button></li>';
+  var SORTS = ['topic', 'az', 'big', 'small'];
+  function sorting() { var s = recall('medlib-sort'); return SORTS.indexOf(s) > 0 ? s : 'topic'; }
+  function size(a) { return MED.sizes[a.path.split('/').pop()] || 0; }
+  function sorted(list, by) {
+    return list.slice().sort(function (a, b) {
+      var names = (a.opt.home || a.name).localeCompare(b.opt.home || b.name, 'en', { sensitivity: 'base' });
+      return by === 'az' ? names : (by === 'big' ? size(b) - size(a) : size(a) - size(b)) || names;
+    });
   }
-  function card(g, list) {
-    return '<section class="card t-' + g.tint + '">' + (g.name ? '<h2>' + link(g) + '</h2>' : '') + '<ul>' + list.map(row).join('') + '</ul></section>';
+  function row(a, bySize) {
+    return '<li><a class="app t-' + a.tint + '" href="#/' + a.path + '"><span class="ico" aria-hidden="true">' + a.icon + '</span><span class="txt"><strong>' + esc(a.opt.home || a.name) + '</strong>' +
+      (a.opt.beta ? '<span class="tag">BETA</span>' : '') + (bySize && size(a) ? '<span class="mb">' + (size(a) >= 1000 ? (size(a) / 1000).toFixed(1).replace('.0', '') + ' MB' : size(a) + ' KB') + '</span>' : '') + '<small>' + esc(a.opt[lang] || '') + '</small></span></a><button class="star t-' + a.tint + '" data-p="' + a.path + '" aria-pressed="' + (listOf('medlib-fav').indexOf(a) >= 0) + '" aria-label="' + esc(w('pin', a.name)) + '">' + STAR + '</button></li>';
+  }
+  function card(g, list, bySize) {
+    return '<section class="card t-' + g.tint + '">' + (g.name ? '<h2>' + link(g) + '</h2>' : '') + '<ul>' + list.map(function (a) { return row(a, bySize); }).join('') + '</ul></section>';
   }
   // ---- Search: best match first; if nothing matches, the closest spelling ----
   function slugOf(a) { return a.path.split('/').pop(); }
@@ -176,7 +185,10 @@
       .filter(function (g) { return g.apps.length && (only === null || only === g.path); });
     var all = [].concat.apply([], shown.map(function (g) { return g.apps; })), found = q ? search(q, all) : { list: all };
     $('count').innerHTML = found.close ? w('similar', esc(query.trim())) : w('showing', found.list.length, apps.length);
-    $('cards').innerHTML = !q ? shown.map(function (g) { return card(g, g.apps); }).join('') : found.list.length ? card({ tint: 'teal' }, found.list) : '';
+    var by = q ? '' : sorting(); // a search keeps its best match first
+    $('sort').hidden = !!q;
+    $('cards').classList.toggle('flat', by !== 'topic');
+    $('cards').innerHTML = by === 'topic' ? shown.map(function (g) { return card(g, g.apps); }).join('') : by ? card({ tint: 'teal' }, sorted(all, by), by !== 'az') : found.list.length ? card({ tint: 'teal' }, found.list) : '';
     $('quick').innerHTML = q || only !== null ? '' : quick();
     $('empty').hidden = found.list.length > 0;
     $('qx').hidden = !query; $('lens').hidden = !!query;
@@ -199,7 +211,7 @@
       '<div class="finder"><div class="search"><input id="q" type="search" autocomplete="off" placeholder="' + w('search') + '" enterkeyhint="go" aria-label="' + w('search') + '"><span id="lens">' + LENS + '</span><button id="qx" aria-label="' + w('wipe') + '" hidden>' + CROSS + '</button></div>' +
       '<div class="rail"><button class="chip all">' + w('all') + '</button>' + top.map(function (a) { return '<button class="chip t-' + a.tint + '" data-g="">' + a.icon + ' ' + esc(a.name) + '</button>'; }).join('') +
       MED.homeOrder.map(function (p) { var g = find(groups, p); return '<button class="chip t-' + g.tint + '" data-g="' + p + '">' + g.icon + ' ' + esc(g.name) + '</button>'; }).join('') + '</div></div>' +
-      '<div id="quick"></div><div class="line"><p id="count" class="count" role="status"></p><button id="view" class="pill"></button></div><div id="cards" class="cards"></div>' +
+      '<div id="quick"></div><div class="line"><p id="count" class="count" role="status"></p><select id="sort" class="pill" aria-label="' + w('sort') + '">' + SORTS.map(function (s) { return '<option value="' + s + '"' + (s === sorting() ? ' selected' : '') + '>' + w(s) + '</option>'; }).join('') + '</select><button id="view" class="pill"></button></div><div id="cards" class="cards"></div>' +
       '<div id="empty" class="empty" hidden><p>' + w('none') + '</p><button id="clear" class="pill">' + w('clear') + '</button></div>' +
       '<h2 class="sec">' + w('soon') + '</h2><ul class="soon">' + MED.inProgress.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
       '<h2 class="sec">YouTube</h2><h3 class="channel">' + ext('https://www.youtube.com/@mark_antonee9592', 'Mark_Antonee') + '</h3><div class="videos">' +
@@ -219,6 +231,7 @@
       if (a) location.hash = a.getAttribute('href');
     });
     $('qx').addEventListener('click', function () { query = $('q').value = ''; results(); $('q').focus(); });
+    $('sort').addEventListener('change', function () { keep('medlib-sort', this.value); results(); });
     $('view').addEventListener('click', function () { keep('medlib-view', recall('medlib-view') === 'grid' ? 'list' : 'grid'); view(); });
     page.querySelector('.rail').addEventListener('click', function (e) {
       var c = e.target.closest('.chip');
