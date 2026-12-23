@@ -155,6 +155,23 @@ MED.prefs = {
   'time-of-death': ['tod-theme', 'tod-lang']
 };
 
+// The version of the library itself, shown at the bottom of the home page, and its update log, newest first.
+// Each app keeps its own. Raise the version with each change people can see; one entry a day.
+// The library finds out by itself that a newer version is online (hub.js), so this is only for reading.
+MED.log = [
+  { v: '1.0.0', date: '2026-12-23',
+    en: ['Each app can be installed by itself, or the whole library as one app.',
+      'Donate, feedback, language and dark mode are in the top bar for every app.',
+      'Home page: favourites, recent apps, sort, filter, list or icon view, and better search.',
+      'The installed app looks for a new version each time you come back to it.',
+      'Version number and update log added.'],
+    th: ['ติดตั้งแยกทีละแอปได้ หรือติดตั้งทั้งคลังเป็นแอปเดียว',
+      'ปุ่มสนับสนุน ข้อเสนอแนะ ภาษา และโหมดมืด อยู่ที่แถบด้านบนสำหรับทุกแอป',
+      'หน้าแรก: รายการโปรด แอปล่าสุด เรียงลำดับ ตัวกรอง มุมมองรายการหรือไอคอน และการค้นหาที่ดีขึ้น',
+      'แอปที่ติดตั้งไว้ตรวจหาเวอร์ชันใหม่ทุกครั้งที่กลับมาเปิด',
+      'เพิ่มเลขเวอร์ชันและประวัติการอัปเดต'] }
+];
+
 // Extra words the search finds an app by, besides its name, its group and its one-line descriptions
 MED.words = {
   'cvs-exam': 'murmur heart sound valve jvp เสียงหัวใจ ลิ้นหัวใจ',
