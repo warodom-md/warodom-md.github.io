@@ -421,6 +421,9 @@ figcaption{font-size:12.5px;color:var(--ink-3);max-width:74ch}
 @media (max-width:680px){.notes{grid-template-columns:1fr}}
 .note{display:flex;flex-direction:column;gap:5px}
 .note p{font-size:13.5px;color:var(--ink-2)}
+.note.wide{grid-column:1 / -1}
+.note .src{font-size:12px;color:var(--ink-3)}
+.note .src a{display:inline-block;padding:4px 0;color:var(--acc)}
 .note .hd{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 .tag{font-family:var(--mono);font-size:11px;font-weight:700;padding:1px 7px;border-radius:4px;border:1px solid;white-space:nowrap}
 .tag.ok{color:var(--s0);background:var(--s0-wash);border-color:var(--s0-line)}
@@ -578,6 +581,7 @@ try {
           <div class="seg" role="group" aria-labelledby="betaLab">
             <button type="button" id="b010" aria-pressed="false">0.010</button>
             <button type="button" id="b015" aria-pressed="true">0.015</button>
+            <button type="button" id="b020" aria-pressed="false">0.020</button>
             <button type="button" id="b025" aria-pressed="false">0.025</button>
           </div>
           <p class="hint" data-i18n="p1.betaHint"></p>
@@ -704,6 +708,11 @@ try {
           <div class="hd"><h3 data-i18n="n4.h"></h3><span class="tag ok" data-i18n="n4.tag"></span></div>
           <p data-i18n="n4.p"></p>
         </div>
+        <div class="note wide">
+          <div class="hd"><h3 data-i18n="n5.h"></h3><span class="tag mid" data-i18n="n5.tag"></span></div>
+          <p data-i18n="n5.p"></p>
+          <p class="src"><span data-i18n="n5.src"></span> <a href="https://doi.org/10.1016/j.forsciint.2010.02.021" target="_blank" rel="noopener">Jones AW, Forensic Sci Int 2010</a> · <a href="https://doi.org/10.1016/0735-6757(95)90199-X" target="_blank" rel="noopener">Brennan DF et al., Am J Emerg Med 1995</a></p>
+        </div>
       </div>
     </div>
   </section>
@@ -746,7 +755,7 @@ try {
       "p1.sexHint":"r is the volume of distribution — body water as a fraction of weight.",
       "p1.time":"Time since first drink","p1.timeHint":"Elimination runs from this point onward.",
       "p1.timeDown":"Decrease hours","p1.timeUp":"Increase hours",
-      "p1.beta":"Elimination rate β","p1.betaHint":"g/dL per hour. Naive drinker → typical → induced by chronic use.",
+      "p1.beta":"Elimination rate β","p1.betaHint":"g/dL per hour. 0.010 empty stomach (low end) · 0.015 average moderate drinker · 0.020 emergency patients · 0.025 alcohol-dependent (low end).",
 
       "p2.title":"Alcohol intake history","p2.sdLabel":"1 standard drink =",
       "p2.sdAria":"Grams of ethanol in one standard drink","p2.quickAdd":"Quick add",
@@ -809,6 +818,9 @@ try {
       "n3.p":"A naive drinker can be obtunded at 0.30 g/dL; a chronic drinker may be walking and conversant at 0.40. If the level is low and the patient is not, look for head injury, hypoglycaemia, sepsis, co-ingestion, or hepatic encephalopathy. If the level is high and the patient looks well, expect withdrawal as it falls.",
       "n4.h":"Serum, whole blood, and the osmolal gap","n4.tag":"lab",
       "n4.p":"Labs usually report <b>serum</b> ethanol, which runs about <b>1.15×</b> the whole-blood value that legal limits are written in. Ethanol also opens an osmolal gap: divide mg/dL by 3.7 for the bedside estimate. A gap much wider than ethanol alone explains should raise methanol, ethylene glycol, or isopropanol.",
+      "n5.h":"Which elimination rate to use","n5.tag":"range, not a fact",
+      "n5.p":"Published rates run from 0.010 to 0.035 g/dL per hour: <b>0.010–0.015</b> after drinking on an empty stomach, <b>0.015–0.020</b> with food, and <b>0.025–0.035</b> in alcohol-dependent patients during detoxification. The average is <b>0.015</b> in moderate drinkers, and was <b>0.0196</b> in 24 emergency patients. If unsure, calculate with 0.010 and 0.025 and read the results as a range: a rate set too high makes the patient look sober too early. With two measured levels, once the level is falling, the patient’s own rate is (first − second) ÷ hours between them.",
+      "n5.src":"Sources (abstracts):",
 
       "foot.formula":"Widmark: BAC (g/dL) = dose (g) ÷ (weight in kg × 1000 × r) × 100, then minus β × hours elapsed. Ethanol density 0.789 g/ml. mmol/L = mg/dL ÷ 4.61 (MW 46.07); osmolal contribution uses the /3.7 bedside convention.",
       "foot.disclaimer":"An estimate, for teaching and for converting a drinking history into grams. It is not a measured level, it does not account for absorption time, food, vomiting, or an individual’s own kinetics, and it must never be used to decide that someone is fit to drive. A real blood level and clinical judgement come first.",
@@ -832,7 +844,7 @@ try {
       "p1.sexHint":"r คือปริมาตรการกระจายตัว เท่ากับสัดส่วนน้ำในร่างกายต่อน้ำหนักตัว",
       "p1.time":"เวลาตั้งแต่แก้วแรก","p1.timeHint":"เริ่มนับการกำจัดแอลกอฮอล์จากจุดนี้",
       "p1.timeDown":"ลดจำนวนชั่วโมง","p1.timeUp":"เพิ่มจำนวนชั่วโมง",
-      "p1.beta":"อัตราการกำจัด β","p1.betaHint":"หน่วย g/dL ต่อชั่วโมง — ผู้ที่ไม่ค่อยดื่ม → ทั่วไป → ผู้ดื่มประจำที่มีการเหนี่ยวนำเอนไซม์",
+      "p1.beta":"อัตราการกำจัด β","p1.betaHint":"หน่วย g/dL ต่อชั่วโมง 0.010 ดื่มขณะท้องว่าง (ค่าต่ำสุดของช่วง) · 0.015 ค่าเฉลี่ยของผู้ดื่มปานกลาง · 0.020 ผู้ป่วยห้องฉุกเฉิน · 0.025 ผู้ติดแอลกอฮอล์ (ค่าต่ำสุดของช่วง)",
 
       "p2.title":"ประวัติการดื่มแอลกอฮอล์","p2.sdLabel":"1 ดื่มมาตรฐาน =",
       "p2.sdAria":"ปริมาณเอทานอลใน 1 ดื่มมาตรฐาน","p2.quickAdd":"เพิ่มอย่างรวดเร็ว",
@@ -895,6 +907,9 @@ try {
       "n3.p":"ผู้ที่ไม่ค่อยดื่มอาจซึมตั้งแต่ 0.30 g/dL ขณะที่ผู้ดื่มประจำอาจยังเดินและพูดคุยได้ที่ 0.40 ถ้าระดับต่ำแต่ผู้ป่วยซึม ให้มองหาการบาดเจ็บที่ศีรษะ ภาวะน้ำตาลต่ำ การติดเชื้อ สารอื่นที่กินร่วม หรือ hepatic encephalopathy และถ้าระดับสูงแต่ผู้ป่วยดูปกติ ให้เตรียมรับภาวะถอนแอลกอฮอล์เมื่อระดับลดลง",
       "n4.h":"ซีรัม เลือดครบส่วน และ osmolal gap","n4.tag":"แลป",
       "n4.p":"ห้องแลปมักรายงานเอทานอลใน <b>ซีรัม</b> ซึ่งสูงกว่าค่าจากเลือดครบส่วนที่ใช้ในเกณฑ์กฎหมายประมาณ <b>1.15 เท่า</b> เอทานอลยังทำให้เกิด osmolal gap โดยประมาณจาก mg/dL หารด้วย 3.7 ถ้า gap กว้างกว่าที่เอทานอลอธิบายได้มาก ให้นึกถึงเมทานอล เอทิลีนไกลคอล หรือไอโซโพรพานอล",
+      "n5.h":"เลือกอัตราการกำจัดอย่างไร","n5.tag":"เป็นช่วง ไม่ใช่ค่าตายตัว",
+      "n5.p":"อัตราที่มีรายงานอยู่ระหว่าง 0.010 ถึง 0.035 g/dL ต่อชั่วโมง คือ <b>0.010–0.015</b> เมื่อดื่มขณะท้องว่าง <b>0.015–0.020</b> เมื่อดื่มพร้อมอาหาร และ <b>0.025–0.035</b> ในผู้ติดแอลกอฮอล์ระหว่างการถอนพิษสุรา ค่าเฉลี่ยในผู้ดื่มปานกลางคือ <b>0.015</b> และในผู้ป่วยห้องฉุกเฉิน 24 รายคือ <b>0.0196</b> ถ้าไม่แน่ใจ ให้คำนวณทั้งที่ 0.010 และ 0.025 แล้วอ่านผลเป็นช่วง การตั้งอัตราสูงเกินไปจะทำให้ดูเหมือนผู้ป่วยสร่างเร็วกว่าความจริง ถ้ามีผลเลือดสองครั้งและระดับกำลังลดลงแล้ว อัตราของผู้ป่วยเองคือ (ค่าแรก − ค่าที่สอง) ÷ จำนวนชั่วโมงระหว่างการตรวจ",
+      "n5.src":"แหล่งอ้างอิง (อ่านจากบทคัดย่อ):",
 
       "foot.formula":"Widmark: BAC (g/dL) = ปริมาณเอทานอล (g) ÷ (น้ำหนัก kg × 1000 × r) × 100 แล้วลบด้วย β × จำนวนชั่วโมง ความหนาแน่นเอทานอล 0.789 g/ml · mmol/L = mg/dL ÷ 4.61 (MW 46.07) ส่วน osmolal contribution ใช้ธรรมเนียมหารด้วย 3.7",
       "foot.disclaimer":"เป็นค่าประมาณสำหรับการเรียนการสอนและสำหรับแปลงประวัติการดื่มให้เป็นกรัม ไม่ใช่ค่าที่วัดได้จริง ไม่ได้คิดเวลาการดูดซึม อาหาร การอาเจียน หรือลักษณะเฉพาะของแต่ละบุคคล และห้ามใช้ตัดสินว่าผู้ใดขับรถได้ ผลเลือดจริงและวิจารณญาณทางคลินิกต้องมาก่อนเสมอ",
@@ -1340,7 +1355,7 @@ try {
       });
     });
   }
-  segTrio(["b010", "b015", "b025"], "beta", [0.010, 0.015, 0.025]);
+  segTrio(["b010", "b015", "b020", "b025"], "beta", [0.010, 0.015, 0.020, 0.025]);
   segTrio(["sd14", "sd10", "sd8"], "sd", [14, 10, 8]);
 
   $("copyBtn").addEventListener("click", function(){
@@ -1448,7 +1463,7 @@ try {
 /* ---------- changelog (newest first; bump on every update) ---------- */
 (function(){
 const changelogData=[
- {"version":"v1.4.2","date":"December 23, 2026","features":["The drinks and result panels now start open.","New look that matches the other MED Library apps: same colours, typeface, header buttons and panels. The introduction moved to the bottom of the page. No calculation changed."],"bugs":["The driving limit is now Thailand's 0.05 g/dL (0.02 for drivers under 20 or with a temporary or no licence) instead of 0.08."]},
+ {"version":"v1.4.2","date":"December 23, 2026","features":["The drinks and result panels now start open.","New look that matches the other MED Library apps: same colours, typeface, header buttons and panels. The introduction moved to the bottom of the page. No calculation changed.","New 0.020 elimination rate for emergency patients, and a note with sources on which rate to use."],"bugs":["The 0.010 elimination rate was labelled \"naive drinker\"; its source ties it to drinking on an empty stomach.","The driving limit is now Thailand's 0.05 g/dL (0.02 for drivers under 20 or with a temporary or no licence) instead of 0.08."]},
  {"version":"v1.4.1","date":"October 11, 2026","features":["Collapsible blocks: every block starts folded except the main one (history, consult note or case text; in the warfarin planner also Setting & situation and the Simple-mode calculator and schedule). Tap a block’s header to unfold or fold it, or use “Expand all / Collapse all” at the top. The app remembers your choices. Copy and Print always include every block."],"bugs":[]},
  {"version":"v1.3.3","date":"October 7, 2026","features":["Colour-coded panels for easier reading: each panel has its own colour edge and a tinted header, so sections are easier to tell apart at a glance."],"bugs":[]},
  {"version":"v1.3.2","date":"October 6, 2026","features":["Theme switch is now a single sun/moon button, as in the Bronchodilator Guide: it follows your device setting until you tap it, then remembers your choice."],"bugs":[]},
