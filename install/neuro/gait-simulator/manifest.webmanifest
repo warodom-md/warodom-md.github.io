@@ -1,0 +1,33 @@
+{
+  "id": "/neuro/gait-simulator",
+  "name": "GAIT Simulator",
+  "short_name": "GAIT Simulator",
+  "description": "26 gait patterns, animated. From MED Library by Mark_Antonee.",
+  "start_url": "/neuro/gait-simulator",
+  "scope": "/neuro/gait-simulator",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#ffffff",
+  "categories": [
+    "medical",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

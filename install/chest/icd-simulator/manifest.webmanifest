@@ -1,0 +1,33 @@
+{
+  "id": "/chest/icd-simulator",
+  "name": "ICD Simulator",
+  "short_name": "ICD Simulator",
+  "description": "Chest drains, bottle and digital. From MED Library by Mark_Antonee.",
+  "start_url": "/chest/icd-simulator",
+  "scope": "/chest/icd-simulator",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#ffffff",
+  "categories": [
+    "medical",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
