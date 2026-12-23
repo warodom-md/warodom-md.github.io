@@ -14,6 +14,7 @@ html.dark{--ground:#0b1220;--card:#151f32;--inset:#101a2b;--line:#263449;--ink:#
 .t-orange{--tb:#fff7ed;--tl:#fed7aa;--tt:#c2410c;--td:#fdba74}
 .t-red{--tb:#fef2f2;--tl:#fecaca;--tt:#b91c1c;--td:#fca5a5}
 .t-stone{--tb:#fafaf9;--tl:#d6d3d1;--tt:#57534e;--td:#d6d3d1}
+.t-indigo{--tb:#eef2ff;--tl:#c7d2fe;--tt:#4f46e5;--td:#a5b4fc}
 .t-cyan{--tb:#ecfeff;--tl:#a5f3fc;--tt:#0e7490;--td:#67e8f9}
 .t-slate{--tb:#f8fafc;--tl:#cbd5e1;--tt:#475569;--td:#cbd5e1}
 .t-violet{--tb:#f5f3ff;--tl:#ddd6fe;--tt:#6d28d9;--td:#c4b5fd}
@@ -159,6 +160,8 @@ h2.sec{margin:28px 2px 12px;font-size:20px}
 #splash.gone{opacity:0;pointer-events:none}
 #splash .ico{width:112px;height:112px;border:1px solid var(--tl);border-radius:28px;background:var(--card);box-shadow:var(--shadow);font-size:56px;animation:pop .45s cubic-bezier(.2,1.4,.4,1) both}
 #splash .ico svg{width:56px;height:56px}
+#splash .logo{background:#fff}
+#splash .logo img{width:88px;height:auto}
 #splash b{color:var(--ink);font-size:26px;font-weight:800;line-height:1.25;animation:rise .4s .12s ease-out both}
 #splash i{width:120px;height:4px;overflow:hidden;border-radius:4px;background:var(--tl)}
 #splash i::after{content:'';display:block;width:45%;height:100%;border-radius:4px;background:var(--tt);animation:slide 1s ease-in-out infinite}

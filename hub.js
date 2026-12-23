@@ -198,7 +198,14 @@
     });
     [].forEach.call(tree.querySelectorAll('[data-group]'), function (li) { expand(li, now.split('/')[1] === li.dataset.group); });
   }
-  // Opening screen: the app's icon and name, until the app has loaded (or a tap, or 6 seconds)
+  // Opening screens. The library's own is in index.html, so it shows before anything else, once per visit.
+  // An app's has its icon and name, until the app has loaded (or a tap, or 6 seconds).
+  var first = true;
+  function closer(s) {
+    function end() { s.classList.add('gone'); setTimeout(function () { s.remove(); }, 250); }
+    s.addEventListener('click', end);
+    return end;
+  }
   function splash(app, frame) {
     var old = $('splash'), start = Date.now();
     if (old) old.remove();
@@ -206,9 +213,8 @@
     var s = document.createElement('div');
     s.id = 'splash'; s.className = 't-' + app.tint;
     s.innerHTML = '<span class="ico" aria-hidden="true">' + app.icon + '</span><b role="status">' + esc(app.name) + '</b><i aria-hidden="true"></i>';
-    function end() { s.classList.add('gone'); setTimeout(function () { s.remove(); }, 250); }
+    var end = closer(s);
     frame.addEventListener('load', function () { setTimeout(end, Math.max(0, 800 - (Date.now() - start))); });
-    s.addEventListener('click', end);
     setTimeout(end, 6000);
     body.appendChild(s);
   }
@@ -222,7 +228,8 @@
     $('full').hidden = !app;
     var here = app || group;
     $('home').hidden = !here;
-    if (app) opened(app); else splash();
+    if (app) opened(app); else if (first && $('splash')) setTimeout(closer($('splash')), 1000); else splash();
+    first = false;
     $('where').innerHTML = here ? '<span class="t-' + here.tint + '" aria-hidden="true">' + here.icon + '</span><b>' + esc(here.name) + '</b>' : '<span class="plate"><img src="assets/logo.png" alt="MED Library" width="62" height="20"></span>';
     document.title = here ? here.name + ' · MED Library' : 'MED Library';
     if (app) {
