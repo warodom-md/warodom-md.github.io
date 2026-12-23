@@ -606,11 +606,11 @@ ecmo: {
     alts:['Maximal conventional ventilation with prone positioning and neuromuscular blockade','Inhaled pulmonary vasodilators','Mechanical circulatory support alone (IABP, Impella) for cardiac failure','Palliative care where the underlying illness is not reversible'],
     noAction:'In refractory ARDS or cardiogenic shock, death is the expected outcome within hours to days without extracorporeal support.',
     consent:[
-      {t:'Serious bleeding, because the blood must be kept thin for the circuit', f:'N/A', s:'high'},
+      {t:'Serious bleeding, because the blood must be kept thin for the circuit', f:'~2 in 5', s:'high'},
       {t:'Bleeding into the brain, which can cause permanent disability or death', f:'N/A', s:'high'},
-      {t:'Loss of blood supply to the leg the tubes go into — rarely severe enough to need amputation (V-A)', f:'~3 in 10', s:'high'},
-      {t:'Serious infection while on support', f:'N/A', s:'high'},
-      {t:'Stroke or clot', f:'N/A', s:'high'},
+      {t:'Loss of blood supply to the leg the tubes go into — rarely severe enough to need amputation (V-A)', f:'~1 in 6', s:'high'},
+      {t:'Serious infection while on support', f:'~3 in 10', s:'high'},
+      {t:'Stroke or clot', f:'~1 in 17 (stroke)', s:'high'},
       {t:'Even with ECMO, roughly four in ten patients do not survive to leave hospital', f:'varies', s:'high'}
     ],
     steps:{
@@ -624,7 +624,7 @@ ecmo: {
                 {text:'Recirculation — oxygenated blood drawn straight back into the circuit', f:'common', s:'mod', pmid:'31632747', cite:'J Thorac Dis 2019'}],
          mgmt:'Confirm tip position with TTE/TOE or fluoroscopy before committing. Rising SpO₂ in the drainage line with falling patient SpO₂ means recirculation — increase tip separation or reduce flow.'},
         {name:'Circuit connection & systemic anticoagulation', desc:'Cannulae connected to pump and oxygenator; unfractionated heparin infusion started.',
-         risks:[{text:'Major bleeding requiring transfusion', f:'N/A', s:'high', pmid:'36094523', cite:'Crit Care Med 2022'},
+         risks:[{text:'Major bleeding requiring transfusion', f:'~2 in 5 (V-A)', s:'high', pmid:'24210621', cite:'Ann Thorac Surg 2014'},
                 {text:'Intracranial haemorrhage', f:'N/A', s:'high', pmid:'29788836', cite:'Perfusion 2018'},
                 {text:'Heparin-induced thrombocytopenia', f:'~1 in 6', s:'high', pmid:'30854309', cite:'Ann Cardiothorac Surg 2019'},
                 {text:'Haemolysis / oxygenator thrombosis', f:'~1 in 8', s:'mod', pmid:'34860711', cite:'ASAIO J 2022'}],
@@ -636,9 +636,9 @@ ecmo: {
                 {text:'Retroperitoneal haemorrhage from a high stick', f:'N/A', s:'high', pmid:'9667349', cite:'J Clin Anesth 1998'}],
          mgmt:'Puncture below the inguinal ligament over the femoral head, under ultrasound. Have vascular surgery aware before you start — not after you are in trouble.'},
         {name:'Distal perfusion catheter', desc:'Small antegrade catheter into the superficial femoral artery to perfuse the leg past the arterial cannula.',
-         risks:[{text:'Limb ischaemia', f:'~3 in 10', s:'high', pmid:'39581316', cite:'Ann Vasc Surg 2025'},
-                {text:'Compartment syndrome requiring fasciotomy', f:'~1 in 25', s:'high', pmid:'30250341', cite:'J Extra Corpor Technol 2018'},
-                {text:'Amputation', f:'~1 in 35', s:'high', pmid:'39581316', cite:'Ann Vasc Surg 2025'}],
+         risks:[{text:'Limb ischaemia', f:'~1 in 6', s:'high', pmid:'24210621', cite:'Ann Thorac Surg 2014'},
+                {text:'Compartment syndrome requiring fasciotomy', f:'~1 in 10', s:'high', pmid:'24210621', cite:'Ann Thorac Surg 2014'},
+                {text:'Amputation', f:'~1 in 20', s:'high', pmid:'24210621', cite:'Ann Thorac Surg 2014'}],
          mgmt:'Place a DPC at the time of cannulation, not as a rescue. Hourly Doppler of the distal pulses plus NIRS on the calf where available; a cool mottled leg with a working DPC still needs surgical review.'},
         {name:'Pump initiation — retrograde aortic flow', desc:'Oxygenated blood returned up the descending aorta against native left ventricular ejection.',
          risks:[{text:'LV distension and pulmonary oedema', f:'N/A', s:'high', pmid:'31179113', cite:'J Thorac Dis 2019'},
@@ -660,11 +660,11 @@ ecmo: {
     alts:['ใช้เครื่องช่วยหายใจเต็มที่ร่วมกับการนอนคว่ำและยาหย่อนกล้ามเนื้อ','ยาขยายหลอดเลือดปอดชนิดสูดดม','ใช้อุปกรณ์พยุงหัวใจอย่างเดียว (IABP, Impella) ในภาวะหัวใจล้มเหลว','การดูแลแบบประคับประคอง หากโรคต้นเหตุแก้ไขไม่ได้'],
     noAction:'ในภาวะ ARDS รุนแรงหรือช็อกจากหัวใจที่รักษาด้วยวิธีปกติไม่ได้ผล ผู้ป่วยมักเสียชีวิตภายในไม่กี่ชั่วโมงถึงไม่กี่วันหากไม่ใช้เครื่องพยุงนี้',
     consent:[
-      {t:'เลือดออกรุนแรง เพราะต้องให้ยาละลายลิ่มเลือดตลอดเวลาเพื่อไม่ให้เครื่องอุดตัน', f:'N/A', s:'high'},
+      {t:'เลือดออกรุนแรง เพราะต้องให้ยาละลายลิ่มเลือดตลอดเวลาเพื่อไม่ให้เครื่องอุดตัน', f:'~2 ใน 5', s:'high'},
       {t:'เลือดออกในสมอง ซึ่งอาจทำให้พิการถาวรหรือเสียชีวิต', f:'N/A', s:'high'},
-      {t:'ขาข้างที่ใส่สายขาดเลือด ในรายที่รุนแรงมากอาจต้องตัดขา (แบบ V-A)', f:'~3 ใน 10', s:'high'},
-      {t:'ติดเชื้อรุนแรงระหว่างใช้เครื่อง', f:'N/A', s:'high'},
-      {t:'ลิ่มเลือดอุดตันหรือเส้นเลือดสมองตีบ', f:'N/A', s:'high'},
+      {t:'ขาข้างที่ใส่สายขาดเลือด ในรายที่รุนแรงมากอาจต้องตัดขา (แบบ V-A)', f:'~1 ใน 6', s:'high'},
+      {t:'ติดเชื้อรุนแรงระหว่างใช้เครื่อง', f:'~3 ใน 10', s:'high'},
+      {t:'ลิ่มเลือดอุดตันหรือเส้นเลือดสมองตีบ', f:'~1 ใน 17 (โรคหลอดเลือดสมอง)', s:'high'},
       {t:'แม้จะใช้เครื่องแล้ว ผู้ป่วยประมาณ 4 ใน 10 รายยังไม่รอดชีวิตกลับบ้าน', f:'แตกต่างกัน', s:'high'}
     ],
     steps:{
@@ -678,7 +678,7 @@ ecmo: {
                 {text:'เลือดแดงถูกดูดวนกลับเข้าเครื่อง (recirculation)', f:'พบบ่อย', s:'mod', pmid:'31632747', cite:'J Thorac Dis 2019'}],
          mgmt:'ยืนยันตำแหน่งปลายสายด้วย echo หรือ fluoroscopy ก่อนเดินเครื่อง หากค่าออกซิเจนในสายดูดสูงขึ้นแต่ของผู้ป่วยต่ำลง แสดงว่าเลือดวน ให้เพิ่มระยะห่างปลายสายหรือลดอัตราไหล'},
         {name:'ต่อวงจรและให้ยาต้านการแข็งตัวของเลือด', desc:'ต่อสายเข้าเครื่องปั๊มและปอดเทียม เริ่มหยด heparin',
-         risks:[{text:'เลือดออกรุนแรงจนต้องให้เลือด', f:'N/A', s:'high', pmid:'36094523', cite:'Crit Care Med 2022'},
+         risks:[{text:'เลือดออกรุนแรงจนต้องให้เลือด', f:'~2 ใน 5 (V-A)', s:'high', pmid:'24210621', cite:'Ann Thorac Surg 2014'},
                 {text:'เลือดออกในสมอง', f:'N/A', s:'high', pmid:'29788836', cite:'Perfusion 2018'},
                 {text:'เกล็ดเลือดต่ำจากยา heparin (HIT)', f:'~1 ใน 6', s:'high', pmid:'30854309', cite:'Ann Cardiothorac Surg 2019'},
                 {text:'เม็ดเลือดแดงแตก / ลิ่มเลือดอุดปอดเทียม', f:'~1 ใน 8', s:'mod', pmid:'34860711', cite:'ASAIO J 2022'}],
@@ -690,9 +690,9 @@ ecmo: {
                 {text:'เลือดออกในช่องหลังเยื่อบุช่องท้องจากการแทงสูงเกินไป', f:'N/A', s:'high', pmid:'9667349', cite:'J Clin Anesth 1998'}],
          mgmt:'แทงใต้ inguinal ligament ตรงตำแหน่งหัวกระดูกต้นขาภายใต้อัลตราซาวนด์ แจ้งศัลยแพทย์หลอดเลือดให้ทราบก่อนเริ่ม ไม่ใช่ตอนเกิดปัญหาแล้ว'},
         {name:'ใส่สายเลี้ยงขาส่วนปลาย (DPC)', desc:'ใส่สายเล็กเข้าหลอดเลือดแดง superficial femoral ชี้ลงปลายขา',
-         risks:[{text:'ขาขาดเลือด', f:'~3 ใน 10', s:'high', pmid:'39581316', cite:'Ann Vasc Surg 2025'},
-                {text:'ความดันในช่องกล้ามเนื้อสูงจนต้องผ่าคลายกล้ามเนื้อ', f:'~1 ใน 25', s:'high', pmid:'30250341', cite:'J Extra Corpor Technol 2018'},
-                {text:'ต้องตัดขา', f:'~1 ใน 35', s:'high', pmid:'39581316', cite:'Ann Vasc Surg 2025'}],
+         risks:[{text:'ขาขาดเลือด', f:'~1 ใน 6', s:'high', pmid:'24210621', cite:'Ann Thorac Surg 2014'},
+                {text:'ความดันในช่องกล้ามเนื้อสูงจนต้องผ่าคลายกล้ามเนื้อ', f:'~1 ใน 10', s:'high', pmid:'24210621', cite:'Ann Thorac Surg 2014'},
+                {text:'ต้องตัดขา', f:'~1 ใน 20', s:'high', pmid:'24210621', cite:'Ann Thorac Surg 2014'}],
          mgmt:'ใส่ DPC พร้อมกับตอนใส่สายหลัก ไม่ใช่ตอนขาเริ่มดำ ตรวจชีพจรปลายเท้าด้วย Doppler ทุกชั่วโมง ร่วมกับ NIRS ที่น่องหากมี หากขาเย็นลายทั้งที่ DPC ทำงานอยู่ ต้องให้ศัลยแพทย์ประเมิน'},
         {name:'เดินเครื่อง — เลือดไหลย้อนขึ้นหลอดเลือดแดงใหญ่', desc:'เลือดแดงถูกปั๊มย้อนขึ้นไปตาม descending aorta สวนทางกับเลือดที่หัวใจบีบออกเอง',
          risks:[{text:'หัวใจห้องล่างซ้ายขยายและน้ำท่วมปอด', f:'N/A', s:'high', pmid:'31179113', cite:'J Thorac Dis 2019'},
@@ -720,7 +720,7 @@ ett_intubation: {
     consent:[
       {t:'A sharp drop in blood pressure straight after the sedative is given, needing drugs to support it', f:'~1 in 5', s:'high'},
       {t:'Oxygen levels falling dangerously low during the attempt', f:'~1 in 11', s:'high'},
-      {t:'Chipped or damaged teeth, or a sore throat and hoarse voice for a few days', f:'N/A', s:'low'},
+      {t:'Chipped or damaged teeth, or a sore throat and hoarse voice for a few days', f:'~1 in 700 (teeth)', s:'low'},
       {t:'The tube going into the food pipe instead — fatal if not recognised, which is why we confirm with a CO₂ monitor every time', f:'rare', s:'high'},
       {t:'Cardiac arrest around the time of intubation in critically ill patients', f:'~1 in 50', s:'high'}
     ],
@@ -735,7 +735,7 @@ ett_intubation: {
        mgmt:'Resuscitate before you intubate: fluid and/or vasopressor running first. Push-dose vasopressor drawn up and labelled before the induction agent is given. Reduce induction dose in shock — the shock index predicts the crash better than the blood pressure does.'},
       {name:'Laryngoscopy & tube passage', desc:'Cords visualised, tube passed under direct vision, cuff inflated just past the cords.',
        risks:[{text:'Unrecognised oesophageal intubation', f:'rare', s:'high', pmid:'37128296', cite:'J Am Coll Emerg Physicians Open 2023'},
-              {text:'Dental or lip injury', f:'N/A', s:'low', pmid:'39604350', cite:'BDJ Open 2024'},
+              {text:'Dental or lip injury', f:'~1 in 700 (teeth)', s:'low', pmid:'21078071', cite:'Dent Traumatol 2010'},
               {text:'Failed first-pass with repeated attempts', f:'~1 in 6', s:'mod', pmid:'31843066', cite:'Am J Emerg Med 2020'}],
        mgmt:'Sustained waveform capnography is the standard — auscultation, misting, and chest rise are not sufficient. No trace, no tube: pull it and re-oxygenate. Cap attempts at two per operator before escalating to the failed-airway plan.'},
       {name:'Confirmation & securing', desc:'Depth checked, tube secured, cuff pressure measured, ventilator settings and post-intubation sedation set.',
@@ -759,7 +759,7 @@ ett_intubation: {
     consent:[
       {t:'ความดันโลหิตตกฮวบทันทีหลังได้ยาสลบ จนต้องให้ยาพยุงความดัน', f:'~1 ใน 5', s:'high'},
       {t:'ระดับออกซิเจนตกต่ำอันตรายระหว่างใส่ท่อ', f:'~1 ใน 11', s:'high'},
-      {t:'ฟันบิ่นหรือเสียหาย เจ็บคอและเสียงแหบสองสามวัน', f:'N/A', s:'low'},
+      {t:'ฟันบิ่นหรือเสียหาย เจ็บคอและเสียงแหบสองสามวัน', f:'~1 ใน 700 (ฟัน)', s:'low'},
       {t:'ท่อเข้าหลอดอาหารแทน ซึ่งอันตรายถึงชีวิตหากไม่รู้ตัว เราจึงยืนยันด้วยเครื่องวัดคาร์บอนไดออกไซด์ทุกครั้ง', f:'พบน้อย', s:'high'},
       {t:'หัวใจหยุดเต้นในช่วงใส่ท่อ ในผู้ป่วยวิกฤต', f:'~1 ใน 50', s:'high'}
     ],
@@ -774,7 +774,7 @@ ett_intubation: {
        mgmt:'แก้ช็อกก่อนใส่ท่อ ให้สารน้ำและ/หรือยาเพิ่มความดันเดินอยู่ก่อน เตรียมยาเพิ่มความดันชนิดฉีดเป็นครั้งไว้ในไซริงค์ติดฉลากก่อนให้ยาสลบ ลดขนาดยาสลบในผู้ป่วยช็อก โดยดู shock index ซึ่งทำนายได้ดีกว่าค่าความดันเพียงอย่างเดียว'},
       {name:'ส่องกล่องเสียงและสอดท่อ', desc:'มองเห็นสายเสียง สอดท่อผ่านภายใต้การมองเห็น แล้วเป่าลูกโป่งพ้นสายเสียงเล็กน้อย',
        risks:[{text:'ท่อเข้าหลอดอาหารโดยไม่รู้ตัว', f:'พบน้อย', s:'high', pmid:'37128296', cite:'J Am Coll Emerg Physicians Open 2023'},
-              {text:'ฟันหรือริมฝีปากบาดเจ็บ', f:'N/A', s:'low', pmid:'39604350', cite:'BDJ Open 2024'},
+              {text:'ฟันหรือริมฝีปากบาดเจ็บ', f:'~1 ใน 700 (ฟัน)', s:'low', pmid:'21078071', cite:'Dent Traumatol 2010'},
               {text:'ใส่ครั้งแรกไม่สำเร็จ ต้องพยายามซ้ำ', f:'~1 ใน 6', s:'mod', pmid:'31843066', cite:'Am J Emerg Med 2020'}],
        mgmt:'ต้องยืนยันด้วย waveform capnography ที่ต่อเนื่อง การฟังเสียงปอด ไอน้ำในท่อ และการยกของหน้าอกไม่เพียงพอ ไม่มีกราฟ = ไม่มีท่อ ให้ถอดออกและให้ออกซิเจนใหม่ จำกัดการพยายามไม่เกิน 2 ครั้งต่อผู้ทำ ก่อนเข้าสู่แผนทางเดินหายใจล้มเหลว'},
       {name:'ยืนยันตำแหน่งและยึดท่อ', desc:'ตรวจความลึก ยึดท่อ วัดความดันลูกโป่ง ตั้งเครื่องช่วยหายใจและยาสลบต่อเนื่อง',
@@ -943,25 +943,25 @@ aline_insertion: {
     alts:['Non-invasive blood pressure cuff cycling frequently','Continuous non-invasive finger-cuff monitoring where available','Venous blood gases plus pulse oximetry where arterial values are not strictly required'],
     noAction:'Cuff pressures in shock can be substantially wrong in either direction, risking under- or over-treatment with vasoactive drugs, and every gas becomes a separate painful arterial stab.',
     consent:[
-      {t:'Bruising or bleeding at the wrist', f:'N/A', s:'low'},
+      {t:'Bruising or bleeding at the wrist', f:'~1 in 7', s:'low'},
       {t:'The artery going into spasm or clotting off — usually silent and it reopens on its own', f:'~1 in 5', s:'low'},
       {t:'Temporary numbness or discomfort in the hand', f:'N/A', s:'low'},
-      {t:'Infection at the site', f:'N/A', s:'mod'},
-      {t:'Permanent damage to the hand from loss of blood supply', f:'N/A', s:'high'}
+      {t:'Infection at the site', f:'~1 in 140', s:'mod'},
+      {t:'Permanent damage to the hand from loss of blood supply', f:'~1 in 1,000', s:'high'}
     ],
     steps:[
       {name:'Site assessment', desc:'Radial artery preferred. Ultrasound used to assess calibre, depth, and patency; distal perfusion of the hand documented.',
-       risks:[{text:'Persistent hand ischaemia', f:'N/A', s:'high', pmid:'15978439', cite:'J Am Coll Surg 2005'},
+       risks:[{text:'Persistent hand ischaemia', f:'~1 in 1,000', s:'high', pmid:'12133178', cite:'Crit Care 2002'},
               {text:'Multiple failed punctures causing haematoma and spasm', f:'N/A', s:'low', pmid:'32917440', cite:'J Emerg Med 2020'}],
        mgmt:'Ultrasound roughly doubles first-pass success and is the single highest-yield step. Note on the Allen test: it has poor sensitivity and specificity for predicting ischaemia and is no longer required by most guidance — do not treat a normal result as reassurance, or an abnormal one as an absolute bar in a patient who needs the line. What matters is documenting baseline perfusion and reassessing the hand regularly afterwards.'},
       {name:'Puncture & cannulation', desc:'Artery entered at 30–45°; catheter advanced over a wire or by transfixion.',
-       risks:[{text:'Arterial spasm or thrombosis (usually asymptomatic and temporary)', f:'~1 in 5', s:'low', pmid:'34300338', cite:'J Clin Med 2021'},
-              {text:'Haematoma', f:'N/A', s:'low'},
-              {text:'Pseudoaneurysm', f:'N/A', s:'mod', pmid:'32963659', cite:'Radiol Case Rep 2020'}],
+       risks:[{text:'Arterial spasm or thrombosis (usually asymptomatic and temporary)', f:'~1 in 5', s:'low', pmid:'12133178', cite:'Crit Care 2002'},
+              {text:'Haematoma', f:'~1 in 7', s:'low', pmid:'12133178', cite:'Crit Care 2002'},
+              {text:'Pseudoaneurysm', f:'~1 in 1,000', s:'mod', pmid:'12133178', cite:'Crit Care 2002'}],
        mgmt:'Use the smallest catheter that will do the job — catheter-to-artery diameter ratio drives occlusion. If the vessel spasms, stop and move to the other wrist rather than repeatedly traumatising it. Five to ten minutes of firm pressure after any failed attempt, then re-inspect.'},
       {name:'Transducer setup & ongoing care', desc:'Pressurised flush bag at 300 mmHg, system de-aired, transducer levelled at the phlebostatic axis, square-wave test performed.',
        risks:[{text:'Retrograde air embolism into the cerebral circulation', f:'rare', s:'high', pmid:'3342625', cite:'Crit Care Med 1988'},
-              {text:'Catheter-related infection', f:'N/A', s:'mod', pmid:'32894389', cite:'Ann Intensive Care 2020'},
+              {text:'Catheter-related infection', f:'~1 in 140 (local)', s:'mod', pmid:'12133178', cite:'Crit Care 2002'},
               {text:'Damped or over-resonant trace giving false readings', f:'common', s:'mod'}],
        mgmt:'De-air the entire circuit meticulously and never flush briskly against resistance — retrograde air can reach the cerebral circulation from a radial line. Re-level and re-zero after every position change; a square-wave test on each shift catches damping before you treat an artefact. Inspect the hand and the site every shift, and remove the line the day it stops changing management.'}
     ]
@@ -978,25 +978,25 @@ aline_insertion: {
     alts:['ใช้เครื่องรัดแขนวัดความดันถี่ ๆ','เครื่องวัดความดันต่อเนื่องแบบไม่รุกล้ำที่นิ้ว หากมี','ใช้ก๊าซในเลือดดำร่วมกับ SpO₂ หากไม่จำเป็นต้องใช้ค่าจากเลือดแดงจริง ๆ'],
     noAction:'ความดันจากเครื่องรัดแขนในผู้ป่วยช็อกอาจคลาดเคลื่อนได้มากทั้งสองทาง เสี่ยงให้ยามากหรือน้อยเกินไป และการเจาะก๊าซในเลือดแต่ละครั้งจะกลายเป็นการแทงหลอดเลือดแดงที่เจ็บ',
     consent:[
-      {t:'ช้ำหรือเลือดออกบริเวณข้อมือ', f:'N/A', s:'low'},
+      {t:'ช้ำหรือเลือดออกบริเวณข้อมือ', f:'~1 ใน 7', s:'low'},
       {t:'หลอดเลือดหดเกร็งหรืออุดตัน ซึ่งมักไม่มีอาการและเปิดกลับเองได้', f:'~1 ใน 5', s:'low'},
       {t:'ชาหรือรู้สึกไม่สบายที่มือชั่วคราว', f:'N/A', s:'low'},
-      {t:'ติดเชื้อบริเวณที่แทง', f:'N/A', s:'mod'},
-      {t:'มือเสียหายถาวรจากการขาดเลือด', f:'N/A', s:'high'}
+      {t:'ติดเชื้อบริเวณที่แทง', f:'~1 ใน 140', s:'mod'},
+      {t:'มือเสียหายถาวรจากการขาดเลือด', f:'~1 ใน 1,000', s:'high'}
     ],
     steps:[
       {name:'ประเมินตำแหน่ง', desc:'นิยมใช้หลอดเลือดแดงข้อมือ ใช้อัลตราซาวนด์ประเมินขนาด ความลึก และการเปิดของหลอดเลือด บันทึกการไหลเวียนเลือดที่มือ',
-       risks:[{text:'มือขาดเลือดถาวร', f:'N/A', s:'high', pmid:'15978439', cite:'J Am Coll Surg 2005'},
+       risks:[{text:'มือขาดเลือดถาวร', f:'~1 ใน 1,000', s:'high', pmid:'12133178', cite:'Crit Care 2002'},
               {text:'แทงไม่สำเร็จหลายครั้งจนเกิดก้อนเลือดและหลอดเลือดเกร็ง', f:'N/A', s:'low', pmid:'32917440', cite:'J Emerg Med 2020'}],
        mgmt:'อัลตราซาวนด์เพิ่มโอกาสสำเร็จครั้งแรกเกือบเท่าตัว และเป็นขั้นตอนที่ได้ผลมากที่สุด ข้อสังเกตเรื่อง Allen test: ความไวและความจำเพาะในการทำนายภาวะขาดเลือดต่ำ และแนวปฏิบัติส่วนใหญ่ไม่บังคับแล้ว อย่าถือว่าผลปกติคือปลอดภัย และอย่าถือว่าผลผิดปกติคือข้อห้ามเด็ดขาดในผู้ป่วยที่จำเป็นต้องใส่ สิ่งที่สำคัญคือบันทึกสภาพมือตั้งต้นและประเมินซ้ำสม่ำเสมอ'},
       {name:'แทงเข็มและใส่สาย', desc:'แทงเข้าหลอดเลือดแดงที่มุม 30–45 องศา สอดสายตามลวดนำหรือแทงทะลุแล้วถอย',
-       risks:[{text:'หลอดเลือดหดเกร็งหรืออุดตัน (มักไม่มีอาการและชั่วคราว)', f:'~1 ใน 5', s:'low', pmid:'34300338', cite:'J Clin Med 2021'},
-              {text:'ก้อนเลือดคั่งใต้ผิวหนัง', f:'N/A', s:'low'},
-              {text:'หลอดเลือดโป่งเทียม', f:'N/A', s:'mod', pmid:'32963659', cite:'Radiol Case Rep 2020'}],
+       risks:[{text:'หลอดเลือดหดเกร็งหรืออุดตัน (มักไม่มีอาการและชั่วคราว)', f:'~1 ใน 5', s:'low', pmid:'12133178', cite:'Crit Care 2002'},
+              {text:'ก้อนเลือดคั่งใต้ผิวหนัง', f:'~1 ใน 7', s:'low', pmid:'12133178', cite:'Crit Care 2002'},
+              {text:'หลอดเลือดโป่งเทียม', f:'~1 ใน 1,000', s:'mod', pmid:'12133178', cite:'Crit Care 2002'}],
        mgmt:'ใช้สายขนาดเล็กที่สุดที่ใช้งานได้ เพราะสัดส่วนขนาดสายต่อหลอดเลือดคือปัจจัยหลักของการอุดตัน หากหลอดเลือดเกร็งให้หยุดและย้ายไปข้อมืออีกข้าง แทนการแทงซ้ำจนหลอดเลือดบอบช้ำ กดห้ามเลือด 5–10 นาทีหลังทุกครั้งที่แทงไม่สำเร็จ แล้วตรวจดูซ้ำ'},
       {name:'ต่อระบบวัดความดันและการดูแลต่อเนื่อง', desc:'ถุงน้ำเกลืออัดความดัน 300 mmHg ไล่ฟองอากาศออกหมด ตั้งระดับตัวรับแรงดันที่ phlebostatic axis และทดสอบ square wave',
        risks:[{text:'ฟองอากาศไหลย้อนเข้าสู่หลอดเลือดสมอง', f:'พบน้อย', s:'high', pmid:'3342625', cite:'Crit Care Med 1988'},
-              {text:'ติดเชื้อจากสายสวน', f:'N/A', s:'mod', pmid:'32894389', cite:'Ann Intensive Care 2020'},
+              {text:'ติดเชื้อจากสายสวน', f:'~1 ใน 140 (เฉพาะที่)', s:'mod', pmid:'12133178', cite:'Crit Care 2002'},
               {text:'สัญญาณคลื่นทื่อหรือแกว่งเกิน ทำให้อ่านค่าผิด', f:'พบบ่อย', s:'mod'}],
        mgmt:'ไล่ฟองอากาศออกจากระบบทั้งหมดอย่างละเอียด และห้ามฉีดล้างแรง ๆ เมื่อมีแรงต้าน เพราะอากาศสามารถไหลย้อนจากข้อมือขึ้นไปถึงสมองได้ ตั้งระดับและ zero ใหม่ทุกครั้งที่เปลี่ยนท่า ทดสอบ square wave ทุกเวรเพื่อจับสัญญาณทื่อก่อนจะรักษาตามค่าที่ผิด ตรวจมือและแผลทุกเวร และถอดสายในวันที่ไม่ได้ใช้ค่าปรับการรักษาแล้ว'}
     ]
@@ -1091,7 +1091,7 @@ pci: {
     noAction:'In an evolving STEMI, muscle dies progressively over hours; untreated, the result is a larger infarct, heart failure, arrhythmia, or death. In stable disease, symptoms continue but the immediate risk is lower.',
     consent:[
       {t:'Bleeding or a large bruise where the tube goes in — at the wrist this is usually minor', f:'N/A', s:'mod'},
-      {t:'Kidney strain from the X-ray dye, usually temporary', f:'N/A', s:'mod'},
+      {t:'Kidney strain from the X-ray dye, usually temporary', f:'~1 in 14', s:'mod'},
       {t:'Damage to the heart artery during the procedure, occasionally needing emergency surgery', f:'<1 in 100', s:'high'},
       {t:'A clot forming inside the new stent, causing another heart attack', f:'~1 in 80 (emergency procedure)', s:'high'},
       {t:'Stroke', f:'N/A', s:'high'},
@@ -1111,7 +1111,7 @@ pci: {
        mgmt:'Never lose wire position across the lesion — it is the route back for a covered stent or a balloon tamponade. Have a covered stent and pericardiocentesis kit identified in the lab before complex or calcified cases, not sourced during the emergency. For no-reflow, intracoronary vasodilators and avoiding further aggressive dilation.'},
       {name:'Stent deployment & antiplatelet loading', desc:'Drug-eluting stent deployed and post-dilated to full apposition; DAPT loaded.',
        risks:[{text:'Acute stent thrombosis', f:'~1 in 80 (emergency PCI)', s:'high', pmid:'35586746', cite:'Glob Heart 2022'},
-              {text:'Contrast-associated acute kidney injury', f:'N/A', s:'mod', pmid:'23441924', cite:'Eur J Clin Invest 2013'},
+              {text:'Contrast-associated acute kidney injury', f:'~1 in 14', s:'mod', pmid:'24456715', cite:'JACC Cardiovasc Interv 2014'},
               {text:'Radiation skin injury in long or repeated cases', f:'rare', s:'mod', pmid:'12890877', cite:'J Invasive Cardiol 2003'}],
        mgmt:'Adequate procedural anticoagulation plus prompt DAPT loading; under-expansion and malapposition are the dominant mechanical causes of early thrombosis — image with IVUS/OCT when in doubt. Keep contrast volume below roughly 3× eGFR and hydrate periprocedurally in CKD. Track fluoroscopy dose and reposition the gantry in prolonged cases.'}
     ]
@@ -1129,7 +1129,7 @@ pci: {
     noAction:'ในภาวะ STEMI ที่กำลังดำเนินอยู่ กล้ามเนื้อหัวใจจะตายเพิ่มขึ้นเรื่อย ๆ ทุกชั่วโมง หากไม่รักษาจะเกิดกล้ามเนื้อตายเป็นบริเวณกว้าง หัวใจล้มเหลว หัวใจเต้นผิดจังหวะ หรือเสียชีวิต ส่วนในผู้ป่วยเรื้อรัง อาการจะยังอยู่แต่ความเสี่ยงเฉียบพลันต่ำกว่า',
     consent:[
       {t:'เลือดออกหรือช้ำบริเวณที่ใส่สาย — หากทำที่ข้อมือมักไม่รุนแรง', f:'N/A', s:'mod'},
-      {t:'ไตทำงานลดลงจากสารทึบรังสี ซึ่งมักเป็นชั่วคราว', f:'N/A', s:'mod'},
+      {t:'ไตทำงานลดลงจากสารทึบรังสี ซึ่งมักเป็นชั่วคราว', f:'~1 ใน 14', s:'mod'},
       {t:'หลอดเลือดหัวใจบาดเจ็บระหว่างทำ ซึ่งบางครั้งต้องผ่าตัดฉุกเฉิน', f:'<1 ใน 100', s:'high'},
       {t:'ลิ่มเลือดอุดตันในขดลวดที่ใส่ใหม่ ทำให้หัวใจขาดเลือดซ้ำ', f:'~1 ใน 80 (กรณีฉุกเฉิน)', s:'high'},
       {t:'หลอดเลือดสมองตีบหรืออุดตัน', f:'N/A', s:'high'},
@@ -1149,7 +1149,7 @@ pci: {
        mgmt:'ห้ามเสียตำแหน่งลวดที่คร่อมรอยโรค เพราะเป็นทางเดียวที่จะส่งขดลวดหุ้มหรือบอลลูนกลับไปกดห้ามเลือดได้ ต้องระบุตำแหน่งขดลวดหุ้มและชุดเจาะน้ำเยื่อหุ้มหัวใจในห้องก่อนเริ่มเคสที่ซับซ้อนหรือมีหินปูนมาก ไม่ใช่ไปหาตอนเกิดเหตุ กรณี no-reflow ให้ยาขยายหลอดเลือดเข้าหลอดเลือดหัวใจโดยตรงและหลีกเลี่ยงการถ่างขยายซ้ำแรง ๆ'},
       {name:'ใส่ขดลวดและให้ยาต้านเกล็ดเลือด', desc:'ใส่ขดลวดเคลือบยาและถ่างซ้ำให้แนบผนังหลอดเลือดสนิท พร้อมให้ยาต้านเกล็ดเลือดสองชนิด',
        risks:[{text:'ลิ่มเลือดอุดตันในขดลวดเฉียบพลัน', f:'~1 ใน 80 (PCI ฉุกเฉิน)', s:'high', pmid:'35586746', cite:'Glob Heart 2022'},
-              {text:'ไตบาดเจ็บเฉียบพลันจากสารทึบรังสี', f:'N/A', s:'mod', pmid:'23441924', cite:'Eur J Clin Invest 2013'},
+              {text:'ไตบาดเจ็บเฉียบพลันจากสารทึบรังสี', f:'~1 ใน 14', s:'mod', pmid:'24456715', cite:'JACC Cardiovasc Interv 2014'},
               {text:'ผิวหนังบาดเจ็บจากรังสีในเคสที่ใช้เวลานานหรือทำซ้ำ', f:'พบน้อย', s:'mod', pmid:'12890877', cite:'J Invasive Cardiol 2003'}],
        mgmt:'ให้ยาต้านการแข็งตัวของเลือดระหว่างทำอย่างเพียงพอ ร่วมกับให้ยาต้านเกล็ดเลือดทันที ขดลวดที่ขยายไม่เต็มที่หรือไม่แนบผนังคือสาเหตุเชิงกลหลักของลิ่มเลือดอุดตันระยะแรก หากไม่แน่ใจให้ใช้ IVUS/OCT ตรวจ จำกัดปริมาณสารทึบรังสีไม่เกินราว 3 เท่าของค่า eGFR และให้สารน้ำในผู้ป่วยไตเสื่อม ติดตามปริมาณรังสีและปรับมุมเครื่องในเคสที่ใช้เวลานาน'}
     ]
@@ -1172,18 +1172,18 @@ cag: {
     consent:[
       {t:'Bruising or bleeding at the wrist or groin', f:'N/A', s:'mod'},
       {t:'Kidney strain from the dye, usually temporary', f:'N/A', s:'mod'},
-      {t:'Allergic reaction to the dye', f:'N/A', s:'mod'},
-      {t:'Heart attack, stroke, or death — uncommon in a planned diagnostic test', f:'N/A', s:'high'}
+      {t:'Allergic reaction to the dye', f:'~1 in 2,500 (severe)', s:'mod'},
+      {t:'Heart attack, stroke, or death — uncommon in a planned diagnostic test', f:'~1 in 1,000', s:'high'}
     ],
     steps:[
       {name:'Arterial access', desc:'Radial or femoral sheath placed under ultrasound.',
        risks:[{text:'Radial spasm', f:'N/A', s:'low', pmid:'34952824', cite:'Cardiovasc Revasc Med 2022'},
-              {text:'Femoral haematoma or pseudoaneurysm', f:'N/A', s:'mod', pmid:'38387541', cite:'Am J Med 2024'}],
+              {text:'Femoral haematoma or pseudoaneurysm', f:'~1 in 140 (haematoma)', s:'mod', pmid:'1296155', cite:'Minerva Cardioangiol 1992'}],
        mgmt:'Ultrasound-guided puncture and a radial-first strategy. Verapamil/nitrate cocktail down the sheath reduces spasm. TR band with patent haemostasis after radial cases; manual or device compression and bed rest after femoral.'},
       {name:'Catheter engagement & contrast injection', desc:'Catheters engaged in each coronary ostium; contrast injected under fluoroscopy.',
        risks:[{text:'Contrast-associated acute kidney injury', f:'N/A', s:'mod', pmid:'31279422', cite:'Cardiol Clin 2019'},
               {text:'Catheter-induced dissection of a coronary ostium', f:'<1 in 500', s:'high', pmid:'39130695', cite:'J Soc Cardiovasc Angiogr Interv 2023'},
-              {text:'Transient bradycardia or ventricular arrhythmia during injection', f:'N/A', s:'mod'}],
+              {text:'Transient bradycardia or ventricular arrhythmia during injection', f:'~1 in 350 (severe)', s:'mod', pmid:'12812672', cite:'Zhonghua Yi Xue Za Zhi 2003'}],
        mgmt:'Periprocedural isotonic saline hydration in CKD and the lowest contrast volume that answers the question. Damped or ventricularised pressure on engagement means back out before injecting. Keep the defibrillator pads on for high-risk cases.'}
     ]
   },
@@ -1201,18 +1201,18 @@ cag: {
     consent:[
       {t:'ช้ำหรือเลือดออกบริเวณข้อมือหรือขาหนีบ', f:'N/A', s:'mod'},
       {t:'ไตทำงานลดลงจากสารทึบรังสี ซึ่งมักเป็นชั่วคราว', f:'N/A', s:'mod'},
-      {t:'แพ้สารทึบรังสี', f:'N/A', s:'mod'},
-      {t:'หัวใจขาดเลือด หลอดเลือดสมองตีบ หรือเสียชีวิต — พบไม่บ่อยในการตรวจที่วางแผนไว้', f:'N/A', s:'high'}
+      {t:'แพ้สารทึบรังสี', f:'~1 ใน 2,500 (รุนแรง)', s:'mod'},
+      {t:'หัวใจขาดเลือด หลอดเลือดสมองตีบ หรือเสียชีวิต — พบไม่บ่อยในการตรวจที่วางแผนไว้', f:'~1 ใน 1,000', s:'high'}
     ],
     steps:[
       {name:'เจาะหลอดเลือดแดง', desc:'ใส่ปลอกนำที่ข้อมือหรือขาหนีบภายใต้อัลตราซาวนด์',
        risks:[{text:'หลอดเลือดแดงข้อมือหดเกร็ง', f:'N/A', s:'low', pmid:'34952824', cite:'Cardiovasc Revasc Med 2022'},
-              {text:'ก้อนเลือดคั่งหรือหลอดเลือดโป่งเทียมที่ขาหนีบ', f:'N/A', s:'mod', pmid:'38387541', cite:'Am J Med 2024'}],
+              {text:'ก้อนเลือดคั่งหรือหลอดเลือดโป่งเทียมที่ขาหนีบ', f:'~1 ใน 140 (ก้อนเลือด)', s:'mod', pmid:'1296155', cite:'Minerva Cardioangiol 1992'}],
        mgmt:'แทงภายใต้อัลตราซาวนด์และเลือกข้อมือเป็นอันดับแรก ให้ยา verapamil ร่วมกับไนเตรตผ่านปลอกนำเพื่อลดการหดเกร็ง หลังทำที่ข้อมือใช้ TR band แบบยังมีเลือดไหลผ่าน ส่วนที่ขาหนีบให้กดห้ามเลือดและนอนพัก'},
       {name:'สอดสายเข้าปากหลอดเลือดและฉีดสี', desc:'สอดสายสวนเข้าปากหลอดเลือดหัวใจแต่ละเส้น แล้วฉีดสารทึบรังสีภายใต้ฟลูออโรสโคป',
        risks:[{text:'ไตบาดเจ็บเฉียบพลันจากสารทึบรังสี', f:'N/A', s:'mod', pmid:'31279422', cite:'Cardiol Clin 2019'},
               {text:'สายสวนทำให้ปากหลอดเลือดหัวใจฉีกขาด', f:'<1 ใน 500', s:'high', pmid:'39130695', cite:'J Soc Cardiovasc Angiogr Interv 2023'},
-              {text:'หัวใจเต้นช้าหรือเต้นผิดจังหวะชั่วคราวขณะฉีดสี', f:'N/A', s:'mod'}],
+              {text:'หัวใจเต้นช้าหรือเต้นผิดจังหวะชั่วคราวขณะฉีดสี', f:'~1 ใน 350 (รุนแรง)', s:'mod', pmid:'12812672', cite:'Zhonghua Yi Xue Za Zhi 2003'}],
        mgmt:'ให้น้ำเกลือ isotonic ก่อนและหลังในผู้ป่วยไตเสื่อม และใช้สารทึบรังสีน้อยที่สุดเท่าที่ตอบคำถามได้ หากรูปคลื่นความดันทื่อหรือกลายเป็นรูปแบบหัวใจห้องล่างเมื่อสอดสายเข้าปากหลอดเลือด ให้ถอยออกก่อนฉีด ติดแผ่นช็อกไฟฟ้าไว้ในเคสเสี่ยงสูง'}
     ]
   }
@@ -1375,7 +1375,7 @@ synchronized_cardioversion: {
     noAction:'In the unstable patient, persistent tachyarrhythmia leads to worsening shock, myocardial ischaemia, pulmonary oedema, and arrest. In stable AF, rate control alone is a legitimate long-term strategy.',
     consent:[
       {t:'Discomfort or skin burns on the chest, and muscle aches afterwards', f:'~1 in 4', s:'low'},
-      {t:'The sedation causing low blood pressure or slowed breathing', f:'N/A', s:'mod'},
+      {t:'The sedation causing low blood pressure or slowed breathing', f:'~1 in 30 to ~1 in 7', s:'mod'},
       {t:'The shock triggering a dangerous rhythm that then needs a further, stronger shock', f:'N/A', s:'high'},
       {t:'A clot in the heart dislodging and causing a stroke — the reason for the scan or blood thinners beforehand', f:'~1 in 200 unprepared', s:'high'},
       {t:'The abnormal rhythm coming back — common, and not a sign the procedure failed', f:'~2 in 3 at one year', s:'mod'}
@@ -1386,7 +1386,7 @@ synchronized_cardioversion: {
        mgmt:'Three weeks of therapeutic anticoagulation before, or a TOE-guided strategy. Critically, anticoagulate for at least 4 weeks AFTER cardioversion regardless of the approach or the pre-procedure duration — atrial stunning means the risk persists once sinus rhythm returns. Longer-term anticoagulation is then decided on CHA₂DS₂-VASc, not on the rhythm.'},
       {name:'Sedation & sync mode activation', desc:'Procedural sedation with airway equipment ready; SYNC pressed and R-wave tracking confirmed on every complex.',
        risks:[{text:'R-on-T shock inducing ventricular fibrillation', f:'N/A', s:'high'},
-              {text:'Sedation-related hypotension or apnoea', f:'N/A', s:'mod', pmid:'23896591', cite:'Emerg Med J 2014'}],
+              {text:'Sedation-related hypotension or apnoea', f:'~1 in 30 to ~1 in 7', s:'mod', pmid:'28587704', cite:'CJEM 2018'}],
        mgmt:'Look at the monitor and confirm a sync marker on every single QRS before charging — if the machine is tracking tall T waves, increase the gain or change lead. Many defibrillators drop out of sync mode after each shock; re-press SYNC before every subsequent attempt. Full monitoring, suction, bag-mask, and reversal agents at the bedside.'},
       {name:'Shock delivery & post-shock assessment', desc:'Shock button pressed and HELD until discharge; rhythm and haemodynamics reassessed.',
        risks:[{text:'Skin burns and chest wall pain', f:'~1 in 4', s:'low', pmid:'15172706', cite:'Resuscitation 2004'},
@@ -1408,7 +1408,7 @@ synchronized_cardioversion: {
     noAction:'ในผู้ป่วยที่ไม่คงที่ หัวใจที่เต้นเร็วผิดปกติต่อเนื่องจะทำให้ช็อกมากขึ้น กล้ามเนื้อหัวใจขาดเลือด น้ำท่วมปอด และหัวใจหยุดเต้น ส่วนใน AF ที่อาการคงที่ การควบคุมอัตราการเต้นอย่างเดียวก็เป็นแนวทางระยะยาวที่ยอมรับได้',
     consent:[
       {t:'เจ็บหรือผิวหนังไหม้ที่หน้าอก และปวดระบมกล้ามเนื้อหลังทำ', f:'~1 ใน 4', s:'low'},
-      {t:'ยานอนหลับทำให้ความดันตกหรือหายใจช้าลง', f:'N/A', s:'mod'},
+      {t:'ยานอนหลับทำให้ความดันตกหรือหายใจช้าลง', f:'~1 ใน 30 ถึง ~1 ใน 7', s:'mod'},
       {t:'การช็อกกระตุ้นให้เกิดจังหวะอันตราย จนต้องช็อกซ้ำด้วยพลังงานที่สูงขึ้น', f:'N/A', s:'high'},
       {t:'ลิ่มเลือดในหัวใจหลุดไปอุดหลอดเลือดสมอง — จึงต้องตรวจหรือกินยาละลายลิ่มเลือดก่อน', f:'~1 ใน 200 หากไม่ได้เตรียม', s:'high'},
       {t:'จังหวะผิดปกติกลับมาอีก — พบบ่อยและไม่ได้แปลว่าการรักษาล้มเหลว', f:'~2 ใน 3 ภายในหนึ่งปี', s:'mod'}
@@ -1419,7 +1419,7 @@ synchronized_cardioversion: {
        mgmt:'ให้ยาต้านการแข็งตัวของเลือดครบ 3 สัปดาห์ก่อน หรือใช้แนวทางนำด้วย TOE ที่สำคัญมากคือ ต้องให้ยาต้านการแข็งตัวต่อไปอีกอย่างน้อย 4 สัปดาห์ "หลัง" การช็อก ไม่ว่าจะเตรียมด้วยวิธีใดหรือ AF จะเป็นมานานเท่าใด เพราะหัวใจห้องบนยังบีบตัวไม่ดีแม้จังหวะจะกลับมาปกติแล้ว ส่วนการให้ยาระยะยาวต่อจากนั้นให้ตัดสินด้วยคะแนน CHA₂DS₂-VASc ไม่ใช่ด้วยจังหวะหัวใจ'},
       {name:'ให้ยานอนหลับและเปิดโหมด SYNC', desc:'ให้ยานอนหลับพร้อมอุปกรณ์ช่วยหายใจครบ กดปุ่ม SYNC และยืนยันว่าเครื่องจับคลื่น R ได้ทุกจังหวะ',
        risks:[{text:'ปล่อยไฟตรงคลื่น T (R-on-T) จนเหนี่ยวนำให้เกิด VF', f:'N/A', s:'high'},
-              {text:'ความดันตกหรือหยุดหายใจจากยานอนหลับ', f:'N/A', s:'mod', pmid:'23896591', cite:'Emerg Med J 2014'}],
+              {text:'ความดันตกหรือหยุดหายใจจากยานอนหลับ', f:'~1 ใน 30 ถึง ~1 ใน 7', s:'mod', pmid:'28587704', cite:'CJEM 2018'}],
        mgmt:'ต้องมองจอและยืนยันว่ามีเครื่องหมาย sync อยู่บนยอด QRS ทุกตัวก่อนชาร์จ หากเครื่องไปจับคลื่น T ที่สูง ให้เพิ่ม gain หรือเปลี่ยน lead เครื่องหลายรุ่นจะออกจากโหมด sync เองหลังช็อกแต่ละครั้ง ต้องกด SYNC ใหม่ทุกครั้งก่อนช็อกซ้ำ ต้องมีมอนิเตอร์ครบ เครื่องดูด แอมบู และยาแก้ฤทธิ์อยู่ข้างเตียง'},
       {name:'ปล่อยกระแสไฟและประเมินหลังช็อก', desc:'กดปุ่มช็อกค้างไว้จนกว่าเครื่องจะปล่อยไฟ แล้วประเมินจังหวะและสัญญาณชีพ',
        risks:[{text:'ผิวหนังไหม้และเจ็บผนังหน้าอก', f:'~1 ใน 4', s:'low', pmid:'15172706', cite:'Resuscitation 2004'},
@@ -1447,7 +1447,7 @@ colonoscopy_diagnostic: {
     consent:[
       {t:'Bloating, cramping, and wind for a few hours afterwards', f:'very common', s:'low'},
       {t:'Feeling unwell or dehydrated from the bowel preparation', f:'N/A', s:'mod'},
-      {t:'Breathing or blood-pressure problems from the sedation', f:'N/A', s:'mod'},
+      {t:'Breathing or blood-pressure problems from the sedation', f:'~1 in 90', s:'mod'},
       {t:'A tear in the bowel wall, which may need surgery', f:'~1 in 1,500', s:'high'},
       {t:'The examination missing a lesion, or being incomplete because of poor preparation', f:'N/A', s:'mod'}
     ],
@@ -1482,7 +1482,7 @@ colonoscopy_diagnostic: {
     consent:[
       {t:'ท้องอืด ปวดบิด และมีลมในท้องสองสามชั่วโมงหลังทำ', f:'พบบ่อยมาก', s:'low'},
       {t:'อ่อนเพลียหรือขาดน้ำจากยาเตรียมลำไส้', f:'N/A', s:'mod'},
-      {t:'ปัญหาการหายใจหรือความดันตกจากยานอนหลับ', f:'N/A', s:'mod'},
+      {t:'ปัญหาการหายใจหรือความดันตกจากยานอนหลับ', f:'~1 ใน 90', s:'mod'},
       {t:'ผนังลำไส้ฉีกขาด ซึ่งอาจต้องผ่าตัด', f:'~1 ใน 1,500', s:'high'},
       {t:'ตรวจแล้วมองข้ามรอยโรค หรือตรวจได้ไม่ครบเพราะลำไส้ไม่สะอาดพอ', f:'N/A', s:'mod'}
     ],
@@ -1523,7 +1523,7 @@ colonoscopy_biopsy: {
       {t:'A tear in the bowel wall, which may need surgery', f:'~1 in 1,000', s:'high'},
       {t:'Abdominal pain and fever from burn injury to the bowel wall, usually settling with antibiotics and rest', f:'N/A', s:'mod'},
       {t:'Needing a further procedure or surgery if the polyp cannot be removed completely', f:'N/A', s:'mod'},
-      {t:'Breathing or blood-pressure problems from the sedation', f:'N/A', s:'mod'}
+      {t:'Breathing or blood-pressure problems from the sedation', f:'~1 in 90', s:'mod'}
     ],
     steps:[
       {name:'Preparation, sedation & antithrombotic planning', desc:'As for diagnostic colonoscopy, plus a documented decision on anticoagulants and antiplatelets.',
@@ -1558,7 +1558,7 @@ colonoscopy_biopsy: {
       {t:'ผนังลำไส้ฉีกขาด ซึ่งอาจต้องผ่าตัด', f:'~1 ใน 1,000', s:'high'},
       {t:'ปวดท้องและมีไข้จากความร้อนที่ผนังลำไส้ ซึ่งมักหายด้วยยาปฏิชีวนะและการพักลำไส้', f:'N/A', s:'mod'},
       {t:'ต้องทำหัตถการซ้ำหรือผ่าตัด หากตัดติ่งเนื้อออกได้ไม่หมด', f:'N/A', s:'mod'},
-      {t:'ปัญหาการหายใจหรือความดันตกจากยานอนหลับ', f:'N/A', s:'mod'}
+      {t:'ปัญหาการหายใจหรือความดันตกจากยานอนหลับ', f:'~1 ใน 90', s:'mod'}
     ],
     steps:[
       {name:'เตรียมลำไส้ ให้ยานอนหลับ และวางแผนยาต้านลิ่มเลือด', desc:'เหมือนการส่องกล้องเพื่อวินิจฉัย ร่วมกับบันทึกการตัดสินใจเรื่องยาต้านการแข็งตัวของเลือดและยาต้านเกล็ดเลือด',
@@ -1595,20 +1595,20 @@ egd_diagnostic: {
     consent:[
       {t:'A sore throat and mild bloating for a day or so', f:'very common', s:'low'},
       {t:'Chipped teeth or damage to dental work', f:'N/A', s:'low'},
-      {t:'Breathing or blood-pressure problems from the sedation', f:'N/A', s:'mod'},
+      {t:'Breathing or blood-pressure problems from the sedation', f:'~1 in 170', s:'mod'},
       {t:'Stomach contents entering the lungs', f:'N/A', s:'high'},
-      {t:'A tear in the gullet or stomach wall, which may need surgery', f:'N/A', s:'high'}
+      {t:'A tear in the gullet or stomach wall, which may need surgery', f:'~1 in 3,000', s:'high'}
     ],
     steps:[
       {name:'Fasting, topical anaesthesia & sedation', desc:'Pharyngeal local anaesthetic with or without conscious sedation; bite block placed.',
        risks:[{text:'Pulmonary aspiration', f:'N/A', s:'high', pmid:'28186265', cite:'Br J Anaesth 2017'},
-              {text:'Sedation-related hypoxaemia or hypotension', f:'N/A', s:'mod'},
+              {text:'Sedation-related hypoxaemia or hypotension', f:'~1 in 170', s:'mod', pmid:'17591470', cite:'Gastrointest Endosc 2007'},
               {text:'Methaemoglobinaemia from topical benzocaine', f:'rare', s:'high', pmid:'29912717', cite:'Am J Ther 2018'}],
        mgmt:'Head up, suction tested and to hand. In active haematemesis or a compromised airway, intubate first rather than sedating over an unprotected airway. Consider methaemoglobinaemia in anyone who desaturates with a normal PaO₂ after topical anaesthesia — treat with methylene blue.'},
       {name:'Scope insertion & luminal inspection', desc:'Scope passed under direct vision; systematic inspection with photodocumentation and adequate insufflation.',
        risks:[{text:'Dental or lip injury', f:'N/A', s:'low'},
               {text:'Vasovagal bradycardia', f:'N/A', s:'mod'},
-              {text:'Oesophageal or gastric perforation', f:'N/A', s:'high', pmid:'27931631', cite:'Best Pract Res Clin Gastroenterol 2016'},
+              {text:'Oesophageal or gastric perforation', f:'~1 in 3,000', s:'high', pmid:'20708766', cite:'Surgery 2010'},
               {text:'Missed lesion at an inadequate examination', f:'N/A', s:'mod', pmid:'26260369', cite:'Nat Rev Gastroenterol Hepatol 2015'}],
        mgmt:'Always use a bite block. Never advance against resistance — the cricopharyngeus and any stricture are where perforation happens. Atropine for symptomatic bradycardia. Aim for at least 7 minutes of inspection with systematic photodocumentation; up to one in ten upper GI cancers are missed at an endoscopy in the preceding 3 years, and inspection time is the modifiable factor.'}
     ]
@@ -1627,20 +1627,20 @@ egd_diagnostic: {
     consent:[
       {t:'เจ็บคอและท้องอืดเล็กน้อยประมาณหนึ่งวัน', f:'พบบ่อยมาก', s:'low'},
       {t:'ฟันบิ่นหรือฟันปลอมเสียหาย', f:'N/A', s:'low'},
-      {t:'ปัญหาการหายใจหรือความดันตกจากยานอนหลับ', f:'N/A', s:'mod'},
+      {t:'ปัญหาการหายใจหรือความดันตกจากยานอนหลับ', f:'~1 ใน 170', s:'mod'},
       {t:'เนื้อหาในกระเพาะไหลย้อนลงปอด', f:'N/A', s:'high'},
-      {t:'ผนังหลอดอาหารหรือกระเพาะฉีกขาด ซึ่งอาจต้องผ่าตัด', f:'N/A', s:'high'}
+      {t:'ผนังหลอดอาหารหรือกระเพาะฉีกขาด ซึ่งอาจต้องผ่าตัด', f:'~1 ใน 3,000', s:'high'}
     ],
     steps:[
       {name:'งดอาหาร พ่นยาชา และให้ยานอนหลับ', desc:'พ่นยาชาที่คอ อาจร่วมกับยานอนหลับระดับรู้สึกตัว และใส่ที่ครอบฟัน',
        risks:[{text:'สำลักลงปอด', f:'N/A', s:'high', pmid:'28186265', cite:'Br J Anaesth 2017'},
-              {text:'ออกซิเจนต่ำหรือความดันตกจากยานอนหลับ', f:'N/A', s:'mod'},
+              {text:'ออกซิเจนต่ำหรือความดันตกจากยานอนหลับ', f:'~1 ใน 170', s:'mod', pmid:'17591470', cite:'Gastrointest Endosc 2007'},
               {text:'ภาวะเมทฮีโมโกลบินจากยาชาเฉพาะที่ชนิด benzocaine', f:'พบน้อย', s:'high', pmid:'29912717', cite:'Am J Ther 2018'}],
        mgmt:'จัดท่าศีรษะสูง ทดสอบเครื่องดูดและวางไว้ใกล้มือ หากอาเจียนเป็นเลือดอยู่หรือทางเดินหายใจไม่ปลอดภัย ให้ใส่ท่อช่วยหายใจก่อน อย่าให้ยานอนหลับทับทางเดินหายใจที่ไม่ได้ป้องกัน หากผู้ป่วยออกซิเจนตกแต่ค่า PaO₂ ปกติหลังพ่นยาชา ให้นึกถึงภาวะเมทฮีโมโกลบินและรักษาด้วย methylene blue'},
       {name:'สอดกล้องและตรวจภายใน', desc:'สอดกล้องภายใต้การมองเห็น ตรวจอย่างเป็นระบบ พร้อมถ่ายภาพและเป่าขยายให้เพียงพอ',
        risks:[{text:'ฟันหรือริมฝีปากบาดเจ็บ', f:'N/A', s:'low'},
               {text:'หัวใจเต้นช้าจากปฏิกิริยาเวโซเวกัล', f:'N/A', s:'mod'},
-              {text:'หลอดอาหารหรือกระเพาะทะลุ', f:'N/A', s:'high', pmid:'27931631', cite:'Best Pract Res Clin Gastroenterol 2016'},
+              {text:'หลอดอาหารหรือกระเพาะทะลุ', f:'~1 ใน 3,000', s:'high', pmid:'20708766', cite:'Surgery 2010'},
               {text:'มองข้ามรอยโรคจากการตรวจที่ไม่ละเอียดพอ', f:'N/A', s:'mod', pmid:'26260369', cite:'Nat Rev Gastroenterol Hepatol 2015'}],
        mgmt:'ใส่ที่ครอบฟันทุกครั้ง ห้ามดันฝืนเมื่อมีแรงต้าน เพราะจุดที่ทะลุบ่อยที่สุดคือ cricopharyngeus และตำแหน่งที่ตีบ ให้ atropine หากหัวใจเต้นช้าและมีอาการ ควรใช้เวลาตรวจอย่างน้อย 7 นาทีพร้อมถ่ายภาพอย่างเป็นระบบ เพราะมะเร็งทางเดินอาหารส่วนบนมากถึง 1 ใน 10 รายถูกมองข้ามจากการส่องกล้องในช่วง 3 ปีก่อนหน้า และเวลาที่ใช้ตรวจคือปัจจัยที่แก้ไขได้'}
     ]
@@ -1734,14 +1734,14 @@ paracentesis: {
     noAction:'Untreated SBP has a high mortality, and diagnosis cannot be made without fluid. Tense ascites left undrained causes continuing breathlessness and reduced oral intake.',
     consent:[
       {t:'Leaking of fluid from the puncture site afterwards', f:'~1 in 20', s:'low'},
-      {t:'Bleeding or a bruise in the abdominal wall', f:'N/A', s:'mod'},
+      {t:'Bleeding or a bruise in the abdominal wall', f:'~1 in 300 (major bleeding)', s:'mod'},
       {t:'A drop in blood pressure and kidney strain if a large volume is removed — reduced by giving albumin', f:'N/A', s:'mod'},
       {t:'Introducing infection into the fluid', f:'N/A', s:'high'},
-      {t:'Puncturing the bowel', f:'N/A', s:'high'}
+      {t:'Puncturing the bowel', f:'none in 2,530 procedures in one study', s:'high'}
     ],
     steps:[
       {name:'Site selection under ultrasound', desc:'Left lower quadrant lateral to the rectus sheath, or the largest safe pocket; inferior epigastric vessels and any collaterals identified and avoided.',
-       risks:[{text:'Bowel puncture', f:'N/A', s:'high'},
+       risks:[{text:'Bowel puncture', f:'none in 2,530', s:'high', pmid:'41314299', cite:'Clin Med (Lond) 2026'},
               {text:'Puncture of abdominal wall collaterals in portal hypertension', f:'uncommon', s:'high', pmid:'15740535', cite:'Aliment Pharmacol Ther 2005'}],
        mgmt:'Ultrasound for every tap. Stay lateral to the rectus sheath to avoid the inferior epigastric artery, and avoid surgical scars where bowel may be adherent. In portal hypertension, look specifically for recanalised umbilical and abdominal wall veins with colour Doppler before you commit.'},
       {name:'Needle insertion & sampling', desc:'Z-track technique; fluid sent for cell count, culture inoculated at the bedside, albumin and protein.',
@@ -1768,14 +1768,14 @@ paracentesis: {
     noAction:'SBP ที่ไม่ได้รักษามีอัตราการเสียชีวิตสูง และวินิจฉัยไม่ได้เลยหากไม่ได้เจาะน้ำ ส่วนท้องที่ตึงมากโดยไม่ระบาย จะทำให้หอบเหนื่อยต่อเนื่องและกินอาหารได้น้อยลง',
     consent:[
       {t:'น้ำซึมจากรูที่เจาะหลังทำ', f:'~1 ใน 20', s:'low'},
-      {t:'เลือดออกหรือช้ำที่ผนังหน้าท้อง', f:'N/A', s:'mod'},
+      {t:'เลือดออกหรือช้ำที่ผนังหน้าท้อง', f:'~1 ใน 300 (เลือดออกรุนแรง)', s:'mod'},
       {t:'ความดันตกและไตทำงานลดลงหากระบายน้ำออกมาก — ลดได้ด้วยการให้อัลบูมิน', f:'N/A', s:'mod'},
       {t:'นำเชื้อโรคเข้าไปในน้ำช่องท้อง', f:'N/A', s:'high'},
-      {t:'เข็มแทงทะลุลำไส้', f:'N/A', s:'high'}
+      {t:'เข็มแทงทะลุลำไส้', f:'ไม่พบใน 2,530 ครั้งจากหนึ่งการศึกษา', s:'high'}
     ],
     steps:[
       {name:'เลือกตำแหน่งด้วยอัลตราซาวนด์', desc:'เลือกท้องน้อยด้านซ้ายค่อนไปด้านข้างของกล้ามเนื้อหน้าท้อง หรือจุดที่มีน้ำมากที่สุดและปลอดภัย พร้อมหาและหลีกเลี่ยงหลอดเลือดหน้าท้องและหลอดเลือดข้างเคียง',
-       risks:[{text:'แทงทะลุลำไส้', f:'N/A', s:'high'},
+       risks:[{text:'แทงทะลุลำไส้', f:'ไม่พบใน 2,530 ครั้ง', s:'high', pmid:'41314299', cite:'Clin Med (Lond) 2026'},
               {text:'แทงโดนหลอดเลือดข้างเคียงที่ผนังหน้าท้องในผู้ป่วยความดันพอร์ทัลสูง', f:'พบไม่บ่อย', s:'high', pmid:'15740535', cite:'Aliment Pharmacol Ther 2005'}],
        mgmt:'ใช้อัลตราซาวนด์ทุกครั้ง เจาะค่อนไปด้านข้างของกล้ามเนื้อหน้าท้องเพื่อเลี่ยงหลอดเลือด inferior epigastric และหลีกเลี่ยงรอยแผลผ่าตัดเดิมที่ลำไส้อาจติดยึด ในผู้ป่วยความดันพอร์ทัลสูง ให้ใช้ colour Doppler มองหาหลอดเลือดสะดือและผนังหน้าท้องที่เปิดใหม่โดยเฉพาะก่อนลงเข็ม'},
       {name:'แทงเข็มและเก็บตัวอย่าง', desc:'ใช้เทคนิค Z-track ส่งน้ำนับเซลล์ หยอดขวดเพาะเชื้อที่ข้างเตียง และตรวจอัลบูมินกับโปรตีน',
@@ -1808,7 +1808,7 @@ ng_insertion: {
       {t:'Discomfort, gagging, and watering eyes as the tube passes — the most common complaint', f:'very common', s:'low'},
       {t:'Nosebleed', f:'~1 in 12', s:'low'},
       {t:'Sore throat and nasal irritation while the tube is in place', f:'common', s:'low'},
-      {t:'The tube passing into the airway instead of the stomach, which is why we always X-ray before using it', f:'N/A', s:'high'},
+      {t:'The tube passing into the airway instead of the stomach, which is why we always X-ray before using it', f:'~1 in 30', s:'high'},
       {t:'Sinus infection or pressure ulceration of the nostril with prolonged use', f:'N/A', s:'mod'}
     ],
     steps:[
@@ -1818,7 +1818,7 @@ ng_insertion: {
        mgmt:'Explicitly exclude basal skull fracture — periorbital or mastoid bruising, CSF rhinorrhoea, haemotympanum — before choosing the nasal route; use the oral route if there is any doubt. Mark the measured length clearly on the tube and record it in the notes so displacement can be detected later.'},
       {name:'Insertion', desc:'Lubricated tube passed horizontally along the nasal floor, with the patient swallowing sips of water if safe to do so.',
        risks:[{text:'Epistaxis', f:'~1 in 12', s:'low', pmid:'15278085', cite:'Ann Emerg Med 2004'},
-              {text:'Tracheobronchial placement', f:'N/A', s:'high', pmid:'15145999', cite:'J Neurol Neurosurg Psychiatry 2004'},
+              {text:'Tracheobronchial placement', f:'~1 in 30', s:'high', pmid:'17595433', cite:'JPEN J Parenter Enteral Nutr 2007'},
               {text:'Coiling in the pharynx', f:'N/A', s:'low'}],
        mgmt:'Aim straight back along the floor of the nose, not upwards. Never force against resistance — swap nostrils or consider a different route. Withdraw immediately for coughing, stridor, or a fall in saturations, though be aware that a sedated or neurologically impaired patient may show none of these signs.'},
       {name:'Position confirmation before first use', desc:'Aspirate tested on pH paper; chest X-ray where aspirate cannot be obtained or pH is equivocal.',
@@ -1842,7 +1842,7 @@ ng_insertion: {
       {t:'รู้สึกไม่สบาย ขย้อน และน้ำตาไหลขณะสอดสาย — เป็นอาการที่พบบ่อยที่สุด', f:'พบบ่อยมาก', s:'low'},
       {t:'เลือดกำเดาไหล', f:'~1 ใน 12', s:'low'},
       {t:'เจ็บคอและระคายเคืองจมูกขณะคาสาย', f:'พบบ่อย', s:'low'},
-      {t:'สายเข้าหลอดลมแทนกระเพาะ ซึ่งเป็นเหตุผลที่ต้องเอกซเรย์ยืนยันก่อนใช้ทุกครั้ง', f:'N/A', s:'high'},
+      {t:'สายเข้าหลอดลมแทนกระเพาะ ซึ่งเป็นเหตุผลที่ต้องเอกซเรย์ยืนยันก่อนใช้ทุกครั้ง', f:'~1 ใน 30', s:'high'},
       {t:'ไซนัสอักเสบ หรือแผลกดทับที่รูจมูกหากคาสายนาน', f:'N/A', s:'mod'}
     ],
     steps:[
@@ -1852,7 +1852,7 @@ ng_insertion: {
        mgmt:'ต้องตัดภาวะกะโหลกฐานสมองแตกออกอย่างชัดเจน — ดูรอยช้ำรอบตาหรือหลังใบหู น้ำใสไหลจากจมูก เลือดหลังแก้วหู — ก่อนเลือกใส่ทางจมูก หากสงสัยแม้เพียงเล็กน้อยให้ใส่ทางปากแทน ทำเครื่องหมายความยาวที่วัดได้บนสายให้ชัดเจนและบันทึกไว้ เพื่อให้ตรวจจับการเลื่อนหลุดได้ภายหลัง'},
       {name:'การสอดสาย', desc:'ทาสารหล่อลื่นแล้วสอดสายในแนวขนานไปตามพื้นโพรงจมูก ให้ผู้ป่วยจิบน้ำกลืนตามหากทำได้อย่างปลอดภัย',
        risks:[{text:'เลือดกำเดาไหล', f:'~1 ใน 12', s:'low', pmid:'15278085', cite:'Ann Emerg Med 2004'},
-              {text:'สายเข้าหลอดลมและปอด', f:'N/A', s:'high', pmid:'15145999', cite:'J Neurol Neurosurg Psychiatry 2004'},
+              {text:'สายเข้าหลอดลมและปอด', f:'~1 ใน 30', s:'high', pmid:'17595433', cite:'JPEN J Parenter Enteral Nutr 2007'},
               {text:'สายขดอยู่ในคอหอย', f:'N/A', s:'low'}],
        mgmt:'เล็งตรงไปด้านหลังตามพื้นโพรงจมูก ไม่ใช่เชิดขึ้น ห้ามฝืนดันเมื่อมีแรงต้าน ให้เปลี่ยนรูจมูกหรือพิจารณาทางอื่น ถอนสายทันทีหากผู้ป่วยไอ หายใจมีเสียง หรือออกซิเจนตก แต่พึงระลึกว่าผู้ป่วยที่ได้ยานอนหลับหรือมีความผิดปกติทางระบบประสาทอาจไม่แสดงอาการเหล่านี้เลย'},
       {name:'ยืนยันตำแหน่งก่อนใช้งานครั้งแรก', desc:'ดูดน้ำย่อยมาทดสอบด้วยกระดาษวัด pH หากดูดไม่ได้หรือค่าก้ำกึ่งให้เอกซเรย์ปอด',
@@ -1879,8 +1879,8 @@ bronchoscopy_diagnostic: {
     noAction:'The causative organism may remain unidentified, leaving the patient on broad empirical therapy or the wrong treatment entirely.',
     consent:[
       {t:'Coughing, sore throat, and hoarse voice for a day', f:'very common', s:'low'},
-      {t:'A temporary drop in oxygen levels during and after the test', f:'N/A', s:'mod'},
-      {t:'Fever in the hours afterwards, usually settling on its own', f:'N/A', s:'low'},
+      {t:'A temporary drop in oxygen levels during and after the test', f:'~1 in 4', s:'mod'},
+      {t:'Fever in the hours afterwards, usually settling on its own', f:'~1 in 15', s:'low'},
       {t:'Wheeze or airway tightening', f:'N/A', s:'mod'},
       {t:'Needing a breathing tube or intensive care because of the procedure', f:'N/A', s:'high'}
     ],
@@ -1888,11 +1888,11 @@ bronchoscopy_diagnostic: {
       {name:'Sedation, topical anaesthesia & airway traversal', desc:'Topical lidocaine to the pharynx and cords with the dose tracked; scope passed through the cords.',
        risks:[{text:'Laryngospasm or bronchospasm', f:'N/A', s:'mod'},
               {text:'Lidocaine toxicity from cumulative topical dosing', f:'rare', s:'high', pmid:'23860341', cite:'Thorax 2013'},
-              {text:'Hypoxaemia', f:'N/A', s:'mod', pmid:'23860341', cite:'Thorax 2013'}],
+              {text:'Hypoxaemia', f:'~1 in 4', s:'mod', pmid:'31478940', cite:'J Bronchology Interv Pulmonol 2020'}],
        mgmt:'Keep total topical lidocaine below roughly 7 mg/kg and say the running total out loud — toxicity presents as agitation, perioral numbness, then seizure. Supplemental oxygen throughout with continuous SpO₂. Nebulised bronchodilator beforehand in asthma or COPD; have IV steroid and salbutamol drawn.'},
       {name:'BAL instillation & retrieval', desc:'Scope wedged in the target segment; aliquots of warm saline instilled and gently suctioned back.',
        risks:[{text:'Transient hypoxaemia during and after lavage', f:'N/A', s:'mod'},
-              {text:'Post-procedure fever', f:'N/A', s:'low'},
+              {text:'Post-procedure fever', f:'~1 in 15', s:'low', pmid:'16696751', cite:'J Am Geriatr Soc 2006'},
               {text:'Transient infiltrate in the lavaged segment', f:'common', s:'low'}],
        mgmt:'Pre-oxygenate to 100% and limit total instilled volume, particularly in poor reserve. Warn the team that a new infiltrate on the post-procedure film in the lavaged segment is usually retained saline, not a new pneumonia. Gentle suction — vigorous suction collapses the airway and reduces return.'}
     ]
@@ -1910,8 +1910,8 @@ bronchoscopy_diagnostic: {
     noAction:'อาจไม่ทราบเชื้อก่อโรค ทำให้ผู้ป่วยต้องได้ยาปฏิชีวนะครอบคลุมกว้างไปเรื่อย ๆ หรือได้รับการรักษาที่ผิดไปเลย',
     consent:[
       {t:'ไอ เจ็บคอ และเสียงแหบประมาณหนึ่งวัน', f:'พบบ่อยมาก', s:'low'},
-      {t:'ระดับออกซิเจนตกชั่วคราวระหว่างและหลังทำ', f:'N/A', s:'mod'},
-      {t:'มีไข้ในไม่กี่ชั่วโมงหลังทำ ซึ่งมักหายเอง', f:'N/A', s:'low'},
+      {t:'ระดับออกซิเจนตกชั่วคราวระหว่างและหลังทำ', f:'~1 ใน 4', s:'mod'},
+      {t:'มีไข้ในไม่กี่ชั่วโมงหลังทำ ซึ่งมักหายเอง', f:'~1 ใน 15', s:'low'},
       {t:'หายใจมีเสียงหวีดหรือหลอดลมหดเกร็ง', f:'N/A', s:'mod'},
       {t:'ต้องใส่ท่อช่วยหายใจหรือเข้าไอซียูเพราะภาวะแทรกซ้อน', f:'N/A', s:'high'}
     ],
@@ -1919,11 +1919,11 @@ bronchoscopy_diagnostic: {
       {name:'ให้ยานอนหลับ พ่นยาชา และสอดกล้องผ่านสายเสียง', desc:'พ่น lidocaine ที่คอหอยและสายเสียงโดยนับปริมาณสะสม แล้วสอดกล้องผ่านสายเสียง',
        risks:[{text:'กล่องเสียงหรือหลอดลมหดเกร็ง', f:'N/A', s:'mod'},
               {text:'พิษจากยาชา lidocaine จากปริมาณสะสม', f:'พบน้อย', s:'high', pmid:'23860341', cite:'Thorax 2013'},
-              {text:'ออกซิเจนในเลือดต่ำ', f:'N/A', s:'mod', pmid:'23860341', cite:'Thorax 2013'}],
+              {text:'ออกซิเจนในเลือดต่ำ', f:'~1 ใน 4', s:'mod', pmid:'31478940', cite:'J Bronchology Interv Pulmonol 2020'}],
        mgmt:'จำกัดปริมาณ lidocaine รวมไม่เกินราว 7 มก./กก. และพูดปริมาณสะสมออกเสียงให้ทีมได้ยิน พิษจากยาชาแสดงอาการเป็นกระสับกระส่าย ชารอบปาก แล้วชัก ให้ออกซิเจนเสริมตลอดพร้อมวัด SpO₂ ต่อเนื่อง พ่นยาขยายหลอดลมก่อนทำในผู้ป่วยหืดหรือถุงลมโป่งพอง และเตรียมสเตียรอยด์กับ salbutamol ไว้'},
       {name:'ใส่และดูดน้ำเกลือล้างถุงลม', desc:'ดันกล้องอุดในหลอดลมส่วนเป้าหมาย ใส่น้ำเกลืออุ่นทีละส่วนแล้วดูดกลับอย่างนุ่มนวล',
        risks:[{text:'ออกซิเจนตกชั่วคราวระหว่างและหลังล้าง', f:'N/A', s:'mod'},
-              {text:'มีไข้หลังทำ', f:'N/A', s:'low'},
+              {text:'มีไข้หลังทำ', f:'~1 ใน 15', s:'low', pmid:'16696751', cite:'J Am Geriatr Soc 2006'},
               {text:'พบฝ้าในปอดชั่วคราวในกลีบที่ล้าง', f:'พบบ่อย', s:'low'}],
        mgmt:'ให้ออกซิเจน 100% ก่อนทำ และจำกัดปริมาณน้ำเกลือรวม โดยเฉพาะในผู้ที่มีสมรรถภาพปอดต่ำ แจ้งทีมว่าฝ้าใหม่ในภาพเอกซเรย์หลังทำที่ตรงกับกลีบที่ล้าง มักเป็นน้ำเกลือที่ค้าง ไม่ใช่ปอดอักเสบใหม่ ดูดกลับอย่างนุ่มนวล เพราะการดูดแรงจะทำให้หลอดลมแฟบและได้น้ำกลับน้อยลง'}
     ]
@@ -1947,13 +1947,13 @@ bronchoscopy_biopsy: {
       {t:'A small amount of blood in the sputum for a day or two', f:'common', s:'low'},
       {t:'Significant bleeding from the biopsy site, occasionally needing further treatment', f:'<1 in 100', s:'high'},
       {t:'A collapsed lung, which may need a chest drain', f:'~1 in 40', s:'high'},
-      {t:'A temporary drop in oxygen levels', f:'N/A', s:'mod'},
+      {t:'A temporary drop in oxygen levels', f:'~1 in 4', s:'mod'},
       {t:'The biopsy not yielding a diagnosis, requiring a further or different procedure', f:'~1 in 4', s:'mod'}
     ],
     steps:[
       {name:'Sedation & airway traversal', desc:'As for diagnostic bronchoscopy, with confirmation that antiplatelets and anticoagulants have been appropriately held.',
        risks:[{text:'Laryngospasm or bronchospasm', f:'N/A', s:'mod'},
-              {text:'Hypoxaemia', f:'N/A', s:'mod', pmid:'23860341', cite:'Thorax 2013'}],
+              {text:'Hypoxaemia', f:'~1 in 4', s:'mod', pmid:'31478940', cite:'J Bronchology Interv Pulmonol 2020'}],
        mgmt:'Confirm the antithrombotic history at the bedside, not from the chart alone. Where pulmonary hypertension is suspected but unquantified, obtain an echo first — it is the single strongest predictor of catastrophic biopsy bleeding.'},
       {name:'Biopsy under fluoroscopic or EBUS guidance', desc:'Forceps or needle passed to the target; multiple samples taken from a single segment where possible.',
        risks:[{text:'Pneumothorax', f:'~1 in 40', s:'high', pmid:'34051763', cite:'BMC Pulm Med 2021'},
@@ -1981,13 +1981,13 @@ bronchoscopy_biopsy: {
       {t:'มีเลือดปนเสมหะเล็กน้อยหนึ่งถึงสองวัน', f:'พบบ่อย', s:'low'},
       {t:'เลือดออกมากจากตำแหน่งที่ตัดชิ้นเนื้อ ซึ่งบางครั้งต้องรักษาเพิ่มเติม', f:'<1 ใน 100', s:'high'},
       {t:'ปอดแฟบจากลมรั่ว ซึ่งอาจต้องใส่สายระบายทรวงอก', f:'~1 ใน 40', s:'high'},
-      {t:'ระดับออกซิเจนตกชั่วคราว', f:'N/A', s:'mod'},
+      {t:'ระดับออกซิเจนตกชั่วคราว', f:'~1 ใน 4', s:'mod'},
       {t:'ชิ้นเนื้อที่ได้ไม่พอวินิจฉัย ต้องทำซ้ำหรือเปลี่ยนวิธี', f:'~1 ใน 4', s:'mod'}
     ],
     steps:[
       {name:'ให้ยานอนหลับและสอดกล้องผ่านสายเสียง', desc:'เช่นเดียวกับการส่องกล้องเพื่อวินิจฉัย พร้อมยืนยันว่าได้หยุดยาต้านเกล็ดเลือดและยาต้านการแข็งตัวของเลือดอย่างเหมาะสมแล้ว',
        risks:[{text:'กล่องเสียงหรือหลอดลมหดเกร็ง', f:'N/A', s:'mod'},
-              {text:'ออกซิเจนในเลือดต่ำ', f:'N/A', s:'mod', pmid:'23860341', cite:'Thorax 2013'}],
+              {text:'ออกซิเจนในเลือดต่ำ', f:'~1 ใน 4', s:'mod', pmid:'31478940', cite:'J Bronchology Interv Pulmonol 2020'}],
        mgmt:'ยืนยันประวัติการใช้ยาต้านลิ่มเลือดที่ข้างเตียง ไม่ใช่ดูจากเวชระเบียนอย่างเดียว หากสงสัยความดันหลอดเลือดปอดสูงแต่ยังไม่ได้วัด ให้ทำ echo ก่อน เพราะเป็นตัวทำนายภาวะเลือดออกรุนแรงจากการตัดชิ้นเนื้อที่แม่นยำที่สุด'},
       {name:'ตัดชิ้นเนื้อภายใต้ฟลูออโรสโคปหรือ EBUS', desc:'สอดคีมหรือเข็มไปยังเป้าหมาย เก็บหลายชิ้นจากกลีบเดียวกันเท่าที่ทำได้',
        risks:[{text:'ลมรั่วในเยื่อหุ้มปอด', f:'~1 ใน 40', s:'high', pmid:'34051763', cite:'BMC Pulm Med 2021'},
@@ -2018,7 +2018,7 @@ thoracentesis: {
     consent:[
       {t:'Discomfort at the needle site and some coughing as the lung re-expands', f:'common', s:'low'},
       {t:'A collapsed lung, which occasionally needs a chest drain', f:'~1 in 70', s:'mod'},
-      {t:'Bleeding into the chest', f:'N/A', s:'high'},
+      {t:'Bleeding into the chest', f:'~1 in 550', s:'high'},
       {t:'Fluid on the lung after too much is drained too quickly', f:'<1 in 100', s:'high'},
       {t:'Infection introduced into the chest', f:'N/A', s:'high'},
       {t:'The fluid returning and needing repeat drainage', f:'common in malignancy', s:'mod'}
@@ -2053,7 +2053,7 @@ thoracentesis: {
     consent:[
       {t:'เจ็บบริเวณที่แทงเข็ม และไอบ้างขณะปอดขยายกลับ', f:'พบบ่อย', s:'low'},
       {t:'ปอดแฟบจากลมรั่ว ซึ่งบางครั้งต้องใส่สายระบายทรวงอก', f:'~1 ใน 70', s:'mod'},
-      {t:'เลือดออกในช่องอก', f:'N/A', s:'high'},
+      {t:'เลือดออกในช่องอก', f:'~1 ใน 550', s:'high'},
       {t:'น้ำท่วมปอดหากระบายออกมากและเร็วเกินไป', f:'<1 ใน 100', s:'high'},
       {t:'นำเชื้อโรคเข้าไปในช่องอก', f:'N/A', s:'high'},
       {t:'น้ำกลับมาสะสมใหม่จนต้องเจาะซ้ำ', f:'พบบ่อยในผู้ป่วยมะเร็ง', s:'mod'}
@@ -2168,8 +2168,8 @@ pcd: {
       {t:'A short-lived worsening of fever and blood pressure as the collection is disturbed', f:'N/A', s:'mod'},
       {t:'Bleeding, occasionally needing transfusion or embolisation', f:'N/A', s:'mod'},
       {t:'Injury to the bowel, lung, or another organ on the way in', f:'N/A', s:'high'},
-      {t:'The drain blocking or falling out, needing replacement', f:'N/A', s:'mod'},
-      {t:'Needing surgery anyway if the drain does not control the infection', f:'N/A', s:'mod'}
+      {t:'The drain blocking or falling out, needing replacement', f:'~1 in 16', s:'mod'},
+      {t:'Needing surgery anyway if the drain does not control the infection', f:'~1 in 7', s:'mod'}
     ],
     steps:[
       {name:'Imaging review & trajectory planning', desc:'CT or ultrasound reviewed to plan a route avoiding bowel, pleura, and vessels; the shortest safe path chosen.',
@@ -2183,8 +2183,8 @@ pcd: {
        mgmt:'Confirm the wire is coiled inside the cavity on imaging before dilating. If bowel is inadvertently traversed, the usual approach is to leave the catheter as a controlled fistula and involve surgery rather than pulling it. Keep the wire under tension against the cavity wall during exchanges.'},
       {name:'Catheter placement, flushing & follow-up', desc:'Pigtail locked in the cavity, aspirated, sent for culture, secured, and a flushing and review schedule set.',
        risks:[{text:'Bacteraemia or septic shock after manipulation', f:'N/A', s:'high'},
-              {text:'Catheter blockage or dislodgement', f:'N/A', s:'mod'},
-              {text:'Failure requiring surgical drainage', f:'N/A', s:'mod', pmid:'28304084', cite:'Cochrane Database Syst Rev 2017'}],
+              {text:'Catheter blockage or dislodgement', f:'~1 in 16 (dislodged)', s:'mod', pmid:'9551116', cite:'Rofo 1998'},
+              {text:'Failure requiring surgical drainage', f:'~1 in 7', s:'mod', pmid:'15694825', cite:'J Gastrointest Surg 2005'}],
        mgmt:'Give appropriate antibiotics before manipulation and warn the ward that transient deterioration in the first hours is expected. Aspirate to dryness, then flush gently with small volumes — forceful flushing drives bacteria into the bloodstream and can rupture the cavity. Document a flush schedule and a review point: a drain that stops draining while the patient remains septic needs re-imaging, not simply more time.'}
     ]
   },
@@ -2204,8 +2204,8 @@ pcd: {
       {t:'ไข้และความดันแย่ลงชั่วครู่ขณะที่ไปรบกวนโพรงหนอง', f:'N/A', s:'mod'},
       {t:'เลือดออก ซึ่งบางครั้งต้องให้เลือดหรืออุดหลอดเลือด', f:'N/A', s:'mod'},
       {t:'บาดเจ็บลำไส้ ปอด หรืออวัยวะอื่นระหว่างทางเข้า', f:'N/A', s:'high'},
-      {t:'สายอุดตันหรือหลุด จนต้องใส่ใหม่', f:'N/A', s:'mod'},
-      {t:'ต้องผ่าตัดอยู่ดี หากการใส่สายควบคุมการติดเชื้อไม่ได้', f:'N/A', s:'mod'}
+      {t:'สายอุดตันหรือหลุด จนต้องใส่ใหม่', f:'~1 ใน 16', s:'mod'},
+      {t:'ต้องผ่าตัดอยู่ดี หากการใส่สายควบคุมการติดเชื้อไม่ได้', f:'~1 ใน 7', s:'mod'}
     ],
     steps:[
       {name:'ทบทวนภาพและวางแผนเส้นทาง', desc:'ทบทวนภาพ CT หรืออัลตราซาวนด์เพื่อวางเส้นทางที่หลบลำไส้ เยื่อหุ้มปอด และหลอดเลือด โดยเลือกทางที่สั้นที่สุดและปลอดภัย',
@@ -2219,8 +2219,8 @@ pcd: {
        mgmt:'ยืนยันจากภาพว่าลวดขดอยู่ในโพรงจริงก่อนถ่างขยาย หากแทงผ่านลำไส้โดยไม่ตั้งใจ แนวทางทั่วไปคือคาสายไว้เป็นทางเชื่อมที่ควบคุมได้และปรึกษาศัลยแพทย์ แทนการดึงออก ระหว่างเปลี่ยนอุปกรณ์ให้ดึงลวดตึงพิงผนังโพรงไว้'},
       {name:'ใส่สาย ล้างสาย และวางแผนติดตาม', desc:'ใส่สายปลายขดล็อกในโพรง ดูดหนองส่งเพาะเชื้อ ยึดสาย และกำหนดตารางการล้างและทบทวน',
        risks:[{text:'เชื้อเข้ากระแสเลือดหรือช็อกจากการติดเชื้อหลังไปรบกวนโพรง', f:'N/A', s:'high'},
-              {text:'สายอุดตันหรือหลุด', f:'N/A', s:'mod'},
-              {text:'ล้มเหลวจนต้องผ่าตัดระบาย', f:'N/A', s:'mod', pmid:'28304084', cite:'Cochrane Database Syst Rev 2017'}],
+              {text:'สายอุดตันหรือหลุด', f:'~1 ใน 16 (สายเลื่อนหลุด)', s:'mod', pmid:'9551116', cite:'Rofo 1998'},
+              {text:'ล้มเหลวจนต้องผ่าตัดระบาย', f:'~1 ใน 7', s:'mod', pmid:'15694825', cite:'J Gastrointest Surg 2005'}],
        mgmt:'ให้ยาปฏิชีวนะที่เหมาะสมก่อนไปรบกวนโพรง และแจ้งหอผู้ป่วยว่าอาการอาจแย่ลงชั่วคราวในไม่กี่ชั่วโมงแรก ดูดหนองออกให้หมดแล้วล้างเบา ๆ ด้วยปริมาณน้อย เพราะการฉีดล้างแรงจะดันเชื้อเข้ากระแสเลือดและอาจทำให้โพรงแตก บันทึกตารางการล้างและจุดทบทวนให้ชัด สายที่หยุดระบายในขณะที่ผู้ป่วยยังมีการติดเชื้ออยู่ ต้องถ่ายภาพซ้ำ ไม่ใช่รอเวลาเฉย ๆ'}
     ]
   }
@@ -2242,11 +2242,11 @@ lumbar_puncture: {
     alts:['MRI brain and spine for structural and inflammatory disease','CT angiography for suspected aneurysmal SAH','Blood cultures and empirical antimicrobial therapy where LP is contraindicated','Fluoroscopic or ultrasound-guided LP in difficult anatomy; cisternal puncture in specialist hands'],
     noAction:'Untreated bacterial meningitis is rapidly fatal; a missed subarachnoid haemorrhage risks catastrophic rebleeding. Without CSF, treatment remains empirical and may be wrong.',
     consent:[
-      {t:'Headache afterwards that is worse when sitting or standing, lasting a few days', f:'N/A', s:'mod'},
-      {t:'Back pain or bruising at the puncture site', f:'N/A', s:'low'},
+      {t:'Headache afterwards that is worse when sitting or standing, lasting a few days', f:'~1 in 24 to ~1 in 9, by needle type', s:'mod'},
+      {t:'Back pain or bruising at the puncture site', f:'~1 in 6', s:'low'},
       {t:'A brief shooting pain down one leg as the needle is placed', f:'N/A', s:'low'},
-      {t:'Infection introduced into the spinal fluid', f:'N/A', s:'high'},
-      {t:'Bleeding around the spinal cord causing weakness — very rare, and why we check clotting first', f:'N/A', s:'high'},
+      {t:'Infection introduced into the spinal fluid', f:'<1 in 10,000', s:'high'},
+      {t:'Bleeding around the spinal cord causing weakness — very rare, and why we check clotting first', f:'~1 in 500 (any bleed)', s:'high'},
       {t:'Needing more than one attempt, or the procedure being unsuccessful', f:'N/A', s:'low'}
     ],
     steps:[
@@ -2260,9 +2260,9 @@ lumbar_puncture: {
               {text:'Puncture above the conus medullaris', f:'rare', s:'high'}],
        mgmt:'Time spent on positioning is repaid several times over — get the shoulders and hips square and the back genuinely flexed. The intercristal line is unreliable and often marks a level higher than assumed, so err caudally. Ultrasound markedly improves success in obesity and difficult anatomy. Shooting leg pain means withdraw and redirect toward the midline; never inject or advance against it. Note that opening pressure is only valid in the lateral decubitus position.'},
       {name:'Needle insertion, pressure measurement & collection', desc:'Atraumatic needle with the bevel oriented longitudinally; opening pressure measured; sequential tubes collected.',
-       risks:[{text:'Post-dural puncture headache', f:'N/A', s:'mod', pmid:'27468735', cite:'J Anesth 2016'},
-              {text:'Spinal epidural haematoma', f:'N/A', s:'high'},
-              {text:'Iatrogenic meningitis', f:'N/A', s:'high', pmid:'15019223', cite:'J Hosp Infect 2004'}],
+       risks:[{text:'Post-dural puncture headache', f:'~1 in 24 to ~1 in 9', s:'mod', pmid:'29223694', cite:'Lancet 2018'},
+              {text:'Spinal epidural haematoma', f:'~1 in 500', s:'high', pmid:'33048155', cite:'JAMA 2020'},
+              {text:'Iatrogenic meningitis', f:'<1 in 10,000', s:'high', pmid:'28603768', cite:'Alzheimers Dement (Amst) 2017'}],
        mgmt:'Use a small-gauge atraumatic (pencil-point) needle — this roughly halves post-dural puncture headache and is the single most effective preventive measure; bed rest and fluids afterwards do not prevent it. Replace the stylet before withdrawing. Persistent postural headache beyond 48 hours should prompt consideration of an epidural blood patch rather than continued analgesia alone. New back pain with leg weakness or urinary retention after LP is a haematoma until MRI proves otherwise — this is a same-hour emergency.'}
     ]
   },
@@ -2278,11 +2278,11 @@ lumbar_puncture: {
     alts:['ทำ MRI สมองและไขสันหลังสำหรับโรคเชิงโครงสร้างและการอักเสบ','ทำ CT angiography หากสงสัยหลอดเลือดสมองโป่งพองแตก','เพาะเชื้อในเลือดและให้ยาต้านจุลชีพตามการคาดเดา หากมีข้อห้ามในการเจาะ','เจาะภายใต้ฟลูออโรสโคปหรืออัลตราซาวนด์ในผู้ที่กายวิภาคยาก หรือเจาะที่ท้ายทอยโดยผู้เชี่ยวชาญ'],
     noAction:'เยื่อหุ้มสมองอักเสบจากแบคทีเรียที่ไม่ได้รักษาจะเสียชีวิตอย่างรวดเร็ว การพลาดภาวะเลือดออกใต้ชั้นอะแร็กนอยด์เสี่ยงต่อการเลือดออกซ้ำที่รุนแรง และหากไม่ได้น้ำไขสันหลัง การรักษาจะยังเป็นการคาดเดาและอาจผิดพลาด',
     consent:[
-      {t:'ปวดศีรษะหลังทำ ซึ่งจะแย่ลงเวลานั่งหรือยืน เป็นอยู่สองสามวัน', f:'N/A', s:'mod'},
-      {t:'ปวดหลังหรือช้ำบริเวณที่แทงเข็ม', f:'N/A', s:'low'},
+      {t:'ปวดศีรษะหลังทำ ซึ่งจะแย่ลงเวลานั่งหรือยืน เป็นอยู่สองสามวัน', f:'~1 ใน 24 ถึง ~1 ใน 9 ขึ้นกับชนิดเข็ม', s:'mod'},
+      {t:'ปวดหลังหรือช้ำบริเวณที่แทงเข็ม', f:'~1 ใน 6', s:'low'},
       {t:'ปวดแปลบร้าวลงขาข้างหนึ่งชั่วครู่ขณะแทงเข็ม', f:'N/A', s:'low'},
-      {t:'นำเชื้อโรคเข้าไปในน้ำไขสันหลัง', f:'N/A', s:'high'},
-      {t:'เลือดออกกดทับไขสันหลังจนแขนขาอ่อนแรง — พบน้อยมาก และเป็นเหตุผลที่ต้องตรวจการแข็งตัวของเลือดก่อน', f:'N/A', s:'high'},
+      {t:'นำเชื้อโรคเข้าไปในน้ำไขสันหลัง', f:'<1 ใน 10,000', s:'high'},
+      {t:'เลือดออกกดทับไขสันหลังจนแขนขาอ่อนแรง — พบน้อยมาก และเป็นเหตุผลที่ต้องตรวจการแข็งตัวของเลือดก่อน', f:'~1 ใน 500 (เลือดออกทุกระดับ)', s:'high'},
       {t:'ต้องแทงมากกว่าหนึ่งครั้ง หรือทำไม่สำเร็จ', f:'N/A', s:'low'}
     ],
     steps:[
@@ -2296,9 +2296,9 @@ lumbar_puncture: {
               {text:'แทงสูงเกินไปจนถึงปลายไขสันหลัง', f:'พบน้อย', s:'high'}],
        mgmt:'เวลาที่ใช้จัดท่าจะคุ้มค่าหลายเท่า ให้หัวไหล่และสะโพกตั้งฉากกับเตียงและหลังโก่งจริง ๆ เส้น intercristal ไม่น่าเชื่อถือและมักบอกระดับสูงกว่าที่คิด จึงควรเผื่อลงต่ำ อัลตราซาวนด์ช่วยเพิ่มโอกาสสำเร็จมากในผู้ป่วยอ้วนหรือกายวิภาคยาก หากปวดแปลบลงขาให้ถอนเข็มและปรับทิศเข้าหาแนวกลาง ห้ามฉีดหรือดันต่อ อนึ่ง ค่าความดันเปิดใช้ได้เฉพาะในท่านอนตะแคงเท่านั้น'},
       {name:'แทงเข็ม วัดความดัน และเก็บน้ำ', desc:'ใช้เข็มปลายทู่โดยหันแนวเข็มตามยาว วัดความดันเปิด แล้วเก็บน้ำใส่หลอดตามลำดับ',
-       risks:[{text:'ปวดศีรษะหลังเจาะน้ำไขสันหลัง', f:'N/A', s:'mod', pmid:'27468735', cite:'J Anesth 2016'},
-              {text:'เลือดออกกดทับไขสันหลัง', f:'N/A', s:'high'},
-              {text:'เยื่อหุ้มสมองอักเสบจากการทำหัตถการ', f:'N/A', s:'high', pmid:'15019223', cite:'J Hosp Infect 2004'}],
+       risks:[{text:'ปวดศีรษะหลังเจาะน้ำไขสันหลัง', f:'~1 ใน 24 ถึง ~1 ใน 9', s:'mod', pmid:'29223694', cite:'Lancet 2018'},
+              {text:'เลือดออกกดทับไขสันหลัง', f:'~1 ใน 500', s:'high', pmid:'33048155', cite:'JAMA 2020'},
+              {text:'เยื่อหุ้มสมองอักเสบจากการทำหัตถการ', f:'<1 ใน 10,000', s:'high', pmid:'28603768', cite:'Alzheimers Dement (Amst) 2017'}],
        mgmt:'ใช้เข็มขนาดเล็กชนิดปลายทู่ (pencil-point) ซึ่งลดอาการปวดศีรษะหลังเจาะได้ราวครึ่งหนึ่ง และเป็นมาตรการป้องกันที่ได้ผลที่สุด ส่วนการนอนราบและดื่มน้ำมาก ๆ ไม่ได้ป้องกัน ใส่แกนเข็มกลับก่อนถอนเข็มออก หากปวดศีรษะตามท่าทางนานเกิน 48 ชั่วโมง ควรพิจารณาทำ blood patch แทนการให้ยาแก้ปวดต่อไปเรื่อย ๆ อาการปวดหลังใหม่ร่วมกับขาอ่อนแรงหรือปัสสาวะไม่ออกหลังเจาะ ให้ถือว่าเป็นก้อนเลือดกดทับจนกว่า MRI จะพิสูจน์เป็นอย่างอื่น ซึ่งเป็นภาวะฉุกเฉินที่ต้องจัดการภายในชั่วโมงนั้น'}
     ]
   }
@@ -2321,9 +2321,9 @@ ct_contrast: {
     noAction:'Diagnosis may be delayed or missed. For pulmonary embolism or aortic dissection specifically, the risk of not scanning generally exceeds the risk of the contrast.',
     consent:[
       {t:'A warm flush and a metallic taste as the dye is injected — expected, not an allergy', f:'very common', s:'low'},
-      {t:'Mild reaction — itching, hives, or nausea', f:'N/A', s:'low'},
+      {t:'Mild reaction — itching, hives, or nausea', f:'~1 in 200', s:'low'},
       {t:'The dye leaking into the arm tissue, causing swelling and soreness', f:'~1 in 300', s:'mod'},
-      {t:'Severe allergic reaction requiring emergency treatment', f:'N/A', s:'high'},
+      {t:'Severe allergic reaction requiring emergency treatment', f:'~1 in 8,000', s:'high'},
       {t:'Kidney strain, mostly in patients who already have kidney disease', f:'N/A', s:'mod'},
       {t:'Exposure to X-rays, which carries a very small long-term cancer risk', f:'very small', s:'low'}
     ],
@@ -2334,8 +2334,8 @@ ct_contrast: {
        mgmt:'Ask specifically about previous reactions to contrast. Shellfish allergy and topical iodine sensitivity do NOT predict contrast reactions — this persistent myth causes unnecessary cancellations and inferior imaging. Corticosteroid premedication is for a documented prior mild-to-moderate reaction; a previous anaphylactic reaction is a contraindication and needs an alternative test, not premedication.'},
       {name:'IV access & contrast injection', desc:'Large-bore cannula in a proximal vein, tested with saline; power injection with the patient observed.',
        risks:[{text:'Contrast extravasation', f:'~1 in 300', s:'mod', pmid:'29489663', cite:'Medicine (Baltimore) 2018'},
-              {text:'Severe anaphylactoid reaction', f:'N/A', s:'high', pmid:'40326871', cite:'Radiology 2025'},
-              {text:'Mild reaction — urticaria, nausea, vomiting', f:'N/A', s:'low', pmid:'39797723', cite:'Can Assoc Radiol J 2025'}],
+              {text:'Severe anaphylactoid reaction', f:'~1 in 8,000', s:'high', pmid:'18647910', cite:'AJR Am J Roentgenol 2008'},
+              {text:'Mild reaction — urticaria, nausea, vomiting', f:'~1 in 200', s:'low', pmid:'18647910', cite:'AJR Am J Roentgenol 2008'}],
        mgmt:'Test the cannula with a brisk saline flush before power injection; a cannula that will not take saline will not take contrast. For extravasation: stop, elevate the limb, cold compresses, and mark the area — surgical review for large volumes, tense swelling, or any compromise of perfusion or sensation. For anaphylaxis: intramuscular adrenaline first and early, not antihistamine first.'},
       {name:'Post-scan care & medication review', desc:'Observation period after injection; hydration and medication decisions documented.',
        risks:[{text:'Contrast-associated acute kidney injury in at-risk patients', f:'N/A', s:'mod', pmid:'39012549', cite:'Curr Cardiol Rep 2024'},
@@ -2357,9 +2357,9 @@ ct_contrast: {
     noAction:'การวินิจฉัยอาจล่าช้าหรือพลาดไป โดยเฉพาะในกรณีลิ่มเลือดอุดปอดหรือหลอดเลือดแดงใหญ่ปริแตก ความเสี่ยงจากการไม่ตรวจมักสูงกว่าความเสี่ยงจากสารทึบรังสี',
     consent:[
       {t:'รู้สึกร้อนวูบและมีรสโลหะในปากขณะฉีดสี — เป็นเรื่องปกติ ไม่ใช่อาการแพ้', f:'พบบ่อยมาก', s:'low'},
-      {t:'แพ้เล็กน้อย — คัน ผื่นลมพิษ หรือคลื่นไส้', f:'N/A', s:'low'},
+      {t:'แพ้เล็กน้อย — คัน ผื่นลมพิษ หรือคลื่นไส้', f:'~1 ใน 200', s:'low'},
       {t:'สีรั่วออกนอกหลอดเลือดที่แขน ทำให้บวมและเจ็บ', f:'~1 ใน 300', s:'mod'},
-      {t:'แพ้รุนแรงจนต้องรักษาฉุกเฉิน', f:'N/A', s:'high'},
+      {t:'แพ้รุนแรงจนต้องรักษาฉุกเฉิน', f:'~1 ใน 8,000', s:'high'},
       {t:'ไตทำงานลดลง ส่วนใหญ่ในผู้ที่มีโรคไตอยู่เดิม', f:'N/A', s:'mod'},
       {t:'ได้รับรังสีเอกซ์ ซึ่งมีความเสี่ยงมะเร็งระยะยาวเพียงเล็กน้อยมาก', f:'น้อยมาก', s:'low'}
     ],
@@ -2370,8 +2370,8 @@ ct_contrast: {
        mgmt:'ต้องถามเจาะจงถึงการแพ้สารทึบรังสีในอดีต การแพ้อาหารทะเลและการแพ้ยาฆ่าเชื้อไอโอดีน "ไม่" ทำนายการแพ้สารทึบรังสี ความเชื่อผิด ๆ นี้ทำให้ยกเลิกการตรวจโดยไม่จำเป็นและได้ภาพที่ด้อยกว่า การให้สเตียรอยด์ป้องกันใช้กับผู้ที่มีบันทึกว่าเคยแพ้ระดับเล็กน้อยถึงปานกลาง ส่วนผู้ที่เคยช็อกจากการแพ้ถือเป็นข้อห้าม ต้องเปลี่ยนไปใช้การตรวจอื่น ไม่ใช่ให้ยาป้องกันแล้วทำต่อ'},
       {name:'เปิดเส้นเลือดและฉีดสารทึบรังสี', desc:'แทงเข็มขนาดใหญ่ที่หลอดเลือดส่วนต้น ทดสอบด้วยน้ำเกลือ แล้วฉีดด้วยเครื่องแรงดันสูงพร้อมเฝ้าดูผู้ป่วย',
        risks:[{text:'สารทึบรังสีรั่วออกนอกหลอดเลือด', f:'~1 ใน 300', s:'mod', pmid:'29489663', cite:'Medicine (Baltimore) 2018'},
-              {text:'ปฏิกิริยาคล้ายแพ้รุนแรง', f:'N/A', s:'high', pmid:'40326871', cite:'Radiology 2025'},
-              {text:'แพ้เล็กน้อย — ลมพิษ คลื่นไส้ อาเจียน', f:'N/A', s:'low', pmid:'39797723', cite:'Can Assoc Radiol J 2025'}],
+              {text:'ปฏิกิริยาคล้ายแพ้รุนแรง', f:'~1 ใน 8,000', s:'high', pmid:'18647910', cite:'AJR Am J Roentgenol 2008'},
+              {text:'แพ้เล็กน้อย — ลมพิษ คลื่นไส้ อาเจียน', f:'~1 ใน 200', s:'low', pmid:'18647910', cite:'AJR Am J Roentgenol 2008'}],
        mgmt:'ทดสอบเข็มด้วยการฉีดน้ำเกลือเร็ว ๆ ก่อนใช้เครื่องฉีด เพราะเข็มที่รับน้ำเกลือไม่ได้ก็จะรับสารทึบรังสีไม่ได้ หากสีรั่ว ให้หยุดฉีด ยกแขนสูง ประคบเย็น และทำเครื่องหมายขอบเขตไว้ ต้องปรึกษาศัลยแพทย์หากรั่วปริมาณมาก บวมตึง หรือมีปัญหาการไหลเวียนเลือดหรือความรู้สึก หากแพ้รุนแรง ให้ฉีด adrenaline เข้ากล้ามเนื้อเป็นอันดับแรกและให้เร็ว ไม่ใช่เริ่มด้วยยาแก้แพ้'},
       {name:'การดูแลหลังตรวจและทบทวนยา', desc:'สังเกตอาการหลังฉีด บันทึกการให้สารน้ำและการตัดสินใจเรื่องยา',
        risks:[{text:'ไตบาดเจ็บเฉียบพลันจากสารทึบรังสีในกลุ่มเสี่ยง', f:'N/A', s:'mod', pmid:'39012549', cite:'Curr Cardiol Rep 2024'},
