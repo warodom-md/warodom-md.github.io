@@ -1,10 +1,10 @@
 {
-  "id": "./",
+  "id": "/",
   "name": "MED Library by Mark_Antonee",
   "short_name": "MED Library",
   "description": "Bedside medical apps: cardiology, chest, NCD, ID, ICU and more.",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "/index.html",
+  "scope": "/index.html",
   "display": "standalone",
   "background_color": "#f1f5f9",
   "theme_color": "#ffffff",

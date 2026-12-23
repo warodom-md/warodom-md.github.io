@@ -81,6 +81,10 @@ window.MED = {
   inProgress: ['Ventilator Simulator', 'HAD Drugs', 'GERIATRICS GUIDE', 'ARDS GUIDE', 'PALLIATIVE GUIDE', 'ANEMIA GUIDE', 'PARASITES GUIDE']
 };
 
+// Apps that can be installed by themselves, from the Install button shown when they are open.
+// After a change here run: node tools/install-pages.js
+MED.installable = ['cardio/warfarin'];
+
 // Where each app keeps its own theme and language, by the app's slug: [theme key, language key].
 // The hub writes its choice there when an app opens. No language key: the app has one language or does not save the choice.
 MED.prefs = {
