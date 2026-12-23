@@ -14,7 +14,7 @@
     en: {
       other: 'ไทย', otherHint: 'เปลี่ยนเป็นภาษาไทย', home: 'Home', search: 'Search apps', menu: 'Menu', all: 'All', full: 'Full page',
       dark: 'Dark mode', light: 'Light mode', lead: 'Bedside medical apps in one place.', care: 'Decision support for healthcare professionals',
-      solo: 'Install', soloHint: 'Install only this app', soloMenu: 'Open the browser menu and choose <b>Install</b> or <b>Add to Home screen</b>.', soloChat: 'Already installed? Open it from its icon. If you came from LINE or Facebook, open this page in Chrome first.', install: 'Install app', save: 'Save for offline (25 MB)', none: 'No app matches.', clear: 'Show all apps', showing: '<b>{0}</b> of <b>{1}</b> apps',
+      more: 'More', star: 'Favourite', solo: 'Install', soloHint: 'Install only this app', soloMenu: 'Open the browser menu and choose <b>Install</b> or <b>Add to Home screen</b>.', soloChat: 'Already installed? Open it from its icon. If you came from LINE or Facebook, open this page in Chrome first.', install: 'Install app', save: 'Save for offline (25 MB)', none: 'No app matches.', clear: 'Show all apps', showing: '<b>{0}</b> of <b>{1}</b> apps',
       soon: 'In construction', noApps: 'Pending apps', pending: 'Pending', fav: 'Favourites', list: 'List', grid: 'Icons', sort: 'Sort apps', filter: 'Filter', show: 'Show', live: 'Current', making: '<b>{0}</b> in construction', unfilter: 'Clear filter', kind: 'Kind of app', guide: 'Guides', tool: 'Calculators and tools', sim: 'Simulators', body: 'Body systems', general: 'General medicine', setting: 'Care setting', wipeAll: 'Clear', see: 'Show {0} apps', seeOne: 'Show 1 app', seeNone: 'Show', topic: 'By topic', most: 'Most apps', apps: '{0} apps', one: '1 app', az: 'Name A–Z', big: 'Largest first', small: 'Smallest first', wipe: 'Clear search', similar: 'No exact match for <b>{0}</b>. Closest:', recent: 'Recent', pin: 'Add {0} to favourites', open: 'Show {0} apps',
       ios: 'To install on iPhone or iPad: tap Share, then Add to Home Screen.', saving: 'Saving {0} of {1}…',
       saved: 'All apps are saved and open without internet. Pathogen Map pictures are saved as you view them.',
@@ -26,7 +26,7 @@
     th: {
       other: 'EN', otherHint: 'Switch to English', home: 'หน้าแรก', search: 'ค้นหาแอป', menu: 'เมนู', all: 'ทั้งหมด', full: 'เต็มหน้า',
       dark: 'โหมดมืด', light: 'โหมดสว่าง', lead: 'รวมแอปทางการแพทย์สำหรับใช้ข้างเตียง', care: 'เครื่องมือช่วยตัดสินใจสำหรับบุคลากรทางการแพทย์',
-      solo: 'ติดตั้ง', soloHint: 'ติดตั้งเฉพาะแอปนี้', soloMenu: 'เปิดเมนูของเบราว์เซอร์ แล้วเลือก<b>ติดตั้ง</b>หรือ<b>เพิ่มลงในหน้าจอหลัก</b>', soloChat: 'หากติดตั้งแล้ว ให้เปิดจากไอคอน หากเปิดจาก LINE หรือ Facebook ให้เปิดหน้านี้ใน Chrome ก่อน', install: 'ติดตั้งแอป', save: 'บันทึกไว้ใช้ออฟไลน์ (25 MB)', none: 'ไม่พบแอปที่ค้นหา', clear: 'แสดงแอปทั้งหมด', showing: 'แสดง <b>{0}</b> จาก <b>{1}</b> แอป',
+      more: 'เพิ่มเติม', star: 'รายการโปรด', solo: 'ติดตั้ง', soloHint: 'ติดตั้งเฉพาะแอปนี้', soloMenu: 'เปิดเมนูของเบราว์เซอร์ แล้วเลือก<b>ติดตั้ง</b>หรือ<b>เพิ่มลงในหน้าจอหลัก</b>', soloChat: 'หากติดตั้งแล้ว ให้เปิดจากไอคอน หากเปิดจาก LINE หรือ Facebook ให้เปิดหน้านี้ใน Chrome ก่อน', install: 'ติดตั้งแอป', save: 'บันทึกไว้ใช้ออฟไลน์ (25 MB)', none: 'ไม่พบแอปที่ค้นหา', clear: 'แสดงแอปทั้งหมด', showing: 'แสดง <b>{0}</b> จาก <b>{1}</b> แอป',
       soon: 'กำลังพัฒนา', noApps: 'รอเพิ่มแอป', pending: 'รอเพิ่ม', fav: 'รายการโปรด', list: 'รายการ', grid: 'ไอคอน', sort: 'เรียงลำดับแอป', filter: 'ตัวกรอง', show: 'แสดง', live: 'ใช้งานได้แล้ว', making: 'กำลังพัฒนา <b>{0}</b> แอป', unfilter: 'ล้างตัวกรอง', kind: 'ประเภทแอป', guide: 'คู่มือ', tool: 'เครื่องคำนวณและเครื่องมือ', sim: 'แบบจำลอง', body: 'ระบบร่างกาย', general: 'เวชปฏิบัติทั่วไป', setting: 'บริบทการดูแล', wipeAll: 'ล้าง', see: 'แสดง {0} แอป', seeOne: 'แสดง 1 แอป', seeNone: 'แสดง', topic: 'ตามหมวด', most: 'แอปมากสุดก่อน', apps: '{0} แอป', one: '1 แอป', az: 'ชื่อ A–Z', big: 'ใหญ่สุดก่อน', small: 'เล็กสุดก่อน', wipe: 'ล้างคำค้นหา', similar: 'ไม่พบ <b>{0}</b> ตรงตัว รายการที่ใกล้เคียง:', recent: 'เปิดล่าสุด', pin: 'เพิ่ม {0} ในรายการโปรด', open: 'แสดงแอปในหมวด {0}',
       ios: 'ติดตั้งบน iPhone หรือ iPad: แตะแชร์ แล้วเลือกเพิ่มไปยังหน้าจอโฮม', saving: 'กำลังบันทึก {0} จาก {1}…',
       saved: 'บันทึกครบทุกแอปแล้ว เปิดใช้ได้โดยไม่ต้องต่ออินเทอร์เน็ต ภาพใน Pathogen Map จะบันทึกเมื่อเปิดดู',
@@ -337,18 +337,76 @@
     });
     [].forEach.call(tree.querySelectorAll('[data-group]'), function (li) { expand(li, now.split('/')[1] === li.dataset.group); });
   }
-  // Pass the language and theme chosen here on to an app, through the settings the app itself saves. Once per
-  // choice, so a change made inside an app stays until the choice here changes.
+  // Pass the language and theme chosen here on to an app, through the settings the app itself saves, so it opens in them
   function carry(app) {
-    var keys = MED.prefs[app.path.split('/').pop()], theme = recall('medlib-theme'), tongue = recall('medlib-lang'), now = theme + '|' + tongue, sent = {};
+    var keys = MED.prefs[app.path.split('/').pop()], theme = recall('medlib-theme'), tongue = recall('medlib-lang');
     if (!keys) return;
-    try { sent = JSON.parse(recall('medlib-carried')) || {}; } catch (e) {}
-    if (sent[app.path] === now) return;
     if (theme === 'light' || theme === 'dark') keep(keys[0], theme);
     if (keys[1] && (tongue === 'th' || tongue === 'en')) keep(keys[1], tongue);
-    sent[app.path] = now;
-    keep('medlib-carried', JSON.stringify(sent));
   }
+  // ---- The open app's own donate, language and theme buttons ----
+  // The bar has these three, so the app's are hidden while it is open here, and the bar presses them. Apps differ in how
+  // they are built, so the buttons are found by their labels. Opened by itself, an app keeps its buttons.
+  var THEME = /\btheme\b|\b(dark|light)\b.*\bmode\b|light \/ dark|ธีม|มืด|สว่าง/i, TONGUE = /^\W*(ไทย|TH|ENG?|English)$/;
+  var GIFT = '[aria-label^="Support this"],[title^="Support this"],[aria-label^="สนับสนุน"],[title^="สนับสนุน"]', dot;
+  function docs(frame) { // the app's page, and the pages shown inside it (CARDIO HELPER, RHEUMA Guide)
+    var d; try { d = frame.contentDocument; } catch (e) {}
+    if (!d || !d.body || !frame.getClientRects().length) return [];
+    return [d].concat.apply([d], [].map.call(d.querySelectorAll('iframe'), docs));
+  }
+  function own(d) { // find and hide them; again after the app has drawn its header anew
+    var o = d.medlib, held = function (b) { return b.isConnected && b.hasAttribute('data-in-bar'); };
+    if (o && held(o.theme) && (!o.lang || held(o.lang))) return o;
+    var theme = [].filter.call(d.querySelectorAll('button'), function (b) {
+      return THEME.test(b.getAttribute('aria-label') + ' ' + b.title) && b.textContent.trim().length < 3 && (b.getClientRects().length || held(b));
+    })[0], tongue = null, up, i;
+    if (!theme) return null;
+    for (up = theme.parentElement, i = 0; up && !tongue && i < 4; up = up.parentElement, i++) // beside it, not a TH chip further down
+      tongue = [].filter.call(up.querySelectorAll('button'), function (b) { return TONGUE.test(b.textContent.trim()); })[0] || null;
+    theme.setAttribute('data-in-bar', '');
+    if (tongue) tongue.setAttribute('data-in-bar', '');
+    d.medlib = { theme: theme, lang: tongue };
+    if (!o) {
+      new MutationObserver(function () { own(d); }).observe(d.body, { childList: true, subtree: true });
+      agree(d);
+    }
+    return d.medlib;
+  }
+  function thai(d) { // from the words on its donate button; without one, its language button names the other language
+    var gift = d.querySelector(GIFT);
+    return gift ? /[ก-๙]/.test(gift.getAttribute('aria-label') || gift.title) : /EN/i.test(d.medlib.lang.textContent);
+  }
+  function night(d) { // from the colour of the page
+    if (!dot) dot = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+    d.body.style.setProperty('transition', 'none', 'important'); // the colour it is going to, not one on the way
+    dot.clearRect(0, 0, 1, 1); dot.fillStyle = d.defaultView.getComputedStyle(d.body).backgroundColor; dot.fillRect(0, 0, 1, 1);
+    d.body.style.removeProperty('transition');
+    var c = dot.getImageData(0, 0, 1, 1).data;
+    return c[3] > 128 && c[0] + c[1] + c[2] < 300;
+  }
+  function match(d) { // press the app's buttons if it is not in the language and theme of the bar
+    if (!d.defaultView || !own(d)) return; // closed meanwhile
+    if (d.medlib.lang && thai(d) !== (lang === 'th')) d.medlib.lang.click();
+    if (night(d) !== document.documentElement.classList.contains('dark')) d.medlib.theme.click();
+  }
+  function agree(d) { match(d); setTimeout(match, 700, d); } // the second look is for quick taps and slow pages
+  function each(f) { var fr = page.querySelector(':scope > iframe'); if (fr) docs(fr).forEach(f); }
+  function adopt() {
+    var tongue = false;
+    each(function (d) {
+      if (d.readyState !== 'complete') return;
+      if (!d.getElementById('medlib-bar')) {
+        var css = d.createElement('style');
+        css.id = 'medlib-bar'; css.textContent = '[data-in-bar],button:is(' + GIFT + '){display:none!important}';
+        d.head.appendChild(css);
+      }
+      var o = own(d);
+      if (o && o.lang) tongue = true;
+    });
+    $('lang').hidden = body.classList.contains('inapp') && !tongue; // some apps have one language
+  }
+  setInterval(function () { if (body.classList.contains('inapp')) adopt(); }, 400); // an app may redraw its header, or show another page
+
   // Opening screens. The library's own is in index.html, so it shows before anything else, once per visit.
   // An app's has its icon and name, until the app has loaded (or a tap, or 6 seconds).
   var first = true;
@@ -394,7 +452,7 @@
     offer(start || (app && MED.installable.indexOf(app.path) >= 0 ? app : null));
     var here = app || group;
     $('home').hidden = !here;
-    $('pin').hidden = !app;
+    $('pin').hidden = $('more').hidden = !app;
     if (app) { $('pin').dataset.p = app.path; $('pin').setAttribute('aria-pressed', listOf('medlib-fav').indexOf(app) >= 0); $('pin').setAttribute('aria-label', w('pin', app.name)); }
     if (app) opened(app); else if (first && $('splash')) setTimeout(closer($('splash')), 1000); else splash();
     var counted = !first;
@@ -406,6 +464,7 @@
       carry(app);
       var f = document.createElement('iframe');
       f.title = app.name; f.src = app.url; f.allow = 'fullscreen; clipboard-write; web-share; screen-wake-lock; vibrate; autoplay';
+      f.addEventListener('load', adopt);
       splash(app, f);
       page.replaceChildren(f);
       $('full').href = app.url;
@@ -416,6 +475,7 @@
       page.innerHTML = '<div class="wrap"><h1>' + group.icon + ' ' + esc(group.name) + '</h1><p class="lead count">' + (group.apps.length ? '' : w('noApps')) + '</p>' +
         (group.apps.length || group.building.length ? '<div class="cards">' + card({ tint: group.tint }, group.apps.concat(wip || pending(group) ? group.building : [])) + '</div>' : '') + '</div>';
     } else { page.innerHTML = home(); wireHome(); homeTools(); }
+    adopt(); more(false);
     mark();
     if (here) scrollTo(0, 0); else back();
   }
@@ -493,7 +553,7 @@
     $('lang').textContent = w('other'); $('lang').title = w('otherHint'); $('lang').setAttribute('aria-label', w('otherHint'));
     $('solo').lastChild.textContent = w('solo'); $('solo').title = w('soloHint'); $('solo').setAttribute('aria-label', w('soloHint'));
     $('full').lastChild.textContent = w('full'); $('full').title = w('full'); $('full').setAttribute('aria-label', w('full'));
-    $('menu').setAttribute('aria-label', w('menu'));
+    $('menu').setAttribute('aria-label', w('menu')); $('more').title = w('more'); $('more').setAttribute('aria-label', w('more')); $('pin').lastChild.textContent = w('star');
     [].forEach.call(tree.querySelectorAll('.part'), function (h) { h.textContent = w(h.dataset.part); });
     [].forEach.call(tree.querySelectorAll('.soon small'), function (t) { t.textContent = w('pending'); });
     $('homelink').textContent = w('home'); $('home').title = w('home'); $('home').setAttribute('aria-label', w('home'));
@@ -512,12 +572,20 @@
   }
   $('lang').addEventListener('click', function () {
     lang = lang === 'th' ? 'en' : 'th'; keep('medlib-lang', lang); words();
-    if (!body.classList.contains('inapp')) { var y = scrollY; show(); scrollTo(0, y); } // an open app is left as it is
+    if (!body.classList.contains('inapp')) { var y = scrollY; show(); scrollTo(0, y); }
+    else each(function (d) { if (d.medlib) agree(d); });
   });
   $('theme').addEventListener('click', function () {
-    function flip() { keep('medlib-theme', document.documentElement.classList.toggle('dark') ? 'dark' : 'light'); paint(); }
+    function flip() { keep('medlib-theme', document.documentElement.classList.toggle('dark') ? 'dark' : 'light'); paint(); if (body.classList.contains('inapp')) each(function (d) { if (d.medlib) agree(d); }); }
     if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(flip); else flip();
   });
+
+  // ---- Three dots (phones) ----
+  function more(open) { $('extra').classList.toggle('open', open); $('more').setAttribute('aria-expanded', open); }
+  $('more').addEventListener('click', function (e) { e.stopPropagation(); more(!$('extra').classList.contains('open')); });
+  document.addEventListener('click', function () { more(false); });
+  addEventListener('blur', function () { more(false); }); // a tap in the app
+  addEventListener('keydown', function (e) { if (e.key === 'Escape') more(false); });
 
   // ---- Donate pop-up (Escape closes it by itself) ----
   $('donate').addEventListener('click', function () { $('gift').showModal(); });
