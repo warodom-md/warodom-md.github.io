@@ -72,13 +72,33 @@ window.MED = {
     ]],
     ['forensics', '💀', 'FORENSICS', [
       ['time-of-death', '💀', 'Time of Death', '/Time_of_Death_Guide/time-of-death-guide.html', { en: 'Teaching estimate of time since death', th: 'ประมาณเวลาเสียชีวิต เพื่อการสอน', beta: true }]
-    ]]
+    ]],
+    ['emergency', '🚨', 'EMERGENCY & TOXICOLOGY', []],
+    ['geriatrics', '🧓', 'GERIATRICS', []],
+    ['onco', '🎗️', 'ONCO', []],
+    ['psych', '💭', 'PSYCH', []],
+    ['derm', '🧴', 'DERM', []]
   ],
   // One colour per group, used in the chips, cards and menu (names from hub.css). '' is for the apps above the groups.
-  tints: { '': 'teal', genetics: 'teal', cardio: 'emerald', chest: 'rose', ncd: 'sky', endocrine: 'yellow', gi: 'amber', icu: 'blue', neuro: 'fuchsia', id: 'lime', nutrition: 'orange', hemato: 'red', air: 'stone', nephro: 'cyan', palliative: 'slate', forensics: 'violet' },
+  tints: { '': 'teal', genetics: 'teal', cardio: 'emerald', chest: 'rose', ncd: 'sky', endocrine: 'yellow', gi: 'amber', icu: 'blue', neuro: 'fuchsia', id: 'lime', nutrition: 'orange', hemato: 'red', air: 'stone', nephro: 'cyan', palliative: 'slate', forensics: 'violet', emergency: 'orange', geriatrics: 'stone', onco: 'indigo', psych: 'sky', derm: 'rose' },
   // Order of the group cards on the home page (groups left out here appear only in the menu)
-  homeOrder: ['cardio', 'ncd', 'endocrine', 'id', 'chest', 'gi', 'air', 'icu', 'hemato', 'nutrition', 'neuro', 'genetics', 'palliative', 'forensics'],
-  inProgress: ['Ventilator Simulator', 'HAD Drugs', 'GERIATRICS GUIDE', 'ARDS GUIDE', 'PALLIATIVE GUIDE', 'ANEMIA GUIDE', 'PARASITES GUIDE']
+  homeOrder: ['cardio', 'ncd', 'endocrine', 'id', 'chest', 'gi', 'air', 'icu', 'hemato', 'nutrition', 'neuro', 'genetics', 'palliative', 'forensics', 'nephro', 'emergency', 'geriatrics', 'onco', 'psych', 'derm'],
+  // Apps being made, by group: [slug for its icon, name]. The home page shows them with a dotted line and they do not open.
+  // When one is published, move it to its group above. A group with no published app says "Pending apps".
+  building: {
+    cardio: [['syncope-guide', 'Syncope Guide'], ['pacemaker-simulator', 'Pacemaker Simulator']],
+    chest: [['pulmonary-hypertension', 'Pulmonary Hypertension']],
+    id: [['parasites-guide', 'PARASITES GUIDE'], ['uti-guide', 'UTI Guide']],
+    gi: [['cirrhosis-guide', 'Cirrhosis Guide']],
+    icu: [['ventilator-simulator', 'Ventilator Simulator'], ['ards-guide', 'ARDS GUIDE'], ['had-drugs', 'HAD Drugs']],
+    hemato: [['anemia-guide', 'ANEMIA GUIDE']],
+    nutrition: [['parenteral-guide', 'Parenteral Guide']],
+    neuro: [['neuro-localizer', 'Neuro Localizer']],
+    palliative: [['palliative-guide', 'PALLIATIVE GUIDE']],
+    nephro: [['electrolytes-guide', 'Electrolytes Guide']],
+    emergency: [['cpr-guide', 'CPR Guide']],
+    geriatrics: [['geriatrics-guide', 'GERIATRICS GUIDE']]
+  }
 };
 
 // Where each app keeps its own theme and language, by the app's slug: [theme key, language key].
@@ -157,9 +177,9 @@ MED.words = {
 // The Filter panel on the home page: topics under short headings (a new topic must be added here too, or it has no button),
 // and what kind of app each one is. An app in neither list is a guide.
 MED.filters = {
-  body: ['cardio', 'chest', 'gi', 'endocrine', 'hemato', 'neuro', 'air'],
-  general: ['ncd', 'id', 'nutrition', 'genetics'],
-  setting: ['icu', 'palliative', 'forensics']
+  body: ['cardio', 'chest', 'gi', 'endocrine', 'hemato', 'neuro', 'air', 'nephro', 'derm'],
+  general: ['ncd', 'id', 'nutrition', 'genetics', 'geriatrics', 'onco', 'psych'],
+  setting: ['icu', 'emergency', 'palliative', 'forensics']
 };
 MED.kinds = {
   tool: ['cardio-helper', 'warfarin', 'rr-counter', 'o2-venturi-magic-box', 'dili-timeline', 'bac-calculator', 'genogram-maker', 'opiod-dose', 'time-of-death'],
