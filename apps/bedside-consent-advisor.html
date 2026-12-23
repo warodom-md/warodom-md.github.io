@@ -226,6 +226,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
 
+<style id="zcol-style">
+[data-zk]{border-left:5px solid var(--zk)!important}
+[data-zk] .section-head,[data-zk] .consent-head,[data-zk] .acp-head{background-image:linear-gradient(color-mix(in srgb,var(--zk) 14%,transparent),color-mix(in srgb,var(--zk) 14%,transparent));border-radius:8px;padding:7px 10px;margin-left:-10px;margin-right:-10px}
+[data-zk] .section-head svg,[data-zk] .consent-head svg,[data-zk] .acp-head svg{color:var(--zk)}
+header.rec-head[data-zk]{background-image:linear-gradient(color-mix(in srgb,var(--zk) 14%,transparent),color-mix(in srgb,var(--zk) 14%,transparent))}
+@media print{[data-zk],[data-zk] *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
 <style>
 /* ============ TOKENS ============ */
 :root{
@@ -389,28 +396,80 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 
 /* ============ LAYOUT ============ */
 .main{
-  flex:1;width:100%;max-width:1340px;margin:0 auto;padding:18px;
-  display:grid;grid-template-columns:308px minmax(0,1fr);gap:18px;align-items:start;
+  flex:1;width:100%;max-width:1040px;margin:0 auto;padding:18px;
 }
-@media (max-width:1023px){ .main{grid-template-columns:1fr;padding:14px} }
+@media (max-width:1023px){ .main{padding:14px} }
 
-/* ============ INDEX RAIL ============ */
-.rail{
-  background:var(--surface);border:1px solid var(--line);border-radius:8px;
-  position:sticky;top:74px;max-height:calc(100vh - 92px);
-  display:flex;flex-direction:column;overflow:hidden;
+/* ============ FLOATING SELECTOR BAR ============ */
+.selbar{
+  position:sticky;top:56px;z-index:35;
+  padding:8px 18px 0;max-width:1040px;margin:0 auto;width:100%;
 }
-.rail-head{padding:10px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+@media (max-width:1023px){ .selbar{padding:8px 14px 0} }
+.selbar-in{
+  display:flex;align-items:center;gap:5px;padding:4px;
+  background:color-mix(in srgb, var(--surface) 88%, transparent);
+  border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  position:relative;
+}
+@supports not (backdrop-filter:blur(2px)){ .selbar-in{background:var(--surface)} }
+
+.sel-nav{
+  flex:none;display:inline-flex;align-items:center;gap:6px;
+  height:32px;padding:0 11px;border-radius:999px;
+  border:1px solid var(--line);background:var(--surface);cursor:pointer;
+  font:inherit;font-size:12px;font-weight:600;color:var(--ink-2);
+  white-space:nowrap;transition:background .12s,border-color .12s,color .12s;
+}
+.sel-nav:hover{background:var(--accent-wash);border-color:var(--accent);color:var(--accent-ink)}
+.sel-nav[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-on)}
+.sel-nav svg{flex:none;width:14px;height:14px}
+@media (max-width:700px){ .sel-nav span{display:none} .sel-nav{padding:0 9px} }
+
+.sel-wrap{flex:1;min-width:0}
+.sel-btn{
+  display:flex;align-items:center;gap:8px;width:100%;height:32px;padding:0 12px;
+  border:1px solid transparent;border-radius:999px;background:var(--surface-2);
+  cursor:pointer;font:inherit;text-align:left;
+  transition:background .12s,border-color .12s;
+}
+.sel-btn:hover{background:var(--surface-3)}
+.sel-btn[aria-expanded="true"]{background:var(--surface);border-color:var(--accent)}
+.sel-text{flex:1;min-width:0;display:flex;align-items:baseline;gap:7px;overflow:hidden}
+.sel-eyebrow{
+  flex:none;font-family:var(--mono);font-size:8.5px;font-weight:600;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--faint);white-space:nowrap;
+}
+@media (max-width:900px){ .sel-eyebrow{display:none} }
+.sel-name{
+  flex:1;min-width:0;font-size:13px;font-weight:600;color:var(--ink);line-height:1.2;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.sel-chev{flex:none;display:inline-flex;color:var(--muted)}
+.sel-chev svg{width:14px;height:14px}
+
+/* Dropdown: the old rail body, floated under the button */
+.sel-panel{
+  position:absolute;top:calc(100% + 7px);left:-1px;right:-1px;z-index:5;
+  background:var(--surface);border:1px solid var(--line);border-radius:10px;
+  box-shadow:var(--shadow);overflow:hidden;
+  display:flex;flex-direction:column;max-height:min(70vh,560px);
+}
+.sel-panel[hidden]{display:none}
+.sel-panel .search{padding:10px 10px 0}
+.sel-panel .rail-meta{padding:8px 12px;border-bottom:1px solid var(--line)}
+
 .search{position:relative;display:flex;align-items:center}
-.search svg{position:absolute;left:9px;color:var(--faint);pointer-events:none}
+.search svg{position:absolute;left:19px;color:var(--faint);pointer-events:none}
 .search input{
-  width:100%;height:34px;padding:0 30px 0 30px;font:inherit;font-size:13.5px;
+  width:100%;height:34px;padding:0 30px;font:inherit;font-size:13.5px;
   background:var(--surface-2);border:1px solid transparent;border-radius:var(--radius);color:var(--ink);
 }
 .search input::placeholder{color:var(--faint)}
 .search input:focus{background:var(--surface);border-color:var(--accent);outline:none}
 .search kbd{
-  position:absolute;right:8px;font-family:var(--mono);font-size:10px;color:var(--faint);
+  position:absolute;right:18px;font-family:var(--mono);font-size:10px;color:var(--faint);
   border:1px solid var(--line);border-radius:3px;padding:1px 4px;background:var(--surface);
 }
 .rail-meta{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -418,24 +477,24 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .link-btn{font-size:11px;font-weight:600;color:var(--accent-ink);padding:2px 0}
 .link-btn:hover{text-decoration:underline}
 
-.rail-body{overflow-y:auto;flex:1;scrollbar-width:thin}
+.rail-body{overflow-y:auto;flex:1;scrollbar-width:thin;overscroll-behavior:contain}
 .rail-body::-webkit-scrollbar{width:8px}
 .rail-body::-webkit-scrollbar-thumb{background:var(--line-strong);border-radius:8px;border:2px solid var(--surface)}
 
 .cat{border-bottom:1px solid var(--line)}
 .cat:last-child{border-bottom:0}
 .cat-btn{
-  width:100%;display:flex;align-items:center;gap:8px;padding:9px 10px;
+  width:100%;display:flex;align-items:center;gap:8px;padding:9px 12px;
   background:var(--surface-2);text-align:left;
 }
 .cat-btn:hover{background:var(--surface-3)}
 .cat-btn svg:first-child{color:var(--accent);flex:none}
 .cat-btn h2{margin:0;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2);flex:1}
 .cat-btn .n{font-family:var(--mono);font-size:10px;color:var(--faint)}
-.cat-btn .chev{color:var(--faint);flex:none;transition:transform .15s}
+.cat-btn .chev{color:var(--faint);flex:none}
 
 .proc{
-  width:100%;display:flex;align-items:center;gap:8px;padding:8px 10px 8px 12px;
+  width:100%;display:flex;align-items:center;gap:8px;padding:9px 12px 9px 14px;
   text-align:left;font-size:13.5px;line-height:1.35;color:var(--ink-2);
   border-left:3px solid transparent;
 }
@@ -449,19 +508,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
   border:1px solid var(--line);border-radius:3px;padding:0 3px;flex:none;
 }
 .rail-empty{padding:26px 14px;text-align:center;color:var(--faint);font-size:13px}
-
-/* Mobile drawer */
-.rail-toggle{display:none}
-@media (max-width:1023px){
-  .rail-toggle{display:inline-flex}
-  .rail{
-    position:fixed;inset:0 auto 0 0;z-index:60;width:min(86vw,340px);
-    max-height:none;border-radius:0;border-width:0 1px 0 0;
-    transform:translateX(-100%);transition:transform .22s ease;
-  }
-  .rail[data-open="true"]{transform:translateX(0)}
-  .scrim{position:fixed;inset:0;z-index:55;background:rgba(10,20,18,.45);backdrop-filter:blur(2px)}
-}
+.scrim{position:fixed;inset:0;z-index:34;background:transparent}
 
 /* ============ RECORD ============ */
 .record{
@@ -609,14 +656,190 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 }
 .foot .mono{font-size:10.5px}
 
+
+/* ============ ADVANCE CARE PLAN ============ */
+.acp-nav{
+  display:flex;align-items:center;gap:9px;width:100%;text-align:left;
+  padding:11px 12px;margin-bottom:10px;border:1px solid var(--line);
+  border-radius:var(--radius);background:var(--surface);cursor:pointer;
+  font:inherit;font-size:13.5px;font-weight:600;color:var(--ink);
+  transition:background .12s,border-color .12s;
+}
+.acp-nav:hover{background:var(--accent-wash);border-color:var(--accent)}
+.acp-nav[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-on)}
+.acp-nav svg{flex:none;width:15px;height:15px}
+
+.acp-key{
+  display:flex;gap:10px;padding:13px 15px;margin-bottom:18px;
+  background:var(--caution-wash);border:1px solid var(--caution-line);
+  border-radius:var(--radius);font-size:14px;line-height:1.6;color:var(--ink-2);
+}
+.acp-key svg{flex:none;width:16px;height:16px;color:var(--caution);margin-top:2px}
+.acp-key b{display:block;color:var(--ink);margin-bottom:3px;font-size:13px}
+
+/* At-a-glance: the whole plan on one screen, before any detail */
+.glance{
+  border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--surface);margin-bottom:22px;overflow:hidden;
+}
+.glance-hd{
+  display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+  padding:12px 15px;border-bottom:1px solid var(--line);
+}
+.glance-hd h3{margin:0;font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--ink)}
+.acp-prog{margin-left:auto;font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--muted)}
+.glance-rows{display:flex;flex-direction:column}
+.gl-row{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+  padding:9px 15px;border:0;border-bottom:1px solid var(--line);
+  background:none;cursor:pointer;font:inherit;transition:background .12s;
+}
+.gl-row:hover{background:var(--accent-wash)}
+.gl-t{flex:1;min-width:0;font-size:14px;color:var(--ink);line-height:1.4}
+.gl-d{
+  flex:none;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.02em;
+  padding:2px 8px;border-radius:3px;border:1px solid;white-space:nowrap;
+}
+.gl-good{color:var(--good);border-color:var(--good-line);background:var(--good-wash)}
+.gl-caution{color:var(--caution);border-color:var(--caution-line);background:var(--caution-wash)}
+.gl-danger{color:var(--danger);border-color:var(--danger-line);background:var(--danger-wash)}
+.gl-muted,.gl-none{color:var(--faint);border-color:var(--line)}
+.glance-act{display:flex;gap:8px;flex-wrap:wrap;padding:12px 15px}
+.glance-act .btn-accent{margin-left:auto}
+
+.acp-card{
+  border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--surface);padding:18px 20px;margin-bottom:14px;
+}
+.acp-card.is-open{border-color:var(--line-strong)}
+.acp-head{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.acp-ttl{display:flex;align-items:center;gap:9px;flex:1;min-width:0}
+.acp-ttl svg{flex:none;width:18px;height:18px;color:var(--accent)}
+.acp-ttl h3{margin:0;font-size:17px;font-weight:700;letter-spacing:-.01em;color:var(--ink);line-height:1.3}
+.acp-tag{
+  flex:none;font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;
+  padding:3px 7px;border-radius:3px;border:1px solid;max-width:100%;
+}
+.tag-trial{color:var(--good);border-color:var(--good-line);background:var(--good-wash)}
+.tag-notrial{color:var(--danger);border-color:var(--danger-line);background:var(--danger-wash)}
+
+/* Generous measure: this text is read aloud, so it needs room to breathe */
+.acp-what{margin:0 0 12px;font-size:15.5px;line-height:1.65;color:var(--ink-2);max-width:66ch}
+
+.acp-toggle{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 11px;
+  border:1px solid var(--line);border-radius:999px;background:none;cursor:pointer;
+  font:inherit;font-size:12px;font-weight:600;color:var(--muted);
+  transition:border-color .12s,color .12s;
+}
+.acp-toggle:hover{border-color:var(--accent);color:var(--accent)}
+.acp-toggle svg{width:13px;height:13px}
+
+.acp-detail{margin-top:16px}
+.acp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px;margin-bottom:18px}
+.acp-sec{margin-bottom:18px}
+.acp-grid .acp-sec{margin-bottom:0}
+.acp-sec h4{
+  margin:0 0 8px;font-family:var(--mono);font-size:10px;font-weight:700;
+  letter-spacing:.11em;text-transform:uppercase;color:var(--muted);
+}
+.acp-sec ul{margin:0;padding-left:17px}
+.acp-sec li{margin-bottom:8px;font-size:14.5px;line-height:1.6;color:var(--ink-2);max-width:62ch}
+.acp-sec li:last-child{margin-bottom:0}
+
+.acp-note{
+  display:flex;gap:9px;padding:13px 15px;
+  background:var(--accent-wash);border-left:3px solid var(--accent);
+  border-radius:0 var(--radius) var(--radius) 0;
+  font-size:14px;line-height:1.6;color:var(--ink-2);
+}
+.acp-note svg{flex:none;width:15px;height:15px;color:var(--accent);margin-top:3px}
+.acp-note b{display:block;color:var(--ink);margin-bottom:3px;font-size:12.5px}
+
+.acp-decide{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  margin-top:16px;padding-top:15px;border-top:1px solid var(--line);
+}
+.acp-dlabel{
+  font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--muted);
+}
+.acp-seg{flex-wrap:wrap}
+.acp-seg button[aria-pressed="true"].ch-good{background:var(--good);border-color:var(--good);color:#fff}
+.acp-seg button[aria-pressed="true"].ch-caution{background:var(--caution);border-color:var(--caution);color:#fff}
+.acp-seg button[aria-pressed="true"].ch-danger{background:var(--danger);border-color:var(--danger);color:#fff}
+.acp-seg button[aria-pressed="true"].ch-muted{background:var(--muted);border-color:var(--muted);color:#fff}
+.acp-seg button[disabled]{opacity:.34;cursor:not-allowed}
+
+.acp-privacy{font-size:12px;line-height:1.6;color:var(--faint);margin:16px 0 0;max-width:72ch}
+
+/* Care-plan table on the printed/on-screen sheet */
+.sheet-doc .acp-table{width:100%;border-collapse:collapse;margin-top:2px}
+.sheet-doc .acp-table td{
+  padding:6px 8px;border-bottom:1px solid #ccc;font-size:13px;vertical-align:top;color:#222;
+}
+.sheet-doc .acp-table td:last-child{width:34%;font-weight:600;white-space:nowrap}
+.sheet-doc .dec-good{color:#15633f}
+.sheet-doc .dec-caution{color:#8a5200}
+.sheet-doc .dec-danger{color:#9b1c1c}
+.sheet-doc .dec-none{color:#777;font-weight:400;font-style:italic}
+.sheet-doc .ruled{border-bottom:1px dotted #777;height:20px;margin-bottom:4px}
+.sheet-doc .ruled{border-bottom:1px dotted #777;height:20px;margin-bottom:4px}
 /* ============ PRINT SHEET ============ */
 #sheet{display:none}
+
+/* On-screen sheet view.
+   The printable sheet must also exist on screen: some embedders (sandboxed
+   iframes) silently ignore window.print(), and a print-only element means a
+   suppressed call produces no output and no feedback whatsoever. */
+body[data-sheet="open"]{overflow:hidden}
+body[data-sheet="open"] #sheet{
+  display:block;position:fixed;inset:0;z-index:200;overflow:auto;
+  background:var(--ground,#f6f6f4);-webkit-overflow-scrolling:touch;
+}
+.sheet-bar{
+  position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  padding:9px 14px;background:var(--surface);border-bottom:1px solid var(--line);
+}
+.sheet-bar .hint{font-size:11.5px;color:var(--muted);line-height:1.4;flex:1 1 220px;min-width:0}
+.sheet-bar .kbd{
+  font-family:var(--mono);font-size:10.5px;border:1px solid var(--line-strong);
+  border-radius:3px;padding:1px 5px;white-space:nowrap;color:var(--ink-2);
+}
+.sheet-doc{
+  max-width:190mm;margin:18px auto;background:#fff;color:#111;
+  padding:16mm 14mm;border:1px solid var(--line);border-radius:2px;
+  box-shadow:0 1px 4px rgba(0,0,0,.09);font-family:var(--sans);
+}
+.sheet-doc h1{font-size:21px;margin:0 0 4px;letter-spacing:-.01em;color:#111;line-height:1.25}
+.sheet-doc .sub{font-size:12px;color:#555;margin:0 0 18px}
+.sheet-doc h2{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+  margin:20px 0 7px;padding-bottom:3px;border-bottom:1px solid #111;color:#111;
+}
+.sheet-doc p{margin:0;font-size:13.5px;line-height:1.5;color:#222}
+.sheet-doc ul{margin:0;padding-left:18px}
+.sheet-doc li{margin-bottom:5px;font-size:13.5px;line-height:1.45;color:#222}
+.sheet-doc .fr{font-family:var(--mono);font-size:11.5px;color:#000;white-space:nowrap}
+.sheet-doc .idbar{display:flex;gap:16px;font-size:12px;border:1px solid #111;padding:9px 11px;margin-bottom:18px;flex-wrap:wrap}
+.sheet-doc .idbar div{flex:1 1 120px;border-bottom:1px dotted #777;padding-bottom:11px}
+.sheet-doc .sig{display:flex;gap:26px;margin-top:32px;flex-wrap:wrap}
+.sheet-doc .sig div{flex:1 1 180px;border-top:1px solid #111;padding-top:5px;font-size:11.5px;color:#222}
+.sheet-doc .fine{margin-top:20px;font-size:11px;color:#444;line-height:1.45;border-top:1px solid #aaa;padding-top:7px}
+@media (max-width:640px){ .sheet-doc{margin:10px;padding:16px 14px} }
 @media print{
   @page{margin:14mm}
-  .topbar,.disclaimer,.rail,.scrim,.record,.foot,.consent{display:none!important}
-  body{background:#fff;color:#000;font-size:11pt}
+  .topbar,.disclaimer,.selbar,.scrim,.record,.foot,.consent,.sheet-bar{display:none!important}
+  body,body[data-sheet="open"]{background:#fff;color:#000;font-size:11pt;overflow:visible}
   .main{display:block;padding:0;max-width:none}
-  #sheet{display:block;font-family:var(--sans)}
+  #sheet,body[data-sheet="open"] #sheet{
+    display:block!important;position:static!important;overflow:visible!important;
+    inset:auto!important;background:#fff!important;font-family:var(--sans);
+  }
+  .sheet-doc{max-width:none;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:#fff}
+  #sheet .acp-table td{font-size:10pt;padding:1.6mm 2mm}
+  #sheet .acp-table tr,#sheet .sig{break-inside:avoid;page-break-inside:avoid}
+  #sheet .ruled{height:7mm}
   #sheet h1{font-size:16pt;margin:0 0 2mm;letter-spacing:-.01em}
   #sheet .sub{font-size:9.5pt;color:#444;margin:0 0 5mm}
   #sheet h2{
@@ -633,16 +856,34 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
   #sheet .fine{margin-top:6mm;font-size:8pt;color:#333;line-height:1.4;border-top:.4pt solid #999;padding-top:2mm}
 }
 </style>
+<style id="zcl-style">
+.zcl-ver{display:inline-block;border:1px solid var(--rule-2,#b9bfce);background:var(--surface-2,#e7eaf1);color:var(--ink-3,#787f93);font:600 11px/1 var(--mono,ui-monospace,Menlo,monospace);padding:4px 8px;border-radius:999px;cursor:pointer;margin-left:8px;vertical-align:3px;letter-spacing:0;text-transform:none;white-space:nowrap}
+.zcl-ver:hover{color:var(--acc,#33478c);border-color:var(--acc,#33478c)}
+.zcl-modal{position:fixed;inset:0;z-index:2147483000;background:rgba(10,12,20,.55);display:flex;align-items:flex-start;justify-content:center;padding:4vh 16px;overflow:auto}
+.zcl-modal[hidden]{display:none}
+.zcl-sheet{background:var(--ground,#eff1f5);color:var(--ink,#141722);border:1px solid var(--rule,#d6dae4);border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.3);width:100%;max-width:620px;margin:auto 0;font:14px/1.5 var(--sans,-apple-system,"Segoe UI",sans-serif);text-align:left}
+.zcl-sheet>header{position:sticky;top:0;background:var(--surface,#fff);border-bottom:1px solid var(--rule,#d6dae4);border-radius:14px 14px 0 0;padding:12px 16px;display:flex;gap:12px;align-items:center}
+.zcl-sheet h2{margin:0;font:700 18px/1.2 var(--cond,var(--sans,sans-serif));flex:1;color:var(--ink,#141722)}
+.zcl-sheet h2 small{display:block;font:400 12px/1.4 var(--sans,sans-serif);color:var(--ink-3,#787f93);margin-top:2px}
+.zcl-x{border:1px solid var(--rule-2,#b9bfce);background:var(--surface,#fff);border-radius:8px;width:36px;height:36px;font-size:20px;line-height:1;cursor:pointer;color:var(--ink-2,#4b5164)}
+.zcl-bd{padding:14px 16px 18px}
+.zcl-item{background:var(--surface,#fff);border:1px solid var(--rule,#d6dae4);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.zcl-item h3{margin:0;font:700 15px/1.2 var(--mono,ui-monospace,monospace);display:flex;justify-content:space-between;gap:10px;color:var(--ink,#141722)}
+.zcl-item h3 span{font:500 12px/1.2 var(--sans,sans-serif);color:var(--ink-3,#787f93)}
+.zcl-item h5{margin:8px 0 2px;font-size:11px;letter-spacing:.4px;text-transform:uppercase;color:var(--ink-3,#787f93)}
+.zcl-item ul{margin:0;padding-left:18px;font-size:13px;color:var(--ink,#141722)}
+@media (max-width:640px){.zcl-modal{padding:0}.zcl-sheet{border-radius:0;min-height:100%;max-width:none;border:0}.zcl-sheet>header{border-radius:0;padding:10px 12px}.zcl-bd{padding:12px}}
+@media print{.zcl-ver,.zcl-modal{display:none!important}}
+</style>
 
 <div class="app" id="app">
   <header class="topbar">
     <div class="topbar-in">
-      <button class="btn btn-icon rail-toggle" id="menuBtn" aria-label="Open procedure index" aria-expanded="false"></button>
       <div class="brand">
         <span class="brand-mark" aria-hidden="true"></span>
         <span class="brand-text">
           <span class="brand-name" id="brandName">Bedside Consent Advisor</span>
-          <span class="brand-sub" id="brandSub">TH / EN · v1.2</span>
+          <span class="brand-sub" id="brandSub">TH / EN</span>
         </span>
       </div>
       <div class="topbar-actions">
@@ -660,22 +901,36 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
     </div>
   </div>
 
-  <div class="main">
-    <nav class="rail" id="rail" data-open="false" aria-label="Procedure index">
-      <div class="rail-head">
-        <div class="search">
-          <span aria-hidden="true" id="searchIcon"></span>
-          <input type="search" id="search" autocomplete="off" spellcheck="false">
-          <kbd>/</kbd>
-        </div>
-        <div class="rail-meta">
-          <span class="rail-count" id="railCount"></span>
-          <button class="link-btn" id="expandBtn"></button>
+  <div class="selbar">
+    <div class="selbar-in">
+      <button class="sel-nav" data-view="acp" id="acpNavBtn"></button>
+      <div class="sel-wrap">
+        <button class="sel-btn" id="selBtn" aria-expanded="false" aria-haspopup="true"
+                aria-controls="selPanel">
+          <span class="sel-text">
+            <span class="sel-eyebrow" id="selCat"></span>
+            <span class="sel-name" id="selName"></span>
+          </span>
+          <span class="sel-chev" id="selChev" aria-hidden="true"></span>
+        </button>
+
+        <div class="sel-panel" id="selPanel" hidden>
+          <div class="search">
+            <span aria-hidden="true" id="searchIcon"></span>
+            <input type="search" id="search" autocomplete="off" spellcheck="false">
+            <kbd>/</kbd>
+          </div>
+          <div class="rail-meta">
+            <span class="rail-count" id="railCount"></span>
+            <button class="link-btn" id="expandBtn"></button>
+          </div>
+          <div class="rail-body" id="railBody"></div>
         </div>
       </div>
-      <div class="rail-body" id="railBody"></div>
-    </nav>
+    </div>
+  </div>
 
+  <div class="main">
     <div id="pane"></div>
   </div>
 
@@ -691,8 +946,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
    Risk frequencies expressed as natural frequencies for consent use.
    ===================================================================== */
 
-const VERSION = "1.2";
-const REVIEWED = "2026-09";
+const VERSION = "1.6.3";
+const REVIEWED = "2026-10";
 
 /* ---------------- Icons (inline, no icon library) ---------------- */
 const S = (p, extra) => `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ${extra||''}>${p}</svg>`;
@@ -712,6 +967,7 @@ const I = {
   list:     S('<path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/>'),
   search:   S('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>', 'width="14" height="14"'),
   menu:     S('<path d="M3 6h18M3 12h18M3 18h18"/>'),
+  close:    S('<path d="M18 6 6 18M6 6l12 12"/>'),
   langs:    S('<path d="M2 5h11M7 3v2c0 5-2.5 8-5 9M4 12c1.5 2.5 4 4.5 7 5.5M13 21l5-11 5 11M15.5 16h5"/>', 'width="14" height="14"'),
   ext:      S('<path d="M15 3h6v6M10 14 21 3M18 13v7a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h7"/>', 'width="11" height="11" stroke-width="2.2"'),
   chevD:    S('<path d="m6 9 6 6 6-6"/>', 'width="14" height="14"'),
@@ -749,6 +1005,32 @@ const UI = {
     steps: 'Steps, risks & mitigation',
     riskHdr: 'Risks', mgmtHdr: 'Mitigation',
     noCite: 'no citation', noCiteTip: 'No specific reference is attached to this figure — treat it as a general estimate and verify against your own source.',
+    close: 'Close', printHintA: 'No print dialogue? Press', printHintB: '— some viewers block printing started by the page.',
+    acpNav: 'Advance Care Plan',
+    acpTitle: 'Advance Care Plan',
+    acpLead: 'A structured goals-of-care discussion. Work through each treatment with the patient or their surrogate, record what they want, and print the result for the notes.',
+    acpWhat: 'What it is',
+    acpInvolves: 'What it involves',
+    acpOutcome: 'What it can and cannot achieve',
+    acpBurden: 'Burdens',
+    acpNote: 'For the clinician',
+    acpDecision: 'Decision',
+    acpUnset: 'not yet discussed',
+    acpReset: 'Clear all',
+    acpShow: 'Show detail', acpHide: 'Hide detail',
+    acpGlance: 'At a glance',
+    acpPrint: 'Print care plan',
+    acpProgress: n => `${n} of 8 recorded`,
+    acpSheetTitle: 'Advance care plan — record of discussion',
+    acpKey: 'Key point',
+    acpDnacpr: 'A decision not to attempt CPR changes nothing else. Antibiotics, oxygen, fluids, pain relief, and admission to hospital all continue unless separately declined.',
+    acpTrialTag: 'a time-limited trial is reasonable here',
+    acpNoTrialTag: 'cannot be trialled — decide in advance',
+    acpGoals: 'In the patient’s own words — what matters most to them',
+    acpSurrogate: 'Surrogate decision-maker (name, relationship, contact)',
+    acpPrivacy: 'Entries are held in this browser tab only. Nothing is saved or transmitted; closing or reloading the page clears them.',
+    acpLegal: 'This is a record of a clinical discussion, not a statutory advance directive. In Thailand a formal living will may be made under Section 12 of the National Health Act B.E. 2550 (2007); confirm your institution’s required form and witnessing.',
+    sSigWitness: 'Witness — name, signature, date',
     consentTitle: 'Consent conversation',
     consentNote: 'Plain-language material risks for the discussion with the patient — the technical hazards above are for you, these are for them.',
     cBenefit: 'What it offers', cRisk: 'What can go wrong',
@@ -779,6 +1061,32 @@ const UI = {
     steps: 'ขั้นตอน ความเสี่ยง และการจัดการ',
     riskHdr: 'ความเสี่ยง', mgmtHdr: 'การป้องกันและแก้ไข',
     noCite: 'ไม่มีอ้างอิง', noCiteTip: 'ตัวเลขนี้ไม่มีเอกสารอ้างอิงเฉพาะกำกับไว้ ให้ถือเป็นค่าประมาณทั่วไปและตรวจสอบกับแหล่งอ้างอิงของท่านเอง',
+    close: 'ปิด', printHintA: 'หากไม่มีหน้าต่างสั่งพิมพ์ปรากฏขึ้น ให้กด', printHintB: 'เนื่องจากโปรแกรมดูบางตัวปิดกั้นการสั่งพิมพ์อัตโนมัติ',
+    acpNav: 'การวางแผนดูแลล่วงหน้า',
+    acpTitle: 'การวางแผนดูแลล่วงหน้า (Advance Care Plan)',
+    acpLead: 'แนวทางการสนทนาเรื่องเป้าหมายการรักษาอย่างเป็นระบบ ให้พูดคุยแต่ละหัวข้อกับผู้ป่วยหรือผู้แทน บันทึกความประสงค์ แล้วพิมพ์เก็บไว้ในเวชระเบียน',
+    acpWhat: 'คืออะไร',
+    acpInvolves: 'ต้องทำอะไรบ้าง',
+    acpOutcome: 'ช่วยอะไรได้ และช่วยอะไรไม่ได้',
+    acpBurden: 'ภาระและความทุกข์ที่ตามมา',
+    acpNote: 'ข้อควรพิจารณาสำหรับแพทย์',
+    acpDecision: 'ความประสงค์',
+    acpUnset: 'ยังไม่ได้พูดคุย',
+    acpReset: 'ล้างทั้งหมด',
+    acpShow: 'ดูรายละเอียด', acpHide: 'ซ่อนรายละเอียด',
+    acpGlance: 'สรุปภาพรวม',
+    acpPrint: 'พิมพ์แผนการดูแล',
+    acpProgress: n => `บันทึกแล้ว ${n} จาก 8 ข้อ`,
+    acpSheetTitle: 'แผนการดูแลล่วงหน้า — บันทึกการสนทนา',
+    acpKey: 'ประเด็นสำคัญ',
+    acpDnacpr: 'การตัดสินใจไม่กู้ชีพไม่เปลี่ยนแปลงการรักษาอื่นใด ทั้งยาปฏิชีวนะ ออกซิเจน สารน้ำ ยาแก้ปวด และการรับไว้ในโรงพยาบาล ยังคงดำเนินต่อไปตามเดิม เว้นแต่จะปฏิเสธแยกต่างหาก',
+    acpTrialTag: 'เหมาะกับการทดลองรักษาตามระยะเวลาที่กำหนด',
+    acpNoTrialTag: 'ทดลองไม่ได้ ต้องตัดสินใจล่วงหน้า',
+    acpGoals: 'คำพูดของผู้ป่วยเอง — สิ่งที่สำคัญที่สุดสำหรับท่าน',
+    acpSurrogate: 'ผู้แทนในการตัดสินใจ (ชื่อ ความสัมพันธ์ และช่องทางติดต่อ)',
+    acpPrivacy: 'ข้อมูลที่บันทึกอยู่ในแท็บเบราว์เซอร์นี้เท่านั้น ไม่มีการจัดเก็บหรือส่งออกไปที่ใด เมื่อปิดหรือรีเฟรชหน้าจะถูกล้างทั้งหมด',
+    acpLegal: 'เอกสารนี้เป็นบันทึกการสนทนาทางคลินิก ไม่ใช่หนังสือแสดงเจตนาตามกฎหมาย ในประเทศไทยสามารถทำหนังสือแสดงเจตนาไม่ประสงค์จะรับบริการสาธารณสุขได้ตามมาตรา 12 แห่งพระราชบัญญัติสุขภาพแห่งชาติ พ.ศ. 2550 โปรดตรวจสอบแบบฟอร์มและการลงนามพยานตามระเบียบของสถาบันท่าน',
+    sSigWitness: 'พยาน — ชื่อ ลายมือชื่อ และวันที่',
     consentTitle: 'บทสนทนาขอความยินยอม',
     consentNote: 'ความเสี่ยงสำคัญในภาษาที่ผู้ป่วยเข้าใจ — ข้อมูลเชิงเทคนิคด้านบนสำหรับแพทย์ ส่วนนี้สำหรับพูดคุยกับผู้ป่วย',
     cBenefit: 'สิ่งที่ผู้ป่วยจะได้รับ', cRisk: 'สิ่งที่อาจเกิดขึ้นได้',
@@ -2465,7 +2773,7 @@ lumbar_puncture: {
       {t:'Back pain or bruising at the puncture site', f:'~1 in 6', s:'low'},
       {t:'A brief shooting pain down one leg as the needle is placed', f:'N/A', s:'low'},
       {t:'Infection introduced into the spinal fluid', f:'<1 in 10,000', s:'high'},
-      {t:'Bleeding around the spinal cord causing weakness — very rare, and why we check clotting first', f:'~1 in 500 (any bleed)', s:'high'},
+      {t:'Bleeding around the spinal cord causing weakness — very rare, and why we check clotting first', f:'N/A', s:'high'},
       {t:'Needing more than one attempt, or the procedure being unsuccessful', f:'N/A', s:'low'}
     ],
     steps:[
@@ -2480,7 +2788,7 @@ lumbar_puncture: {
        mgmt:'Time spent on positioning is repaid several times over — get the shoulders and hips square and the back genuinely flexed. The intercristal line is unreliable and often marks a level higher than assumed, so err caudally. Ultrasound markedly improves success in obesity and difficult anatomy. Shooting leg pain means withdraw and redirect toward the midline; never inject or advance against it. Note that opening pressure is only valid in the lateral decubitus position.'},
       {name:'Needle insertion, pressure measurement & collection', desc:'Atraumatic needle with the bevel oriented longitudinally; opening pressure measured; sequential tubes collected.',
        risks:[{text:'Post-dural puncture headache', f:'~1 in 24 to ~1 in 9', s:'mod', pmid:'29223694', cite:'Lancet 2018'},
-              {text:'Spinal epidural haematoma', f:'~1 in 500', s:'high', pmid:'33048155', cite:'JAMA 2020'},
+              {text:'Spinal epidural haematoma', f:'N/A', s:'high'},
               {text:'Iatrogenic meningitis', f:'<1 in 10,000', s:'high', pmid:'28603768', cite:'Alzheimers Dement (Amst) 2017'}],
        mgmt:'Use a small-gauge atraumatic (pencil-point) needle — this roughly halves post-dural puncture headache and is the single most effective preventive measure; bed rest and fluids afterwards do not prevent it. Replace the stylet before withdrawing. Persistent postural headache beyond 48 hours should prompt consideration of an epidural blood patch rather than continued analgesia alone. New back pain with leg weakness or urinary retention after LP is a haematoma until MRI proves otherwise — this is a same-hour emergency.'}
     ]
@@ -2501,7 +2809,7 @@ lumbar_puncture: {
       {t:'ปวดหลังหรือช้ำบริเวณที่แทงเข็ม', f:'~1 ใน 6', s:'low'},
       {t:'ปวดแปลบร้าวลงขาข้างหนึ่งชั่วครู่ขณะแทงเข็ม', f:'N/A', s:'low'},
       {t:'นำเชื้อโรคเข้าไปในน้ำไขสันหลัง', f:'<1 ใน 10,000', s:'high'},
-      {t:'เลือดออกกดทับไขสันหลังจนแขนขาอ่อนแรง — พบน้อยมาก และเป็นเหตุผลที่ต้องตรวจการแข็งตัวของเลือดก่อน', f:'~1 ใน 500 (เลือดออกทุกระดับ)', s:'high'},
+      {t:'เลือดออกกดทับไขสันหลังจนแขนขาอ่อนแรง — พบน้อยมาก และเป็นเหตุผลที่ต้องตรวจการแข็งตัวของเลือดก่อน', f:'N/A', s:'high'},
       {t:'ต้องแทงมากกว่าหนึ่งครั้ง หรือทำไม่สำเร็จ', f:'N/A', s:'low'}
     ],
     steps:[
@@ -2516,7 +2824,7 @@ lumbar_puncture: {
        mgmt:'เวลาที่ใช้จัดท่าจะคุ้มค่าหลายเท่า ให้หัวไหล่และสะโพกตั้งฉากกับเตียงและหลังโก่งจริง ๆ เส้น intercristal ไม่น่าเชื่อถือและมักบอกระดับสูงกว่าที่คิด จึงควรเผื่อลงต่ำ อัลตราซาวนด์ช่วยเพิ่มโอกาสสำเร็จมากในผู้ป่วยอ้วนหรือกายวิภาคยาก หากปวดแปลบลงขาให้ถอนเข็มและปรับทิศเข้าหาแนวกลาง ห้ามฉีดหรือดันต่อ อนึ่ง ค่าความดันเปิดใช้ได้เฉพาะในท่านอนตะแคงเท่านั้น'},
       {name:'แทงเข็ม วัดความดัน และเก็บน้ำ', desc:'ใช้เข็มปลายทู่โดยหันแนวเข็มตามยาว วัดความดันเปิด แล้วเก็บน้ำใส่หลอดตามลำดับ',
        risks:[{text:'ปวดศีรษะหลังเจาะน้ำไขสันหลัง', f:'~1 ใน 24 ถึง ~1 ใน 9', s:'mod', pmid:'29223694', cite:'Lancet 2018'},
-              {text:'เลือดออกกดทับไขสันหลัง', f:'~1 ใน 500', s:'high', pmid:'33048155', cite:'JAMA 2020'},
+              {text:'เลือดออกกดทับไขสันหลัง', f:'N/A', s:'high'},
               {text:'เยื่อหุ้มสมองอักเสบจากการทำหัตถการ', f:'<1 ใน 10,000', s:'high', pmid:'28603768', cite:'Alzheimers Dement (Amst) 2017'}],
        mgmt:'ใช้เข็มขนาดเล็กชนิดปลายทู่ (pencil-point) ซึ่งลดอาการปวดศีรษะหลังเจาะได้ราวครึ่งหนึ่ง และเป็นมาตรการป้องกันที่ได้ผลที่สุด ส่วนการนอนราบและดื่มน้ำมาก ๆ ไม่ได้ป้องกัน ใส่แกนเข็มกลับก่อนถอนเข็มออก หากปวดศีรษะตามท่าทางนานเกิน 48 ชั่วโมง ควรพิจารณาทำ blood patch แทนการให้ยาแก้ปวดต่อไปเรื่อย ๆ อาการปวดหลังใหม่ร่วมกับขาอ่อนแรงหรือปัสสาวะไม่ออกหลังเจาะ ให้ถือว่าเป็นก้อนเลือดกดทับจนกว่า MRI จะพิสูจน์เป็นอย่างอื่น ซึ่งเป็นภาวะฉุกเฉินที่ต้องจัดการภายในชั่วโมงนั้น'}
     ]
@@ -2679,6 +2987,381 @@ arthrocentesis: {
   }
 }
 };
+
+/* ═══════════════════════════════════════════════════════════════════
+   ADVANCE CARE PLAN
+   Goals-of-care discussion aid. Each item is framed for a conversation
+   with a patient or surrogate, not as a procedural reference.
+   Outcome figures are deliberately blunt: ACP fails when survival is
+   overstated, and televised CPR survival is where most patients get
+   their expectations.
+   ═══════════════════════════════════════════════════════════════════ */
+
+const ACP_CHOICES = [
+  { id:'yes',   en:'Wants',        th:'ประสงค์รับ',      s:'good' },
+  { id:'trial', en:'Time-limited', th:'ทดลองตามกำหนด',  s:'caution' },
+  { id:'no',    en:'Declines',     th:'ไม่ประสงค์รับ',   s:'danger' },
+  { id:'open',  en:'Undecided',    th:'ยังไม่ตัดสินใจ',  s:'muted' }
+];
+
+const ACP = {
+
+  dialysis: {
+    icon:'flask', trial:true,
+    en:{
+      title:'Dialysis',
+      what:'A machine that filters the blood when the kidneys have failed.',
+      involves:[
+        'A large tube into a neck or groin vein for urgent dialysis, or a surgically created fistula in the arm for long-term treatment.',
+        'Usually three sessions a week, about four hours each, either in hospital or at a dialysis centre.',
+        'In intensive care it may instead run continuously, day and night, at the bedside.'
+      ],
+      outcome:[
+        'When the kidneys have failed suddenly from a treatable cause, dialysis supports the patient until they recover, and it is often stopped again.',
+        'When kidney failure is permanent, dialysis replaces kidney function but does not treat the other illnesses present.',
+        'In older patients with several serious conditions or significant frailty, dialysis may add less time than expected, and much of that time is spent in hospital or attached to the machine.'
+      ],
+      burden:[
+        'Needling and cramps; blood pressure often drops during a session.',
+        'Exhaustion for hours afterwards, which for some patients takes up much of the rest of the day.',
+        'Travel to the unit three times a week, indefinitely.',
+        'Fluid and diet restrictions; catheter infections.'
+      ],
+      note:'Separate acute from chronic explicitly. A trial of dialysis for reversible AKI is a very different conversation from committing a frail patient to maintenance haemodialysis, and patients often hear only the word "dialysis". Conservative kidney management is an active treatment, not a decision to do nothing.'
+    },
+    th:{
+      title:'การฟอกไต',
+      what:'เครื่องที่ทำหน้าที่กรองของเสียออกจากเลือดแทนไตที่ทำงานไม่ได้แล้ว',
+      involves:[
+        'ใส่สายขนาดใหญ่เข้าหลอดเลือดดำที่คอหรือขาหนีบสำหรับการฟอกเร่งด่วน หรือผ่าตัดทำเส้นเลือดที่แขนสำหรับการฟอกระยะยาว',
+        'โดยทั่วไปฟอกสัปดาห์ละ 3 ครั้ง ครั้งละประมาณ 4 ชั่วโมง ที่โรงพยาบาลหรือศูนย์ไตเทียม',
+        'หากอยู่ในไอซียู อาจใช้เครื่องฟอกแบบต่อเนื่องตลอดทั้งวันทั้งคืนข้างเตียงแทน'
+      ],
+      outcome:[
+        'หากไตวายเฉียบพลันจากสาเหตุที่รักษาได้ การฟอกไตจะช่วยประคองจนไตฟื้นตัว และมักหยุดฟอกได้ในภายหลัง',
+        'หากไตเสียถาวร การฟอกไตทำหน้าที่แทนไตได้ แต่ไม่ได้รักษาโรคอื่นที่ผู้ป่วยเป็นอยู่',
+        'ในผู้สูงอายุที่มีโรคร่วมหลายอย่างหรือร่างกายอ่อนแอมาก การฟอกไตอาจยืดเวลาได้น้อยกว่าที่คาด และเวลาส่วนใหญ่ที่ได้มาต้องอยู่ในโรงพยาบาลหรือติดอยู่กับเครื่อง'
+      ],
+      burden:[
+        'ต้องแทงเข็มทุกครั้ง มีตะคริว และความดันมักตกระหว่างฟอก',
+        'อ่อนเพลียมากหลายชั่วโมงหลังฟอก ซึ่งผู้ป่วยบางรายแทบใช้เวลาที่เหลือของวันไปกับการพักฟื้น',
+        'ต้องเดินทางมาโรงพยาบาลสัปดาห์ละ 3 ครั้งอย่างต่อเนื่องไม่มีกำหนด',
+        'ต้องจำกัดน้ำและอาหาร และเสี่ยงติดเชื้อจากสายฟอก'
+      ],
+      note:'ต้องแยกให้ชัดระหว่างไตวายเฉียบพลันกับไตวายเรื้อรัง การทดลองฟอกไตในภาวะเฉียบพลันที่กลับคืนได้ เป็นคนละเรื่องกับการให้ผู้ป่วยที่อ่อนแอมากเริ่มฟอกไตระยะยาว แต่ผู้ป่วยมักได้ยินเพียงคำว่า "ฟอกไต" เหมือนกัน อนึ่ง การรักษาแบบประคับประคองโดยไม่ฟอกไตก็เป็นการรักษาอย่างหนึ่ง ไม่ใช่การปล่อยทิ้ง'
+    }
+  },
+
+  vasoactive: {
+    icon:'heart', trial:true,
+    en:{
+      title:'Inotropes and Vasopressors',
+      what:'Strong drugs given by drip to hold up the blood pressure and help the heart pump.',
+      involves:[
+        'A central line into a large vein, usually in the neck or groin.',
+        'A line in an artery at the wrist to read the blood pressure continuously.',
+        'Care in an intensive care or high-dependency unit, with the dose adjusted hour by hour.'
+      ],
+      outcome:[
+        'These drugs buy time. They support the circulation while the underlying problem — infection, bleeding, a heart attack — is treated.',
+        'They do not themselves treat the cause. If the cause cannot be reversed, they postpone rather than prevent dying.',
+        'When the blood pressure keeps falling despite high doses, survival is poor, and this is usually the point at which the plan is reviewed.'
+      ],
+      burden:[
+        'Confined to bed in intensive care, attached to several lines.',
+        'At high doses, blood flow to the fingers and toes is cut back and the tissue can blacken and die.',
+        'Abnormal heart rhythms.'
+      ],
+      note:'This is the clearest candidate for an explicit time-limited trial: agree the dose ceiling and the review point in advance, so that stopping is a planned step rather than a fresh crisis decision made at 3 a.m.'
+    },
+    th:{
+      title:'ยากระตุ้นหัวใจและยาเพิ่มความดันโลหิต',
+      what:'ยาแรงที่ให้ทางหลอดเลือดดำเพื่อพยุงความดันโลหิตและช่วยให้หัวใจบีบตัวได้ดีขึ้น',
+      involves:[
+        'ต้องใส่สายสวนหลอดเลือดดำใหญ่ที่คอหรือขาหนีบ',
+        'ต้องใส่สายในหลอดเลือดแดงที่ข้อมือเพื่อวัดความดันตลอดเวลา',
+        'ต้องดูแลในไอซียูหรือหอผู้ป่วยกึ่งวิกฤต โดยปรับขนาดยาทุกชั่วโมง'
+      ],
+      outcome:[
+        'ยากลุ่มนี้คือการซื้อเวลา ช่วยพยุงระบบไหลเวียนเลือดระหว่างที่แพทย์รักษาต้นเหตุ เช่น การติดเชื้อ ภาวะเลือดออก หรือหัวใจขาดเลือด',
+        'ตัวยาเองไม่ได้รักษาต้นเหตุ หากแก้ต้นเหตุไม่ได้ ยาเพียงยืดเวลาออกไป ไม่ได้ป้องกันการเสียชีวิต',
+        'หากความดันยังตกลงเรื่อย ๆ แม้ให้ยาขนาดสูงแล้ว โอกาสรอดจะต่ำมาก และมักเป็นจุดที่ต้องทบทวนแผนการรักษาร่วมกัน'
+      ],
+      burden:[
+        'ต้องนอนติดเตียงในไอซียู พร้อมสายหลายเส้น',
+        'เมื่อใช้ยาขนาดสูง เลือดจะไปเลี้ยงปลายนิ้วมือนิ้วเท้าน้อยลง จนเนื้ออาจดำและตายได้',
+        'หัวใจเต้นผิดจังหวะ'
+      ],
+      note:'ข้อนี้เหมาะที่สุดกับการตกลง "ทดลองรักษาตามระยะเวลาที่กำหนด" ควรตกลงเพดานขนาดยาและจุดทบทวนไว้ล่วงหน้า เพื่อให้การหยุดยาเป็นขั้นตอนที่วางแผนไว้แล้ว ไม่ใช่การตัดสินใจใหม่ในภาวะวิกฤตตอนตีสาม'
+    }
+  },
+
+  ventilation: {
+    icon:'wind', trial:true,
+    en:{
+      title:'Breathing Tube and Ventilator',
+      what:'A tube passed through the mouth into the windpipe, connected to a machine that breathes for the patient.',
+      involves:[
+        'Sedation to tolerate the tube; many patients are kept drowsy or asleep.',
+        'Unable to speak, eat, or drink while the tube is in place.',
+        'Intensive care, with suctioning of the airway and regular blood tests.'
+      ],
+      outcome:[
+        'Where the cause is reversible — pneumonia, a severe asthma attack, a drug overdose — most patients come off the ventilator and recover.',
+        'Where the lungs or the whole body are failing from advanced disease, coming off the ventilator becomes progressively less likely.',
+        'If the tube is still needed after one to two weeks, the usual next step is a tracheostomy — an opening in the neck — and that decision should be anticipated now rather than met as a surprise.'
+      ],
+      burden:[
+        'Confusion and agitation are common, and some patients need their hands restrained to stop them pulling at the tube.',
+        'Muscles weaken quickly, so that even survivors may be unable to stand for weeks.',
+        'Being unable to speak to family is, for many patients, the hardest part.'
+      ],
+      note:'Frame this as a trial with a defined review point, not an open-ended commitment. Patients and families accept intubation far more readily when they are told in advance that it can be reassessed, and that stopping is permitted if it is not working.'
+    },
+    th:{
+      title:'ท่อช่วยหายใจและเครื่องช่วยหายใจ',
+      what:'การใส่ท่อผ่านปากลงไปในหลอดลม แล้วต่อกับเครื่องที่ช่วยหายใจแทนผู้ป่วย',
+      involves:[
+        'ต้องให้ยานอนหลับเพื่อให้ทนท่อได้ ผู้ป่วยส่วนใหญ่จะซึมหรือหลับตลอดเวลา',
+        'ระหว่างคาท่อจะพูดไม่ได้ กินและดื่มทางปากไม่ได้',
+        'ต้องอยู่ในไอซียู มีการดูดเสมหะและเจาะเลือดตรวจเป็นระยะ'
+      ],
+      outcome:[
+        'หากสาเหตุแก้ไขได้ เช่น ปอดอักเสบ หืดกำเริบรุนแรง หรือได้รับยาเกินขนาด ผู้ป่วยส่วนใหญ่จะถอดเครื่องช่วยหายใจได้และฟื้นตัว',
+        'หากปอดหรือร่างกายโดยรวมกำลังล้มเหลวจากโรคระยะท้าย โอกาสที่จะถอดเครื่องได้จะลดลงเรื่อย ๆ',
+        'หากยังต้องคาท่อเกิน 1–2 สัปดาห์ ขั้นต่อไปตามปกติคือการเจาะคอ ซึ่งควรพูดคุยเตรียมใจไว้ตั้งแต่ตอนนี้ ไม่ใช่มารู้ตอนที่ต้องตัดสินใจ'
+      ],
+      burden:[
+        'ผู้ป่วยมักสับสนและกระสับกระส่าย บางรายต้องผูกยึดมือไว้เพื่อไม่ให้ดึงท่อออก',
+        'กล้ามเนื้ออ่อนแรงลงอย่างรวดเร็ว แม้รอดชีวิตก็อาจลุกยืนไม่ได้อีกหลายสัปดาห์',
+        'การพูดกับครอบครัวไม่ได้ เป็นสิ่งที่ผู้ป่วยจำนวนมากบอกว่าทรมานที่สุด'
+      ],
+      note:'ควรอธิบายว่าเป็นการทดลองรักษาที่มีจุดทบทวนชัดเจน ไม่ใช่การผูกมัดไม่มีกำหนด ผู้ป่วยและญาติยอมรับการใส่ท่อได้ง่ายขึ้นมาก เมื่อทราบล่วงหน้าว่าสามารถประเมินซ้ำได้ และหยุดได้หากไม่ได้ผล'
+    }
+  },
+
+  procedures: {
+    icon:'target', trial:false,
+    en:{
+      title:'Invasive Procedures',
+      what:'Procedures that enter the body with a needle, tube, or scope — central lines, chest and abdominal drains, endoscopy, biopsies.',
+      involves:[
+        'Usually local anaesthetic and sometimes sedation.',
+        'Most are done at the bedside, in the endoscopy room, or in radiology.',
+        'Each carries its own risk of bleeding, infection, or damage to nearby organs.'
+      ],
+      outcome:[
+        'Some are done to find out what is wrong — a biopsy, a diagnostic tap.',
+        'Others are done purely to relieve symptoms — draining fluid that is causing breathlessness, or unblocking a bile duct that is causing itching and infection.',
+        'The second kind often remain appropriate even when a patient has declined intensive treatment, because their aim is comfort.'
+      ],
+      burden:[
+        'Discomfort during and after the procedure.',
+        'Sometimes a drain or tube that stays in for days.',
+        'Repeated procedures if fluid or obstruction returns.'
+      ],
+      note:'Do not let this be answered as a single yes or no. Split it: procedures intended to diagnose or prolong life, versus procedures intended to relieve a symptom. A patient who declines the first may still very much want the second, and recording a blanket refusal here is how patients end up breathless with an undrained effusion.'
+    },
+    th:{
+      title:'หัตถการรุกล้ำ',
+      what:'หัตถการที่ต้องใช้เข็ม สายสวน หรือกล้องสอดเข้าไปในร่างกาย เช่น การใส่สายสวนหลอดเลือดใหญ่ การเจาะระบายน้ำในช่องปอดหรือช่องท้อง การส่องกล้อง และการตัดชิ้นเนื้อ',
+      involves:[
+        'โดยทั่วไปใช้ยาชาเฉพาะที่ และบางครั้งให้ยานอนหลับร่วมด้วย',
+        'ส่วนใหญ่ทำที่ข้างเตียง ห้องส่องกล้อง หรือห้องรังสีร่วมรักษา',
+        'แต่ละหัตถการมีความเสี่ยงเฉพาะของตนเอง ทั้งเลือดออก ติดเชื้อ หรือบาดเจ็บอวัยวะข้างเคียง'
+      ],
+      outcome:[
+        'บางหัตถการทำเพื่อหาสาเหตุของโรค เช่น การตัดชิ้นเนื้อ หรือการเจาะน้ำส่งตรวจ',
+        'บางหัตถการทำเพื่อบรรเทาอาการล้วน ๆ เช่น เจาะระบายน้ำที่ทำให้หายใจไม่ออก หรือระบายท่อน้ำดีที่อุดตันจนคันและติดเชื้อ',
+        'หัตถการกลุ่มหลังมักยังเหมาะสมอยู่ แม้ผู้ป่วยจะปฏิเสธการรักษาแบบเข้มข้นแล้ว เพราะมีเป้าหมายเพื่อความสุขสบาย'
+      ],
+      burden:[
+        'เจ็บและไม่สบายตัวระหว่างและหลังทำ',
+        'บางครั้งต้องคาสายระบายไว้หลายวัน',
+        'อาจต้องทำซ้ำหากน้ำกลับมาสะสมหรือมีการอุดตันอีก'
+      ],
+      note:'อย่าให้ตอบข้อนี้เป็นใช่หรือไม่ใช่เพียงคำเดียว ควรแยกเป็นสองกลุ่ม คือหัตถการเพื่อวินิจฉัยหรือยืดชีวิต กับหัตถการเพื่อบรรเทาอาการ ผู้ป่วยที่ปฏิเสธกลุ่มแรกอาจยังต้องการกลุ่มหลังอย่างมาก การบันทึกว่าปฏิเสธทั้งหมดคือสาเหตุที่ทำให้ผู้ป่วยต้องทนหอบเหนื่อยโดยไม่ได้รับการเจาะระบายน้ำ'
+    }
+  },
+  surgery: {
+    icon:'target', trial:false,
+    en:{
+      title:'Surgery',
+      what:'An operation under general or regional anaesthesia.',
+      involves:[
+        'Anaesthesia, the operation itself, and often a stay in intensive care afterwards.',
+        'Pain, drains, and a recovery period measured in weeks rather than days.',
+        'For emergency operations there is little or no time to build the patient up beforehand.'
+      ],
+      outcome:[
+        'Planned surgery in a reasonably fit patient is usually well tolerated.',
+        'Emergency abdominal surgery in an older, frail patient is a different matter: a substantial proportion do not survive the admission, and many who do are discharged needing more help than before.',
+        'Surgery can also be done to relieve symptoms rather than to cure — bypassing a bowel obstruction, fixing a fractured hip so the patient can be sat up and nursed without pain. That remains appropriate for many patients who would decline curative surgery.'
+      ],
+      burden:[
+        'Pain, and confusion after anaesthesia, which is common in older patients.',
+        'Loss of independence — some patients do not return to their own home.',
+        'Wound problems and a long convalescence.'
+      ],
+      note:'The question that matters is rarely "would you have an operation". It is "would you accept an operation if the likely outcome were survival with significantly more dependence than now". Ask it that way. Note too that hip fracture fixation in a dying patient is often a comfort measure, and declining surgery in general should not be read as declining that.'
+    },
+    th:{
+      title:'การผ่าตัด',
+      what:'การผ่าตัดภายใต้การดมยาสลบหรือการระงับความรู้สึกเฉพาะส่วน',
+      involves:[
+        'ต้องดมยาสลบ ผ่าตัด และหลังผ่าตัดมักต้องพักในไอซียู',
+        'มีความเจ็บปวด มีสายระบาย และใช้เวลาฟื้นตัวเป็นสัปดาห์ ไม่ใช่เป็นวัน',
+        'หากเป็นการผ่าตัดฉุกเฉิน จะมีเวลาเตรียมความพร้อมของร่างกายน้อยมากหรือแทบไม่มีเลย'
+      ],
+      outcome:[
+        'การผ่าตัดที่วางแผนไว้ล่วงหน้าในผู้ป่วยที่แข็งแรงพอสมควร มักผ่านไปได้ด้วยดี',
+        'แต่การผ่าตัดช่องท้องฉุกเฉินในผู้สูงอายุที่ร่างกายอ่อนแอเป็นคนละเรื่อง ผู้ป่วยจำนวนไม่น้อยเสียชีวิตในการรักษาครั้งนั้น และผู้ที่รอดจำนวนมากกลับบ้านในสภาพที่ต้องพึ่งพาผู้อื่นมากกว่าเดิม',
+        'การผ่าตัดยังทำเพื่อบรรเทาอาการได้ ไม่จำเป็นต้องเพื่อรักษาให้หายเสมอ เช่น ผ่าตัดเบี่ยงทางลำไส้ที่อุดตัน หรือยึดกระดูกสะโพกที่หักเพื่อให้ลุกนั่งและพลิกตัวได้โดยไม่เจ็บ ซึ่งยังเหมาะสมกับผู้ป่วยหลายรายที่ปฏิเสธการผ่าตัดเพื่อมุ่งรักษาให้หาย'
+      ],
+      burden:[
+        'ความเจ็บปวด และภาวะสับสนหลังดมยาสลบ ซึ่งพบบ่อยในผู้สูงอายุ',
+        'สูญเสียความสามารถในการช่วยเหลือตนเอง ผู้ป่วยบางรายไม่ได้กลับไปอยู่บ้านของตนเองอีก',
+        'ปัญหาแผลผ่าตัดและระยะพักฟื้นที่ยาวนาน'
+      ],
+      note:'คำถามที่สำคัญมักไม่ใช่ "จะผ่าตัดไหม" แต่คือ "หากผลลัพธ์ที่น่าจะเป็นคือรอดชีวิตแต่ต้องพึ่งพาผู้อื่นมากกว่าเดิมอย่างมาก ท่านยังจะเลือกผ่าตัดหรือไม่" ควรถามในรูปแบบนี้ และพึงระลึกว่าการยึดกระดูกสะโพกในผู้ป่วยระยะท้ายมักเป็นการผ่าตัดเพื่อความสุขสบาย การปฏิเสธการผ่าตัดโดยรวมไม่ควรถูกตีความรวมถึงกรณีนี้'
+    }
+  },
+
+  icu: {
+    icon:'syringe', trial:true,
+    en:{
+      title:'Intensive Care Admission',
+      what:'Transfer to a unit with one-to-one nursing, continuous monitoring, and organ support.',
+      involves:[
+        'Multiple lines, tubes, and monitors; lights and alarms day and night.',
+        'Restricted visiting in many units.',
+        'Frequent blood tests, X-rays, and interruptions to sleep.'
+      ],
+      outcome:[
+        'Intensive care works best when one or two organs are failing from something reversible.',
+        'It cannot reverse the underlying trajectory of advanced cancer, end-stage organ disease, or advanced frailty; in those settings it tends to change where and how a person dies rather than whether.',
+        'Survivors commonly carry lasting weakness, memory and concentration problems, and low mood for months afterwards.'
+      ],
+      burden:[
+        'Delirium affects a large proportion of patients and is frightening and disorientating.',
+        'Separation from family at a time when it matters most.',
+        'Sleep deprivation and loss of privacy and dignity.'
+      ],
+      note:'Admission to ICU is not a single decision but a gateway to the others on this page. If a patient declines ventilation, dialysis, and vasopressors, intensive care has little left to offer them, and saying so plainly helps families understand that a ward-based comfort plan is not abandonment.'
+    },
+    th:{
+      title:'การเข้ารักษาในหอผู้ป่วยวิกฤต (ไอซียู)',
+      what:'การย้ายไปหอผู้ป่วยที่มีพยาบาลดูแลใกล้ชิด เฝ้าติดตามสัญญาณชีพตลอดเวลา และมีเครื่องพยุงการทำงานของอวัยวะ',
+      involves:[
+        'มีสายและเครื่องมือหลายอย่างติดตัว มีแสงไฟและเสียงสัญญาณเตือนตลอดทั้งวันทั้งคืน',
+        'หลายแห่งจำกัดเวลาเยี่ยม',
+        'ต้องเจาะเลือดและเอกซเรย์บ่อยครั้ง และถูกรบกวนการนอนอยู่เสมอ'
+      ],
+      outcome:[
+        'ไอซียูได้ผลดีที่สุดเมื่อมีอวัยวะล้มเหลวหนึ่งถึงสองระบบจากสาเหตุที่แก้ไขได้',
+        'แต่ไม่สามารถเปลี่ยนการดำเนินโรคของมะเร็งระยะลุกลาม โรคอวัยวะระยะสุดท้าย หรือภาวะเปราะบางขั้นรุนแรงได้ ในกรณีเหล่านี้ไอซียูมักเปลี่ยนเพียง "สถานที่และวิธีที่ผู้ป่วยจากไป" มากกว่าจะเปลี่ยนว่าจะจากไปหรือไม่',
+        'ผู้ที่รอดชีวิตจำนวนมากยังมีอาการอ่อนแรง ความจำและสมาธิบกพร่อง และอารมณ์ซึมเศร้าต่อเนื่องอีกหลายเดือน'
+      ],
+      burden:[
+        'ภาวะสับสนเฉียบพลันพบได้ในผู้ป่วยสัดส่วนสูง และทำให้ผู้ป่วยหวาดกลัวและสับสนทิศทาง',
+        'ต้องแยกจากครอบครัวในช่วงเวลาที่สำคัญที่สุด',
+        'อดนอน และสูญเสียความเป็นส่วนตัวและศักดิ์ศรี'
+      ],
+      note:'การเข้าไอซียูไม่ใช่การตัดสินใจเดี่ยว ๆ แต่เป็นประตูไปสู่การรักษาข้ออื่นในหน้านี้ หากผู้ป่วยปฏิเสธเครื่องช่วยหายใจ การฟอกไต และยาเพิ่มความดันแล้ว ไอซียูแทบไม่เหลืออะไรให้ การพูดตรง ๆ เช่นนี้ช่วยให้ครอบครัวเข้าใจว่าการดูแลแบบประคับประคองที่หอผู้ป่วยธรรมดาไม่ใช่การทอดทิ้ง'
+    }
+  },
+
+  shock: {
+    icon:'activity', trial:false,
+    en:{
+      title:'Cardioversion and Defibrillation',
+      what:'An electric shock to the chest to correct a dangerously abnormal heart rhythm.',
+      involves:[
+        'For a conscious patient with a fast rhythm: a planned shock under short sedation, so the patient is asleep for it.',
+        'During a cardiac arrest: an immediate shock as part of resuscitation, alongside chest compressions.',
+        'Sticky pads on the chest and back, and continuous monitoring afterwards.'
+      ],
+      outcome:[
+        'For a conscious patient whose blood pressure is dropping because of an abnormal rhythm, cardioversion usually restores a normal rhythm quickly and relieves the symptoms.',
+        'During cardiac arrest, a shock only helps for certain rhythms; for the commonest arrest rhythms in advanced illness, it has nothing to act on.',
+        'The rhythm can return, and the shock may need repeating.'
+      ],
+      burden:[
+        'Soreness of the chest wall and skin burns where the pads sit.',
+        'Brief sedation, with its own risks.',
+        'If the patient is awake and unsedated, the shock is painful.'
+      ],
+      note:'These two uses must be separated on the form. Cardioversion for a symptomatic arrhythmia in a conscious patient is a comfort and stability measure, and many patients who decline CPR should still be offered it. Defibrillation during an arrest, however, is a component of resuscitation — accepting shocks while declining chest compressions is not a coherent plan, because the shocked heart will not perfuse without them.'
+    },
+    th:{
+      title:'การช็อกไฟฟ้าหัวใจ',
+      what:'การปล่อยกระแสไฟฟ้าผ่านหน้าอก เพื่อแก้ไขจังหวะการเต้นของหัวใจที่ผิดปกติจนเป็นอันตราย',
+      involves:[
+        'กรณีผู้ป่วยรู้สึกตัวและหัวใจเต้นเร็วผิดปกติ จะเป็นการช็อกที่วางแผนไว้ โดยให้ยานอนหลับสั้น ๆ ให้ผู้ป่วยหลับขณะทำ',
+        'กรณีหัวใจหยุดเต้น จะช็อกทันทีเป็นส่วนหนึ่งของการกู้ชีพ ควบคู่กับการกดหน้าอก',
+        'ต้องติดแผ่นนำไฟฟ้าที่หน้าอกและหลัง และเฝ้าติดตามคลื่นไฟฟ้าหัวใจต่อเนื่องหลังทำ'
+      ],
+      outcome:[
+        'ในผู้ป่วยที่รู้สึกตัวและความดันกำลังตกจากจังหวะหัวใจที่ผิดปกติ การช็อกมักปรับจังหวะให้กลับมาปกติได้เร็วและทำให้อาการดีขึ้น',
+        'ระหว่างหัวใจหยุดเต้น การช็อกได้ผลเฉพาะกับบางจังหวะเท่านั้น ซึ่งจังหวะที่พบบ่อยที่สุดในผู้ป่วยโรคระยะท้ายมักไม่ใช่จังหวะที่ช็อกได้',
+        'จังหวะที่ผิดปกติอาจกลับมาอีก และอาจต้องช็อกซ้ำ'
+      ],
+      burden:[
+        'ปวดระบมผนังหน้าอก และผิวหนังไหม้บริเวณที่ติดแผ่นนำไฟฟ้า',
+        'ต้องได้รับยานอนหลับ ซึ่งมีความเสี่ยงในตัวเอง',
+        'หากผู้ป่วยรู้สึกตัวและยังไม่ได้รับยานอนหลับ การช็อกจะเจ็บมาก'
+      ],
+      note:'ต้องแยกการใช้งานสองแบบนี้ให้ชัดในเอกสาร การช็อกปรับจังหวะในผู้ป่วยที่รู้สึกตัวและมีอาการ ถือเป็นการรักษาเพื่อความสุขสบายและความคงที่ ผู้ป่วยหลายรายที่ปฏิเสธการกู้ชีพก็ยังควรได้รับ ส่วนการช็อกระหว่างหัวใจหยุดเต้นเป็นองค์ประกอบหนึ่งของการกู้ชีพ การรับการช็อกแต่ปฏิเสธการกดหน้าอกไม่ใช่แผนที่สมเหตุสมผล เพราะหัวใจที่ถูกช็อกจะไม่มีเลือดไปเลี้ยงร่างกายหากไม่กดหน้าอก'
+    }
+  },
+
+  cpr: {
+    icon:'heart', trial:false,
+    en:{
+      title:'Cardiopulmonary Resuscitation',
+      what:'What is done at the moment the heart stops: forceful chest compressions, shocks, adrenaline, and a breathing tube.',
+      involves:[
+        'Compressions deep and fast enough to break ribs, which happens in most older patients.',
+        'A breathing tube and ventilator, and intensive care afterwards for anyone whose heart restarts.',
+        'The attempt is made immediately, by whoever is present, with no time to consult anyone.'
+      ],
+      outcome:[
+        'Of adults whose heart stops in hospital, roughly one in five survives to go home. Television gives a far more optimistic impression, and most patients estimate the figure at two or three times the truth.',
+        'That average conceals enormous variation. For a patient with cancer that has spread, or with several organs already failing, or with advanced frailty, survival is closer to one in twenty — and in some of those groups it approaches zero.',
+        'Among those who do survive, some have lasting brain injury from the period without circulation.',
+        'When death is expected from an advanced illness, CPR does not reverse the dying process; it interrupts it briefly and usually ends the same way, but with a more distressing final few minutes.'
+      ],
+      burden:[
+        'Broken ribs and a breastbone injury are usual rather than exceptional.',
+        'If successful, waking in intensive care on a ventilator.',
+        'If unsuccessful, the last minutes are spent surrounded by a resuscitation team rather than by family.'
+      ],
+      note:'CPR cannot be a time-limited trial: there is no time to decide at the moment of arrest, which is precisely why it is decided now. State explicitly — to the patient and in the notes — that a decision not to attempt CPR changes nothing else. All other treatment, including antibiotics, oxygen, fluids, dialysis, and admission to hospital, continues exactly as before unless separately declined. This is the single most commonly misunderstood point in the whole conversation.'
+    },
+    th:{
+      title:'การกู้ชีพเมื่อหัวใจหยุดเต้น (CPR)',
+      what:'สิ่งที่ทำในวินาทีที่หัวใจหยุดเต้น ได้แก่ การกดหน้าอกอย่างแรง การช็อกไฟฟ้า การฉีดยากระตุ้นหัวใจ และการใส่ท่อช่วยหายใจ',
+      involves:[
+        'ต้องกดหน้าอกลึกและเร็วพอที่จะทำให้กระดูกซี่โครงหัก ซึ่งเกิดขึ้นกับผู้สูงอายุส่วนใหญ่',
+        'ต้องใส่ท่อช่วยหายใจและต่อเครื่องช่วยหายใจ และผู้ที่หัวใจกลับมาเต้นต้องเข้าไอซียูต่อ',
+        'ต้องลงมือทันทีโดยผู้ที่อยู่ตรงนั้น ไม่มีเวลาปรึกษาใครทั้งสิ้น'
+      ],
+      outcome:[
+        'ในผู้ใหญ่ที่หัวใจหยุดเต้นในโรงพยาบาล ประมาณ 1 ใน 5 รอดชีวิตจนได้กลับบ้าน ภาพจากละครโทรทัศน์ให้ความหวังสูงเกินจริงมาก และผู้ป่วยส่วนใหญ่ประเมินตัวเลขนี้สูงกว่าความจริงสองถึงสามเท่า',
+        'ค่าเฉลี่ยนี้ซ่อนความแตกต่างมหาศาลไว้ ในผู้ป่วยมะเร็งที่แพร่กระจายแล้ว หรือมีอวัยวะล้มเหลวหลายระบบ หรือร่างกายเปราะบางขั้นรุนแรง โอกาสรอดใกล้เคียง 1 ใน 20 และในบางกลุ่มเข้าใกล้ศูนย์',
+        'ในกลุ่มที่รอดชีวิต บางรายมีสมองบาดเจ็บถาวรจากช่วงที่เลือดไม่ไปเลี้ยงสมอง',
+        'เมื่อการเสียชีวิตเป็นผลที่คาดหมายได้จากโรคระยะท้าย การกู้ชีพไม่ได้ย้อนกลับกระบวนการนั้น เพียงขัดจังหวะไว้ชั่วครู่ และมักลงเอยเหมือนเดิม แต่นาทีสุดท้ายจะทรมานกว่า'
+      ],
+      burden:[
+        'กระดูกซี่โครงและกระดูกหน้าอกหักเป็นเรื่องปกติ ไม่ใช่ข้อยกเว้น',
+        'หากสำเร็จ ผู้ป่วยจะตื่นขึ้นมาในไอซียูพร้อมเครื่องช่วยหายใจ',
+        'หากไม่สำเร็จ นาทีสุดท้ายจะอยู่ท่ามกลางทีมกู้ชีพ แทนที่จะอยู่กับครอบครัว'
+      ],
+      note:'การกู้ชีพไม่สามารถเป็นการ "ทดลองรักษาตามกำหนด" ได้ เพราะไม่มีเวลาให้ตัดสินใจในวินาทีนั้น จึงต้องตัดสินใจไว้ล่วงหน้า ต้องระบุให้ชัดเจนทั้งกับผู้ป่วยและในเวชระเบียนว่า การตัดสินใจไม่กู้ชีพ "ไม่เปลี่ยนแปลงการรักษาอื่นใดทั้งสิ้น" ทั้งยาปฏิชีวนะ ออกซิเจน สารน้ำ การฟอกไต และการรับไว้ในโรงพยาบาล ยังคงดำเนินต่อไปตามเดิม เว้นแต่จะปฏิเสธแยกต่างหาก ข้อนี้คือประเด็นที่ถูกเข้าใจผิดบ่อยที่สุดในการสนทนาทั้งหมด'
+    }
+  }
+
+};
 /* ═══════════════════ STATE ═══════════════════ */
 
 const store = {
@@ -2688,10 +3371,15 @@ const store = {
 
 const state = {
   lang:    store.get('bca.lang', 'en') === 'th' ? 'th' : 'en',
+  view:    'proc',            // 'proc' | 'acp'
   key:     'ecmo',
   variant: null,
   query:   '',
   menu:    false,
+  // Care-plan choices are clinical information about an identifiable
+  // person, so they are deliberately NOT persisted to localStorage.
+  acp:     {},
+  acpOpen: {},
   open:    Object.fromEntries(Object.keys(CATEGORIES).map(k => [k, true]))
 };
 
@@ -2737,7 +3425,7 @@ for (const [key, d] of Object.entries(DATA)) {
     }
   }
   (d.variants || []).forEach(v => parts.push(v.en, v.th));
-  haystack[key] = parts.join('   ').toLowerCase();
+  haystack[key] = parts.join('  ').toLowerCase();
 }
 
 function grouped(){
@@ -2756,18 +3444,32 @@ function renderRail(){
   const groups = grouped();
   const total  = Object.values(groups).reduce((n, g) => n + g.length, 0);
   const searching = state.query.trim().length > 0;
+  const L = t();
 
-  document.getElementById('railCount').textContent = t().counted(total);
+  // The bar always names the procedure on screen, so the current selection
+  // stays visible once the panel is closed.
+  const p = DATA[state.key];
+  document.getElementById('selCat').textContent  = CATEGORIES[p.cat][state.lang];
+  document.getElementById('selName').textContent = p[state.lang].title;
+  document.getElementById('selChev').innerHTML   = state.menu ? I.chevU : I.chevD;
+  document.getElementById('selBtn').setAttribute('aria-expanded', state.menu);
+
+  const acpBtn = document.getElementById('acpNavBtn');
+  acpBtn.innerHTML = `${I.shield}<span>${esc(L.acpNav)}</span>`;
+  acpBtn.setAttribute('aria-current', state.view === 'acp');
+  acpBtn.setAttribute('title', L.acpNav);
+
+  document.getElementById('railCount').textContent = L.counted(total);
   const allOpen = Object.values(state.open).every(Boolean);
-  document.getElementById('expandBtn').textContent = allOpen ? t().collapseAll : t().expandAll;
+  document.getElementById('expandBtn').textContent = allOpen ? L.collapseAll : L.expandAll;
 
   if (total === 0) {
     document.getElementById('railBody').innerHTML =
-      `<div class="rail-empty">${esc(t().noResults)}</div>`;
+      `<div class="rail-empty">${esc(L.noResults)}</div>`;
     return;
   }
 
-  document.getElementById('railBody').innerHTML = Object.entries(groups).map(([cat, list]) => {
+  document.getElementById("railBody").innerHTML = Object.entries(groups).map(([cat, list]) => {
     if (!list.length) return '';
     // While searching, force every matching category open — hiding hits behind
     // a collapsed header is the classic filter bug.
@@ -2906,37 +3608,204 @@ function renderRecord(){
 /* Patient-facing only: plain-language consent risks, alternatives, and the
    consequence of declining — never the clinician-facing step hazards. */
 
+
+/* ═══════════════════ ADVANCE CARE PLAN VIEW ═══════════════════ */
+
+const acpCount = () => Object.keys(state.acp).length;
+const acpChoice = id => ACP_CHOICES.find(c => c.id === id);
+const acpKeys = () => Object.keys(ACP);
+
+/* Detail is collapsed by default. This page is read aloud beside a patient,
+   one item at a time — eight expanded cards is a wall nobody works through. */
+const acpBlock = (key, item) => {
+  const L = t(), d = item[state.lang], picked = state.acp[key];
+  const open = !!state.acpOpen[key];
+
+  const sec = (label, arr) => `
+    <div class="acp-sec">
+      <h4>${esc(label)}</h4>
+      <ul>${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    </div>`;
+
+  return `
+  <section class="acp-card${open ? ' is-open' : ''}" id="acp-${esc(key)}">
+    <header class="acp-head">
+      <div class="acp-ttl">${I[item.icon] || I.activity}<h3>${esc(d.title)}</h3></div>
+      <span class="acp-tag ${item.trial ? 'tag-trial' : 'tag-notrial'}">
+        ${esc(item.trial ? L.acpTrialTag : L.acpNoTrialTag)}
+      </span>
+    </header>
+
+    <p class="acp-what">${esc(d.what)}</p>
+
+    <button class="acp-toggle" data-acpx="${esc(key)}" aria-expanded="${open}"
+            aria-controls="det-${esc(key)}">
+      ${open ? I.chevU : I.chevD}<span>${esc(open ? L.acpHide : L.acpShow)}</span>
+    </button>
+
+    <div class="acp-detail" id="det-${esc(key)}"${open ? '' : ' hidden'}>
+      <div class="acp-grid">
+        ${sec(L.acpInvolves, d.involves)}
+        ${sec(L.acpOutcome,  d.outcome)}
+      </div>
+      ${sec(L.acpBurden, d.burden)}
+      <div class="acp-note">${I.info}<div><b>${esc(L.acpNote)}</b>${esc(d.note)}</div></div>
+    </div>
+
+    <div class="acp-decide">
+      <span class="acp-dlabel">${esc(L.acpDecision)}</span>
+      <div class="seg acp-seg">
+        ${ACP_CHOICES.map(c => `
+          <button data-acp="${esc(key)}" data-choice="${esc(c.id)}"
+                  class="ch-${c.s}" aria-pressed="${picked === c.id}"
+                  ${!item.trial && c.id === 'trial' ? 'disabled title="not applicable"' : ''}>
+            ${esc(c[state.lang])}
+          </button>`).join('')}
+      </div>
+    </div>
+  </section>`;
+};
+
+function renderACP(){
+  const L = t();
+  const allOpen = acpKeys().every(k => state.acpOpen[k]);
+
+  const glance = acpKeys().map(k => {
+    const picked = state.acp[k], c = picked && acpChoice(picked);
+    return `<button class="gl-row" data-goto="${esc(k)}">
+      <span class="gl-t">${esc(ACP[k][state.lang].title)}</span>
+      <span class="gl-d ${c ? 'gl-' + c.s : 'gl-none'}">${esc(c ? c[state.lang] : '—')}</span>
+    </button>`;
+  }).join('');
+
+  document.getElementById('pane').innerHTML = `
+  <article class="record">
+    <header class="rec-head">
+      <div class="eyebrow">${I.shield} ${esc(L.acpNav)}</div>
+      <h2 class="rec-title">${esc(L.acpTitle)}</h2>
+      <p class="rec-desc">${esc(L.acpLead)}</p>
+    </header>
+
+    <div class="acp-key">${I.warn}<div><b>${esc(L.acpKey)}</b>${esc(L.acpDnacpr)}</div></div>
+
+    <div class="glance">
+      <div class="glance-hd">
+        <h3>${esc(L.acpGlance)}</h3>
+        <span class="acp-prog">${esc(L.acpProgress(acpCount()))}</span>
+      </div>
+      <div class="glance-rows">${glance}</div>
+      <div class="glance-act">
+        <button class="btn" id="acpExpand">${esc(allOpen ? L.collapseAll : L.expandAll)}</button>
+        <button class="btn" id="acpReset">${esc(L.acpReset)}</button>
+        <button class="btn btn-accent" id="acpPrint">${I.print} ${esc(L.acpPrint)}</button>
+      </div>
+    </div>
+
+    ${acpKeys().map(k => acpBlock(k, ACP[k])).join('')}
+
+    <p class="acp-privacy">${esc(L.acpPrivacy)}</p>
+    <p class="acp-privacy">${esc(L.acpLegal)}</p>
+  </article>`;
+}
+/* Care-plan print sheet. Records the decisions actually made and leaves the
+   rest explicitly blank — an unmarked item must read as "not discussed",
+   never as a refusal. */
+function buildACPSheet(){
+  const L = t();
+  const line = lbl => `<div>${esc(lbl)}</div>`;
+  const row = ([k, item]) => {
+    const picked = state.acp[k], c = picked && acpChoice(picked);
+    return `<tr>
+      <td>${esc(item[state.lang].title)}</td>
+      <td class="${c ? 'dec dec-' + c.s : 'dec dec-none'}">${esc(c ? c[state.lang] : L.acpUnset)}</td>
+    </tr>`;
+  };
+  document.getElementById('sheet').innerHTML = `
+    <div class="sheet-bar">
+      <button class="btn" id="sheetClose">${I.close} ${esc(L.close)}</button>
+      <button class="btn btn-accent" id="sheetPrint">${I.print} ${esc(L.print)}</button>
+      <span class="hint">${esc(L.printHintA)} <span class="kbd">${IS_MAC ? '⌘P' : 'Ctrl+P'}</span> ${esc(L.printHintB)}</span>
+    </div>
+    <div class="sheet-doc">
+      <h1>${esc(L.acpTitle)}</h1>
+      <p class="sub">${esc(L.acpSheetTitle)}</p>
+      <div class="idbar">${line(L.sPatient)}${line(L.sHn)}${line(L.sDate)}</div>
+
+      <h2>${esc(L.acpDecision)}</h2>
+      <table class="acp-table">
+        <tbody>${Object.entries(ACP).map(row).join('')}</tbody>
+      </table>
+
+      <h2>${esc(L.acpGoals)}</h2>
+      <div class="ruled"></div><div class="ruled"></div><div class="ruled"></div>
+
+      <h2>${esc(L.acpSurrogate)}</h2>
+      <div class="ruled"></div>
+
+      <h2>${esc(L.acpKey)}</h2>
+      <p>${esc(L.acpDnacpr)}</p>
+
+      <div class="sig">
+        <div>${esc(L.sSigP)}</div>
+        <div>${esc(L.sSigD)}</div>
+        <div>${esc(L.sSigWitness)}</div>
+      </div>
+      <p class="fine">${esc(L.acpLegal)}</p>
+    </div>`;
+}
+const IS_MAC = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || '');
+
 function buildSheet(){
+  if (state.view === "acp") return buildACPSheet();
   const d = data(), L = t();
   const line = lbl => `<div>${esc(lbl)}</div>`;
   document.getElementById('sheet').innerHTML = `
-    <h1>${esc(d.title)}</h1>
-    <p class="sub">${esc(L.sheetTitle)}</p>
-    <div class="idbar">${line(L.sPatient)}${line(L.sHn)}${line(L.sDate)}</div>
-
-    <h2>${esc(L.sWhat)}</h2>
-    <p>${esc(d.description)}</p>
-
-    <h2>${esc(L.sWhy)}</h2>
-    <ul>${d.benefits.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
-
-    <h2>${esc(L.sRisk)}</h2>
-    <ul>${(d.consent || []).map(c =>
-      `<li>${esc(c.t)} &mdash; <span class="fr">${esc(c.f)}</span></li>`
-    ).join('')}</ul>
-
-    <h2>${esc(L.sAlt)}</h2>
-    <ul>${(d.alts || []).map(a => `<li>${esc(a)}</li>`).join('')}</ul>
-
-    <h2>${esc(L.sDecline)}</h2>
-    <p>${esc(d.noAction || '')}</p>
-
-    <div class="sig">
-      <div>${esc(L.sSigP)}</div>
-      <div>${esc(L.sSigD)}</div>
+    <div class="sheet-bar">
+      <button class="btn" id="sheetClose">${I.close} ${esc(L.close)}</button>
+      <button class="btn btn-accent" id="sheetPrint">${I.print} ${esc(L.print)}</button>
+      <span class="hint">${esc(L.printHintA)} <span class="kbd">${IS_MAC ? '⌘P' : 'Ctrl+P'}</span> ${esc(L.printHintB)}</span>
     </div>
-    <p class="fine">${esc(L.sFine)}</p>`;
+    <div class="sheet-doc">
+      <h1>${esc(d.title)}</h1>
+      <p class="sub">${esc(L.sheetTitle)}</p>
+      <div class="idbar">${line(L.sPatient)}${line(L.sHn)}${line(L.sDate)}</div>
+
+      <h2>${esc(L.sWhat)}</h2>
+      <p>${esc(d.description)}</p>
+
+      <h2>${esc(L.sWhy)}</h2>
+      <ul>${d.benefits.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
+
+      <h2>${esc(L.sRisk)}</h2>
+      <ul>${(d.consent || []).map(c =>
+        `<li>${esc(c.t)} &mdash; <span class="fr">${esc(c.f)}</span></li>`
+      ).join('')}</ul>
+
+      <h2>${esc(L.sAlt)}</h2>
+      <ul>${(d.alts || []).map(a => `<li>${esc(a)}</li>`).join('')}</ul>
+
+      <h2>${esc(L.sDecline)}</h2>
+      <p>${esc(d.noAction || '')}</p>
+
+      <div class="sig">
+        <div>${esc(L.sSigP)}</div>
+        <div>${esc(L.sSigD)}</div>
+      </div>
+      <p class="fine">${esc(L.sFine)}</p>
+    </div>`;
 }
+
+const sheetOpen  = () => document.body.dataset.sheet === 'open';
+function openSheet(){
+  buildSheet();
+  document.body.dataset.sheet = 'open';
+  const s = document.getElementById('sheet');
+  s.scrollTop = 0;
+  // Focus the panel so Escape and scroll keys land here rather than the page behind.
+  s.setAttribute('tabindex', '-1');
+  s.focus({ preventScroll: true });
+}
+function closeSheet(){ delete document.body.dataset.sheet; }
 
 /* ═══════════════════ CHROME & EVENTS ═══════════════════ */
 
@@ -2947,7 +3816,6 @@ function renderChrome(){
   document.getElementById('discText').textContent  = L.disclaimer;
   document.getElementById('discIcon').innerHTML    = I.warn;
   document.getElementById('searchIcon').innerHTML  = I.search;
-  document.getElementById('menuBtn').innerHTML     = I.menu;
   document.getElementById('langBtn').innerHTML     =
     `${I.langs}<span class="mono">${state.lang === 'en' ? 'ไทย' : 'ENG'}</span>`;
   const s = document.getElementById('search');
@@ -2960,10 +3828,10 @@ function renderChrome(){
 function render(){
   renderChrome();
   renderRail();
-  renderRecord();
+  state.view === "acp" ? renderACP() : renderRecord();
   buildSheet();
-  document.getElementById('rail').dataset.open = state.menu;
-  document.getElementById('menuBtn').setAttribute('aria-expanded', state.menu);
+  const panel = document.getElementById('selPanel');
+  panel.hidden = !state.menu;
   let scrim = document.getElementById('scrim');
   if (state.menu && !scrim) {
     scrim = document.createElement('div');
@@ -2977,12 +3845,50 @@ function render(){
 
 /* Delegated so re-rendered nodes never need rebinding. */
 document.addEventListener('click', e => {
+  const nav = e.target.closest('[data-view]');
+  if (nav) { state.view = nav.dataset.view; state.menu = false; return render(); }
+
+  const dec = e.target.closest('[data-acp]');
+  if (dec) {
+    const k = dec.dataset.acp, c = dec.dataset.choice;
+    // Clicking the active choice clears it, so a mis-click cannot leave a
+    // decision on the record that the patient never actually made.
+    if (state.acp[k] === c) delete state.acp[k]; else state.acp[k] = c;
+    return render();
+  }
+
+  const ax = e.target.closest('[data-acpx]');
+  if (ax) {
+    const k = ax.dataset.acpx;
+    if (state.acpOpen[k]) delete state.acpOpen[k]; else state.acpOpen[k] = 1;
+    return render();
+  }
+
+  const go = e.target.closest('[data-goto]');
+  if (go) {
+    state.acpOpen[go.dataset.goto] = 1;
+    render();
+    document.getElementById('acp-' + go.dataset.goto)
+      ?.scrollIntoView({ behavior:'smooth', block:'start' });
+    return;
+  }
+
+  if (e.target.closest('#acpExpand')) {
+    const all = Object.keys(ACP).every(k => state.acpOpen[k]);
+    state.acpOpen = all ? {} : Object.fromEntries(Object.keys(ACP).map(k => [k, 1]));
+    return render();
+  }
+
+  if (e.target.closest('#acpReset')) { state.acp = {}; return render(); }
+  if (e.target.closest('#acpPrint')) { openSheet(); window.print(); return; }
+
   const cat = e.target.closest('[data-cat]');
   if (cat) { state.open[cat.dataset.cat] = !state.open[cat.dataset.cat]; return render(); }
 
   const pick = e.target.closest('[data-key]');
   if (pick) {
     state.key = pick.dataset.key;
+    state.view = "proc";
     // Reset the variant with the selection, not in an effect afterwards —
     // otherwise the first paint looks up last procedure's variant and shows
     // an empty step list for a frame.
@@ -2994,8 +3900,17 @@ document.addEventListener('click', e => {
   const v = e.target.closest('[data-variant]');
   if (v) { state.variant = v.dataset.variant; return render(); }
 
-  if (e.target.closest('#printBtn'))  { buildSheet(); return window.print(); }
-  if (e.target.closest('#menuBtn'))   { state.menu = true; return render(); }
+  // Show the sheet first, then ask to print. If the embedder suppresses
+  // print() the clinician still has the full sheet on screen.
+  if (e.target.closest("#printBtn"))   { openSheet(); window.print(); return; }
+  if (e.target.closest("#sheetPrint")) { window.print(); return; }
+  if (e.target.closest("#sheetClose")) { closeSheet(); return; }
+  if (e.target.closest('#selBtn')) {
+    state.menu = !state.menu;
+    render();
+    if (state.menu) document.getElementById('search').focus();
+    return;
+  }
   if (e.target.closest('#discClose')) { return document.getElementById('disclaimer').remove(); }
 
   if (e.target.closest('#expandBtn')) {
@@ -3025,9 +3940,11 @@ document.getElementById('search').addEventListener('input', e => {
 });
 
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && state.menu) { state.menu = false; render(); }
+  if (e.key === "Escape" && sheetOpen()) { closeSheet(); return; }
+  if (e.key === "Escape" && state.menu)  { state.menu = false; render(); }
   if (e.key === '/' && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) {
     e.preventDefault();
+    if (!state.menu) { state.menu = true; render(); }
     document.getElementById('search').focus();
   }
 });
@@ -3043,4 +3960,139 @@ const savedTheme = store.get('bca.theme', null);
 if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
 paintThemeBtn();
 render();
+</script>
+
+<div class="zcl-modal" id="zclModal" hidden role="dialog" aria-modal="true" aria-labelledby="zclTitle"><div class="zcl-sheet"><header><h2 id="zclTitle">What's new<small>Version history</small></h2><button type="button" class="zcl-x" data-zcl-close aria-label="Close">×</button></header><div class="zcl-bd" id="zclBody"></div></div></div>
+<script>
+/* ---------- changelog (newest first; bump on every update) ---------- */
+(function(){
+const changelogData=[
+ {"version":"v1.6.3","date":"December 23, 2026","features":["Risk figures checked against their cited papers on PubMed, and new sources added for 59 lines.","Figures with no confirming source now show N/A."],"bugs":["Several risk figures did not match the paper they cited."]},
+ {"version":"v1.6.2","date":"October 7, 2026","features":["Colour-coded panels for easier reading: each panel has its own colour edge and a tinted header, so sections are easier to tell apart at a glance."],"bugs":[]},
+ {
+  "version": "v1.6.1",
+  "date": "October 7, 2026",
+  "features": [
+   "Floating selector bar made slimmer — 41px tall instead of 56px. Controls dropped from 40px to 32px and the category moved onto the same line as the procedure name instead of stacking above it.",
+   "Category label in the bar hides below 900px and the Advance Care Plan label collapses to its icon below 700px, so the procedure name keeps the space on smaller screens."
+  ],
+  "bugs": []
+ },
+ {
+  "version": "v1.6.0",
+  "date": "October 6, 2026",
+  "features": [
+   "Procedure selector moved to a floating bar pinned to the top of the page. It names the procedure currently on screen and opens a dropdown with the search box and the full grouped list.",
+   "Left sidebar removed — the record now uses the full page width instead of sharing it with a 308px rail.",
+   "Advance Care Plan moved into the floating bar as a pill button beside the selector."
+  ],
+  "bugs": [
+   "Removed a stray NUL byte that had crept into the search index separator. It sat inside a string literal so nothing broke, but it would have become a script-stopping syntax error if the surrounding code were ever edited."
+  ]
+ },
+ {
+  "version": "v1.5.1",
+  "date": "October 6, 2026",
+  "features": [
+   "In-app changelog — tap the version badge next to the title. Replaces the fixed \"v1.0\" label beside TH / EN, which had not been updated since the first release."
+  ],
+  "bugs": []
+ },
+ {
+  "version": "v1.5.0",
+  "date": "September 16, 2026",
+  "features": [
+   "Advance Care Plan page easier to read: two columns, larger type, detail collapsed by default with Expand all, and an \"At a glance\" strip showing every decision with a colour-coded badge.",
+   "Procedure Map removed."
+  ],
+  "bugs": []
+ },
+ {
+  "version": "v1.4.0",
+  "date": "September 16, 2026",
+  "features": [
+   "Procedure Map: body diagram with 24 procedures grouped by site and lay explanations, plus a family hand-out (removed again in v1.5.0)."
+  ],
+  "bugs": [
+   "Label corrected from \"Advanced\" to \"Advance\" care plan."
+  ]
+ },
+ {
+  "version": "v1.3.0",
+  "date": "September 16, 2026",
+  "features": [
+   "Advance Care Plan page: eight decisions (e.g. haemodialysis, vasopressors, ventilation, ICU, CPR) with time-limited-trial options where they apply, a standing \"DNACPR changes nothing else\" note, and a printable record with signature blocks. Nothing is stored."
+  ],
+  "bugs": []
+ },
+ {
+  "version": "v1.2.0",
+  "date": "September 16, 2026",
+  "features": [
+   "Patient sheet opens on screen first, with Close and Print buttons and a Ctrl+P hint."
+  ],
+  "bugs": [
+   "The Print button did nothing inside the artifact viewer."
+  ]
+ },
+ {
+  "version": "v1.1.0",
+  "date": "September 16, 2026",
+  "features": [
+   "PMID citations: 322 of 402 risk entries linked to 145 verified PubMed records, shown with journal and year; uncited figures carry a \"no citation\" marker."
+  ],
+  "bugs": []
+ },
+ {
+  "version": "v1.0.0",
+  "date": "September 16, 2026",
+  "features": [
+   "First release, rebuilt from the React prototype: 24 procedures in Thai and English with steps, clinician-facing hazards and a separate patient consent block (natural-frequency risks, alternatives, consequences of declining), printable patient sheet, and search across all content in both languages."
+  ],
+  "bugs": [
+   "Clinical corrections to the prototype, e.g. EGD perforation risk added, VV-ECMO bleeding vs ICH figures separated, ≥4 weeks anticoagulation after cardioversion."
+  ]
+ }
+];
+const APP_VERSION=changelogData[0].version;
+const modal=document.getElementById('zclModal'),body=document.getElementById('zclBody');
+const btn=document.createElement('button');btn.type='button';btn.className='zcl-ver';btn.title="What's new";btn.textContent=APP_VERSION;
+function place(){if(btn.isConnected)return;const a=document.querySelector("#brandSub");if(a)a.appendChild(btn);}
+place();setInterval(place,1500);
+let back=null;
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function open(){back=document.activeElement;
+  body.innerHTML=changelogData.map(l=>'<div class="zcl-item"><h3>'+esc(l.version)+'<span>'+esc(l.date)+'</span></h3>'+(l.features.length?'<h5>New</h5><ul>'+l.features.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+(l.bugs.length?'<h5>Fixed</h5><ul>'+l.bugs.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'</div>').join('');
+  modal.hidden=false;document.documentElement.style.overflow='hidden';try{modal.querySelector('[data-zcl-close]').focus();}catch(e){}}
+function close(){modal.hidden=true;document.documentElement.style.overflow='';try{back&&back.focus();}catch(e){}}
+btn.addEventListener('click',open);
+modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('[data-zcl-close]'))close();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)close();});
+})();
+</script>
+<script id="zcol">
+/* ---------- colour-coded panels ---------- */
+(function(){
+  var P={blue:'#4C6EDB',green:'#1E9E63',red:'#D64545',amber:'#D18A1C',teal:'#1C9AB3',violet:'#8A6AD9'};
+  var KW=[[/risk|contraind|warn|danger|hazard|complication|safety|red flag|alarm|trouble/i,'red'],
+          [/drug|medic|intervention|treatment|dose|dosing|programm/i,'amber'],
+          [/history|findings|reference|notes|logic|reading|bedside|explain/i,'teal']];
+  var CYC=['blue','green','violet','teal'];
+  var SEL="header.rec-head,section.section,section.consent,section.acp-card",HEAD=".section-head,.consent-head,.acp-head";
+  function paint(){
+    var i=0,prev=null;
+    document.querySelectorAll(SEL).forEach(function(b){
+      if(b.closest('[role=dialog],dialog,.modal,.zcl-modal,.zcl-back,.sheet-doc,.sheet-bar'))return;
+      if(b.parentElement&&b.parentElement.closest(SEL))return;
+      var h=b.querySelector(HEAD)||b.querySelector('h1,h2,h3,h4'),tx=(h?h.textContent:b.textContent.slice(0,60))||'',k=null;
+      for(var j=0;j<KW.length;j++)if(KW[j][0].test(tx)){k=KW[j][1];break;}
+      if(!k||(k===prev&&k!=='red'&&k!=='amber')){k=CYC[i++%CYC.length];if(k===prev)k=CYC[i++%CYC.length];}
+      prev=k;
+      if(b.dataset.zk!==k){b.dataset.zk=k;b.style.setProperty('--zk',P[k]);}
+    });
+  }
+  var q=0;function later(){if(q)return;q=1;requestAnimationFrame(function(){q=0;paint();});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',paint);else paint();
+  new MutationObserver(later).observe(document.body,{childList:true,subtree:true});
+})();
 </script>
