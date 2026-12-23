@@ -20,6 +20,7 @@
     ':where(dialog)::backdrop{transition:opacity .2s,overlay .2s allow-discrete,display .2s allow-discrete}' +
     ':where(dialog:not([open]))::backdrop{opacity:0}' +
     '@starting-style{:where(dialog[open])::backdrop{opacity:0}}}';
+  css.textContent += '[data-ghost],[data-ghost] *{animation:none!important;transition:none!important;backdrop-filter:none!important}'; // its opening must not play again, and blur makes a fade stutter
   document.head.appendChild(css);
 
   function box(el) { return el.getBoundingClientRect(); }
@@ -160,18 +161,27 @@
     el.animate([rise ? { opacity: 0, translate: '0 10px' } : { opacity: 0 }, {}], t);
   }
 
+  // A removed part forgets how far it was scrolled, so remember it while it is on the page
+  var scrolled = new WeakMap();
+  addEventListener('scroll', function (e) { if (e.target.nodeType === 1) scrolled.set(e.target, [e.target.scrollTop, e.target.scrollLeft]); }, { capture: true, passive: true });
+
   // A pop-up that the app has already removed: fade out a copy that cannot be touched
   function ghost(el, parent, real) {
     if (!parent || !parent.isConnected || el.querySelector('canvas,iframe,video')) return;
     if (!real && !/dialog|fixed|modal|overlay|sheet|backdrop|shade/i.test((el.getAttribute('role') || '') + ' ' + el.className + ' ' + el.id)) return;
     var copy = real ? el : el.cloneNode(true);
     copy.setAttribute('data-ghost', ''); copy.setAttribute('aria-hidden', 'true'); copy.inert = true;
-    copy.style.pointerEvents = 'none'; copy.style.animation = 'none';
-    var from = (real || el).querySelectorAll('*');
-    var tops = [].map.call(from, function (x) { return x.scrollTop; });
+    copy.style.pointerEvents = 'none';
+    var from = (real || el).querySelectorAll('*'), to = copy.querySelectorAll('*');
     parent.appendChild(copy);
     if (!floats(copy)) { copy.remove(); return; }
-    [].forEach.call(copy.querySelectorAll('*'), function (x, i) { x.removeAttribute('id'); if (tops[i]) x.scrollTop = tops[i]; });
+    [].forEach.call(to, function (x, i) {
+      if (x.id && !x.closest('svg')) x.removeAttribute('id'); // drawings use their ids
+      var at = scrolled.get(from[i]);
+      if (at) { x.scrollTop = at[0]; x.scrollLeft = at[1]; }
+    });
+    var own = scrolled.get(real || el);
+    if (own) copy.scrollTop = own[0];
     copy.removeAttribute('role');
     copy.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: 'ease-in', fill: 'forwards' });
     setTimeout(function () { copy.remove(); }, 160);
