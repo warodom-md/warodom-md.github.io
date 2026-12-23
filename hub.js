@@ -42,7 +42,7 @@
   // ---- Site map ----
   var ICONS = MED.icons || {};
   function toApp(group) {
-    return function (a) { return { path: (group ? group + '/' : '') + a[0], tint: MED.tints[group], icon: ICONS[a[0]] ? svg(ICONS[a[0]], 22) : a[1], name: a[2], url: a[3], opt: a[4] || {} }; };
+    return function (a) { return { path: (group ? group + '/' : '') + a[0], tint: MED.tints[group], icon: ICONS[a[0]] ? svg(ICONS[a[0]], 22) : a[1], name: a[2], url: a[3].replace(/^(?!\/)/, '/'), opt: a[4] || {} }; };
   }
   var top = MED.top.map(toApp(''));
   var groups = MED.groups.map(function (g) { return { path: g[0], tint: MED.tints[g[0]], icon: g[1], name: g[2], apps: g[3].map(toApp(g[0])), building: (MED.building[g[0]] || []).map(function (b) { return { path: g[0] + '/' + b[0], tint: MED.tints[g[0]], icon: svg(ICONS[b[0]], 22), name: b[1], opt: {}, wip: true }; }) }; });
@@ -257,7 +257,7 @@
       '<h3 class="channel">' + ext('https://www.youtube.com/@medifluous', 'Medifluous') + '</h3><div class="videos">' +
       video('PL5-xyqO_aK0RGyKOxReJmJ1MMqXLxlmlY', 'Common Notify for Extern') +
       video('PL5-xyqO_aK0RucG9ABVvODi0qYF_zI-_Q', 'Random pearls') + '</div>' +
-      '<footer class="about"><img src="assets/photo.jpg" alt="Mark_Antonee" width="104" height="104" loading="lazy"><div><h2>Mark_Antonee</h2><p>Warodom Phaenthong, M.D.</p><div class="tools">' +
+      '<footer class="about"><img src="/assets/photo.jpg" alt="Mark_Antonee" width="104" height="104" loading="lazy"><div><h2>Mark_Antonee</h2><p>Warodom Phaenthong, M.D.</p><div class="tools">' +
       ext('https://www.facebook.com/profile.php?id=61595802609997', 'Facebook', 'pill') + ext('https://www.youtube.com/@mark_antonee9592', 'YouTube', 'pill') + '</div></div></footer></div>';
   }
   function plain() { only = kind = null; live = true; wip = false; } // no filter: every published app
@@ -327,7 +327,9 @@
   }
 
   // A damaged address (a broken % code) counts as unknown, and show() then opens the home page
-  function route() { try { return decodeURI(location.hash.replace(/^#\/?/, '')).replace(/\/$/, ''); } catch (e) { return '?'; } }
+  // Opened from an app's own icon (install.js), this page is at the app's address, /cardio/warfarin, and starts with that app
+  var start = find(apps, location.pathname.slice(1));
+  function route() { if (start && !location.hash) return start.path; try { return decodeURI(location.hash.replace(/^#\/?/, '')).replace(/\/$/, ''); } catch (e) { return '?'; } }
   function mark() {
     var now = '#/' + route();
     [].forEach.call(tree.querySelectorAll('a'), function (a) {
@@ -389,14 +391,15 @@
     leave(path);
     body.classList.toggle('inapp', !!app);
     $('full').hidden = !app;
-    offer(app && MED.installable.indexOf(app.path) >= 0 && !standalone() ? app : null);
+    offer(start || (app && MED.installable.indexOf(app.path) >= 0 ? app : null));
     var here = app || group;
     $('home').hidden = !here;
     $('pin').hidden = !app;
     if (app) { $('pin').dataset.p = app.path; $('pin').setAttribute('aria-pressed', listOf('medlib-fav').indexOf(app) >= 0); $('pin').setAttribute('aria-label', w('pin', app.name)); }
     if (app) opened(app); else if (first && $('splash')) setTimeout(closer($('splash')), 1000); else splash();
+    var counted = !first;
     first = false;
-    $('where').innerHTML = here ? '<span class="t-' + here.tint + '" aria-hidden="true">' + here.icon + '</span><b>' + esc(here.name) + '</b>' : '<span class="plate"><img src="assets/logo.png" alt="MED Library" width="62" height="20"></span>';
+    $('where').innerHTML = here ? '<span class="t-' + here.tint + '" aria-hidden="true">' + here.icon + '</span><b>' + esc(here.name) + '</b>' : '<span class="plate"><img src="/assets/logo.png" alt="MED Library" width="62" height="20"></span>';
     document.title = here ? here.name + ' · MED Library' : 'MED Library';
     if (app) {
       // A new frame each time: changing the address of an existing one would add an extra Back step
@@ -407,7 +410,8 @@
       page.replaceChildren(f);
       $('full').href = app.url;
       // Google does not count a change of the #/ part by itself, so tell it which app was opened (its name and address only)
-      if (window.gtag) gtag('event', 'page_view', { page_title: app.name, page_location: location.origin + '/' + app.path });
+      // (not for the app this page starts with: opening the page itself has counted it)
+      if (window.gtag && (counted || app !== start)) gtag('event', 'page_view', { page_title: app.name, page_location: location.origin + '/' + app.path });
     } else if (group) {
       page.innerHTML = '<div class="wrap"><h1>' + group.icon + ' ' + esc(group.name) + '</h1><p class="lead count">' + (group.apps.length ? '' : w('noApps')) + '</p>' +
         (group.apps.length || group.building.length ? '<div class="cards">' + card({ tint: group.tint }, group.apps.concat(wip || pending(group) ? group.building : [])) + '</div>' : '') + '</div>';
@@ -424,9 +428,9 @@
   // One app by itself: while it is open, this page carries the app's manifest, so the browser offers that app and not the library
   var solo = null;
   function offer(app) {
-    var l = document.querySelector('link[rel=manifest]'), url = app ? '/install/' + app.path + '/manifest.webmanifest' : 'manifest.webmanifest';
+    var l = document.querySelector('link[rel=manifest]'), url = app ? '/install/' + app.path + '/manifest.webmanifest' : '/manifest.webmanifest';
     solo = app;
-    $('solo').hidden = !app;
+    $('solo').hidden = !app || standalone();
     if (l.getAttribute('href') !== url) { l.setAttribute('href', url); installer = null; }
   }
   // The browser gives no install box (or the app is installed already): say how to do it by hand
@@ -476,7 +480,7 @@
     }, function () { saving = false; tell('cannot'); });
   }
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js').then(function (r) {
+    navigator.serviceWorker.register('/sw.js').then(function (r) {
       // Apps in other repositories can open offline only when this page is at the root of the site
       root = new URL(r.scope).pathname === '/';
       homeTools();

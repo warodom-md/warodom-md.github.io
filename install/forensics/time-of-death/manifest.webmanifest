@@ -1,0 +1,33 @@
+{
+  "id": "/forensics/time-of-death",
+  "name": "Time of Death",
+  "short_name": "Time of Death",
+  "description": "Teaching estimate of time since death. From MED Library by Mark_Antonee.",
+  "start_url": "/forensics/time-of-death",
+  "scope": "/forensics/time-of-death",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#ffffff",
+  "categories": [
+    "medical",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

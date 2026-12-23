@@ -101,7 +101,22 @@ window.MED = {
 
 // Apps that can be installed by themselves, from the Install button shown when they are open.
 // After a change here run: node tools/install-pages.js
-MED.installable = ['cardio/warfarin'];
+MED.installable = [
+  'cardio/cvs-exam', 'cardio/ekg-simulator', 'cardio/cardio-helper', 'cardio/warfarin', 'cardio/diuretics', 'cardio/anti-arrhythmics',
+  'chest/bronchodilator', 'chest/rr-counter', 'chest/o2-venturi-magic-box', 'chest/icd-simulator',
+  'ncd/adult-dz-screening', 'ncd/osa-guide', 'ncd/ht-guide',
+  'endocrine/dm-guide', 'endocrine/dld-guide', 'endocrine/thyroid-guide',
+  'gi/dili-timeline', 'gi/bac-calculator',
+  'icu/iv-fluids', 'icu/procedures',
+  'neuro/gait-simulator',
+  'id/adult-vaccine', 'id/pathogen-map', 'id/tb-guide', 'id/hiv-guide', 'id/travel-med-guide',
+  'nutrition/ons-guide',
+  'hemato/blood-products',
+  'air/rheuma-guide',
+  'genetics/genogram-maker',
+  'palliative/opiod-dose',
+  'forensics/time-of-death'
+];
 
 // Where each app keeps its own theme and language, by the app's slug: [theme key, language key].
 // The hub writes its choice there when an app opens. No language key: the app has one language or does not save the choice.

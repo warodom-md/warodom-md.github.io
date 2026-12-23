@@ -9,8 +9,9 @@ root address, because a service worker covers only the addresses below its own.
 - `apps.js`: the site map. Add, rename, move or remove an app here; the menu, home page and offline saving follow.
 - `install.js`, `tools/install-pages.js`: install one app by itself, with the Install button shown while it is open. For each app in
   `MED.installable` (`apps.js`) the tool writes the page the installed icon opens (`cardio/warfarin.html`, live at `/cardio/warfarin`)
-  and its manifest and icons (`install/`). Each app, and the library (`/index.html`), claims only its own address: Chrome refuses to
-  install an app inside the address range of an installed one.
+  and its manifest and icons (`install/`). That page shows `index.html` starting with the app, so addresses in `index.html` and `hub.js`
+  begin with `/`. Each app, and the library (`/index.html`), claims only its own address: Chrome refuses to install an app inside the
+  address range of an installed one. Keep the page of an app that moves to another group: installed icons still open it.
 - `icons.js`: one line icon per app. An app without one shows its emoji from `apps.js`.
 - `hub.css`, `hub.js`: the page itself, in the Bedside UI style of the Adult Bronchodilator Device Guide (English and Thai, light and dark).
 - `apps/`: four apps that existed only as code pasted into the Google Site.
