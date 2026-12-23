@@ -153,3 +153,16 @@ MED.words = {
   'opiod-dose': 'morphine fentanyl tramadol oxycodone pain cancer มอร์ฟีน ปวด',
   'time-of-death': 'rigor livor algor mortis postmortem autopsy ชันสูตร'
 };
+
+// Size of each app in KB, for sorting by size: its own files, without shared fonts. Pathogen Map includes its pictures
+// (29 MB, loaded as they are viewed). Measured 2026-12-23; update a number when an app changes a lot.
+MED.sizes = {
+  'adult-vaccine': 4040, 'rheuma-guide': 2134, 'ons-guide': 1400, 'bronchodilator': 1220,
+  'hiv-guide': 1210, 'anti-arrhythmics': 1030, 'cardio-helper': 1020, 'dm-guide': 1010,
+  'dld-guide': 1000, 'pathogen-map': 30060, 'tb-guide': 850, 'ekg-simulator': 790,
+  'ht-guide': 690, 'genogram-maker': 660, 'diuretics': 650, 'travel-med-guide': 630,
+  'iv-fluids': 620, 'icd-simulator': 540, 'warfarin': 440, 'opiod-dose': 440,
+  'procedures': 400, 'osa-guide': 390, 'cvs-exam': 390, 'adult-dz-screening': 380,
+  'dili-timeline': 290, 'blood-products': 290, 'thyroid-guide': 210, 'time-of-death': 170,
+  'gait-simulator': 100, 'rr-counter': 90, 'o2-venturi-magic-box': 80, 'bac-calculator': 70
+};
