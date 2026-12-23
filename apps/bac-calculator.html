@@ -366,7 +366,7 @@ try {
     </div>
   </section>
 
-  <section class="panel">
+  <section class="panel" data-open>
     <div class="panel-head">
       <h2 data-i18n="p2.title"></h2>
       <div class="seg-wrap">
@@ -409,7 +409,7 @@ try {
     </div>
   </section>
 
-  <section class="panel" id="estimate">
+  <section class="panel" id="estimate" data-open>
     <div class="panel-head">
       <h2 data-i18n="p3.title"></h2>
       <button type="button" class="copy" id="copyBtn" data-i18n="p3.copy"></button>
@@ -1223,7 +1223,7 @@ try {
 /* ---------- changelog (newest first; bump on every update) ---------- */
 (function(){
 const changelogData=[
- {"version":"v1.4.2","date":"December 23, 2026","features":[],"bugs":["The driving limit is now Thailand's 0.05 g/dL (0.02 for drivers under 20 or with a temporary or no licence) instead of 0.08."]},
+ {"version":"v1.4.2","date":"December 23, 2026","features":["The drinks and result panels now start open."],"bugs":["The driving limit is now Thailand's 0.05 g/dL (0.02 for drivers under 20 or with a temporary or no licence) instead of 0.08."]},
  {"version":"v1.4.1","date":"October 11, 2026","features":["Collapsible blocks: every block starts folded except the main one (history, consult note or case text; in the warfarin planner also Setting & situation and the Simple-mode calculator and schedule). Tap a block’s header to unfold or fold it, or use “Expand all / Collapse all” at the top. The app remembers your choices. Copy and Print always include every block."],"bugs":[]},
  {"version":"v1.3.3","date":"October 7, 2026","features":["Colour-coded panels for easier reading: each panel has its own colour edge and a tinted header, so sections are easier to tell apart at a glance."],"bugs":[]},
  {"version":"v1.3.2","date":"October 6, 2026","features":["Theme switch is now a single sun/moon button, as in the Bronchodilator Guide: it follows your device setting until you tap it, then remembers your choice."],"bugs":[]},
@@ -1361,6 +1361,7 @@ paint();
   }
   /* everything starts folded except the main block(s) */
   function defOpen(b){
+    if(b.hasAttribute('data-open'))return true;
     if(/^(history|consult note|current meds|setting & situation|picbox|dose calculator|new weekly schedule)/i.test(b.dataset.zfn))return true;
     return document.querySelector('[data-zfn]')===b;
   }
