@@ -81,8 +81,6 @@ window.MED = {
   ],
   // One colour per group, used in the chips, cards and menu (names from hub.css). '' is for the apps above the groups.
   tints: { '': 'teal', genetics: 'teal', cardio: 'emerald', chest: 'rose', ncd: 'sky', endocrine: 'yellow', gi: 'amber', icu: 'blue', neuro: 'fuchsia', id: 'lime', nutrition: 'orange', hemato: 'red', air: 'stone', nephro: 'cyan', palliative: 'slate', forensics: 'violet', emergency: 'orange', geriatrics: 'stone', onco: 'indigo', psych: 'sky', derm: 'rose' },
-  // Order of the group cards on the home page (groups left out here appear only in the menu)
-  homeOrder: ['cardio', 'ncd', 'endocrine', 'id', 'chest', 'gi', 'air', 'icu', 'hemato', 'nutrition', 'neuro', 'genetics', 'palliative', 'forensics', 'nephro', 'emergency', 'geriatrics', 'onco', 'psych', 'derm'],
   // Apps being made, by group: [slug for its icon, name]. The home page shows them, with a dotted line, when In construction is ticked in the filter. They do not open.
   // When one is published, move it to its group above. A group with no published app says "Pending apps".
   building: {
@@ -178,13 +176,14 @@ MED.words = {
   'time-of-death': 'rigor livor algor mortis postmortem autopsy ชันสูตร'
 };
 
-// The Filter panel on the home page: topics under short headings (a new topic must be added here too, or it has no button),
-// and what kind of app each one is. An app in neither list is a guide.
+// The three headings that topics stand under, and their order, in the side menu, the Filter panel and the home page.
+// Add a new topic here too. MED.kinds says what kind of app each one is; an app in neither list is a guide.
 MED.filters = {
-  body: ['cardio', 'chest', 'gi', 'endocrine', 'hemato', 'neuro', 'air', 'nephro', 'derm'],
-  general: ['ncd', 'id', 'nutrition', 'genetics', 'geriatrics', 'onco', 'psych'],
-  setting: ['icu', 'emergency', 'palliative', 'forensics']
+  body: ['neuro', 'psych', 'endocrine', 'cardio', 'chest', 'gi', 'nephro', 'hemato', 'air', 'derm'], // from head to toe, then the whole body
+  general: ['ncd', 'id', 'onco', 'geriatrics', 'nutrition', 'genetics'],
+  setting: ['emergency', 'icu', 'palliative', 'forensics']
 };
+MED.homeOrder = MED.filters.body.concat(MED.filters.general, MED.filters.setting); // order of the topic cards on the home page
 MED.kinds = {
   tool: ['cardio-helper', 'warfarin', 'rr-counter', 'o2-venturi-magic-box', 'dili-timeline', 'bac-calculator', 'genogram-maker', 'opiod-dose', 'time-of-death', 'neuro-localizer'],
   sim: ['ekg-simulator', 'icd-simulator', 'gait-simulator', 'pacemaker-simulator', 'ventilator-simulator']
