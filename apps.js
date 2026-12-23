@@ -83,7 +83,7 @@ window.MED = {
   tints: { '': 'teal', genetics: 'teal', cardio: 'emerald', chest: 'rose', ncd: 'sky', endocrine: 'yellow', gi: 'amber', icu: 'blue', neuro: 'fuchsia', id: 'lime', nutrition: 'orange', hemato: 'red', air: 'stone', nephro: 'cyan', palliative: 'slate', forensics: 'violet', emergency: 'orange', geriatrics: 'stone', onco: 'indigo', psych: 'sky', derm: 'rose' },
   // Order of the group cards on the home page (groups left out here appear only in the menu)
   homeOrder: ['cardio', 'ncd', 'endocrine', 'id', 'chest', 'gi', 'air', 'icu', 'hemato', 'nutrition', 'neuro', 'genetics', 'palliative', 'forensics', 'nephro', 'emergency', 'geriatrics', 'onco', 'psych', 'derm'],
-  // Apps being made, by group: [slug for its icon, name]. The home page shows them with a dotted line and they do not open.
+  // Apps being made, by group: [slug for its icon, name]. The home page shows them, with a dotted line, when In construction is ticked in the filter. They do not open.
   // When one is published, move it to its group above. A group with no published app says "Pending apps".
   building: {
     cardio: [['syncope-guide', 'Syncope Guide'], ['pacemaker-simulator', 'Pacemaker Simulator']],
@@ -100,6 +100,10 @@ window.MED = {
     geriatrics: [['geriatrics-guide', 'GERIATRICS GUIDE']]
   }
 };
+
+// Apps that can be installed by themselves, from the Install button shown when they are open.
+// After a change here run: node tools/install-pages.js
+MED.installable = ['cardio/warfarin'];
 
 // Where each app keeps its own theme and language, by the app's slug: [theme key, language key].
 // The hub writes its choice there when an app opens. No language key: the app has one language or does not save the choice.
@@ -182,8 +186,8 @@ MED.filters = {
   setting: ['icu', 'emergency', 'palliative', 'forensics']
 };
 MED.kinds = {
-  tool: ['cardio-helper', 'warfarin', 'rr-counter', 'o2-venturi-magic-box', 'dili-timeline', 'bac-calculator', 'genogram-maker', 'opiod-dose', 'time-of-death'],
-  sim: ['ekg-simulator', 'icd-simulator', 'gait-simulator']
+  tool: ['cardio-helper', 'warfarin', 'rr-counter', 'o2-venturi-magic-box', 'dili-timeline', 'bac-calculator', 'genogram-maker', 'opiod-dose', 'time-of-death', 'neuro-localizer'],
+  sim: ['ekg-simulator', 'icd-simulator', 'gait-simulator', 'pacemaker-simulator', 'ventilator-simulator']
 };
 
 // Size of each app in KB, for sorting by size: its own files, without shared fonts. Pathogen Map includes its pictures
