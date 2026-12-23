@@ -8,34 +8,34 @@ window.MED = {
   top: [], // apps shown above the groups
   groups: [
     ['cardio', '💚', 'CARDIO', [
-      ['cvs-exam', '❤️', 'CVS Exam', '/CVS_Exam_Guide/cvs-exam-guide.html', { en: 'Cardiovascular examination and auscultation', th: 'การตรวจร่างกายระบบหัวใจและการฟังเสียงหัวใจ' }],
-      ['ekg-simulator', '❤️', 'EKG Simulator', '/EKG_SIMULATOR/ekg-simulator.html', { en: '60 rhythms and conduction patterns, live', th: 'จำลอง EKG 60 รูปแบบแบบเคลื่อนไหว', beta: true }],
-      ['cardio-helper', '❤️', 'CARDIO HELPER', '/CARDIO-SUITE/af-care-suite.html#warf', { en: 'AF, HF, HTN, peri-op, DOAC and warfarin planners', th: 'ตัวช่วยวางแผน AF, HF, HTN, ก่อนผ่าตัด, DOAC และ warfarin' }],
+      ['cvs-exam', '❤️', 'CVS Exam', '/CVS_Exam_Guide/cvs-exam-guide.html', { en: 'Heart exam and auscultation', th: 'การตรวจและฟังเสียงหัวใจ' }],
+      ['ekg-simulator', '❤️', 'EKG Simulator', '/EKG_SIMULATOR/ekg-simulator.html', { en: '60 live rhythms and patterns', th: 'จำลอง EKG 60 รูปแบบแบบเคลื่อนไหว', beta: true }],
+      ['cardio-helper', '❤️', 'CARDIO HELPER', '/CARDIO-SUITE/af-care-suite.html#warf', { en: 'AF, HF, HTN, DOAC, warfarin, peri-op', th: 'AF, HF, HTN, DOAC, warfarin, ก่อนผ่าตัด' }],
       ['warfarin', '💊', 'Warfarin', '/Warfarin_Guide/warfarin-planner.html', { en: 'Warfarin dosing by INR', th: 'ปรับขนาดยา warfarin ตามค่า INR' }],
       ['diuretics', '💊', 'Diuretics', '/Diuretics_Guide/diuretic-guide.html', { en: '24 diuretics at the bedside', th: 'ข้อมูลยาขับปัสสาวะ 24 ชนิด' }],
-      ['anti-arrhythmics', '💊', 'Anti-Arrhythmics', '/Antiarrhythmic_Guide/antiarrhythmic-guide.html', { en: '27 antiarrhythmic and related drugs', th: 'ยาต้านหัวใจเต้นผิดจังหวะและยาที่เกี่ยวข้อง 27 ชนิด' }]
+      ['anti-arrhythmics', '💊', 'Anti-Arrhythmics', '/Antiarrhythmic_Guide/antiarrhythmic-guide.html', { en: '27 antiarrhythmic and related drugs', th: 'ยาหัวใจเต้นผิดจังหวะ 27 ชนิด' }]
     ]],
     ['chest', '🫁', 'CHEST', [
-      ['bronchodilator', '🫁', 'Bronchodilator', '/Adult-Bronchodilator-Guide-App/bronchodilator-guide.html', { en: 'Inhalers and nebulised drugs for asthma and COPD', th: 'ยาสูดพ่นสำหรับโรคหืดและ COPD' }],
+      ['bronchodilator', '🫁', 'Bronchodilator', '/Adult-Bronchodilator-Guide-App/bronchodilator-guide.html', { en: 'Inhaled drugs, asthma and COPD', th: 'ยาสูดพ่นสำหรับโรคหืดและ COPD' }],
       ['rr-counter', '🫁', 'RR Counter', '/RR_Counter/respiratory-rate-counter.html', { en: 'Tap each breath to count the rate', th: 'แตะตามการหายใจเพื่อนับอัตราการหายใจ' }],
-      ['o2-venturi-magic-box', '🫁', 'O2 Venturi Magic Box', 'apps/venturi-magic-box.html', { en: 'Air-to-oxygen ratio and total flow', th: 'คำนวณสัดส่วนอากาศต่อออกซิเจนและ total flow' }],
-      ['icd-simulator', '🫁', 'ICD Simulator', '/ICD_Simulator/', { en: 'Chest drains: 1, 2, 3 bottles and digital', th: 'จำลองระบบระบายทรวงอกแบบ 1, 2, 3 ขวดและดิจิทัล', beta: true }]
+      ['o2-venturi-magic-box', '🫁', 'O2 Venturi Magic Box', 'apps/venturi-magic-box.html', { en: 'Air-to-oxygen ratio and total flow', th: 'สัดส่วนอากาศต่อ O2 และ total flow' }],
+      ['icd-simulator', '🫁', 'ICD Simulator', '/ICD_Simulator/', { en: 'Chest drains, bottle and digital', th: 'ระบบระบายทรวงอก แบบขวดและดิจิทัล', beta: true }]
     ]],
     ['ncd', '🩵', 'NCD', [
       ['adult-dz-screening', '👨‍🦳', 'Adult Dz Screening', '/Adult_Screening_Guide/adult-screening.html', { en: 'Disease screening for Thai adults', th: 'การตรวจคัดกรองโรคในผู้ใหญ่ไทย' }],
-      ['osa-guide', '💤', 'OSA Guide', '/OSA_Guide/osa-guide.html', { en: 'Symptoms, STOP-Bang and Epworth score', th: 'อาการ, STOP-Bang และ Epworth score' }],
-      ['ht-guide', '💚', 'HT Guide', '/HT_Guide/ht-guide.html', { en: 'Adult hypertension, Thai guideline 2024', th: 'ความดันโลหิตสูงในผู้ใหญ่ ตามแนวทางไทย 2567' }],
+      ['osa-guide', '💤', 'OSA Guide', '/OSA_Guide/osa-guide.html', { en: 'Symptoms, STOP-Bang, Epworth', th: 'อาการ, STOP-Bang และ Epworth score' }],
+      ['ht-guide', '💚', 'HT Guide', '/HT_Guide/ht-guide.html', { en: 'Hypertension, Thai guideline 2024', th: 'ความดันโลหิตสูง แนวทางไทย 2567' }],
       ['dm-guide', '🟡', 'DM Guide', '/DM_Guide/dm-guide.html', { en: 'Diabetes medicines and clinical tools', th: 'ยาเบาหวานและเครื่องมือทางคลินิก' }],
-      ['dld-guide', '🟡', 'DLD Guide', '/DLD_Guide/dld-guide.html', { en: 'Lipids and CV risk, RCPT guideline 2024', th: 'ไขมันในเลือดและความเสี่ยงโรคหัวใจ ตามแนวทางไทย 2567' }],
-      ['thyroid-guide', '🟡', 'Thyroid Guide', '/Thyroid_Guide/thyroid-guide.html', { en: 'Read thyroid tests, adjust thyroid drugs', th: 'แปลผลตรวจไทรอยด์และปรับยา' }]
+      ['dld-guide', '🟡', 'DLD Guide', '/DLD_Guide/dld-guide.html', { en: 'Lipids and CV risk, RCPT 2024', th: 'ไขมันในเลือด แนวทางไทย 2567' }],
+      ['thyroid-guide', '🟡', 'Thyroid Guide', '/Thyroid_Guide/thyroid-guide.html', { en: 'Read tests, adjust thyroid drugs', th: 'แปลผลตรวจไทรอยด์และปรับยา' }]
     ]],
     ['gi', '🍺', 'GI', [
-      ['dili-timeline', '💊', 'DILI Timeline', '/DILI_Timeline/dili-timeline.html', { en: 'Work up suspected drug-induced liver injury', th: 'ประเมินภาวะตับบาดเจ็บที่สงสัยว่าเกิดจากยา' }],
+      ['dili-timeline', '💊', 'DILI Timeline', '/DILI_Timeline/dili-timeline.html', { en: 'Drug-induced liver injury work-up', th: 'ประเมินภาวะตับบาดเจ็บจากยา' }],
       ['bac-calculator', '🍺', 'BAC Calculator', 'apps/bac-calculator.html', { en: 'Alcohol intake, g/day and blood level', th: 'ปริมาณแอลกอฮอล์ที่ดื่มและระดับในเลือด' }]
     ]],
     ['icu', '📈', 'ICU', [
-      ['iv-fluids', '💧', 'IV Fluids', '/Adult-IV-Guide-App/iv-fluid-guide.html', { en: 'Crystalloid IV fluids compared', th: 'เปรียบเทียบสารน้ำ crystalloid ทางหลอดเลือดดำ' }],
-      ['procedures', '💉', 'Procedures', 'apps/bedside-consent-advisor.html', { en: 'Indications, risks and consent for procedures', th: 'ข้อบ่งชี้ ความเสี่ยง และการขอความยินยอมทำหัตถการ', home: 'Procedures Advise' }]
+      ['iv-fluids', '💧', 'IV Fluids', '/Adult-IV-Guide-App/iv-fluid-guide.html', { en: 'Crystalloid IV fluids compared', th: 'เปรียบเทียบสารน้ำ crystalloid' }],
+      ['procedures', '💉', 'Procedures', 'apps/bedside-consent-advisor.html', { en: 'Indications, risks and consent', th: 'ข้อบ่งชี้ ความเสี่ยง และความยินยอม', home: 'Procedures Advise' }]
     ]],
     ['neuro', '🧠', 'NEURO', [
       ['gait-simulator', '🧠', 'GAIT Simulator', 'apps/gait-simulator.html', { en: '26 gait patterns, animated', th: 'จำลองท่าเดินผิดปกติ 26 แบบ' }]
@@ -44,7 +44,7 @@ window.MED = {
       ['adult-vaccine', '💉', 'Adult Vaccine', '/Adult_Vaccine_Guide/vaccine-guide.html', { en: 'Adult vaccines, IDAT 2026', th: 'วัคซีนผู้ใหญ่และผู้สูงอายุ พ.ศ. 2569' }],
       ['pathogen-map', '🦠', 'Pathogen Map', '/Pathogen_Map/pathogen-map.html', { en: 'Pathogens, with pictures', th: 'แผนที่เชื้อก่อโรคพร้อมภาพประกอบ', beta: true }],
       ['tb-guide', '🦠', 'TB Guide', '/TB_Regimen_Guide/tb-regimen-guide.html', { en: 'Adult TB treatment, NTP 2021', th: 'การรักษาวัณโรคในผู้ใหญ่ ตาม NTP 2021' }],
-      ['hiv-guide', '🦠', 'HIV GUIDE', '/HIV_Guide/hiv-guide.html', { en: 'HIV treatment and prevention in Thailand', th: 'การรักษาและป้องกันเอชไอวีในประเทศไทย', also: [
+      ['hiv-guide', '🦠', 'HIV GUIDE', '/HIV_Guide/hiv-guide.html', { en: 'HIV treatment and prevention', th: 'การรักษาและป้องกันเอชไอวีในประเทศไทย', also: [
         'https://unpkg.com/react@18.3.1/umd/react.production.min.js',
         'https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js',
         'https://unpkg.com/@babel/standalone@7.26.4/babel.min.js',
@@ -53,10 +53,10 @@ window.MED = {
       ['travel-med-guide', '✈️', 'Travel Med Guide', '/Travel_Med_Guide/travel-medicine.html', { en: 'Travel medicine at the bedside', th: 'เวชศาสตร์การเดินทาง' }]
     ]],
     ['nutrition', '🍎', 'NUTRITION', [
-      ['ons-guide', '🥛', 'ONS Guide', '/ONS_Guide/enteral-formula-guide.html', { en: 'Oral supplements and enteral formulas', th: 'อาหารทางการแพทย์และสูตรอาหารทางสายยาง' }]
+      ['ons-guide', '🥛', 'ONS Guide', '/ONS_Guide/enteral-formula-guide.html', { en: 'Oral and enteral formulas', th: 'อาหารทางการแพทย์และทางสายยาง' }]
     ]],
     ['hemato', '🩸', 'HEMATO', [
-      ['blood-products', '🩸', 'Blood Products', '/Blood_Product_Guide/blood-products-guide.html', { en: 'Components, transfusion safety, MTP', th: 'ส่วนประกอบของเลือด ความปลอดภัย และ MTP' }]
+      ['blood-products', '🩸', 'Blood Products', '/Blood_Product_Guide/blood-products-guide.html', { en: 'Components, transfusion safety, MTP', th: 'ส่วนประกอบของเลือดและ MTP' }]
     ]],
     ['air', '🦴', 'AIR', [
       ['rheuma-guide', '🦴', 'RHEUMA Guide', '/Rheum_Care_Planner/rheum-care-planner.html#sle', { en: 'Care planners for rheumatic diseases', th: 'ตัวช่วยวางแผนดูแลโรคข้อและรูมาติก', also: ['/Rheum_Care_Planner/steroid-guide.html'] }]
@@ -69,7 +69,7 @@ window.MED = {
       ['opiod-dose', '💊', 'Opioid Dose', '/Palliative_Care_Guide/opioid-calculator.html', { en: 'Equianalgesic dose conversion', th: 'คำนวณขนาดยา opioid ที่เทียบเท่ากัน' }]
     ]],
     ['forensics', '💀', 'FORENSICS', [
-      ['time-of-death', '💀', 'Time of Death', '/Time_of_Death_Guide/time-of-death-guide.html', { en: 'Teaching estimate of time since death', th: 'ประมาณเวลาการเสียชีวิต เพื่อการเรียนการสอน', beta: true }]
+      ['time-of-death', '💀', 'Time of Death', '/Time_of_Death_Guide/time-of-death-guide.html', { en: 'Teaching estimate of time since death', th: 'ประมาณเวลาเสียชีวิต เพื่อการสอน', beta: true }]
     ]]
   ],
   // One colour per group, used in the chips, cards and menu (names from hub.css). '' is for the apps above the groups.
