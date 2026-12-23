@@ -24,7 +24,8 @@ self.addEventListener('fetch', (e) => {
 
 async function fresh(e, req) {
   const cache = await caches.open(CACHE);
-  const net = fetch(req).then(async (r) => {
+  // Ask the site itself: without no-cache the browser answers from its own store for up to 10 minutes. Pictures may wait
+  const net = (req.cache === 'default' && req.destination !== 'image' ? fetch(req, { cache: 'no-cache' }) : fetch(req)).then(async (r) => {
     if (r.ok && !r.redirected) await cache.put(req, r.clone()).catch(() => {});
     return r;
   });
