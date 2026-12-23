@@ -105,7 +105,10 @@
   // ---- Search: filters the menu by app or group name ----
   $('find').addEventListener('input', function () {
     var q = this.value.trim().toLowerCase(), any = false;
-    var hit = function (el) { return el.textContent.toLowerCase().indexOf(q) >= 0; };
+    var hit = function (el) {
+      var app = el.hasAttribute('data-app') && MED.words[el.querySelector('a').getAttribute('href').split('/').pop()];
+      return (el.textContent + ' ' + (app || '')).toLowerCase().indexOf(q) >= 0;
+    };
     [].forEach.call(tree.children, function (li) {
       var on = !q;
       if (q && li.dataset.group) {
@@ -136,7 +139,7 @@
     var has = function (t) { return t.toLowerCase().indexOf(q) >= 0; };
     var html = [{ path: '', tint: MED.tints[''], apps: top }].concat(MED.homeOrder.map(function (p) { return find(groups, p); })).map(function (g) {
       if (only !== null && only !== g.path) return '';
-      var list = g.apps.filter(function (a) { return has([g.name || '', a.name, a.opt.home, a.opt.en, a.opt.th].join(' ')); });
+      var list = g.apps.filter(function (a) { return has([g.name || '', a.name, a.opt.home, a.opt.en, a.opt.th, MED.words[a.path.split('/').pop()]].join(' ')); });
       n += list.length;
       return list.length ? card(g, list) : '';
     }).join('');
@@ -190,13 +193,26 @@
     b.setAttribute('aria-pressed', on);
     if ($('quick') && !query.trim() && only === null) $('quick').innerHTML = quick();
   });
-  function route() { return decodeURI(location.hash.replace(/^#\/?/, '')).replace(/\/$/, ''); }
+  // A damaged address (a broken % code) counts as unknown, and show() then opens the home page
+  function route() { try { return decodeURI(location.hash.replace(/^#\/?/, '')).replace(/\/$/, ''); } catch (e) { return '?'; } }
   function mark() {
     var now = '#/' + route();
     [].forEach.call(tree.querySelectorAll('a'), function (a) {
       if (a.getAttribute('href') === now) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
     [].forEach.call(tree.querySelectorAll('[data-group]'), function (li) { expand(li, now.split('/')[1] === li.dataset.group); });
+  }
+  // Pass the language and theme chosen here on to an app, through the settings the app itself saves. Once per
+  // choice, so a change made inside an app stays until the choice here changes.
+  function carry(app) {
+    var keys = MED.prefs[app.path.split('/').pop()], theme = recall('medlib-theme'), tongue = recall('medlib-lang'), now = theme + '|' + tongue, sent = {};
+    if (!keys) return;
+    try { sent = JSON.parse(recall('medlib-carried')) || {}; } catch (e) {}
+    if (sent[app.path] === now) return;
+    if (theme === 'light' || theme === 'dark') keep(keys[0], theme);
+    if (keys[1] && (tongue === 'th' || tongue === 'en')) keep(keys[1], tongue);
+    sent[app.path] = now;
+    keep('medlib-carried', JSON.stringify(sent));
   }
   // Opening screens. The library's own is in index.html, so it shows before anything else, once per visit.
   // An app's has its icon and name, until the app has loaded (or a tap, or 6 seconds).
@@ -234,6 +250,7 @@
     document.title = here ? here.name + ' · MED Library' : 'MED Library';
     if (app) {
       // A new frame each time: changing the address of an existing one would add an extra Back step
+      carry(app);
       var f = document.createElement('iframe');
       f.title = app.name; f.src = app.url; f.allow = 'fullscreen; clipboard-write; web-share; screen-wake-lock; vibrate; autoplay';
       splash(app, f);
