@@ -51,7 +51,7 @@ main:focus{outline:0}
 #where .plate img{width:62px;height:auto}
 
 #side{position:fixed;z-index:40;inset:0 auto 0 0;width:min(290px,86vw);overflow-y:auto;overscroll-behavior:contain;padding:calc(14px + env(safe-area-inset-top)) 12px calc(24px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));border-right:1px solid var(--line);background:var(--card);transform:translateX(-100%);visibility:hidden;transition:transform .2s,visibility .2s}
-.open #side{transform:none;visibility:visible}
+.open #side{transform:none;visibility:visible;transition:transform .2s}
 #shade{position:fixed;z-index:30;inset:0;background:rgba(15,23,42,.7);backdrop-filter:blur(4px)}
 .brand{display:flex;align-items:center;gap:10px;padding:2px 4px 14px;border-radius:8px;color:var(--ink);font-size:17px;font-weight:800}
 .brand .plate img{width:72px;height:auto}
@@ -143,12 +143,7 @@ h2.sec{margin:28px 2px 12px;font-size:20px}
 .inapp #donate{display:none}
 @media (max-width:480px){#donate{width:36px;padding:0}#donate span{display:none}.inapp #lang,.inapp #theme{display:none}}
 @media (min-width:1000px){
-  #bar{left:270px;padding-right:20px}
-  #menu,#where .plate{display:none}
-  #where{padding-left:14px}
-  #side{width:270px;transform:none;visibility:visible}
-  #shade{display:none}
-  #page{padding-left:270px}
+  #bar{padding-right:20px;padding-left:14px}
   .wrap{padding-left:20px;padding-right:20px}
   .rail{flex-wrap:wrap;overflow:visible}
 }
