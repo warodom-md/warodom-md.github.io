@@ -1,0 +1,33 @@
+{
+  "id": "/chest/rr-counter",
+  "name": "RR Counter",
+  "short_name": "RR Counter",
+  "description": "Tap each breath to count the rate. From MED Library by Mark_Antonee.",
+  "start_url": "/chest/rr-counter",
+  "scope": "/chest/rr-counter",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#ffffff",
+  "categories": [
+    "medical",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
