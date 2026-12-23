@@ -15,7 +15,7 @@
       other: 'ไทย', otherHint: 'เปลี่ยนเป็นภาษาไทย', home: 'Home', search: 'Search apps', menu: 'Menu', all: 'All', full: 'Full page',
       dark: 'Dark mode', light: 'Light mode', lead: 'Bedside medical apps in one place.', care: 'Decision support for healthcare professionals',
       solo: 'Install', soloHint: 'Install only this app', soloMenu: 'Open the browser menu and choose <b>Install</b> or <b>Add to Home screen</b>.', soloChat: 'Already installed? Open it from its icon. If you came from LINE or Facebook, open this page in Chrome first.', install: 'Install app', save: 'Save for offline (25 MB)', none: 'No app matches.', clear: 'Show all apps', showing: '<b>{0}</b> of <b>{1}</b> apps',
-      soon: 'In construction', noApps: 'Pending apps', fav: 'Favourites', list: 'List', grid: 'Icons', sort: 'Sort apps', filter: 'Filter', show: 'Show', live: 'Current', making: '<b>{0}</b> in construction', unfilter: 'Clear filter', kind: 'Kind of app', guide: 'Guides', tool: 'Calculators and tools', sim: 'Simulators', body: 'Body systems', general: 'General medicine', setting: 'Care setting', wipeAll: 'Clear', see: 'Show {0} apps', seeOne: 'Show 1 app', seeNone: 'Show', topic: 'By topic', most: 'Most apps', apps: '{0} apps', one: '1 app', az: 'Name A–Z', big: 'Largest first', small: 'Smallest first', wipe: 'Clear search', similar: 'No exact match for <b>{0}</b>. Closest:', recent: 'Recent', pin: 'Add {0} to favourites', open: 'Show {0} apps',
+      soon: 'In construction', noApps: 'Pending apps', pending: 'Pending', fav: 'Favourites', list: 'List', grid: 'Icons', sort: 'Sort apps', filter: 'Filter', show: 'Show', live: 'Current', making: '<b>{0}</b> in construction', unfilter: 'Clear filter', kind: 'Kind of app', guide: 'Guides', tool: 'Calculators and tools', sim: 'Simulators', body: 'Body systems', general: 'General medicine', setting: 'Care setting', wipeAll: 'Clear', see: 'Show {0} apps', seeOne: 'Show 1 app', seeNone: 'Show', topic: 'By topic', most: 'Most apps', apps: '{0} apps', one: '1 app', az: 'Name A–Z', big: 'Largest first', small: 'Smallest first', wipe: 'Clear search', similar: 'No exact match for <b>{0}</b>. Closest:', recent: 'Recent', pin: 'Add {0} to favourites', open: 'Show {0} apps',
       ios: 'To install on iPhone or iPad: tap Share, then Add to Home Screen.', saving: 'Saving {0} of {1}…',
       saved: 'All apps are saved and open without internet. Pathogen Map pictures are saved as you view them.',
       partly: 'Not fully saved: {0}. Try again when the connection is better.', cannot: 'This browser could not save the apps.',
@@ -27,7 +27,7 @@
       other: 'EN', otherHint: 'Switch to English', home: 'หน้าแรก', search: 'ค้นหาแอป', menu: 'เมนู', all: 'ทั้งหมด', full: 'เต็มหน้า',
       dark: 'โหมดมืด', light: 'โหมดสว่าง', lead: 'รวมแอปทางการแพทย์สำหรับใช้ข้างเตียง', care: 'เครื่องมือช่วยตัดสินใจสำหรับบุคลากรทางการแพทย์',
       solo: 'ติดตั้ง', soloHint: 'ติดตั้งเฉพาะแอปนี้', soloMenu: 'เปิดเมนูของเบราว์เซอร์ แล้วเลือก<b>ติดตั้ง</b>หรือ<b>เพิ่มลงในหน้าจอหลัก</b>', soloChat: 'หากติดตั้งแล้ว ให้เปิดจากไอคอน หากเปิดจาก LINE หรือ Facebook ให้เปิดหน้านี้ใน Chrome ก่อน', install: 'ติดตั้งแอป', save: 'บันทึกไว้ใช้ออฟไลน์ (25 MB)', none: 'ไม่พบแอปที่ค้นหา', clear: 'แสดงแอปทั้งหมด', showing: 'แสดง <b>{0}</b> จาก <b>{1}</b> แอป',
-      soon: 'กำลังพัฒนา', noApps: 'รอเพิ่มแอป', fav: 'รายการโปรด', list: 'รายการ', grid: 'ไอคอน', sort: 'เรียงลำดับแอป', filter: 'ตัวกรอง', show: 'แสดง', live: 'ใช้งานได้แล้ว', making: 'กำลังพัฒนา <b>{0}</b> แอป', unfilter: 'ล้างตัวกรอง', kind: 'ประเภทแอป', guide: 'คู่มือ', tool: 'เครื่องคำนวณและเครื่องมือ', sim: 'แบบจำลอง', body: 'ระบบร่างกาย', general: 'เวชปฏิบัติทั่วไป', setting: 'บริบทการดูแล', wipeAll: 'ล้าง', see: 'แสดง {0} แอป', seeOne: 'แสดง 1 แอป', seeNone: 'แสดง', topic: 'ตามหมวด', most: 'แอปมากสุดก่อน', apps: '{0} แอป', one: '1 แอป', az: 'ชื่อ A–Z', big: 'ใหญ่สุดก่อน', small: 'เล็กสุดก่อน', wipe: 'ล้างคำค้นหา', similar: 'ไม่พบ <b>{0}</b> ตรงตัว รายการที่ใกล้เคียง:', recent: 'เปิดล่าสุด', pin: 'เพิ่ม {0} ในรายการโปรด', open: 'แสดงแอปในหมวด {0}',
+      soon: 'กำลังพัฒนา', noApps: 'รอเพิ่มแอป', pending: 'รอเพิ่ม', fav: 'รายการโปรด', list: 'รายการ', grid: 'ไอคอน', sort: 'เรียงลำดับแอป', filter: 'ตัวกรอง', show: 'แสดง', live: 'ใช้งานได้แล้ว', making: 'กำลังพัฒนา <b>{0}</b> แอป', unfilter: 'ล้างตัวกรอง', kind: 'ประเภทแอป', guide: 'คู่มือ', tool: 'เครื่องคำนวณและเครื่องมือ', sim: 'แบบจำลอง', body: 'ระบบร่างกาย', general: 'เวชปฏิบัติทั่วไป', setting: 'บริบทการดูแล', wipeAll: 'ล้าง', see: 'แสดง {0} แอป', seeOne: 'แสดง 1 แอป', seeNone: 'แสดง', topic: 'ตามหมวด', most: 'แอปมากสุดก่อน', apps: '{0} แอป', one: '1 แอป', az: 'ชื่อ A–Z', big: 'ใหญ่สุดก่อน', small: 'เล็กสุดก่อน', wipe: 'ล้างคำค้นหา', similar: 'ไม่พบ <b>{0}</b> ตรงตัว รายการที่ใกล้เคียง:', recent: 'เปิดล่าสุด', pin: 'เพิ่ม {0} ในรายการโปรด', open: 'แสดงแอปในหมวด {0}',
       ios: 'ติดตั้งบน iPhone หรือ iPad: แตะแชร์ แล้วเลือกเพิ่มไปยังหน้าจอโฮม', saving: 'กำลังบันทึก {0} จาก {1}…',
       saved: 'บันทึกครบทุกแอปแล้ว เปิดใช้ได้โดยไม่ต้องต่ออินเทอร์เน็ต ภาพใน Pathogen Map จะบันทึกเมื่อเปิดดู',
       partly: 'ยังบันทึกไม่ครบ: {0} ลองใหม่เมื่อสัญญาณดีขึ้น', cannot: 'เบราว์เซอร์นี้บันทึกแอปไม่ได้',
@@ -79,11 +79,13 @@
   var chevron = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2"/></svg>';
   tree.innerHTML = '<li><div class="row"><a id="homelink" href="#/"></a></div></li>' +
     top.map(function (a) { return '<li data-app><div class="row">' + link(a) + '</div></li>'; }).join('') +
-    groups.map(function (g) {
-      return '<li class="t-' + g.tint + '" data-group="' + g.path + '"><div class="row">' + link(g) +
-        (g.apps.length ? '<button aria-expanded="false">' + chevron + '</button>' : '') + '</div>' +
-        (g.apps.length ? '<ul hidden>' + g.apps.map(function (a) { return '<li data-app><div class="row">' + link(a) + '</div></li>'; }).join('') + '</ul>' : '') + '</li>';
-    }).join('');
+    Object.keys(MED.filters).map(function (s) { return '<li class="part" data-part="' + s + '"></li>' + MED.filters[s].map(function (p) { return branch(find(groups, p)); }).join(''); }).join('') +
+    groups.filter(function (g) { return !Object.keys(MED.filters).some(function (s) { return MED.filters[s].indexOf(g.path) >= 0; }); }).map(branch).join('');
+  function branch(g) {
+    return '<li class="t-' + g.tint + '" data-group="' + g.path + '"><div class="row' + (g.apps.length ? '' : ' soon') + '">' + (g.apps.length ? link(g) : link(g).replace('</a>', '<small></small></a>')) +
+      (g.apps.length ? '<button aria-expanded="false">' + chevron + '</button>' : '') + '</div>' +
+      (g.apps.length ? '<ul hidden>' + g.apps.map(function (a) { return '<li data-app><div class="row">' + link(a) + '</div></li>'; }).join('') + '</ul>' : '') + '</li>';
+  }
   function expand(li, on) {
     var b = li.querySelector('button'), ul = li.querySelector('ul');
     if (b) { b.setAttribute('aria-expanded', on); ul.hidden = !on; }
@@ -111,6 +113,7 @@
       return (el.textContent + ' ' + (app || '')).toLowerCase().indexOf(q) >= 0;
     };
     [].forEach.call(tree.children, function (li) {
+      if (li.dataset.part) return;
       var on = !q;
       if (q && li.dataset.group) {
         var whole = hit(li.querySelector('.row'));
@@ -121,6 +124,9 @@
       else { [].forEach.call(li.querySelectorAll('[data-app]'), function (a) { a.hidden = false; }); }
       li.hidden = !on;
       any = any || on;
+    });
+    [].forEach.call(tree.querySelectorAll('.part'), function (h) { // a heading shows while a topic under it does
+      h.hidden = !MED.filters[h.dataset.part].some(function (p) { return !tree.querySelector('[data-group="' + p + '"]').hidden; });
     });
     $('none').hidden = any;
     if (!q) mark();
@@ -484,6 +490,8 @@
     $('solo').lastChild.textContent = w('solo'); $('solo').title = w('soloHint'); $('solo').setAttribute('aria-label', w('soloHint'));
     $('full').lastChild.textContent = w('full'); $('full').title = w('full'); $('full').setAttribute('aria-label', w('full'));
     $('menu').setAttribute('aria-label', w('menu'));
+    [].forEach.call(tree.querySelectorAll('.part'), function (h) { h.textContent = w(h.dataset.part); });
+    [].forEach.call(tree.querySelectorAll('.soon small'), function (t) { t.textContent = w('pending'); });
     $('homelink').textContent = w('home'); $('home').title = w('home'); $('home').setAttribute('aria-label', w('home'));
     $('find').placeholder = w('search'); $('find').setAttribute('aria-label', w('search'));
     $('none').textContent = w('none');
