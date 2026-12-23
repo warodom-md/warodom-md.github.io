@@ -1,0 +1,33 @@
+{
+  "id": "/ncd/ht-guide",
+  "name": "HT Guide",
+  "short_name": "HT Guide",
+  "description": "Hypertension, Thai guideline 2024. From MED Library by Mark_Antonee.",
+  "start_url": "/ncd/ht-guide",
+  "scope": "/ncd/ht-guide",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#ffffff",
+  "categories": [
+    "medical",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "/endocrine/dm-guide",
+  "name": "DM Guide",
+  "short_name": "DM Guide",
+  "description": "Diabetes medicines and clinical tools. From MED Library by Mark_Antonee.",
+  "start_url": "/endocrine/dm-guide",
+  "scope": "/endocrine/dm-guide",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#ffffff",
+  "categories": [
+    "medical",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
