@@ -14,8 +14,8 @@
     en: {
       other: 'ไทย', otherHint: 'เปลี่ยนเป็นภาษาไทย', home: 'Home', search: 'Search apps', menu: 'Menu', all: 'All', full: 'Full page',
       dark: 'Dark mode', light: 'Light mode', lead: 'Bedside medical apps in one place.', care: 'Decision support for healthcare professionals',
-      install: 'Install app', save: 'Save for offline (25 MB)', none: 'No app matches.', clear: 'Show all apps', showing: '<b>{0}</b> of <b>{1}</b> apps',
-      soon: 'In construction', noApps: 'Pending apps', fav: 'Favourites', list: 'List', grid: 'Icons', sort: 'Sort apps', filter: 'Filter', kind: 'Kind of app', guide: 'Guides', tool: 'Calculators and tools', sim: 'Simulators', body: 'Body systems', general: 'General medicine', setting: 'Care setting', wipeAll: 'Clear', see: 'Show {0} apps', seeOne: 'Show 1 app', seeNone: 'Show', topic: 'By topic', most: 'Most apps', apps: '{0} apps', one: '1 app', az: 'Name A–Z', big: 'Largest first', small: 'Smallest first', wipe: 'Clear search', similar: 'No exact match for <b>{0}</b>. Closest:', recent: 'Recent', pin: 'Add {0} to favourites', open: 'Show {0} apps',
+      solo: 'Install', soloHint: 'Install only this app', soloMenu: 'Open the browser menu and choose <b>Install</b> or <b>Add to Home screen</b>.', soloChat: 'Already installed? Open it from its icon. If you came from LINE or Facebook, open this page in Chrome first.', install: 'Install app', save: 'Save for offline (25 MB)', none: 'No app matches.', clear: 'Show all apps', showing: '<b>{0}</b> of <b>{1}</b> apps',
+      soon: 'In construction', noApps: 'Pending apps', fav: 'Favourites', list: 'List', grid: 'Icons', sort: 'Sort apps', filter: 'Filter', show: 'Show', live: 'Current', making: '<b>{0}</b> in construction', unfilter: 'Clear filter', kind: 'Kind of app', guide: 'Guides', tool: 'Calculators and tools', sim: 'Simulators', body: 'Body systems', general: 'General medicine', setting: 'Care setting', wipeAll: 'Clear', see: 'Show {0} apps', seeOne: 'Show 1 app', seeNone: 'Show', topic: 'By topic', most: 'Most apps', apps: '{0} apps', one: '1 app', az: 'Name A–Z', big: 'Largest first', small: 'Smallest first', wipe: 'Clear search', similar: 'No exact match for <b>{0}</b>. Closest:', recent: 'Recent', pin: 'Add {0} to favourites', open: 'Show {0} apps',
       ios: 'To install on iPhone or iPad: tap Share, then Add to Home Screen.', saving: 'Saving {0} of {1}…',
       saved: 'All apps are saved and open without internet. Pathogen Map pictures are saved as you view them.',
       partly: 'Not fully saved: {0}. Try again when the connection is better.', cannot: 'This browser could not save the apps.',
@@ -26,8 +26,8 @@
     th: {
       other: 'EN', otherHint: 'Switch to English', home: 'หน้าแรก', search: 'ค้นหาแอป', menu: 'เมนู', all: 'ทั้งหมด', full: 'เต็มหน้า',
       dark: 'โหมดมืด', light: 'โหมดสว่าง', lead: 'รวมแอปทางการแพทย์สำหรับใช้ข้างเตียง', care: 'เครื่องมือช่วยตัดสินใจสำหรับบุคลากรทางการแพทย์',
-      install: 'ติดตั้งแอป', save: 'บันทึกไว้ใช้ออฟไลน์ (25 MB)', none: 'ไม่พบแอปที่ค้นหา', clear: 'แสดงแอปทั้งหมด', showing: 'แสดง <b>{0}</b> จาก <b>{1}</b> แอป',
-      soon: 'กำลังพัฒนา', noApps: 'รอเพิ่มแอป', fav: 'รายการโปรด', list: 'รายการ', grid: 'ไอคอน', sort: 'เรียงลำดับแอป', filter: 'ตัวกรอง', kind: 'ประเภทแอป', guide: 'คู่มือ', tool: 'เครื่องคำนวณและเครื่องมือ', sim: 'แบบจำลอง', body: 'ระบบร่างกาย', general: 'เวชปฏิบัติทั่วไป', setting: 'บริบทการดูแล', wipeAll: 'ล้าง', see: 'แสดง {0} แอป', seeOne: 'แสดง 1 แอป', seeNone: 'แสดง', topic: 'ตามหมวด', most: 'แอปมากสุดก่อน', apps: '{0} แอป', one: '1 แอป', az: 'ชื่อ A–Z', big: 'ใหญ่สุดก่อน', small: 'เล็กสุดก่อน', wipe: 'ล้างคำค้นหา', similar: 'ไม่พบ <b>{0}</b> ตรงตัว รายการที่ใกล้เคียง:', recent: 'เปิดล่าสุด', pin: 'เพิ่ม {0} ในรายการโปรด', open: 'แสดงแอปในหมวด {0}',
+      solo: 'ติดตั้ง', soloHint: 'ติดตั้งเฉพาะแอปนี้', soloMenu: 'เปิดเมนูของเบราว์เซอร์ แล้วเลือก<b>ติดตั้ง</b>หรือ<b>เพิ่มลงในหน้าจอหลัก</b>', soloChat: 'หากติดตั้งแล้ว ให้เปิดจากไอคอน หากเปิดจาก LINE หรือ Facebook ให้เปิดหน้านี้ใน Chrome ก่อน', install: 'ติดตั้งแอป', save: 'บันทึกไว้ใช้ออฟไลน์ (25 MB)', none: 'ไม่พบแอปที่ค้นหา', clear: 'แสดงแอปทั้งหมด', showing: 'แสดง <b>{0}</b> จาก <b>{1}</b> แอป',
+      soon: 'กำลังพัฒนา', noApps: 'รอเพิ่มแอป', fav: 'รายการโปรด', list: 'รายการ', grid: 'ไอคอน', sort: 'เรียงลำดับแอป', filter: 'ตัวกรอง', show: 'แสดง', live: 'ใช้งานได้แล้ว', making: 'กำลังพัฒนา <b>{0}</b> แอป', unfilter: 'ล้างตัวกรอง', kind: 'ประเภทแอป', guide: 'คู่มือ', tool: 'เครื่องคำนวณและเครื่องมือ', sim: 'แบบจำลอง', body: 'ระบบร่างกาย', general: 'เวชปฏิบัติทั่วไป', setting: 'บริบทการดูแล', wipeAll: 'ล้าง', see: 'แสดง {0} แอป', seeOne: 'แสดง 1 แอป', seeNone: 'แสดง', topic: 'ตามหมวด', most: 'แอปมากสุดก่อน', apps: '{0} แอป', one: '1 แอป', az: 'ชื่อ A–Z', big: 'ใหญ่สุดก่อน', small: 'เล็กสุดก่อน', wipe: 'ล้างคำค้นหา', similar: 'ไม่พบ <b>{0}</b> ตรงตัว รายการที่ใกล้เคียง:', recent: 'เปิดล่าสุด', pin: 'เพิ่ม {0} ในรายการโปรด', open: 'แสดงแอปในหมวด {0}',
       ios: 'ติดตั้งบน iPhone หรือ iPad: แตะแชร์ แล้วเลือกเพิ่มไปยังหน้าจอโฮม', saving: 'กำลังบันทึก {0} จาก {1}…',
       saved: 'บันทึกครบทุกแอปแล้ว เปิดใช้ได้โดยไม่ต้องต่ออินเทอร์เน็ต ภาพใน Pathogen Map จะบันทึกเมื่อเปิดดู',
       partly: 'ยังบันทึกไม่ครบ: {0} ลองใหม่เมื่อสัญญาณดีขึ้น', cannot: 'เบราว์เซอร์นี้บันทึกแอปไม่ได้',
@@ -45,7 +45,7 @@
     return function (a) { return { path: (group ? group + '/' : '') + a[0], tint: MED.tints[group], icon: ICONS[a[0]] ? svg(ICONS[a[0]], 22) : a[1], name: a[2], url: a[3], opt: a[4] || {} }; };
   }
   var top = MED.top.map(toApp(''));
-  var groups = MED.groups.map(function (g) { return { path: g[0], tint: MED.tints[g[0]], icon: g[1], name: g[2], apps: g[3].map(toApp(g[0])), building: (MED.building[g[0]] || []).map(function (b) { return { tint: MED.tints[g[0]], icon: svg(ICONS[b[0]], 22), name: b[1] }; }) }; });
+  var groups = MED.groups.map(function (g) { return { path: g[0], tint: MED.tints[g[0]], icon: g[1], name: g[2], apps: g[3].map(toApp(g[0])), building: (MED.building[g[0]] || []).map(function (b) { return { path: g[0] + '/' + b[0], tint: MED.tints[g[0]], icon: svg(ICONS[b[0]], 22), name: b[1], opt: {}, wip: true }; }) }; });
   var apps = top.concat.apply(top, groups.map(function (g) { return g.apps; }));
   var find = function (list, path) { return list.filter(function (x) { return x.path === path; })[0]; };
   // An app by its page address, or by the last part of it if the app has moved to another group
@@ -127,25 +127,27 @@
   });
 
   // ---- Pages ----
-  var query = '', only = null, kind = null; // home page filters; kept while you visit an app
+  var query = '', only = null, kind = null, live = true, wip = false; // home page filters; kept while you visit an app
   var SORTS = ['topic', 'most', 'az', 'big', 'small'];
   function sorting() { var s = recall('medlib-sort'); return SORTS.indexOf(s) > 0 ? s : 'topic'; }
   function size(a) { return MED.sizes[a.path.split('/').pop()] || 0; }
   function sorted(list, by) {
     return list.slice().sort(function (a, b) {
       var names = (a.opt.home || a.name).localeCompare(b.opt.home || b.name, 'en', { sensitivity: 'base' });
+      if (by !== 'az' && a.wip !== b.wip) return a.wip ? 1 : -1; // no size yet
       return by === 'az' ? names : (by === 'big' ? size(b) - size(a) : size(a) - size(b)) || names;
     });
   }
   function row(a, bySize) {
+    if (a.wip) return making(a);
     return '<li><a class="app t-' + a.tint + '" href="#/' + a.path + '"><span class="ico" aria-hidden="true">' + a.icon + '</span><span class="txt"><strong>' + esc(a.opt.home || a.name) + '</strong>' +
       (a.opt.beta ? '<span class="tag">BETA</span>' : '') + (bySize && size(a) ? '<span class="mb">' + (size(a) >= 1000 ? (size(a) / 1000).toFixed(1).replace('.0', '') + ' MB' : size(a) + ' KB') + '</span>' : '') + '<small>' + esc(a.opt[lang] || '') + '</small></span></a><button class="star t-' + a.tint + '" data-p="' + a.path + '" aria-pressed="' + (listOf('medlib-fav').indexOf(a) >= 0) + '" aria-label="' + esc(w('pin', a.name)) + '">' + STAR + '</button></li>';
   }
-  function making(b) { // an app being made: not a link
+  function making(b) { // the row of an app being made: not a link
     return '<li><div class="app wip t-' + b.tint + '"><span class="ico" aria-hidden="true">' + b.icon + '</span><span class="txt"><strong>' + esc(b.name) + '</strong><small>' + w('soon') + '</small></span></div></li>';
   }
   function card(g, list, bySize, count) {
-    return '<section class="card t-' + g.tint + (list.length ? '' : ' none') + '">' + (g.name ? '<h2>' + link(g) + (!list.length ? '<span class="mb">' + w('noApps') + '</span>' : count ? '<span class="mb">' + w(g.apps.length === 1 ? 'one' : 'apps', g.apps.length) + '</span>' : '') + '</h2>' : '') + '<ul>' + list.map(function (a) { return row(a, bySize); }).join('') + (g.building || []).map(making).join('') + '</ul></section>';
+    return '<section class="card t-' + g.tint + (g.pending ? ' none' : '') + '">' + (g.name ? '<h2>' + link(g) + (g.pending ? '<span class="mb">' + w('noApps') + '</span>' : count ? '<span class="mb">' + w(g.apps.length === 1 ? 'one' : 'apps', g.apps.length) + '</span>' : '') + '</h2>' : '') + '<ul>' + list.map(function (a) { return row(a, bySize); }).join('') + '</ul></section>';
   }
   // ---- Search: best match first; if nothing matches, the closest spelling ----
   function slugOf(a) { return a.path.split('/').pop(); }
@@ -187,33 +189,36 @@
   function isKind(a, k) { k = typeof k === 'string' ? k : kind; return !k || kindOf(a) === k; }
   function chip(cls, data, text) { return '<button class="chip ' + cls + '" ' + data + '>' + text + ' <small></small></button>'; }
   function part(name, chips) { return '<h3>' + w(name) + '</h3><div class="chips" role="group" aria-label="' + w(name) + '">' + chips.join('') + '</div>'; }
+  function pending(g) { return !!g.path && !find(groups, g.path).apps.length; } // a topic with no published app yet
+  function seen(g) { return (live ? g.apps : []).concat(wip ? g.building || [] : []); }
   function results() {
     var q = query.trim().toLowerCase(), shown = [{ path: '', tint: MED.tints[''], apps: top }].concat(MED.homeOrder.map(function (p) { return find(groups, p); }))
-      .map(function (g) { return { path: g.path, name: g.name, icon: g.icon, tint: g.tint, apps: g.apps.filter(isKind), building: kind ? [] : g.building || [] }; })
-      .filter(function (g) { return (g.apps.length || g.path && !kind) && (only === null || only === g.path); });
+      .map(function (g) { return { path: g.path, name: g.name, icon: g.icon, tint: g.tint, apps: seen(g).filter(isKind), pending: pending(g) }; })
+      .filter(function (g) { return (g.apps.length || g.pending && wip && !kind) && (only === null || only === g.path); });
     var all = [].concat.apply([], shown.map(function (g) { return g.apps; })), found = q ? search(q, all) : { list: all };
-    $('count').innerHTML = found.close ? w('similar', esc(query.trim())) : w('showing', found.list.length, apps.length);
+    $('count').innerHTML = found.close ? w('similar', esc(query.trim())) : [live && w('showing', found.list.filter(function (a) { return !a.wip; }).length, apps.length), wip && w('making', found.list.filter(function (a) { return a.wip; }).length)].filter(Boolean).join(' · ');
     var by = q ? '' : all.length ? sorting() : 'topic'; // a search keeps its best match first
     $('sort').hidden = !!q;
     $('cards').classList.toggle('flat', by !== 'topic' && by !== 'most');
     $('cards').classList.toggle('heads', by === 'most');
     if (by === 'most') shown.sort(function (a, b) { return b.apps.length - a.apps.length; });
     $('cards').innerHTML = by === 'topic' || by === 'most' ? shown.map(function (g) { return card(g, g.apps, false, by === 'most'); }).join('') : by ? card({ tint: 'teal' }, sorted(all, by), by !== 'az') : found.list.length ? card({ tint: 'teal' }, found.list) : '';
-    $('quick').innerHTML = q || only !== null || kind ? '' : quick();
+    $('quick').innerHTML = q || only !== null || kind || !live ? '' : quick();
     $('empty').hidden = found.list.length > 0 || !q && shown.length > 0;
     $('qx').hidden = !query; $('lens').hidden = !!query;
     var g = only !== null && find(groups, only);
-    var name = [g && g.name, kind && w(kind)].filter(Boolean).join(' · ');
+    var name = [g && g.name, kind && w(kind), wip && (live ? '+ ' : '') + w('soon')].filter(Boolean).join(' · ');
     $('filter').className = 'pill' + (name ? ' on t-' + (g ? g.tint : 'indigo') : '');
     $('filter').innerHTML = name ? (g ? g.icon + ' ' : '') + esc(name) : FUNNEL + w('filter');
     $('filter').setAttribute('aria-label', w('filter') + (name ? ': ' + name : ''));
     $('unfilter').hidden = $('reset').disabled = !name;
     $('see').textContent = !found.list.length ? w('seeNone') : found.list.length === 1 ? w('seeOne') : w('see', found.list.length);
     [].forEach.call(document.querySelectorAll('.chip'), function (c) { // each number counts what the other part of the filter leaves
-      var k = c.dataset.k, on = k ? k === kind : c.dataset.g === only;
-      var n = k ? (g ? g.apps : apps).filter(function (a) { return isKind(a, k); }).length : find(groups, c.dataset.g).apps.filter(isKind).length;
+      var k = c.dataset.k, s = c.dataset.s, t = find(groups, c.dataset.g), on = s ? (s === 'live' ? live : wip) : k ? k === kind : c.dataset.g === only;
+      var from = g ? [g] : groups, all = function (x) { return [].concat.apply([], from.map(x)); };
+      var n = (s ? all(function (x) { return s === 'live' ? x.apps : x.building; }).filter(isKind) : k ? all(seen).filter(function (a) { return isKind(a, k); }) : seen(t).filter(isKind)).length;
       c.setAttribute('aria-pressed', on);
-      c.disabled = !n && !on && (!!k || !!kind); // a topic with only pending apps can still be opened
+      c.disabled = !n && !on && !s && !(t && pending(t) && wip && !kind);
       c.lastChild.textContent = n;
     });
     if (!$('topics').hidden) fit();
@@ -234,10 +239,11 @@
       '<div class="tools"><button id="install" class="pill main" hidden>' + w('install') + '</button><button id="save" class="pill" hidden>' + w('save') + '</button><p id="note" role="status"></p></div></header>' +
       '<div class="finder"><div class="search"><input id="q" type="search" autocomplete="off" placeholder="' + w('search') + '" enterkeyhint="go" aria-label="' + w('search') + '"><span id="lens">' + LENS + '</span><button id="qx" aria-label="' + w('wipe') + '" hidden>' + CROSS + '</button></div>' +
       '<div class="line"><button id="filter" class="pill" aria-expanded="false" aria-controls="topics"></button><select id="sort" class="pill" aria-label="' + w('sort') + '">' + SORTS.map(function (s) { return '<option value="' + s + '"' + (s === sorting() ? ' selected' : '') + '>' + w(s) + '</option>'; }).join('') + '</select><button id="view" class="pill"></button>' +
-      '<div id="topics" role="group" aria-label="' + w('filter') + '" hidden>' + part('kind', ['guide', 'tool', 'sim'].map(function (k) { return chip('all', 'data-k="' + k + '"', w(k)); })) +
+      '<div id="topics" role="group" aria-label="' + w('filter') + '" hidden>' + part('show', ['live', 'wip'].map(function (s) { return chip('all tick', 'data-s="' + s + '"', w(s === 'live' ? 'live' : 'soon')); })) +
+      part('kind', ['guide', 'tool', 'sim'].map(function (k) { return chip('all', 'data-k="' + k + '"', w(k)); })) +
       Object.keys(MED.filters).map(function (s) { return part(s, MED.filters[s].map(function (p) { var g = find(groups, p); return chip('t-' + g.tint, 'data-g="' + p + '"', g.icon + ' ' + esc(g.name)); })); }).join('') +
       '<div class="done"><button id="reset" class="pill">' + w('wipeAll') + '</button><button id="see" class="pill main"></button></div></div></div></div>' +
-      '<div id="quick"></div><p class="count"><span id="count" role="status"></span> <button id="unfilter" hidden>' + w('clear') + '</button></p><div id="cards" class="cards"></div>' +
+      '<div id="quick"></div><p class="count"><span id="count" role="status"></span> <button id="unfilter" hidden>' + w('unfilter') + '</button></p><div id="cards" class="cards"></div>' +
       '<div id="empty" class="empty" hidden><p>' + w('none') + '</p><button id="clear" class="pill">' + w('clear') + '</button></div>' +
       '<h2 class="sec">YouTube</h2><h3 class="channel">' + ext('https://www.youtube.com/@mark_antonee9592', 'Mark_Antonee') + '</h3><div class="videos">' +
       video('WJ-FLUp3FIM', 'Med in One Page - Sepsis [For นศพ./Extern/Intern]') +
@@ -248,6 +254,7 @@
       '<footer class="about"><img src="assets/photo.jpg" alt="Mark_Antonee" width="104" height="104" loading="lazy"><div><h2>Mark_Antonee</h2><p>Warodom Phaenthong, M.D.</p><div class="tools">' +
       ext('https://www.facebook.com/profile.php?id=61595802609997', 'Facebook', 'pill') + ext('https://www.youtube.com/@mark_antonee9592', 'YouTube', 'pill') + '</div></div></footer></div>';
   }
+  function plain() { only = kind = null; live = true; wip = false; } // no filter: every published app
   function fit() { $('topics').style.maxHeight = Math.max(220, innerHeight - $('filter').getBoundingClientRect().bottom - 18) + 'px'; } // keeps its buttons on the screen
   addEventListener('resize', function () { if ($('topics') && !$('topics').hidden) fit(); });
   function topics(open) { // the panel under the Filter button
@@ -268,17 +275,19 @@
     $('sort').addEventListener('change', function () { keep('medlib-sort', this.value); results(); });
     $('view').addEventListener('click', function () { keep('medlib-view', recall('medlib-view') === 'grid' ? 'list' : 'grid'); view(); });
     $('filter').addEventListener('click', function () { topics($('topics').hidden); });
-    $('unfilter').addEventListener('click', function () { only = kind = null; results(); $('filter').focus(); });
-    $('reset').addEventListener('click', function () { only = kind = null; results(); });
+    $('unfilter').addEventListener('click', function () { plain(); results(); $('filter').focus(); });
+    $('reset').addEventListener('click', function () { plain(); results(); });
     $('see').addEventListener('click', function () { topics(false); $('filter').focus(); });
     $('topics').addEventListener('click', function (e) {
       var c = e.target.closest('.chip');
       if (!c) return;
-      if (c.dataset.k) kind = kind === c.dataset.k ? null : c.dataset.k;
+      if (c.dataset.s) { // unticking the last one ticks the other
+        if (c.dataset.s === 'live') { live = !live; wip = wip || !live; } else { wip = !wip; live = live || !wip; }
+      } else if (c.dataset.k) kind = kind === c.dataset.k ? null : c.dataset.k;
       else only = only === c.dataset.g ? null : c.dataset.g;
       results();
     });
-    $('clear').addEventListener('click', function () { query = $('q').value = ''; only = kind = null; results(); $('q').focus(); });
+    $('clear').addEventListener('click', function () { query = $('q').value = ''; plain(); results(); $('q').focus(); });
     view();
     results();
   }
@@ -288,7 +297,7 @@
     var a = find(apps, b.dataset.p), fav = listOf('medlib-fav'), on = fav.indexOf(a) < 0;
     keepList('medlib-fav', on ? fav.concat(a) : without(fav, a));
     b.setAttribute('aria-pressed', on);
-    if ($('quick') && !query.trim() && only === null && !kind) $('quick').innerHTML = quick();
+    if ($('quick') && !query.trim() && only === null && !kind && live) $('quick').innerHTML = quick();
   });
   // On a phone the filter and sort buttons slide away while scrolling down and come back when scrolling up
   // (a move that comes from the list itself growing or shrinking does not count)
@@ -374,6 +383,7 @@
     leave(path);
     body.classList.toggle('inapp', !!app);
     $('full').hidden = !app;
+    offer(app && MED.installable.indexOf(app.path) >= 0 && !standalone() ? app : null);
     var here = app || group;
     $('home').hidden = !here;
     $('pin').hidden = !app;
@@ -394,7 +404,7 @@
       if (window.gtag) gtag('event', 'page_view', { page_title: app.name, page_location: location.origin + '/' + app.path });
     } else if (group) {
       page.innerHTML = '<div class="wrap"><h1>' + group.icon + ' ' + esc(group.name) + '</h1><p class="lead count">' + (group.apps.length ? '' : w('noApps')) + '</p>' +
-        (group.apps.length || group.building.length ? '<div class="cards">' + card({ tint: group.tint, building: group.building }, group.apps) + '</div>' : '') + '</div>';
+        (group.apps.length || group.building.length ? '<div class="cards">' + card({ tint: group.tint }, group.apps.concat(wip || pending(group) ? group.building : [])) + '</div>' : '') + '</div>';
     } else { page.innerHTML = home(); wireHome(); homeTools(); }
     mark();
     if (here) scrollTo(0, 0); else back();
@@ -402,17 +412,34 @@
 
   // ---- Install, offline ----
   addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); installer = e; homeTools(); });
-  addEventListener('appinstalled', function () { installer = null; homeTools(); });
+  addEventListener('appinstalled', function () { installer = null; $('solo').hidden = true; homeTools(); });
+  function standalone() { return matchMedia('(display-mode: standalone)').matches || navigator.standalone; }
+  var ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  // One app by itself: while it is open, this page carries the app's manifest, so the browser offers that app and not the library
+  var solo = null;
+  function offer(app) {
+    var l = document.querySelector('link[rel=manifest]'), url = app ? '/install/' + app.path + '/manifest.webmanifest' : 'manifest.webmanifest';
+    solo = app;
+    $('solo').hidden = !app;
+    if (l.getAttribute('href') !== url) { l.setAttribute('href', url); installer = null; }
+  }
+  $('solo').addEventListener('click', function () {
+    if (ios) { location.href = '/' + solo.path; return; } // Safari installs the page it is on: install.js
+    if (!installer) { $('how-title').textContent = w('solo') + ' ' + solo.name; $('how-menu').innerHTML = w('soloMenu'); $('how-chat').textContent = w('soloChat'); $('how').showModal(); return; }
+    installer.prompt(); installer = null;
+    if (window.caches) caches.open(CACHE).then(function (c) { return c.addAll(['/' + solo.path, '/install.js', solo.url.split('#')[0]]); }).catch(function () {});
+  });
+  $('how-x').addEventListener('click', function () { $('how').close(); });
+  // On a computer the new app takes over this tab: go to the app's own address
+  matchMedia('(display-mode: standalone)').addEventListener('change', function (e) { if (e.matches && solo) location.replace('/' + solo.path); });
   function homeTools() {
     if (!$('install')) return;
-    var standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-    var ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     $('install').hidden = !installer;
     $('install').onclick = function () { installer.prompt(); installer = null; homeTools(); };
     $('save').hidden = !root;
     $('save').disabled = saving;
     $('save').onclick = saveAll;
-    $('note').textContent = note ? w.apply(null, note) : ios && !standalone ? w('ios') : '';
+    $('note').textContent = note ? w.apply(null, note) : ios && !standalone() ? w('ios') : '';
   }
   function tell() { note = arguments; homeTools(); } // kept as words + values, so it follows the language
   function saveAll() {
@@ -448,13 +475,14 @@
   function words() {
     document.documentElement.lang = lang;
     $('lang').textContent = w('other'); $('lang').title = w('otherHint'); $('lang').setAttribute('aria-label', w('otherHint'));
+    $('solo').lastChild.textContent = w('solo'); $('solo').title = w('soloHint'); $('solo').setAttribute('aria-label', w('soloHint'));
     $('full').lastChild.textContent = w('full'); $('full').title = w('full'); $('full').setAttribute('aria-label', w('full'));
     $('menu').setAttribute('aria-label', w('menu'));
     $('homelink').textContent = w('home'); $('home').title = w('home'); $('home').setAttribute('aria-label', w('home'));
     $('find').placeholder = w('search'); $('find').setAttribute('aria-label', w('search'));
     $('none').textContent = w('none');
     $('donate').lastChild.textContent = w('donate'); $('donate').title = w('gift'); $('donate').setAttribute('aria-label', w('gift'));
-    $('gift-title').textContent = w('gift'); $('gift-x').setAttribute('aria-label', w('close')); $('gift-qr').alt = w('qr');
+    $('gift-title').textContent = w('gift'); $('gift-x').setAttribute('aria-label', w('close')); $('how-x').setAttribute('aria-label', w('close')); $('gift-qr').alt = w('qr');
     $('gift-intro').textContent = w('intro'); $('gift-scan').textContent = w('scan'); $('gift-note').textContent = w('free');
     groups.forEach(function (g) { var b = tree.querySelector('[data-group="' + g.path + '"] button'); if (b) b.setAttribute('aria-label', w('open', g.name)); });
     paint();
@@ -478,7 +506,7 @@
   $('gift-x').addEventListener('click', function () { $('gift').close(); });
   $('gift').addEventListener('click', function (e) { if (e.target === this) this.close(); });
 
-  addEventListener('hashchange', function () { drawer(false); if ($('gift').open) $('gift').close(); show(); });
+  addEventListener('hashchange', function () { drawer(false); if ($('gift').open) $('gift').close(); if ($('how').open) $('how').close(); show(); });
   words();
   show();
   // The cards rise in once, when the page is first opened and its opening screen (if any) has gone
