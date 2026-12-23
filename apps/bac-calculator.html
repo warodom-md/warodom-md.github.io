@@ -507,9 +507,9 @@ try {
       "p3.cap":"Widmark treats the whole dose as absorbed at time zero, then falls at a fixed rate — zero-order kinetics. A real curve rises over 30–90 minutes first, and food flattens that rise.",
 
       "band.none":"No alcohol","band.nothing":"Nothing entered yet.","band.cleared":"All of it is estimated to have been cleared by {h} h.",
-      "band.0.pill":"Low","band.0.msg":"Below the usual impairment thresholds — judgement and reaction time can still be affected.",
-      "band.1.pill":"Impaired","band.1.msg":"Measurable impairment of reaction time and judgement, still under the 0.08 g/dL driving limit.",
-      "band.2.pill":"Over the limit","band.2.msg":"At or above the 0.08 g/dL legal driving limit in most jurisdictions. Expect ataxia and poor judgement.",
+      "band.0.pill":"Low","band.0.msg":"Below Thailand's 0.05 g/dL driving limit, but the limit is 0.02 for drivers under 20 or with a temporary or no licence. Judgement and reaction time can still be affected.",
+      "band.1.pill":"Over the Thai limit","band.1.msg":"Over Thailand's 0.05 g/dL (50 mg%) driving limit. Measurable impairment of reaction time and judgement.",
+      "band.2.pill":"Over the limit","band.2.msg":"Well over Thailand's 0.05 g/dL driving limit, and at or above the 0.08 limit used in most US states. Expect ataxia and poor judgement.",
       "band.3.pill":"Marked intoxication","band.3.msg":"Vomiting, ataxia, blackouts. Protect the airway, check a glucose, watch for injury.",
       "band.4.pill":"Severe","band.4.msg":"Stupor to coma, respiratory depression, hypothermia. Airway, glucose, thiamine, consider monitored care — unless tolerance is masking it.",
 
@@ -517,7 +517,7 @@ try {
       "r.same":"Same number","r.serum":"Serum ≈ {v} mg/dL (×1.15).",
       "r.molar":"Molar","r.osm":"Adds ≈ {v} mOsm/kg to measured osmolality.",
       "r.zero":"Time to zero","r.zeroNothing":"Nothing left to clear.",
-      "r.zeroUnder":"Already under 0.08 g/dL.","r.zeroTo08":"Under 0.08 g/dL in {t}, at {b}/h.",
+      "r.zeroUnder":"Already under 0.05 g/dL.","r.zeroToLimit":"Under 0.05 g/dL in {t}, at {b}/h.",
       "hm.h":"h","hm.m":"m",
 
       "work.dose":"dose","work.doseVal":"{n} {drinks} → <b>{g} g</b> ethanol",
@@ -592,9 +592,9 @@ try {
       "p3.cap":"สูตร Widmark ถือว่าดูดซึมหมดตั้งแต่เวลาศูนย์ แล้วลดลงด้วยอัตราคงที่ (zero-order kinetics) ของจริงจะค่อย ๆ ขึ้นในช่วง 30–90 นาทีแรก และอาหารจะทำให้ขึ้นช้าลง",
 
       "band.none":"ไม่มีแอลกอฮอล์","band.nothing":"ยังไม่ได้กรอกข้อมูล","band.cleared":"คำนวณได้ว่าถูกกำจัดหมดแล้วภายใน {h} ชม.",
-      "band.0.pill":"ต่ำ","band.0.msg":"ต่ำกว่าเกณฑ์ที่มักถือว่าเสียการทำงาน แต่การตัดสินใจและเวลาตอบสนองอาจแย่ลงได้แล้ว",
-      "band.1.pill":"เริ่มเสียการทำงาน","band.1.msg":"เวลาตอบสนองและการตัดสินใจแย่ลงอย่างวัดได้ แต่ยังต่ำกว่าเกณฑ์เมาแล้วขับที่ 0.08 g/dL",
-      "band.2.pill":"เกินเกณฑ์กฎหมาย","band.2.msg":"ถึงหรือเกิน 0.08 g/dL ซึ่งเป็นเกณฑ์เมาแล้วขับในหลายประเทศ คาดว่าจะเดินเซและตัดสินใจแย่ลง",
+      "band.0.pill":"ต่ำ","band.0.msg":"ต่ำกว่าเกณฑ์เมาแล้วขับของไทยที่ 0.05 g/dL แต่ผู้ขับขี่อายุต่ำกว่า 20 ปี ผู้ใช้ใบขับขี่ชั่วคราว หรือไม่มีใบขับขี่ ใช้เกณฑ์ 0.02 การตัดสินใจและเวลาตอบสนองอาจแย่ลงได้แล้ว",
+      "band.1.pill":"เกินเกณฑ์ไทย","band.1.msg":"เกินเกณฑ์เมาแล้วขับของไทยที่ 0.05 g/dL (50 mg%) เวลาตอบสนองและการตัดสินใจแย่ลงอย่างวัดได้",
+      "band.2.pill":"เกินเกณฑ์กฎหมาย","band.2.msg":"เกินเกณฑ์เมาแล้วขับของไทยที่ 0.05 g/dL ไปมาก และถึงหรือเกิน 0.08 ซึ่งเป็นเกณฑ์ของรัฐส่วนใหญ่ในสหรัฐฯ คาดว่าจะเดินเซและตัดสินใจแย่ลง",
       "band.3.pill":"เมาชัดเจน","band.3.msg":"อาเจียน เดินเซ ความจำขาดช่วง ระวังทางเดินหายใจ ตรวจน้ำตาลในเลือด และมองหาการบาดเจ็บ",
       "band.4.pill":"รุนแรง","band.4.msg":"ซึมจนถึงหมดสติ กดการหายใจ อุณหภูมิกายต่ำ ดูแลทางเดินหายใจ ให้กลูโคสและไทอามีน พิจารณาเฝ้าระวังใกล้ชิด เว้นแต่ผู้ป่วยมี tolerance สูง",
 
@@ -602,7 +602,7 @@ try {
       "r.same":"ค่าเดียวกัน","r.serum":"ซีรัม ≈ {v} mg/dL (×1.15)",
       "r.molar":"หน่วยโมล","r.osm":"เพิ่ม osmolality ที่วัดได้ประมาณ {v} mOsm/kg",
       "r.zero":"เวลาจนเหลือศูนย์","r.zeroNothing":"ไม่มีอะไรเหลือให้กำจัดแล้ว",
-      "r.zeroUnder":"ต่ำกว่า 0.08 g/dL แล้ว","r.zeroTo08":"จะต่ำกว่า 0.08 g/dL ในอีก {t} ที่อัตรา {b}/ชม.",
+      "r.zeroUnder":"ต่ำกว่า 0.05 g/dL แล้ว","r.zeroToLimit":"จะต่ำกว่า 0.05 g/dL ในอีก {t} ที่อัตรา {b}/ชม.",
       "hm.h":"ชม.","hm.m":"นาที",
 
       "work.dose":"ปริมาณที่ได้รับ","work.doseVal":"{n} {drinks} → <b>{g} g</b> เอทานอล",
@@ -651,6 +651,7 @@ try {
   var SERUM_RATIO = 1.15;         /* serum : whole blood */
   var MW = 4.61;                  /* mg/dL -> mmol/L */
   var OSM = 3.7;                  /* mg/dL -> mOsm/kg, bedside convention */
+  var LIMIT = 0.05;               /* g/dL, Thai driving limit (0.02 under age 20 or with a temporary or no licence) */
   var SCALE_MAX = 0.40;           /* g/dL, right edge of the band scale */
 
   var UNITS = [
@@ -677,7 +678,7 @@ try {
 
   /* upper bound and colour-band class; pill and message come from the dictionary */
   var BANDS = [
-    { max:0.05, cls:"0" },
+    { max:LIMIT, cls:"0" },
     { max:0.08, cls:"1" },
     { max:0.15, cls:"2" },
     { max:0.30, cls:"3" },
@@ -735,7 +736,7 @@ try {
       kg:kg, r:r, hours:hours, peak:peak, bac:bac,
       mg: bac * 1000,
       toZero: S.beta > 0 ? bac / S.beta : 0,
-      to08:   S.beta > 0 ? Math.max(0, (bac - 0.08) / S.beta) : 0
+      toLimit: S.beta > 0 ? Math.max(0, (bac - LIMIT) / S.beta) : 0
     };
   }
 
@@ -856,8 +857,8 @@ try {
     $("rSober").textContent = m.bac === 0 ? "—" : hm(m.toZero);
     $("rSoberNote").textContent = m.bac === 0
       ? t("r.zeroNothing")
-      : (m.bac > 0.08
-          ? fmt("r.zeroTo08", { t:hm(m.to08), b:S.beta.toFixed(3) })
+      : (m.bac > LIMIT
+          ? fmt("r.zeroToLimit", { t:hm(m.toLimit), b:S.beta.toFixed(3) })
           : t("r.zeroUnder"));
 
     /* working */
@@ -915,7 +916,7 @@ try {
     s.push('<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(t("chart.aria")) + '">');
 
     /* horizontal reference levels */
-    [0.08, 0.30].forEach(function(lv){
+    [LIMIT, 0.30].forEach(function(lv){
       if(lv > bMax) return;
       s.push('<line x1="' + pl + '" y1="' + y(lv).toFixed(1) + '" x2="' + (W - pr) + '" y2="' + y(lv).toFixed(1) +
              '" stroke="var(--rule-2)" stroke-width="1" stroke-dasharray="4 4"/>');
