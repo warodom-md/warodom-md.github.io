@@ -13,3 +13,4 @@ root address, because a service worker covers only the addresses below its own.
 - `sw.js`: offline support. The network comes first; the saved copy is used when it fails or takes over 5 seconds.
 
 Page addresses match the Google Site: `/chest/bronchodilator` is `#/chest/bronchodilator`.
+The exception is Genogram Maker, now `#/genetics/genogram-maker`; its old address `#/genogram-maker` still opens it.

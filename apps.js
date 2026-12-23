@@ -5,9 +5,7 @@
 //            also: further files to save for offline use.
 // Page addresses are the same as on the Google Site: #/cardio/warfarin, #/chest/bronchodilator, ...
 window.MED = {
-  top: [
-    ['genogram-maker', '🧬', 'Genogram Maker', '/pedigree-drawing-tool/', { en: 'Draw a genogram or pedigree', th: 'วาดแผนผังครอบครัวและพงศาวลี' }]
-  ],
+  top: [], // apps shown above the groups
   groups: [
     ['cardio', '💚', 'CARDIO', [
       ['cvs-exam', '❤️', 'CVS Exam', '/CVS_Exam_Guide/cvs-exam-guide.html', { en: 'Cardiovascular examination and auscultation', th: 'การตรวจร่างกายระบบหัวใจและการฟังเสียงหัวใจ' }],
@@ -21,7 +19,7 @@ window.MED = {
       ['bronchodilator', '🫁', 'Bronchodilator', '/Adult-Bronchodilator-Guide-App/bronchodilator-guide.html', { en: 'Inhalers and nebulised drugs for asthma and COPD', th: 'ยาสูดพ่นสำหรับโรคหืดและ COPD' }],
       ['rr-counter', '🫁', 'RR Counter', '/RR_Counter/respiratory-rate-counter.html', { en: 'Tap each breath to count the rate', th: 'แตะตามการหายใจเพื่อนับอัตราการหายใจ' }],
       ['o2-venturi-magic-box', '🫁', 'O2 Venturi Magic Box', 'apps/venturi-magic-box.html', { en: 'Air-to-oxygen ratio and total flow', th: 'คำนวณสัดส่วนอากาศต่อออกซิเจนและ total flow' }],
-      ['icd-simulator', '🫁', 'ICD Simulator', '/ICD_Simulator/', { en: 'Chest drains: 1, 2, 3 bottles and digital', th: 'จำลองระบบระบายทรวงอกแบบ 1, 2, 3 ขวดและดิจิทัล' }]
+      ['icd-simulator', '🫁', 'ICD Simulator', '/ICD_Simulator/', { en: 'Chest drains: 1, 2, 3 bottles and digital', th: 'จำลองระบบระบายทรวงอกแบบ 1, 2, 3 ขวดและดิจิทัล', beta: true }]
     ]],
     ['ncd', '🩵', 'NCD', [
       ['adult-dz-screening', '👨‍🦳', 'Adult Dz Screening', '/Adult_Screening_Guide/adult-screening.html', { en: 'Disease screening for Thai adults', th: 'การตรวจคัดกรองโรคในผู้ใหญ่ไทย' }],
@@ -44,7 +42,7 @@ window.MED = {
     ]],
     ['id', '🦠', 'ID', [
       ['adult-vaccine', '💉', 'Adult Vaccine', '/Adult_Vaccine_Guide/vaccine-guide.html', { en: 'Adult vaccines, IDAT 2026', th: 'วัคซีนผู้ใหญ่และผู้สูงอายุ พ.ศ. 2569' }],
-      ['pathogen-map', '🦠', 'Pathogen Map', '/Pathogen_Map/pathogen-map.html', { en: 'Pathogens, with pictures', th: 'แผนที่เชื้อก่อโรคพร้อมภาพประกอบ' }],
+      ['pathogen-map', '🦠', 'Pathogen Map', '/Pathogen_Map/pathogen-map.html', { en: 'Pathogens, with pictures', th: 'แผนที่เชื้อก่อโรคพร้อมภาพประกอบ', beta: true }],
       ['tb-guide', '🦠', 'TB Guide', '/TB_Regimen_Guide/tb-regimen-guide.html', { en: 'Adult TB treatment, NTP 2021', th: 'การรักษาวัณโรคในผู้ใหญ่ ตาม NTP 2021' }],
       ['hiv-guide', '🦠', 'HIV GUIDE', '/HIV_Guide/hiv-guide.html', { en: 'HIV treatment and prevention in Thailand', th: 'การรักษาและป้องกันเอชไอวีในประเทศไทย', also: [
         'https://unpkg.com/react@18.3.1/umd/react.production.min.js',
@@ -64,6 +62,9 @@ window.MED = {
       ['rheuma-guide', '🦴', 'RHEUMA Guide', '/Rheum_Care_Planner/rheum-care-planner.html#sle', { en: 'Care planners for rheumatic diseases', th: 'ตัวช่วยวางแผนดูแลโรคข้อและรูมาติก', also: ['/Rheum_Care_Planner/steroid-guide.html'] }]
     ]],
     ['nephro', '💧', 'NEPHRO', []],
+    ['genetics', '🧬', 'GENETICS', [
+      ['genogram-maker', '🧬', 'Genogram Maker', '/pedigree-drawing-tool/', { en: 'Draw a genogram or pedigree', th: 'วาดแผนผังครอบครัวและพงศาวลี' }]
+    ]],
     ['palliative', '🩶', 'PALLIATIVE', [
       ['opiod-dose', '💊', 'Opioid Dose', '/Palliative_Care_Guide/opioid-calculator.html', { en: 'Equianalgesic dose conversion', th: 'คำนวณขนาดยา opioid ที่เทียบเท่ากัน' }]
     ]],
@@ -72,8 +73,8 @@ window.MED = {
     ]]
   ],
   // One colour per group, used in the chips, cards and menu (names from hub.css). '' is for the apps above the groups.
-  tints: { '': 'teal', cardio: 'emerald', chest: 'rose', ncd: 'sky', gi: 'amber', icu: 'blue', neuro: 'fuchsia', id: 'lime', nutrition: 'orange', hemato: 'red', air: 'stone', nephro: 'cyan', palliative: 'slate', forensics: 'violet' },
+  tints: { '': 'teal', genetics: 'teal', cardio: 'emerald', chest: 'rose', ncd: 'sky', gi: 'amber', icu: 'blue', neuro: 'fuchsia', id: 'lime', nutrition: 'orange', hemato: 'red', air: 'stone', nephro: 'cyan', palliative: 'slate', forensics: 'violet' },
   // Order of the group cards on the home page (groups left out here appear only in the menu)
-  homeOrder: ['cardio', 'ncd', 'id', 'chest', 'gi', 'air', 'icu', 'hemato', 'nutrition', 'neuro', 'palliative', 'forensics'],
+  homeOrder: ['cardio', 'ncd', 'id', 'chest', 'gi', 'air', 'icu', 'hemato', 'nutrition', 'neuro', 'genetics', 'palliative', 'forensics'],
   inProgress: ['Ventilator Simulator', 'HAD Drugs', 'GERIATRICS GUIDE', 'ARDS GUIDE', 'PALLIATIVE GUIDE', 'ANEMIA GUIDE', 'PARASITES GUIDE']
 };

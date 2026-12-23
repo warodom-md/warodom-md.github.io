@@ -171,7 +171,10 @@
   }
   function show() {
     var path = route() === 'home' ? '' : route(), app = find(apps, path), group = find(groups, path);
-    if (path && !app && !group) { location.replace('#/'); return; }
+    if (path && !app && !group) {
+      var moved = apps.filter(function (a) { return a.path.split('/')[1] === path; })[0]; // an app that used to be above the groups
+      location.replace('#/' + (moved ? moved.path : '')); return;
+    }
     body.classList.toggle('inapp', !!app);
     $('full').hidden = !app;
     var here = app || group;
