@@ -3,9 +3,249 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ethanol Load Calculator</title>
+<!-- <bedside-motion> -->
+<script id="bedside-motion">
+// Bedside motion: one set of animations for the home page and every app.
+// Each app carries its own copy (put in by motion-install.js), so it still works offline as one file.
+// - Runs only just after a tap, key press or page change. Typing, sliders and running simulators are never animated.
+// - Numbers and text that are only updated do not move; only parts that newly appear do.
+// - Off when the device asks for reduced motion. Add data-still to an element to leave it out.
+(function () {
+  'use strict';
+  if (window.bedsideMotion || !Element.prototype.animate || !window.MutationObserver) return;
+  window.bedsideMotion = 1;
+  var OUT = 'cubic-bezier(.16,1,.3,1)', MOVE = 'cubic-bezier(.3,0,.1,1)';
+  var calm = matchMedia('(prefers-reduced-motion: reduce)');
+  var SKIP = 'svg,canvas,iframe,video,script,style,template,[data-still]';
+
+  // Native pop-ups fade both ways. :where() lets an app's own rules win.
+  var css = document.createElement('style');
+  css.textContent = '@media (prefers-reduced-motion:no-preference){' +
+    ':where(dialog){transition:opacity .2s,scale .26s ' + OUT + ',overlay .2s allow-discrete,display .2s allow-discrete}' +
+    ':where(dialog:not([open])){opacity:0;scale:.97}' +
+    '@starting-style{:where(dialog[open]){opacity:0;scale:.95}}' +
+    ':where(dialog)::backdrop{transition:opacity .2s,overlay .2s allow-discrete,display .2s allow-discrete}' +
+    ':where(dialog:not([open]))::backdrop{opacity:0}' +
+    '@starting-style{:where(dialog[open])::backdrop{opacity:0}}}';
+  css.textContent += '[data-ghost],[data-ghost] *{animation:none!important;transition:none!important;backdrop-filter:none!important}'; // its opening must not play again, and blur makes a fade stutter
+  document.head.appendChild(css);
+
+  function box(el) { return el.getBoundingClientRect(); }
+  function floats(el) { return getComputedStyle(el).position === 'fixed'; }
+  function busy(el) { return el.getAnimations().length > 0; } // the app animates it already
+
+  // ---- Buttons ease down under the finger ----
+  var held = null;
+  function release() {
+    if (!held) return;
+    var h = held; held = null;
+    h.el.animate([{ scale: getComputedStyle(h.el).scale }, { scale: 1 }], { duration: 260, easing: OUT });
+    h.a.cancel();
+  }
+  addEventListener('pointerdown', function (e) {
+    release();
+    var el = !calm.matches && e.button === 0 && e.target.closest && e.target.closest('button,[role=button],[role=tab],summary,a[href]');
+    if (!el || el.disabled || el.closest(SKIP) || getComputedStyle(el).display === 'inline') return;
+    var to = 1 - Math.min(0.05, 7 / Math.max(el.offsetWidth, 1));
+    held = { el: el, a: el.animate([{ scale: 1 }, { scale: to }], { duration: 110, easing: 'ease-out', fill: 'forwards' }) };
+  }, { capture: true, passive: true });
+  ['pointerup', 'pointercancel', 'dragstart', 'blur'].forEach(function (t) { addEventListener(t, release, true); });
+
+  // ---- Parts that appear or close after a tap ----
+  var timer = 0;
+  var eye = new MutationObserver(function (list) { try { look(list); } catch (e) { eye.disconnect(); } });
+  function watch() {
+    if (calm.matches || !document.body) return;
+    eye.observe(document.body, { subtree: true, childList: true, attributes: true, attributeOldValue: true, attributeFilter: ['class', 'hidden', 'style'] });
+    clearTimeout(timer);
+    timer = setTimeout(function () { eye.disconnect(); }, 500);
+  }
+  addEventListener('click', watch, true);
+  addEventListener('keydown', function (e) { if (e.key === 'Escape') watch(); }, true);
+  addEventListener('hashchange', watch, true);
+  addEventListener('popstate', watch, true);
+
+  function part(n) { return n.nodeType === 1 && !n.matches(SKIP); }
+  var seen = new WeakMap();
+  function words(el) {
+    if (!seen.has(el)) seen.set(el, new Set(el.textContent.slice(0, 1500).split(/\s+/)));
+    return seen.get(el);
+  }
+  function alike(a, b) { // the same part drawn again, not a new one
+    var x = words(a), y = words(b), n = 0;
+    y.forEach(function (t) { if (x.has(t)) n++; });
+    return n >= 0.6 * Math.max(x.size, y.size);
+  }
+  // Apps that redraw everything on each tap: find what is really new inside
+  function fresh(olds, news, out, left) {
+    olds = olds.slice();
+    if (news.length > 16) { [].push.apply(out, news); return; } // a long list: comparing it would be slow
+    news.forEach(function (el) {
+      var i = olds.findIndex(function (o) { return o.tagName === el.tagName && (el.id ? o.id === el.id : true) && alike(o, el); });
+      if (i < 0) { out.push(el); return; }
+      var o = olds.splice(i, 1)[0];
+      if (left.n-- > 0 && o.textContent !== el.textContent) fresh([].filter.call(o.children, part), [].filter.call(el.children, part), out, left);
+    });
+  }
+  function put(el, name, v) { if (v === null) el.removeAttribute(name); else el.setAttribute(name, v); }
+  function shown(el) { return getComputedStyle(el).display !== 'none'; }
+
+  function look(list) {
+    var swaps = new Map(), changed = new Map(), come = [], grow = new Set();
+    list.forEach(function (m) {
+      if (m.target.closest && m.target.closest('svg,[data-still],[data-ghost]')) return;
+      if (m.type === 'attributes') {
+        if (!changed.has(m.target)) changed.set(m.target, {});
+        var c = changed.get(m.target);
+        if (!(m.attributeName in c)) c[m.attributeName] = m.oldValue;
+        return;
+      }
+      var s = swaps.get(m.target);
+      if (!s) swaps.set(m.target, s = { add: [], cut: [] });
+      [].forEach.call(m.addedNodes, function (n) { if (part(n) && !n.hasAttribute('data-ghost')) s.add.push(n); });
+      [].forEach.call(m.removedNodes, function (n) { if (part(n) && !n.hasAttribute('data-ghost')) s.cut.push(n); });
+    });
+    swaps.forEach(function (s, parent) {
+      if (!parent.isConnected) return;
+      var add = s.add.filter(function (n, i) { return n.parentNode === parent && s.add.indexOf(n) === i && s.cut.indexOf(n) < 0; });
+      var cut = s.cut.filter(function (n) { return !n.isConnected; });
+      if (!cut.length && add.length === 1) grow.add(add[0]);
+      // A list drawn again with a different number of items was filtered: bring in all of it
+      if (cut.length && cut.length === add.length) fresh(cut, add, come, { n: 60 }); else come = come.concat(add);
+      if (!add.length) cut.forEach(function (n) { ghost(n, parent); });
+    });
+    // Which parts were shown or hidden by a change of class, style or hidden attribute? The old values are
+    // put back all together for a moment, so the browser works out the styles only twice. Nothing is painted.
+    var probe = [];
+    var redrawn = Array.from(swaps.keys());
+    changed.forEach(function (c, el) {
+      if (redrawn.some(function (r) { return el.contains(r); })) return; // its new content is animated above
+      if (!el.isConnected || !part(el) || /^(BUTTON|A|SPAN|I|B|INPUT|LABEL|HTML|BODY)$/.test(el.tagName)) return;
+      var name = 'hidden' in c ? 'hidden' : 'class' in c ? 'class' : 'style', now = el.getAttribute(name);
+      if (c[name] !== now && probe.length < 12) probe.push({ el: el, name: name, old: c[name], now: now });
+    });
+    probe.forEach(function (x) { x.after = shown(x.el); });
+    probe.forEach(function (x) { put(x.el, x.name, x.old); });
+    probe.forEach(function (x) { x.before = shown(x.el); });
+    probe.forEach(function (x) { put(x.el, x.name, x.now); });
+    probe.forEach(function (x) {
+      if (x.after && !x.before) come.push(x.el);
+      else if (!x.after && x.before) {
+        var copy = x.el.cloneNode(true);
+        put(copy, x.name, x.old);
+        ghost(copy, x.el.parentNode, x.el);
+      }
+    });
+    eye.takeRecords(); // leave out the changes made here
+    // Only the outermost of the new parts, and only those on the screen
+    come = come.filter(function (el, i) {
+      if (come.indexOf(el) !== i || !el.isConnected) return false;
+      for (var p = el.parentElement; p; p = p.parentElement) if (come.indexOf(p) >= 0) return false;
+      return true;
+    }).map(function (el) { return { el: el, r: box(el) }; }).filter(function (x) {
+      return x.r.height >= 20 && x.r.width >= 40 && x.r.top < innerHeight && x.r.bottom > 0 && !busy(x.el);
+    }).slice(0, 24);
+    come.forEach(function (x, i) { enter(x.el, x.r, Math.min(i, 7) * 28, grow.has(x.el) && come.length === 1); });
+  }
+
+  function enter(el, r, wait, alone) {
+    var st = getComputedStyle(el), t = { duration: 260, delay: wait, easing: OUT, fill: 'backwards' };
+    if (el.tagName === 'DIALOG') return;
+    if (st.position === 'fixed') {
+      el.animate([{ opacity: 0 }, {}], { duration: 180, easing: 'ease-out' });
+      var p = el.children.length === 1 && el.firstElementChild;
+      if (p && !busy(p)) p.animate([{ translate: '0 14px', scale: 0.97 }, {}], t);
+      return;
+    }
+    var flow = st.position === 'static' || st.position === 'relative';
+    if (alone && flow && r.height < innerHeight && /^(block|flex|grid|flow-root)$/.test(st.display)) { // a fold opens: push the rest down smoothly
+      el.animate([{ height: 0, minHeight: 0, paddingTop: 0, paddingBottom: 0, marginTop: 0, marginBottom: 0, overflow: 'clip', opacity: 0 },
+        { height: st.height, minHeight: 0, paddingTop: st.paddingTop, paddingBottom: st.paddingBottom, marginTop: st.marginTop, marginBottom: st.marginBottom, overflow: 'clip', opacity: 1 }], { duration: 240, easing: MOVE });
+      return;
+    }
+    // Moving a part would also move the fixed bars and pop-ups inside it, so those only fade
+    var rise = flow && !el.querySelector('.fixed,[class*=modal],[role=dialog],dialog') && el.tagName !== 'TR';
+    el.animate([rise ? { opacity: 0, translate: '0 10px' } : { opacity: 0 }, {}], t);
+  }
+
+  // A removed part forgets how far it was scrolled, so remember it while it is on the page
+  var scrolled = new WeakMap();
+  addEventListener('scroll', function (e) { if (e.target.nodeType === 1) scrolled.set(e.target, [e.target.scrollTop, e.target.scrollLeft]); }, { capture: true, passive: true });
+
+  // The app must not find the copy when it looks for its own parts by these names
+  function bare(x) {
+    [].slice.call(x.attributes).forEach(function (a) { if (/^(data-|role$)/.test(a.name)) x.removeAttribute(a.name); });
+  }
+
+  // A pop-up that the app has already removed: fade out a copy that cannot be touched
+  function ghost(el, parent, real) {
+    if (!parent || !parent.isConnected || el.querySelector('canvas,iframe,video')) return;
+    if (!real && !/dialog|fixed|modal|overlay|sheet|backdrop|shade/i.test((el.getAttribute('role') || '') + ' ' + el.className + ' ' + el.id)) return;
+    var copy = real ? el : el.cloneNode(true);
+    copy.setAttribute('data-ghost', ''); copy.setAttribute('aria-hidden', 'true'); copy.inert = true;
+    copy.style.pointerEvents = 'none';
+    var from = (real || el).querySelectorAll('*'), to = copy.querySelectorAll('*');
+    parent.appendChild(copy);
+    if (!floats(copy)) { copy.remove(); return; }
+    [].forEach.call(to, function (x, i) {
+      if (x.id && !x.closest('svg')) x.removeAttribute('id'); // drawings use their ids
+      bare(x);
+      var at = scrolled.get(from[i]);
+      if (at) { x.scrollTop = at[0]; x.scrollLeft = at[1]; }
+    });
+    var own = scrolled.get(real || el);
+    if (own) copy.scrollTop = own[0];
+    bare(copy);
+    copy.setAttribute('data-ghost', '');
+    copy.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: 'ease-in', fill: 'forwards' });
+    setTimeout(function () { copy.remove(); }, 160);
+  }
+
+  // ---- <details> folds open and shut ----
+  function fold(d, open) {
+    var s = d.querySelector('summary'), st = getComputedStyle(d);
+    var shut = s.offsetHeight + (st.boxSizing === 'border-box' ? d.offsetHeight - d.clientHeight + parseFloat(st.paddingTop) + parseFloat(st.paddingBottom) : 0) + 'px';
+    var k = [{ height: shut, overflow: 'clip' }, { height: st.height, overflow: 'clip' }];
+    return d.animate(open ? k : k.reverse(), { duration: Math.min(320, 180 + d.offsetHeight / 6), easing: MOVE });
+  }
+  addEventListener('click', function (e) {
+    var s = e.target.closest && e.target.closest('summary'), d = s && s.parentElement;
+    if (!d || d.tagName !== 'DETAILS' || e.defaultPrevented || calm.matches || d.closest('[data-still]') || e.target.closest('a,button,input,select,label')) return;
+    if (d.dataset.folding) { e.preventDefault(); return; }
+    if (d.open) {
+      e.preventDefault();
+      d.dataset.folding = 1;
+      var end = function () { delete d.dataset.folding; d.open = false; };
+      fold(d, false).finished.then(end, end);
+    } else requestAnimationFrame(function () { if (d.open && !busy(d)) fold(d, true); });
+  });
+})();
+</script>
+<!-- </bedside-motion> -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style id="zfold-style">
+.zf-head{cursor:pointer;position:relative;padding-right:38px!important;-webkit-tap-highlight-color:transparent;user-select:none}
+.zf-head::after{content:"";position:absolute;right:15px;top:50%;width:8px;height:8px;margin-top:-7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;opacity:.55;transform:rotate(45deg);transition:transform .15s}
+[data-zf="closed"]>.zf-head::after,[data-zf="closed"]>.zf-keep .zf-head::after,[data-zf="closed"]>.zf-keep.zf-head::after{transform:rotate(-45deg);margin-top:-5px}
+.zf-head:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+.zf-head:hover::after{opacity:1}
+@media screen{
+  [data-zf="closed"]>*:not(.zf-keep){display:none!important}
+  [data-zf="closed"]>.zf-keep{border-bottom-color:transparent!important;margin-bottom:0!important}
+  [data-zf="closed"]{align-self:start!important;height:auto!important;min-height:0!important}
+}
+.zf-all{border:1px solid currentColor;background:transparent;color:inherit;opacity:.75;border-radius:999px;padding:5px 11px;font:500 12px/1.2 inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+.zf-all:hover{opacity:1}
+@media print{.zf-all{display:none!important}.zf-head::after{display:none}}
+</style>
+<style id="zcol-style">
+[data-zk]{border-left:5px solid var(--zk)!important}
+[data-zk] .panel-head{background-image:linear-gradient(color-mix(in srgb,var(--zk) 14%,transparent),color-mix(in srgb,var(--zk) 14%,transparent));border-bottom-color:color-mix(in srgb,var(--zk) 30%,transparent)}
+[data-zk]:not(:has(.panel-head)){background-image:linear-gradient(color-mix(in srgb,var(--zk) 6%,transparent),color-mix(in srgb,var(--zk) 6%,transparent))}
+@media print{[data-zk],[data-zk] *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
 <style>
 :root{
   color-scheme: light;
@@ -234,6 +474,33 @@ footer{font-size:12px;color:var(--ink-3);border-top:1px solid var(--rule);paddin
   figcaption{font-size:12px}
 }
 </style>
+<style id="zth-style">
+.zth{width:32px;height:32px;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;padding:0;border-radius:999px;border:1px solid var(--rule-2,#c9ced8);background:var(--surface,#fff);color:var(--ink-2,#4b5164);box-shadow:0 1px 2px rgba(0,0,0,.08);cursor:pointer;vertical-align:middle;transition:background .15s,color .15s}
+.zth:hover{background:var(--surface-2,#eef1f6);color:var(--ink,#141722)}
+.zth:focus-visible{outline:2px solid var(--acc,#33478c);outline-offset:2px}
+.zth svg{width:16px;height:16px;display:block}
+.zth-hidden{display:none!important}
+@media print{.zth{display:none!important}}
+</style>
+<style id="zcl-style">
+.zcl-ver{display:inline-block;border:1px solid var(--rule-2,#b9bfce);background:var(--surface-2,#e7eaf1);color:var(--ink-3,#787f93);font:600 11px/1 var(--mono,ui-monospace,Menlo,monospace);padding:4px 8px;border-radius:999px;cursor:pointer;margin-left:8px;vertical-align:3px;letter-spacing:0;text-transform:none;white-space:nowrap}
+.zcl-ver:hover{color:var(--acc,#33478c);border-color:var(--acc,#33478c)}
+.zcl-modal{position:fixed;inset:0;z-index:2147483000;background:rgba(10,12,20,.55);display:flex;align-items:flex-start;justify-content:center;padding:4vh 16px;overflow:auto}
+.zcl-modal[hidden]{display:none}
+.zcl-sheet{background:var(--ground,#eff1f5);color:var(--ink,#141722);border:1px solid var(--rule,#d6dae4);border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.3);width:100%;max-width:620px;margin:auto 0;font:14px/1.5 var(--sans,-apple-system,"Segoe UI",sans-serif);text-align:left}
+.zcl-sheet>header{position:sticky;top:0;background:var(--surface,#fff);border-bottom:1px solid var(--rule,#d6dae4);border-radius:14px 14px 0 0;padding:12px 16px;display:flex;gap:12px;align-items:center}
+.zcl-sheet h2{margin:0;font:700 18px/1.2 var(--cond,var(--sans,sans-serif));flex:1;color:var(--ink,#141722)}
+.zcl-sheet h2 small{display:block;font:400 12px/1.4 var(--sans,sans-serif);color:var(--ink-3,#787f93);margin-top:2px}
+.zcl-x{border:1px solid var(--rule-2,#b9bfce);background:var(--surface,#fff);border-radius:8px;width:36px;height:36px;font-size:20px;line-height:1;cursor:pointer;color:var(--ink-2,#4b5164)}
+.zcl-bd{padding:14px 16px 18px}
+.zcl-item{background:var(--surface,#fff);border:1px solid var(--rule,#d6dae4);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.zcl-item h3{margin:0;font:700 15px/1.2 var(--mono,ui-monospace,monospace);display:flex;justify-content:space-between;gap:10px;color:var(--ink,#141722)}
+.zcl-item h3 span{font:500 12px/1.2 var(--sans,sans-serif);color:var(--ink-3,#787f93)}
+.zcl-item h5{margin:8px 0 2px;font-size:11px;letter-spacing:.4px;text-transform:uppercase;color:var(--ink-3,#787f93)}
+.zcl-item ul{margin:0;padding-left:18px;font-size:13px;color:var(--ink,#141722)}
+@media (max-width:640px){.zcl-modal{padding:0}.zcl-sheet{border-radius:0;min-height:100%;max-width:none;border:0}.zcl-sheet>header{border-radius:0;padding:10px 12px}.zcl-bd{padding:12px}}
+@media print{.zcl-ver,.zcl-modal{display:none!important}}
+</style>
 
 <script>
 /* restore the saved theme before first paint, so a dark phone does not flash white */
@@ -318,7 +585,7 @@ try {
     </div>
   </section>
 
-  <section class="panel">
+  <section class="panel" data-open>
     <div class="panel-head">
       <h2 data-i18n="p2.title"></h2>
       <div class="seg-wrap">
@@ -361,7 +628,7 @@ try {
     </div>
   </section>
 
-  <section class="panel" id="estimate">
+  <section class="panel" id="estimate" data-open>
     <div class="panel-head">
       <h2 data-i18n="p3.title"></h2>
       <button type="button" class="copy" id="copyBtn" data-i18n="p3.copy"></button>
@@ -1167,5 +1434,207 @@ try {
   buildScale();
   LANG = recall("bac.lang") === "th" ? "th" : "en";
   applyLang();
+})();
+</script>
+
+<div class="zcl-modal" id="zclModal" hidden role="dialog" aria-modal="true" aria-labelledby="zclTitle"><div class="zcl-sheet"><header><h2 id="zclTitle">What's new<small>Version history</small></h2><button type="button" class="zcl-x" data-zcl-close aria-label="Close">×</button></header><div class="zcl-bd" id="zclBody"></div></div></div>
+<script>
+/* ---------- changelog (newest first; bump on every update) ---------- */
+(function(){
+const changelogData=[
+ {"version":"v1.4.2","date":"December 23, 2026","features":["The drinks and result panels now start open."],"bugs":["The driving limit is now Thailand's 0.05 g/dL (0.02 for drivers under 20 or with a temporary or no licence) instead of 0.08."]},
+ {"version":"v1.4.1","date":"October 11, 2026","features":["Collapsible blocks: every block starts folded except the main one (history, consult note or case text; in the warfarin planner also Setting & situation and the Simple-mode calculator and schedule). Tap a block’s header to unfold or fold it, or use “Expand all / Collapse all” at the top. The app remembers your choices. Copy and Print always include every block."],"bugs":[]},
+ {"version":"v1.3.3","date":"October 7, 2026","features":["Colour-coded panels for easier reading: each panel has its own colour edge and a tinted header, so sections are easier to tell apart at a glance."],"bugs":[]},
+ {"version":"v1.3.2","date":"October 6, 2026","features":["Theme switch is now a single sun/moon button, as in the Bronchodilator Guide: it follows your device setting until you tap it, then remembers your choice."],"bugs":[]},
+ {
+  "version": "v1.3.1",
+  "date": "October 6, 2026",
+  "features": [
+   "In-app changelog — tap the version badge next to the title."
+  ],
+  "bugs": []
+ },
+ {
+  "version": "v1.3.0",
+  "date": "September 10, 2026",
+  "features": [
+   "Light / Dark / Auto theme switch, restored before first paint so the page never flashes white.",
+   "Full Thai / English toggle: every panel, label, hint, preset, unit, severity message, worked step, chart axis, pearl and the copy-to-note line. Drink names follow the language unless you typed your own. IBM Plex Sans Thai with Thai-specific line height."
+  ],
+  "bugs": [
+   "The theme switch clipped the Thai label \"ตามระบบ\"; segment buttons now size to their content."
+  ]
+ },
+ {
+  "version": "v1.2.0",
+  "date": "September 10, 2026",
+  "features": [
+   "\"Made by Warodom Phaenthong, M.D.\" credit under the title.",
+   "\"1 standard drink =\" label in front of the US 14 g / EU 10 g / UK 8 g switch."
+  ],
+  "bugs": [
+   "The phone running-total bar showed with no drinks entered and never hid at the estimate panel."
+  ]
+ },
+ {
+  "version": "v1.1.0",
+  "date": "September 10, 2026",
+  "features": [
+   "Phone layout: pinned running-total bar (BAC, drinks, grams, standard drinks) that hides once the estimate is on screen; drink rows about 25% shorter; result tiles compress to label/value rows; chart redrawn for narrow screens; larger touch targets; 16 px inputs so iOS does not zoom."
+  ],
+  "bugs": []
+ },
+ {
+  "version": "v1.0.0",
+  "date": "September 10, 2026",
+  "features": [
+   "First release, ported from the React prototype: real-world containers (ml, oz, peg, soju shot, glass, can, US/UK pint, bottle, sake go), presets, per-drink grams and standard drinks, Widmark estimate.",
+   "Added: US/EU/UK standard-drink switch; adjustable elimination rate β; serum, mmol/L and osmolal-gap conversions; time to zero and to below 0.08; decline chart; five severity bands; daily-habit ALD threshold tile; shown working; copy to note."
+  ],
+  "bugs": []
+ }
+];
+const APP_VERSION=changelogData[0].version;
+const modal=document.getElementById('zclModal'),body=document.getElementById('zclBody');
+const btn=document.createElement('button');btn.type='button';btn.className='zcl-ver';btn.title="What's new";btn.textContent=APP_VERSION;
+function place(){if(btn.isConnected)return;const a=document.querySelector(".byline");if(a)a.appendChild(btn);}
+place();setInterval(place,1500);
+let back=null;
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function open(){back=document.activeElement;
+  body.innerHTML=changelogData.map(l=>'<div class="zcl-item"><h3>'+esc(l.version)+'<span>'+esc(l.date)+'</span></h3>'+(l.features.length?'<h5>New</h5><ul>'+l.features.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+(l.bugs.length?'<h5>Fixed</h5><ul>'+l.bugs.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'</div>').join('');
+  modal.hidden=false;document.documentElement.style.overflow='hidden';try{modal.querySelector('[data-zcl-close]').focus();}catch(e){}}
+function close(){modal.hidden=true;document.documentElement.style.overflow='';try{back&&back.focus();}catch(e){}}
+btn.addEventListener('click',open);
+modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('[data-zcl-close]'))close();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)close();});
+})();
+</script>
+
+<script>
+/* ---------- sun/moon theme button (drives the app's own light/dark controls, kept hidden) ---------- */
+(function(){
+var C={"hide":"#themeSeg","light":"#thL","dark":"#thD"},root=document.documentElement;
+var old=document.querySelector(C.hide);if(old&&C.parent)old=old.parentElement;if(!old)return;
+var SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+var MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+var btn=document.createElement('button');btn.type='button';btn.className='zth';
+old.classList.add('zth-hidden');old.insertAdjacentElement('afterend',btn);
+var mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
+function cur(){var a=root.getAttribute('data-theme');if(a==='light'||a==='dark')return a;return mq&&mq.matches?'dark':'light';}
+function thai(){return (root.getAttribute('lang')||'').slice(0,2)==='th';}
+function paint(){var d=cur()==='dark';btn.innerHTML=d?SUN:MOON;
+  var l=d?(thai()?'เปลี่ยนเป็นโหมดสว่าง':'Switch to light mode'):(thai()?'เปลี่ยนเป็นโหมดมืด':'Switch to dark mode');
+  btn.setAttribute('aria-label',l);btn.title=l;}
+btn.addEventListener('click',function(){var t=document.querySelector(cur()==='dark'?C.light:C.dark);if(t)t.click();paint();});
+new MutationObserver(paint).observe(root,{attributes:true,attributeFilter:['data-theme','lang']});
+if(mq){if(mq.addEventListener)mq.addEventListener('change',paint);else if(mq.addListener)mq.addListener(paint);}
+paint();
+})();
+</script>
+<script id="zcol">
+/* ---------- colour-coded panels ---------- */
+(function(){
+  var P={blue:'#4C6EDB',green:'#1E9E63',red:'#D64545',amber:'#D18A1C',teal:'#1C9AB3',violet:'#8A6AD9'};
+  var KW=[[/risk|contraind|warn|danger|hazard|complication|safety|red flag|alarm|trouble/i,'red'],
+          [/drug|medic|intervention|treatment|dose|dosing|programm/i,'amber'],
+          [/history|findings|reference|notes|logic|reading|bedside|explain/i,'teal']];
+  var CYC=['blue','green','violet','teal'];
+  var SEL="section.panel",HEAD=".panel-head";
+  function paint(){
+    var i=0,prev=null;
+    document.querySelectorAll(SEL).forEach(function(b){
+      if(b.closest('[role=dialog],dialog,.modal,.zcl-modal,.zcl-back,.sheet-doc,.sheet-bar'))return;
+      if(b.parentElement&&b.parentElement.closest(SEL))return;
+      var h=b.querySelector(HEAD)||b.querySelector('h1,h2,h3,h4'),tx=(h?h.textContent:b.textContent.slice(0,60))||'',k=null;
+      for(var j=0;j<KW.length;j++)if(KW[j][0].test(tx)){k=KW[j][1];break;}
+      if(!k||(k===prev&&k!=='red'&&k!=='amber')){k=CYC[i++%CYC.length];if(k===prev)k=CYC[i++%CYC.length];}
+      prev=k;
+      if(b.dataset.zk!==k){b.dataset.zk=k;b.style.setProperty('--zk',P[k]);}
+    });
+  }
+  var q=0;function later(){if(q)return;q=1;requestAnimationFrame(function(){q=0;paint();});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',paint);else paint();
+  new MutationObserver(later).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+<script id="zfold">
+/* ---------- collapsible blocks ---------- */
+(function(){
+  var SEL='.card,.sec,.simple>div.sm-card,section.panel,div.panel,section.section';
+  var KEY='zfold2:'+(document.title||'app'),st={};
+  try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+  function headOf(b){
+    var h=b.querySelector(':scope>h2,:scope>header,:scope>.sm-h,:scope>.panel-head,:scope>.section-head,:scope>h3');
+    if(h)return h;
+    var x=b.querySelector('h2,h3');if(!x)return null;
+    var k=x;while(k.parentElement&&k.parentElement!==b)k=k.parentElement;
+    if(k.parentElement!==b)return null;
+    return (k===x||k.children.length<=2)?k:null;   /* heading buried in a content wrapper: leave the block alone */
+  }
+  function name(b,h){var t=h.querySelector('h1,h2,h3,h4')||h;return (t.textContent||'').replace(/\s+/g,' ').trim().replace(/^[0-9]+[a-z]?\s+/i,'').slice(0,48);}
+  function setState(b,closed){
+    if(closed)b.setAttribute('data-zf','closed');else b.removeAttribute('data-zf');
+    var h=b.querySelector('.zf-head');if(h)h.setAttribute('aria-expanded',String(!closed));
+  }
+  /* everything starts folded except the main block(s) */
+  function defOpen(b){
+    if(b.hasAttribute('data-open'))return true;
+    if(/^(history|consult note|current meds|setting & situation|picbox|dose calculator|new weekly schedule)/i.test(b.dataset.zfn))return true;
+    return document.querySelector('[data-zfn]')===b;
+  }
+  function prep(){
+    document.querySelectorAll(SEL).forEach(function(b){
+      if(b.tagName==='DETAILS'||b.closest('[role=dialog],dialog,.modal,.zcl-back,.zcl-modal,.sheet,.sheet-doc'))return;
+      var h=headOf(b);if(!h)return;
+      if(!h.classList.contains('zf-head')){
+        h.classList.add('zf-head','zf-keep');h.setAttribute('role','button');h.setAttribute('tabindex','0');
+        var p=h.previousElementSibling;while(p){p.classList.add('zf-keep');p=p.previousElementSibling;}
+        b.dataset.zfn=name(b,h);
+        var s0=st[b.dataset.zfn];setState(b,s0?s0==='c':!defOpen(b));
+      }
+    });
+    paintAll();
+  }
+  function toggle(b,force){
+    var closed=force!=null?force:b.getAttribute('data-zf')!=='closed';
+    setState(b,closed);
+    st[b.dataset.zfn]=closed?'c':'o';
+    save();paintAll();
+    if(!closed)setTimeout(function(){try{window.dispatchEvent(new Event('resize'));}catch(e){}},30);
+  }
+  function blocks(){return [].filter.call(document.querySelectorAll(SEL),function(b){return b.dataset.zfn!=null&&b.offsetParent!==null;});}
+  var allBtn=null;
+  function anyOpen(){return blocks().some(function(b){return b.getAttribute('data-zf')!=='closed';});}
+  function paintAll(){if(allBtn)allBtn.textContent=anyOpen()?'Collapse all':'Expand all';}
+  function addAll(){
+    var host=document.querySelector('.top,header.mast,header.masthead,.masthead');if(!host||allBtn)return;
+    allBtn=document.createElement('button');allBtn.type='button';allBtn.className='zf-all btn';
+    allBtn.addEventListener('click',function(){var c=anyOpen();blocks().forEach(function(b){toggle(b,c);});});
+    var anchor=host.querySelector('.zth,[data-new]');
+    if(anchor&&anchor.parentElement)anchor.parentElement.insertBefore(allBtn,anchor);else host.appendChild(allBtn);
+    paintAll();
+  }
+  function act(e){
+    var h=e.target.closest&&e.target.closest('.zf-head');if(!h)return;
+    if(e.target.closest('button,a,input,select,textarea,label,summary')&&e.target.closest('button,a,input,select,textarea,label,summary')!==h)return;
+    var b=h.closest('[data-zfn]');if(!b)return;
+    if(e.type==='keydown'){if(e.key!=='Enter'&&e.key!==' ')return;if(e.target!==h)return;e.preventDefault();}
+    toggle(b);
+  }
+  document.addEventListener('click',act);document.addEventListener('keydown',act);
+  /* Copy / Print read the page text, so unfold everything for a moment */
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('button');if(!b||b.classList.contains('zf-all'))return;
+    if(!/copy|print|คัดลอก|พิมพ์/i.test((b.textContent||'')+' '+(b.id||'')))return;
+    var c=[].slice.call(document.querySelectorAll('[data-zf="closed"]'));if(!c.length)return;
+    c.forEach(function(x){x.removeAttribute('data-zf');});
+    setTimeout(function(){c.forEach(function(x){if(x.isConnected)x.setAttribute('data-zf','closed');});},1200);
+  },true);
+  window.addEventListener('beforeprint',function(){});
+  var q=0;function later(){if(q)return;q=1;setTimeout(function(){q=0;prep();},0);}
+  function start(){prep();addAll();new MutationObserver(later).observe(document.body,{childList:true,subtree:true});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 </script>
