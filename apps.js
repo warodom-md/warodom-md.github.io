@@ -24,7 +24,9 @@ window.MED = {
     ['ncd', '🩵', 'NCD', [
       ['adult-dz-screening', '👨‍🦳', 'Adult Dz Screening', '/Adult_Screening_Guide/adult-screening.html', { en: 'Disease screening for Thai adults', th: 'การตรวจคัดกรองโรคในผู้ใหญ่ไทย' }],
       ['osa-guide', '💤', 'OSA Guide', '/OSA_Guide/osa-guide.html', { en: 'Symptoms, STOP-Bang, Epworth', th: 'อาการ, STOP-Bang และ Epworth score' }],
-      ['ht-guide', '💚', 'HT Guide', '/HT_Guide/ht-guide.html', { en: 'Hypertension, Thai guideline 2024', th: 'ความดันโลหิตสูง แนวทางไทย 2567' }],
+      ['ht-guide', '💚', 'HT Guide', '/HT_Guide/ht-guide.html', { en: 'Hypertension, Thai guideline 2024', th: 'ความดันโลหิตสูง แนวทางไทย 2567' }]
+    ]],
+    ['endocrine', '🟡', 'ENDOCRINE', [
       ['dm-guide', '🟡', 'DM Guide', '/DM_Guide/dm-guide.html', { en: 'Diabetes medicines and clinical tools', th: 'ยาเบาหวานและเครื่องมือทางคลินิก' }],
       ['dld-guide', '🟡', 'DLD Guide', '/DLD_Guide/dld-guide.html', { en: 'Lipids and CV risk, RCPT 2024', th: 'ไขมันในเลือด แนวทางไทย 2567' }],
       ['thyroid-guide', '🟡', 'Thyroid Guide', '/Thyroid_Guide/thyroid-guide.html', { en: 'Read tests, adjust thyroid drugs', th: 'แปลผลตรวจไทรอยด์และปรับยา' }]
@@ -73,8 +75,8 @@ window.MED = {
     ]]
   ],
   // One colour per group, used in the chips, cards and menu (names from hub.css). '' is for the apps above the groups.
-  tints: { '': 'teal', genetics: 'teal', cardio: 'emerald', chest: 'rose', ncd: 'sky', gi: 'amber', icu: 'blue', neuro: 'fuchsia', id: 'lime', nutrition: 'orange', hemato: 'red', air: 'stone', nephro: 'cyan', palliative: 'slate', forensics: 'violet' },
+  tints: { '': 'teal', genetics: 'teal', cardio: 'emerald', chest: 'rose', ncd: 'sky', endocrine: 'yellow', gi: 'amber', icu: 'blue', neuro: 'fuchsia', id: 'lime', nutrition: 'orange', hemato: 'red', air: 'stone', nephro: 'cyan', palliative: 'slate', forensics: 'violet' },
   // Order of the group cards on the home page (groups left out here appear only in the menu)
-  homeOrder: ['cardio', 'ncd', 'id', 'chest', 'gi', 'air', 'icu', 'hemato', 'nutrition', 'neuro', 'genetics', 'palliative', 'forensics'],
+  homeOrder: ['cardio', 'ncd', 'endocrine', 'id', 'chest', 'gi', 'air', 'icu', 'hemato', 'nutrition', 'neuro', 'genetics', 'palliative', 'forensics'],
   inProgress: ['Ventilator Simulator', 'HAD Drugs', 'GERIATRICS GUIDE', 'ARDS GUIDE', 'PALLIATIVE GUIDE', 'ANEMIA GUIDE', 'PARASITES GUIDE']
 };
