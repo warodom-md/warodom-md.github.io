@@ -15,7 +15,7 @@
       other: 'ไทย', otherHint: 'เปลี่ยนเป็นภาษาไทย', home: 'Home', search: 'Search apps', menu: 'Menu', all: 'All', full: 'Full page',
       dark: 'Dark mode', light: 'Light mode', lead: 'Bedside medical apps in one place.', care: 'Decision support for healthcare professionals',
       install: 'Install app', save: 'Save for offline (25 MB)', none: 'No app matches.', clear: 'Show all apps', showing: 'Showing <b>{0}</b> of <b>{1}</b> apps',
-      soon: 'In progress', noApps: 'No apps here yet.', open: 'Show {0} apps',
+      soon: 'In progress', noApps: 'No apps here yet.', fav: 'Favourites', recent: 'Recent', pin: 'Add {0} to favourites', open: 'Show {0} apps',
       ios: 'To install on iPhone or iPad: tap Share, then Add to Home Screen.', saving: 'Saving {0} of {1}…',
       saved: 'All apps are saved and open without internet. Pathogen Map pictures are saved as you view them.',
       partly: 'Not fully saved: {0}. Try again when the connection is better.', cannot: 'This browser could not save the apps.',
@@ -27,7 +27,7 @@
       other: 'EN', otherHint: 'Switch to English', home: 'หน้าแรก', search: 'ค้นหาแอป', menu: 'เมนู', all: 'ทั้งหมด', full: 'เต็มหน้า',
       dark: 'โหมดมืด', light: 'โหมดสว่าง', lead: 'รวมแอปทางการแพทย์สำหรับใช้ข้างเตียง', care: 'เครื่องมือช่วยตัดสินใจสำหรับบุคลากรทางการแพทย์',
       install: 'ติดตั้งแอป', save: 'บันทึกไว้ใช้ออฟไลน์ (25 MB)', none: 'ไม่พบแอปที่ค้นหา', clear: 'แสดงแอปทั้งหมด', showing: 'แสดง <b>{0}</b> จาก <b>{1}</b> แอป',
-      soon: 'กำลังพัฒนา', noApps: 'ยังไม่มีแอปในหมวดนี้', open: 'แสดงแอปในหมวด {0}',
+      soon: 'กำลังพัฒนา', noApps: 'ยังไม่มีแอปในหมวดนี้', fav: 'รายการโปรด', recent: 'เปิดล่าสุด', pin: 'เพิ่ม {0} ในรายการโปรด', open: 'แสดงแอปในหมวด {0}',
       ios: 'ติดตั้งบน iPhone หรือ iPad: แตะแชร์ แล้วเลือกเพิ่มไปยังหน้าจอโฮม', saving: 'กำลังบันทึก {0} จาก {1}…',
       saved: 'บันทึกครบทุกแอปแล้ว เปิดใช้ได้โดยไม่ต้องต่ออินเทอร์เน็ต ภาพใน Pathogen Map จะบันทึกเมื่อเปิดดู',
       partly: 'ยังบันทึกไม่ครบ: {0} ลองใหม่เมื่อสัญญาณดีขึ้น', cannot: 'เบราว์เซอร์นี้บันทึกแอปไม่ได้',
@@ -40,18 +40,39 @@
   function w(k) { var a = arguments; return WORDS[lang][k].replace(/\{(\d)\}/g, function (_, i) { return a[+i + 1]; }); }
 
   // ---- Site map ----
+  var ICONS = MED.icons || {};
   function toApp(group) {
-    return function (a) { return { path: (group ? group + '/' : '') + a[0], tint: MED.tints[group], icon: a[1], name: a[2], url: a[3], opt: a[4] || {} }; };
+    return function (a) { return { path: (group ? group + '/' : '') + a[0], tint: MED.tints[group], icon: ICONS[a[0]] ? svg(ICONS[a[0]], 22) : a[1], name: a[2], url: a[3], opt: a[4] || {} }; };
   }
   var top = MED.top.map(toApp(''));
   var groups = MED.groups.map(function (g) { return { path: g[0], tint: MED.tints[g[0]], icon: g[1], name: g[2], apps: g[3].map(toApp(g[0])) }; });
   var apps = top.concat.apply(top, groups.map(function (g) { return g.apps; }));
   var find = function (list, path) { return list.filter(function (x) { return x.path === path; })[0]; };
+  // An app by its page address, or by the last part of it if the app has moved to another group
+  function locate(p) { var slug = String(p).split('/').pop(); return find(apps, p) || apps.filter(function (a) { return a.path.split('/').pop() === slug; })[0]; }
   var link = function (x) { return '<a href="#/' + x.path + '"><span aria-hidden="true">' + x.icon + '</span>' + esc(x.name) + '</a>'; };
   function svg(d, n) { return '<svg width="' + (n || 18) + '" height="' + (n || 18) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; }
-  var LENS = svg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'), GO = svg('<path d="M9 6l6 6-6 6"/>', 16),
+  var LENS = svg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'),
+    STAR = svg('<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/>', 20), PLAY = svg('<path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/>', 20), LIST = svg('<path d="M21 5H3"/><path d="M10 12H3"/><path d="M10 19H3"/><path d="M15 12.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997a1 1 0 0 1-1.517-.86z"/>', 20),
     SUN = svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
     MOON = svg('<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>');
+
+  // ---- Favourites and recent apps: kept on this device, as page addresses ----
+  function listOf(k) {
+    var l; try { l = JSON.parse(recall(k)); } catch (e) {}
+    return (Array.isArray(l) ? l : []).map(locate).filter(Boolean);
+  }
+  function keepList(k, list) { keep(k, JSON.stringify(list.map(function (a) { return a.path; }))); }
+  function without(list, a) { return list.filter(function (x) { return x !== a; }); }
+  function opened(a) { keepList('medlib-recent', [a].concat(without(listOf('medlib-recent'), a)).slice(0, 12)); }
+  function quick() {
+    var fav = listOf('medlib-fav'), recent = listOf('medlib-recent').filter(function (a) { return fav.indexOf(a) < 0; }).slice(0, 4);
+    return [['fav', fav], ['recent', recent]].map(function (x) {
+      return x[1].length ? '<section><h2>' + w(x[0]) + '</h2><ul class="tiles">' + x[1].map(function (a) {
+        return '<li><a class="tile t-' + a.tint + '" href="#/' + a.path + '"><span class="ico" aria-hidden="true">' + a.icon + '</span>' + esc(a.opt.home || a.name) + '</a></li>';
+      }).join('') + '</ul></section>' : '';
+    }).join('');
+  }
 
   // ---- Menu ----
   var chevron = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2"/></svg>';
@@ -85,7 +106,7 @@
   $('find').addEventListener('input', function () {
     var q = this.value.trim().toLowerCase(), any = false;
     var hit = function (el) {
-      var app = el.hasAttribute('data-app') && MED.words[el.querySelector('a').getAttribute('href').slice(2)];
+      var app = el.hasAttribute('data-app') && MED.words[el.querySelector('a').getAttribute('href').split('/').pop()];
       return (el.textContent + ' ' + (app || '')).toLowerCase().indexOf(q) >= 0;
     };
     [].forEach.call(tree.children, function (li) {
@@ -108,7 +129,7 @@
   var query = '', only = null; // home page filters; kept while you visit an app
   function row(a) {
     return '<li><a class="app t-' + a.tint + '" href="#/' + a.path + '"><span class="ico" aria-hidden="true">' + a.icon + '</span><span class="txt"><strong>' + esc(a.opt.home || a.name) + '</strong>' +
-      (a.opt.beta ? '<span class="tag">BETA</span>' : '') + '<small>' + esc(a.opt[lang] || '') + '</small></span>' + GO + '</a></li>';
+      (a.opt.beta ? '<span class="tag">BETA</span>' : '') + '<small>' + esc(a.opt[lang] || '') + '</small></span></a><button class="star t-' + a.tint + '" data-p="' + a.path + '" aria-pressed="' + (listOf('medlib-fav').indexOf(a) >= 0) + '" aria-label="' + esc(w('pin', a.name)) + '">' + STAR + '</button></li>';
   }
   function card(g, list) {
     return '<section class="card t-' + g.tint + '">' + (g.name ? '<h2>' + link(g) + '</h2>' : '') + '<ul>' + list.map(row).join('') + '</ul></section>';
@@ -118,28 +139,29 @@
     var has = function (t) { return t.toLowerCase().indexOf(q) >= 0; };
     var html = [{ path: '', tint: MED.tints[''], apps: top }].concat(MED.homeOrder.map(function (p) { return find(groups, p); })).map(function (g) {
       if (only !== null && only !== g.path) return '';
-      var list = g.apps.filter(function (a) { return has([g.name || '', a.name, a.opt.home, a.opt.en, a.opt.th, MED.words[a.path]].join(' ')); });
+      var list = g.apps.filter(function (a) { return has([g.name || '', a.name, a.opt.home, a.opt.en, a.opt.th, MED.words[a.path.split('/').pop()]].join(' ')); });
       n += list.length;
       return list.length ? card(g, list) : '';
     }).join('');
     $('count').innerHTML = w('showing', n, apps.length);
     $('cards').innerHTML = html;
+    $('quick').innerHTML = q || only !== null ? '' : quick();
     $('empty').hidden = n > 0;
     [].forEach.call(document.querySelectorAll('.chip'), function (c) { c.setAttribute('aria-pressed', only === null ? c.classList.contains('all') : c.dataset.g === only); });
   }
   function video(id, title) {
     var list = id.indexOf('PL') === 0;
-    return '<figure><iframe loading="lazy" allowfullscreen title="' + esc(title) + '" src="https://www.youtube-nocookie.com/embed/' + (list ? 'videoseries?list=' : '') + id + '"></iframe>' +
-      '<figcaption><a target="_blank" rel="noopener" href="https://www.youtube.com/' + (list ? 'playlist?list=' : 'watch?v=') + id + '">' + esc(title) + '</a></figcaption></figure>';
+    return '<a class="video" target="_blank" rel="noopener" href="https://www.youtube.com/' + (list ? 'playlist?list=' : 'watch?v=') + id + '"><span class="thumb">' + (list ? LIST : PLAY) +
+      (list ? '' : '<img src="https://i.ytimg.com/vi/' + id + '/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">') + '</span>' + esc(title) + '</a>'; // the icon shows when there is no picture
   }
   function ext(url, text, cls) { return '<a' + (cls ? ' class="' + cls + '"' : '') + ' target="_blank" rel="noopener" href="' + url + '">' + text + '</a>'; }
   function home() {
-    return '<div class="wrap"><header class="head"><div><h1>MED Library</h1><p class="lead">' + w('lead') + '</p><p class="by">by Mark_Antonee RA54</p><p class="care">' + w('care') + '</p></div>' +
+    return '<div class="wrap"><header class="head"><div><div class="title"><h1>MED Library</h1><p class="by">by Mark_Antonee RA54</p></div><p class="lead">' + w('lead') + '</p><p class="care">' + w('care') + '</p></div>' +
       '<div class="tools"><button id="install" class="pill main" hidden>' + w('install') + '</button><button id="save" class="pill" hidden>' + w('save') + '</button><p id="note" role="status"></p></div></header>' +
       '<div class="finder"><div class="search"><input id="q" type="search" autocomplete="off" placeholder="' + w('search') + '" aria-label="' + w('search') + '">' + LENS + '</div>' +
       '<div class="rail"><button class="chip all">' + w('all') + '</button>' + top.map(function (a) { return '<button class="chip t-' + a.tint + '" data-g="">' + a.icon + ' ' + esc(a.name) + '</button>'; }).join('') +
       MED.homeOrder.map(function (p) { var g = find(groups, p); return '<button class="chip t-' + g.tint + '" data-g="' + p + '">' + g.icon + ' ' + esc(g.name) + '</button>'; }).join('') + '</div></div>' +
-      '<p id="count" class="count" role="status"></p><div id="cards" class="cards"></div>' +
+      '<div id="quick"></div><p id="count" class="count" role="status"></p><div id="cards" class="cards"></div>' +
       '<div id="empty" class="empty" hidden><p>' + w('none') + '</p><button id="clear" class="pill">' + w('clear') + '</button></div>' +
       '<h2 class="sec">' + w('soon') + '</h2><ul class="soon">' + MED.inProgress.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
       '<h2 class="sec">YouTube</h2><h3 class="channel">' + ext('https://www.youtube.com/@mark_antonee9592', 'Mark_Antonee') + '</h3><div class="videos">' +
@@ -148,7 +170,6 @@
       '<h3 class="channel">' + ext('https://www.youtube.com/@medifluous', 'Medifluous') + '</h3><div class="videos">' +
       video('PL5-xyqO_aK0RGyKOxReJmJ1MMqXLxlmlY', 'Common Notify for Extern') +
       video('PL5-xyqO_aK0RucG9ABVvODi0qYF_zI-_Q', 'Random pearls') + '</div>' +
-      '<section id="support" class="support"><p lang="th">ร่วมสนับสนุน ออกเงินค่าเลี้ยงชาเขียว Matcha ผมได้ที่ QR Code นี้</p><img src="assets/support-qr.jpg" alt="' + w('qr') + '" width="480" height="604" loading="lazy"></section>' +
       '<footer class="about"><img src="assets/photo.jpg" alt="Mark_Antonee" width="104" height="104" loading="lazy"><div><h2>Mark_Antonee</h2><p>Warodom Phaenthong, M.D.</p><div class="tools">' +
       ext('https://www.facebook.com/profile.php?id=61595802609997', 'Facebook', 'pill') + ext('https://www.youtube.com/@mark_antonee9592', 'YouTube', 'pill') + '</div></div></footer></div>';
   }
@@ -164,6 +185,14 @@
     $('clear').addEventListener('click', function () { query = $('q').value = ''; only = null; results(); $('q').focus(); });
     results();
   }
+  page.addEventListener('click', function (e) {
+    var b = e.target.closest('.star');
+    if (!b) return;
+    var a = find(apps, b.dataset.p), fav = listOf('medlib-fav'), on = fav.indexOf(a) < 0;
+    keepList('medlib-fav', on ? fav.concat(a) : without(fav, a));
+    b.setAttribute('aria-pressed', on);
+    if ($('quick') && !query.trim() && only === null) $('quick').innerHTML = quick();
+  });
   // A damaged address (a broken % code) counts as unknown, and show() then opens the home page
   function route() { try { return decodeURI(location.hash.replace(/^#\/?/, '')).replace(/\/$/, ''); } catch (e) { return '?'; } }
   function mark() {
@@ -176,7 +205,7 @@
   // Pass the language and theme chosen here on to an app, through the settings the app itself saves. Once per
   // choice, so a change made inside an app stays until the choice here changes.
   function carry(app) {
-    var keys = MED.prefs[app.path], theme = recall('medlib-theme'), tongue = recall('medlib-lang'), now = theme + '|' + tongue, sent = {};
+    var keys = MED.prefs[app.path.split('/').pop()], theme = recall('medlib-theme'), tongue = recall('medlib-lang'), now = theme + '|' + tongue, sent = {};
     if (!keys) return;
     try { sent = JSON.parse(recall('medlib-carried')) || {}; } catch (e) {}
     if (sent[app.path] === now) return;
@@ -185,22 +214,39 @@
     sent[app.path] = now;
     keep('medlib-carried', JSON.stringify(sent));
   }
+  // Opening screen: the app's icon and name, until the app has loaded (or a tap, or 6 seconds)
+  function splash(app, frame) {
+    var old = $('splash'), start = Date.now();
+    if (old) old.remove();
+    if (!app) return;
+    var s = document.createElement('div');
+    s.id = 'splash'; s.className = 't-' + app.tint;
+    s.innerHTML = '<span class="ico" aria-hidden="true">' + app.icon + '</span><b role="status">' + esc(app.name) + '</b><i aria-hidden="true"></i>';
+    function end() { s.classList.add('gone'); setTimeout(function () { s.remove(); }, 250); }
+    frame.addEventListener('load', function () { setTimeout(end, Math.max(0, 800 - (Date.now() - start))); });
+    s.addEventListener('click', end);
+    setTimeout(end, 6000);
+    body.appendChild(s);
+  }
   function show() {
     var path = route() === 'home' ? '' : route(), app = find(apps, path), group = find(groups, path);
     if (path && !app && !group) {
-      var moved = apps.filter(function (a) { return a.path.split('/')[1] === path; })[0]; // an app that used to be above the groups
+      var moved = locate(path);
       location.replace('#/' + (moved ? moved.path : '')); return;
     }
     body.classList.toggle('inapp', !!app);
     $('full').hidden = !app;
     var here = app || group;
-    $('where').innerHTML = here ? '<span aria-hidden="true">' + here.icon + '</span><b>' + esc(here.name) + '</b>' : '<span class="plate"><img src="assets/logo.png" alt="MED Library" width="62" height="20"></span>';
+    $('home').hidden = !here;
+    if (app) opened(app); else splash();
+    $('where').innerHTML = here ? '<span class="t-' + here.tint + '" aria-hidden="true">' + here.icon + '</span><b>' + esc(here.name) + '</b>' : '<span class="plate"><img src="assets/logo.png" alt="MED Library" width="62" height="20"></span>';
     document.title = here ? here.name + ' · MED Library' : 'MED Library';
     if (app) {
       // A new frame each time: changing the address of an existing one would add an extra Back step
       carry(app);
       var f = document.createElement('iframe');
       f.title = app.name; f.src = app.url; f.allow = 'fullscreen; clipboard-write; web-share; screen-wake-lock; vibrate; autoplay';
+      splash(app, f);
       page.replaceChildren(f);
       $('full').href = app.url;
     } else if (group) {
@@ -261,7 +307,7 @@
     $('lang').textContent = w('other'); $('lang').title = w('otherHint'); $('lang').setAttribute('aria-label', w('otherHint'));
     $('full').textContent = w('full');
     $('menu').setAttribute('aria-label', w('menu'));
-    $('homelink').textContent = w('home');
+    $('homelink').textContent = w('home'); $('home').title = w('home'); $('home').setAttribute('aria-label', w('home'));
     $('find').placeholder = w('search'); $('find').setAttribute('aria-label', w('search'));
     $('none').textContent = w('none');
     $('donate').lastChild.textContent = w('donate'); $('donate').title = w('gift'); $('donate').setAttribute('aria-label', w('gift'));

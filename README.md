@@ -7,10 +7,11 @@ Live at <https://warodom-md.github.io/>. Keep this repository's name: offline us
 root address, because a service worker covers only the addresses below its own.
 
 - `apps.js`: the site map. Add, rename, move or remove an app here; the menu, home page and offline saving follow.
+- `icons.js`: one line icon per app. An app without one shows its emoji from `apps.js`.
 - `hub.css`, `hub.js`: the page itself, in the Bedside UI style of the Adult Bronchodilator Device Guide (English and Thai, light and dark).
 - `apps/`: four apps that existed only as code pasted into the Google Site.
 - `assets/support-qr.jpg`: the PromptPay QR code, the same image as the Donate button in the other apps.
 - `sw.js`: offline support. The network comes first; the saved copy is used when it fails or takes over 5 seconds.
 
 Page addresses match the Google Site: `/chest/bronchodilator` is `#/chest/bronchodilator`.
-The exception is Genogram Maker, now `#/genetics/genogram-maker`; its old address `#/genogram-maker` still opens it.
+Genogram Maker (GENETICS) and the DM, DLD and Thyroid guides (ENDOCRINE) have moved to new groups; their old addresses still open them.
