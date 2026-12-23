@@ -48,6 +48,8 @@
   var groups = MED.groups.map(function (g) { return { path: g[0], tint: MED.tints[g[0]], icon: g[1], name: g[2], apps: g[3].map(toApp(g[0])) }; });
   var apps = top.concat.apply(top, groups.map(function (g) { return g.apps; }));
   var find = function (list, path) { return list.filter(function (x) { return x.path === path; })[0]; };
+  // An app by its page address, or by the last part of it if the app has moved to another group
+  function locate(p) { var slug = String(p).split('/').pop(); return find(apps, p) || apps.filter(function (a) { return a.path.split('/').pop() === slug; })[0]; }
   var link = function (x) { return '<a href="#/' + x.path + '"><span aria-hidden="true">' + x.icon + '</span>' + esc(x.name) + '</a>'; };
   function svg(d, n) { return '<svg width="' + (n || 18) + '" height="' + (n || 18) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; }
   var LENS = svg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'),
@@ -58,7 +60,7 @@
   // ---- Favourites and recent apps: kept on this device, as page addresses ----
   function listOf(k) {
     var l; try { l = JSON.parse(recall(k)); } catch (e) {}
-    return (Array.isArray(l) ? l : []).map(function (p) { return find(apps, p); }).filter(Boolean);
+    return (Array.isArray(l) ? l : []).map(locate).filter(Boolean);
   }
   function keepList(k, list) { keep(k, JSON.stringify(list.map(function (a) { return a.path; }))); }
   function without(list, a) { return list.filter(function (x) { return x !== a; }); }
@@ -213,7 +215,7 @@
   function show() {
     var path = route() === 'home' ? '' : route(), app = find(apps, path), group = find(groups, path);
     if (path && !app && !group) {
-      var moved = apps.filter(function (a) { return a.path.split('/')[1] === path; })[0]; // an app that used to be above the groups
+      var moved = locate(path);
       location.replace('#/' + (moved ? moved.path : '')); return;
     }
     body.classList.toggle('inapp', !!app);

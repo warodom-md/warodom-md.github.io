@@ -7,6 +7,7 @@ html.dark{--ground:#0b1220;--card:#151f32;--inset:#101a2b;--line:#263449;--ink:#
 .t-rose{--tb:#fff1f2;--tl:#fecdd3;--tt:#be123c;--td:#fda4af}
 .t-sky{--tb:#f0f9ff;--tl:#bae6fd;--tt:#0369a1;--td:#7dd3fc}
 .t-amber{--tb:#fffbeb;--tl:#fde68a;--tt:#b45309;--td:#fcd34d}
+.t-yellow{--tb:#fefce8;--tl:#fef08a;--tt:#a16207;--td:#fde047}
 .t-blue{--tb:#eff6ff;--tl:#bfdbfe;--tt:#1d4ed8;--td:#93c5fd}
 .t-fuchsia{--tb:#fdf4ff;--tl:#f5d0fe;--tt:#a21caf;--td:#f0abfc}
 .t-lime{--tb:#f7fee7;--tl:#d9f99d;--tt:#4d7c0f;--td:#bef264}
