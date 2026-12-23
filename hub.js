@@ -423,9 +423,15 @@
     $('solo').hidden = !app;
     if (l.getAttribute('href') !== url) { l.setAttribute('href', url); installer = null; }
   }
+  // The browser gives no install box (or the app is installed already): say how to do it by hand
+  function how(name) {
+    $('how-title').textContent = w('solo') + ' ' + name;
+    $('how-menu').innerHTML = w(ios ? 'ios' : 'soloMenu'); $('how-chat').textContent = ios ? '' : w('soloChat');
+    $('how').showModal();
+  }
   $('solo').addEventListener('click', function () {
     if (ios) { location.href = '/' + solo.path; return; } // Safari installs the page it is on: install.js
-    if (!installer) { $('how-title').textContent = w('solo') + ' ' + solo.name; $('how-menu').innerHTML = w('soloMenu'); $('how-chat').textContent = w('soloChat'); $('how').showModal(); return; }
+    if (!installer) { how(solo.name); return; }
     installer.prompt(); installer = null;
     if (window.caches) caches.open(CACHE).then(function (c) { return c.addAll(['/' + solo.path, '/install.js', solo.url.split('#')[0]]); }).catch(function () {});
   });
@@ -434,12 +440,12 @@
   matchMedia('(display-mode: standalone)').addEventListener('change', function (e) { if (e.matches && solo) location.replace('/' + solo.path); });
   function homeTools() {
     if (!$('install')) return;
-    $('install').hidden = !installer;
-    $('install').onclick = function () { installer.prompt(); installer = null; homeTools(); };
+    $('install').hidden = standalone();
+    $('install').onclick = function () { if (installer) { installer.prompt(); installer = null; } else how('MED Library'); };
     $('save').hidden = !root;
     $('save').disabled = saving;
     $('save').onclick = saveAll;
-    $('note').textContent = note ? w.apply(null, note) : ios && !standalone() ? w('ios') : '';
+    $('note').textContent = note ? w.apply(null, note) : '';
   }
   function tell() { note = arguments; homeTools(); } // kept as words + values, so it follows the language
   function saveAll() {
