@@ -179,7 +179,7 @@ MED.words = {
 // The three headings that topics stand under, and their order, in the side menu, the Filter panel and the home page.
 // Add a new topic here too. MED.kinds says what kind of app each one is; an app in neither list is a guide.
 MED.filters = {
-  body: ['cardio', 'chest', 'nephro', 'gi', 'endocrine', 'neuro', 'hemato', 'air', 'derm', 'psych'],
+  body: ['neuro', 'psych', 'endocrine', 'cardio', 'chest', 'gi', 'nephro', 'hemato', 'air', 'derm'], // from head to toe, then the whole body
   general: ['ncd', 'id', 'onco', 'geriatrics', 'nutrition', 'genetics'],
   setting: ['emergency', 'icu', 'palliative', 'forensics']
 };
