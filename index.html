@@ -5,24 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MED Library</title>
 <meta name="description" content="Bedside medical apps by Mark_Antonee: cardiology, chest, NCD, ID, ICU and more.">
-<meta name="theme-color" content="#1b1b1b">
+<meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/favicon-48.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&family=Noto+Sans+Thai:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="hub.css">
+<script>
+  // Apply the saved or system theme before the first paint
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('medlib-theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.classList.toggle('dark', t === 'dark');
+  })();
+</script>
 </head>
 <body>
 <header id="bar">
   <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   <a id="where" href="#/">MED Library</a>
-  <a id="full" target="_blank" rel="noopener" hidden>Full page</a>
+  <button id="lang" class="pill"></button>
+  <button id="theme" class="pill round"></button>
+  <a id="full" class="pill" target="_blank" rel="noopener" hidden></a>
 </header>
 <nav id="side" aria-label="Site pages">
-  <a class="brand" href="#/"><span><img src="assets/logo.png" alt="" width="120" height="39"></span>MED Library</a>
-  <input id="find" type="search" placeholder="Search apps" aria-label="Search apps" autocomplete="off">
+  <a class="brand" href="#/"><span class="plate"><img src="assets/logo.png" alt="" width="120" height="39"></span>MED Library</a>
+  <input id="find" type="search" autocomplete="off">
   <ul id="tree"></ul>
-  <p id="none" hidden>No app matches.</p>
+  <p id="none" hidden></p>
 </nav>
 <div id="shade" hidden></div>
 <main id="page" tabindex="-1"></main>

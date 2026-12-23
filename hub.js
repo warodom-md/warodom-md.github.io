@@ -5,23 +5,55 @@
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var page = $('page'), tree = $('tree'), body = document.body;
 
+  var root = false, note = null, saving = false, installer = null;
+  function recall(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function keep(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+  // ---- Words ----
+  var WORDS = {
+    en: {
+      other: 'ไทย', otherHint: 'เปลี่ยนเป็นภาษาไทย', home: 'Home', search: 'Search apps', menu: 'Menu', all: 'All', full: 'Full page',
+      dark: 'Dark mode', light: 'Light mode', lead: 'Bedside medical apps in one place.', care: 'Decision support for healthcare professionals',
+      install: 'Install app', save: 'Save for offline (25 MB)', none: 'No app matches.', clear: 'Show all apps', showing: 'Showing <b>{0}</b> of <b>{1}</b> apps',
+      soon: 'In progress', noApps: 'No apps here yet.', open: 'Show {0} apps',
+      ios: 'To install on iPhone or iPad: tap Share, then Add to Home Screen.', saving: 'Saving {0} of {1}…',
+      saved: 'All apps are saved and open without internet. Pathogen Map pictures are saved as you view them.',
+      partly: 'Not fully saved: {0}. Try again when the connection is better.', cannot: 'This browser could not save the apps.'
+    },
+    th: {
+      other: 'EN', otherHint: 'Switch to English', home: 'หน้าแรก', search: 'ค้นหาแอป', menu: 'เมนู', all: 'ทั้งหมด', full: 'เต็มหน้า',
+      dark: 'โหมดมืด', light: 'โหมดสว่าง', lead: 'รวมแอปทางการแพทย์สำหรับใช้ข้างเตียง', care: 'เครื่องมือช่วยตัดสินใจสำหรับบุคลากรทางการแพทย์',
+      install: 'ติดตั้งแอป', save: 'บันทึกไว้ใช้ออฟไลน์ (25 MB)', none: 'ไม่พบแอปที่ค้นหา', clear: 'แสดงแอปทั้งหมด', showing: 'แสดง <b>{0}</b> จาก <b>{1}</b> แอป',
+      soon: 'กำลังพัฒนา', noApps: 'ยังไม่มีแอปในหมวดนี้', open: 'แสดงแอปในหมวด {0}',
+      ios: 'ติดตั้งบน iPhone หรือ iPad: แตะแชร์ แล้วเลือกเพิ่มไปยังหน้าจอโฮม', saving: 'กำลังบันทึก {0} จาก {1}…',
+      saved: 'บันทึกครบทุกแอปแล้ว เปิดใช้ได้โดยไม่ต้องต่ออินเทอร์เน็ต ภาพใน Pathogen Map จะบันทึกเมื่อเปิดดู',
+      partly: 'ยังบันทึกไม่ครบ: {0} ลองใหม่เมื่อสัญญาณดีขึ้น', cannot: 'เบราว์เซอร์นี้บันทึกแอปไม่ได้'
+    }
+  };
+  var lang = recall('medlib-lang') === 'th' ? 'th' : 'en';
+  function w(k) { var a = arguments; return WORDS[lang][k].replace(/\{(\d)\}/g, function (_, i) { return a[+i + 1]; }); }
+
   // ---- Site map ----
-  function toApp(prefix) {
-    return function (a) { return { path: prefix + a[0], icon: a[1], name: a[2], url: a[3], opt: a[4] || {} }; };
+  function toApp(group) {
+    return function (a) { return { path: (group ? group + '/' : '') + a[0], tint: MED.tints[group], icon: a[1], name: a[2], url: a[3], opt: a[4] || {} }; };
   }
   var top = MED.top.map(toApp(''));
-  var groups = MED.groups.map(function (g) { return { path: g[0], icon: g[1], name: g[2], apps: g[3].map(toApp(g[0] + '/')) }; });
+  var groups = MED.groups.map(function (g) { return { path: g[0], tint: MED.tints[g[0]], icon: g[1], name: g[2], apps: g[3].map(toApp(g[0])) }; });
   var apps = top.concat.apply(top, groups.map(function (g) { return g.apps; }));
   var find = function (list, path) { return list.filter(function (x) { return x.path === path; })[0]; };
-  var link = function (x, text) { return '<a href="#/' + x.path + '">' + x.icon + esc(text || x.name) + '</a>'; };
+  var link = function (x) { return '<a href="#/' + x.path + '"><span aria-hidden="true">' + x.icon + '</span>' + esc(x.name) + '</a>'; };
+  function svg(d, n) { return '<svg width="' + (n || 18) + '" height="' + (n || 18) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; }
+  var LENS = svg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'), GO = svg('<path d="M9 6l6 6-6 6"/>', 16),
+    SUN = svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
+    MOON = svg('<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>');
 
   // ---- Menu ----
   var chevron = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2"/></svg>';
-  tree.innerHTML = '<li><div class="row"><a href="#/">Home</a></div></li>' +
+  tree.innerHTML = '<li><div class="row"><a id="homelink" href="#/"></a></div></li>' +
     top.map(function (a) { return '<li data-app><div class="row">' + link(a) + '</div></li>'; }).join('') +
     groups.map(function (g) {
-      return '<li data-group="' + g.path + '"><div class="row">' + link(g) +
-        (g.apps.length ? '<button aria-expanded="false" aria-label="Show ' + esc(g.name) + ' apps">' + chevron + '</button>' : '') + '</div>' +
+      return '<li class="t-' + g.tint + '" data-group="' + g.path + '"><div class="row">' + link(g) +
+        (g.apps.length ? '<button aria-expanded="false">' + chevron + '</button>' : '') + '</div>' +
         (g.apps.length ? '<ul hidden>' + g.apps.map(function (a) { return '<li data-app><div class="row">' + link(a) + '</div></li>'; }).join('') + '</ul>' : '') + '</li>';
     }).join('');
   function expand(li, on) {
@@ -64,35 +96,65 @@
   });
 
   // ---- Pages ----
-  function card(g) {
-    var items = g.apps.map(function (a) {
-      return '<li><a href="#/' + a.path + '">' + a.icon + esc(a.opt.home || a.name) + (a.opt.beta ? ' (BETA)' : '') + '</a></li>';
+  var query = '', only = null; // home page filters; kept while you visit an app
+  function row(a) {
+    return '<li><a class="app t-' + a.tint + '" href="#/' + a.path + '"><span class="ico" aria-hidden="true">' + a.icon + '</span><span class="txt"><strong>' + esc(a.opt.home || a.name) + '</strong>' +
+      (a.opt.beta ? '<span class="tag">BETA</span>' : '') + '<small>' + esc(a.opt[lang] || '') + '</small></span>' + GO + '</a></li>';
+  }
+  function card(g, list) {
+    return '<section class="card t-' + g.tint + '">' + (g.name ? '<h2>' + link(g) + '</h2>' : '') + '<ul>' + list.map(row).join('') + '</ul></section>';
+  }
+  function results() {
+    var q = query.trim().toLowerCase(), n = 0;
+    var has = function (t) { return t.toLowerCase().indexOf(q) >= 0; };
+    var html = [{ path: '', tint: MED.tints[''], apps: top }].concat(MED.homeOrder.map(function (p) { return find(groups, p); })).map(function (g) {
+      if (only !== null && only !== g.path) return '';
+      var list = g.apps.filter(function (a) { return has([g.name || '', a.name, a.opt.home, a.opt.en, a.opt.th].join(' ')); });
+      n += list.length;
+      return list.length ? card(g, list) : '';
     }).join('');
-    return '<section class="card"><h3>' + link(g) + '</h3><ul>' + items + '</ul></section>';
+    $('count').innerHTML = w('showing', n, apps.length);
+    $('cards').innerHTML = html;
+    $('empty').hidden = n > 0;
+    [].forEach.call(document.querySelectorAll('.chip'), function (c) { c.setAttribute('aria-pressed', only === null ? c.classList.contains('all') : c.dataset.g === only); });
   }
   function video(id, title) {
     var list = id.indexOf('PL') === 0;
     return '<figure><iframe loading="lazy" allowfullscreen title="' + esc(title) + '" src="https://www.youtube-nocookie.com/embed/' + (list ? 'videoseries?list=' : '') + id + '"></iframe>' +
       '<figcaption><a target="_blank" rel="noopener" href="https://www.youtube.com/' + (list ? 'playlist?list=' : 'watch?v=') + id + '">' + esc(title) + '</a></figcaption></figure>';
   }
+  function ext(url, text, cls) { return '<a' + (cls ? ' class="' + cls + '"' : '') + ' target="_blank" rel="noopener" href="' + url + '">' + text + '</a>'; }
   function home() {
-    return '<div class="wrap"><div class="hero"><h1>MED Library</h1><p>by Mark_Antonee RA54</p>' +
-      '<div class="tools"><button id="install" hidden>Install app</button><button id="save" hidden>Save all apps for offline use (about 25 MB)</button><p id="note" role="status"></p></div></div>' +
-      '<h2>💻Applications</h2><div class="grid">' +
-      top.map(function (a) { return '<section class="card"><h3>' + link(a) + '</h3></section>'; }).join('') +
-      MED.homeOrder.map(function (p) { return card(find(groups, p)); }).join('') +
-      '<section class="card plain"><h3>IN PROGRESS</h3><ul>' + MED.inProgress.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></section></div>' +
-      '<h2>📺Youtube</h2>' +
-      '<h3><a target="_blank" rel="noopener" href="https://www.youtube.com/@mark_antonee9592">Mark_Antonee</a></h3><div class="videos">' +
+    return '<div class="wrap"><header class="head"><div><h1>MED Library</h1><p class="lead">' + w('lead') + '</p><p class="by">by Mark_Antonee RA54</p><p class="care">' + w('care') + '</p></div>' +
+      '<div class="tools"><button id="install" class="pill main" hidden>' + w('install') + '</button><button id="save" class="pill" hidden>' + w('save') + '</button><p id="note" role="status"></p></div></header>' +
+      '<div class="finder"><div class="search"><input id="q" type="search" autocomplete="off" placeholder="' + w('search') + '" aria-label="' + w('search') + '">' + LENS + '</div>' +
+      '<div class="rail"><button class="chip all">' + w('all') + '</button>' + top.map(function (a) { return '<button class="chip t-' + a.tint + '" data-g="">' + a.icon + ' ' + esc(a.name) + '</button>'; }).join('') +
+      MED.homeOrder.map(function (p) { var g = find(groups, p); return '<button class="chip t-' + g.tint + '" data-g="' + p + '">' + g.icon + ' ' + esc(g.name) + '</button>'; }).join('') + '</div></div>' +
+      '<p id="count" class="count" role="status"></p><div id="cards" class="cards"></div>' +
+      '<div id="empty" class="empty" hidden><p>' + w('none') + '</p><button id="clear" class="pill">' + w('clear') + '</button></div>' +
+      '<h2 class="sec">' + w('soon') + '</h2><ul class="soon">' + MED.inProgress.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
+      '<h2 class="sec">YouTube</h2><h3 class="channel">' + ext('https://www.youtube.com/@mark_antonee9592', 'Mark_Antonee') + '</h3><div class="videos">' +
       video('WJ-FLUp3FIM', 'Med in One Page - Sepsis [For นศพ./Extern/Intern]') +
       video('JJOkwaUFgZI', 'Med Topic Review - Alcohol Drinking Part 1 - คนไข้กินเหล้าเท่าไร') + '</div>' +
-      '<h3><a target="_blank" rel="noopener" href="https://www.youtube.com/@medifluous">Medifluous</a></h3><div class="videos">' +
+      '<h3 class="channel">' + ext('https://www.youtube.com/@medifluous', 'Medifluous') + '</h3><div class="videos">' +
       video('PL5-xyqO_aK0RGyKOxReJmJ1MMqXLxlmlY', 'Common Notify for Extern') +
       video('PL5-xyqO_aK0RucG9ABVvODi0qYF_zI-_Q', 'Random pearls') + '</div>' +
       // The support section shows itself only once assets/support-qr.png exists
-      '<section id="support" hidden><h2 class="center" lang="th">ร่วมสนับสนุน ออกเงินค่าเลี้ยงชาเขียว Matcha ผมได้ที่ QR Code นี้</h2><div class="support"><img id="qr" alt="QR code for supporting Mark_Antonee"></div></section>' +
-      '<div class="support"><img src="assets/photo.jpg" alt="Mark_Antonee" width="900" height="861" loading="lazy"></div>' +
-      '<footer><a target="_blank" rel="noopener" href="https://www.facebook.com/profile.php?id=61595802609997">Facebook</a><a target="_blank" rel="noopener" href="https://www.youtube.com/@mark_antonee9592">YouTube</a></footer></div>';
+      '<section id="support" class="support" hidden><p lang="th">ร่วมสนับสนุน ออกเงินค่าเลี้ยงชาเขียว Matcha ผมได้ที่ QR Code นี้</p><img id="qr" alt="QR code for supporting Mark_Antonee"></section>' +
+      '<footer class="about"><img src="assets/photo.jpg" alt="Mark_Antonee" width="104" height="104" loading="lazy"><div><h2>Mark_Antonee</h2><p>Warodom Phaenthong, M.D.</p><div class="tools">' +
+      ext('https://www.facebook.com/profile.php?id=61595802609997', 'Facebook', 'pill') + ext('https://www.youtube.com/@mark_antonee9592', 'YouTube', 'pill') + '</div></div></footer></div>';
+  }
+  function wireHome() {
+    $('q').value = query;
+    $('q').addEventListener('input', function () { query = this.value; results(); });
+    page.querySelector('.rail').addEventListener('click', function (e) {
+      var c = e.target.closest('.chip');
+      if (!c) return;
+      only = c.classList.contains('all') || only === c.dataset.g ? null : c.dataset.g;
+      results();
+    });
+    $('clear').addEventListener('click', function () { query = $('q').value = ''; only = null; results(); $('q').focus(); });
+    results();
   }
   function route() { return decodeURI(location.hash.replace(/^#\/?/, '')).replace(/\/$/, ''); }
   function mark() {
@@ -108,7 +170,7 @@
     body.classList.toggle('inapp', !!app);
     $('full').hidden = !app;
     var here = app || group;
-    $('where').textContent = here ? here.icon + here.name : 'MED Library';
+    $('where').innerHTML = here ? '<span aria-hidden="true">' + here.icon + '</span><b>' + esc(here.name) + '</b>' : '<span class="plate"><img src="assets/logo.png" alt="MED Library" width="62" height="20"></span>';
     document.title = here ? here.name + ' · MED Library' : 'MED Library';
     if (app) {
       // A new frame each time: changing the address of an existing one would add an extra Back step
@@ -117,15 +179,14 @@
       page.replaceChildren(f);
       $('full').href = app.url;
     } else if (group) {
-      page.innerHTML = '<div class="wrap"><h1>' + group.icon + esc(group.name) + '</h1>' +
-        (group.apps.length ? '<div class="grid">' + group.apps.map(function (a) { return '<section class="card"><h3>' + link(a) + '</h3></section>'; }).join('') + '</div>' : '<p>No apps here yet.</p>') + '</div>';
-    } else { page.innerHTML = home(); homeTools(); }
+      page.innerHTML = '<div class="wrap"><h1>' + group.icon + ' ' + esc(group.name) + '</h1><p class="lead count">' + (group.apps.length ? '' : w('noApps')) + '</p>' +
+        (group.apps.length ? '<div class="cards">' + card({ tint: group.tint }, group.apps) + '</div>' : '') + '</div>';
+    } else { page.innerHTML = home(); wireHome(); homeTools(); }
     mark();
     scrollTo(0, 0);
   }
 
   // ---- Install, offline ----
-  var installer = null, saving = false, note = '', root = false;
   addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); installer = e; homeTools(); });
   addEventListener('appinstalled', function () { installer = null; homeTools(); });
   function homeTools() {
@@ -137,16 +198,16 @@
     $('save').hidden = !root;
     $('save').disabled = saving;
     $('save').onclick = saveAll;
-    $('note').textContent = note || (ios && !standalone ? 'To install on iPhone or iPad: tap Share, then Add to Home Screen.' : '');
+    $('note').textContent = note ? w.apply(null, note) : ios && !standalone ? w('ios') : '';
     var qr = $('qr');
     if (!qr.src) { qr.onload = function () { $('support').hidden = false; }; qr.src = 'assets/support-qr.png'; }
   }
-  function tell(t) { note = t; homeTools(); }
+  function tell() { note = arguments; homeTools(); } // kept as words + values, so it follows the language
   function saveAll() {
     var urls = [];
     apps.forEach(function (a) { [a.url.split('#')[0]].concat(a.opt.also || []).forEach(function (u) { urls.push([u, a.name]); }); });
     var done = 0, failed = [], next = 0;
-    saving = true; tell('Saving 0 of ' + urls.length + '…');
+    saving = true; tell('saving', 0, urls.length);
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
     caches.open(CACHE).then(function (c) {
       function one() {
@@ -155,13 +216,13 @@
         return fetch(u, own ? { cache: 'no-cache' } : { mode: 'no-cors' }).then(function (r) {
           if (!r.ok && r.type !== 'opaque') throw 0;
           return c.put(u, r);
-        }).catch(function () { if (failed.indexOf(item[1]) < 0) failed.push(item[1]); }).then(function () { tell('Saving ' + (++done) + ' of ' + urls.length + '…'); return one(); });
+        }).catch(function () { if (failed.indexOf(item[1]) < 0) failed.push(item[1]); }).then(function () { tell('saving', ++done, urls.length); return one(); });
       }
       return Promise.all([one(), one(), one(), one()]);
     }).then(function () {
       saving = false;
-      tell(failed.length ? 'Not fully saved: ' + failed.join(', ') + '. Try again when the connection is better.' : 'All apps are saved and open without internet. Pathogen Map pictures are saved as you view them.');
-    }, function () { saving = false; tell('This browser could not save the apps.'); });
+      if (failed.length) tell('partly', failed.join(', ')); else tell('saved');
+    }, function () { saving = false; tell('cannot'); });
   }
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').then(function (r) {
@@ -171,6 +232,32 @@
     }).catch(function () {});
   }
 
+  // ---- Language and theme ----
+  function words() {
+    document.documentElement.lang = lang;
+    $('lang').textContent = w('other'); $('lang').title = w('otherHint'); $('lang').setAttribute('aria-label', w('otherHint'));
+    $('full').textContent = w('full');
+    $('menu').setAttribute('aria-label', w('menu'));
+    $('homelink').textContent = w('home');
+    $('find').placeholder = w('search'); $('find').setAttribute('aria-label', w('search'));
+    $('none').textContent = w('none');
+    groups.forEach(function (g) { var b = tree.querySelector('[data-group="' + g.path + '"] button'); if (b) b.setAttribute('aria-label', w('open', g.name)); });
+    paint();
+  }
+  function paint() {
+    var dark = document.documentElement.classList.contains('dark'), t = w(dark ? 'light' : 'dark');
+    $('theme').innerHTML = dark ? SUN : MOON; $('theme').title = t; $('theme').setAttribute('aria-label', t);
+    document.querySelector('meta[name="theme-color"]').content = dark ? '#151f32' : '#ffffff';
+  }
+  $('lang').addEventListener('click', function () {
+    lang = lang === 'th' ? 'en' : 'th'; keep('medlib-lang', lang); words();
+    if (!body.classList.contains('inapp')) { var y = scrollY; show(); scrollTo(0, y); } // an open app is left as it is
+  });
+  $('theme').addEventListener('click', function () {
+    keep('medlib-theme', document.documentElement.classList.toggle('dark') ? 'dark' : 'light'); paint();
+  });
+
   addEventListener('hashchange', function () { drawer(false); show(); });
+  words();
   show();
 })();
