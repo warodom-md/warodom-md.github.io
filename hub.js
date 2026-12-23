@@ -327,6 +327,19 @@
     frame.addEventListener('load', function () { setTimeout(end, Math.max(0, 800 - (Date.now() - start))); });
     setTimeout(end, 6000);
     body.appendChild(s);
+    grow(s.querySelector('.ico'));
+  }
+  var tapped = null; // Used by splash(): the icon last tapped; the opening screen's icon grows out of it
+  addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#/"]'), i = a && a.querySelector('.ico,span');
+    tapped = i ? { box: i.getBoundingClientRect(), at: Date.now() } : null;
+  }, true);
+  function grow(el) {
+    if (!tapped || Date.now() - tapped.at > 1000 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var a = tapped.box, b = el.getBoundingClientRect();
+    el.style.animation = 'none';
+    el.animate([{ transform: 'translate(' + (a.left + a.width / 2 - b.left - b.width / 2) + 'px,' + (a.top + a.height / 2 - b.top - b.height / 2) + 'px) scale(' + a.width / b.width + ')' }, { transform: 'none' }],
+      { duration: 420, easing: 'cubic-bezier(.16,1,.3,1)' });
   }
   function show() {
     var path = route() === 'home' ? '' : route(), app = find(apps, path), group = find(groups, path);
@@ -432,7 +445,8 @@
     if (!body.classList.contains('inapp')) { var y = scrollY; show(); scrollTo(0, y); } // an open app is left as it is
   });
   $('theme').addEventListener('click', function () {
-    keep('medlib-theme', document.documentElement.classList.toggle('dark') ? 'dark' : 'light'); paint();
+    function flip() { keep('medlib-theme', document.documentElement.classList.toggle('dark') ? 'dark' : 'light'); paint(); }
+    if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(flip); else flip();
   });
 
   // ---- Donate pop-up (Escape closes it by itself) ----
@@ -443,4 +457,11 @@
   addEventListener('hashchange', function () { drawer(false); if ($('gift').open) $('gift').close(); show(); });
   words();
   show();
+  // The cards rise in once, when the page is first opened and its opening screen (if any) has gone
+  (function begin() {
+    var s = $('splash');
+    if (s && !s.classList.contains('gone')) { setTimeout(begin, 50); return; }
+    body.classList.add('start');
+    setTimeout(function () { body.classList.remove('start'); }, 900);
+  })();
 })();
