@@ -237,6 +237,7 @@ footer{font-size:12px;color:var(--ink-3);border-top:1px solid var(--rule);paddin
 .headbits{display:flex;align-items:center;gap:10px}
 .minibtn{border:1px solid var(--rule-2);background:var(--surface);color:var(--ink-2);font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:6px;cursor:pointer;white-space:nowrap}
 .minibtn:hover{background:var(--surface-2);color:var(--ink)}
+.datarow>*{min-width:0} /* lets the table scroll inside its panel instead of widening the page */
 .tablewrap{overflow-x:auto}
 .gwrap{overflow-x:auto}
 
@@ -471,6 +472,12 @@ footer{font-size:12px;color:var(--ink-3);border-top:1px solid var(--rule);paddin
      CHANGELOG  (newest first; bump this on every edit)
   --------------------------------------------------------------- */
   var changelogData = [
+    {
+      version: "v1.4.2",
+      date: "December 23, 2026",
+      features: [],
+      bugs: ["On a phone the page slid sideways because the variables table was wider than the screen. The table now scrolls inside its own panel."]
+    },
     {
       version: "v1.4.1",
       date: "October 6, 2026",
