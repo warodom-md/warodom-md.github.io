@@ -1,5 +1,6 @@
-// The page of one app at its own address (/cardio/warfarin). In a browser it shows how to install the app;
-// opened from the installed icon it is the app, full screen. The pages are written by tools/install-pages.js.
+// The page of one app at its own address (/cardio/warfarin): the app, full screen, as opened from its installed icon.
+// In a browser it goes to the app in the library, except on iPhone and iPad: there the Install button (hub.js) comes here,
+// because Safari installs the page it is on. The pages are written by tools/install-pages.js.
 (function () {
   'use strict';
   var CACHE = 'med-library-v1'; // same name as in sw.js
@@ -7,56 +8,50 @@
   MED.groups.forEach(function (g) { if (g[0] === part[0]) g[3].forEach(function (a) { if (a[0] === part[1]) app = a; }); });
   function recall(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 
+  var installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  var ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (!installed && !ios) { location.replace('/#/' + path); return; }
+
   var th = recall('medlib-lang') === 'th';
   var W = th ? {
-    install: 'ติดตั้ง', open: 'เปิดโดยไม่ติดตั้ง', done: 'ติดตั้งแล้ว เปิดได้จากหน้าจอโฮมหรือรายการแอป',
-    lead: 'ติดตั้งเฉพาะแอปนี้ มีไอคอนของตัวเองและใช้ออฟไลน์ได้',
-    ios: 'แตะแชร์ แล้วเลือก<b>เพิ่มไปยังหน้าจอโฮม</b> จากนั้นเปิดจากไอคอนหนึ่งครั้งขณะต่ออินเทอร์เน็ต เพื่อบันทึกไว้ใช้ออฟไลน์',
-    menu: 'หากไม่มีปุ่มติดตั้ง ให้เปิดเมนูของเบราว์เซอร์ แล้วเลือก<b>ติดตั้ง</b>หรือ<b>เพิ่มลงในหน้าจอหลัก</b> หากเปิดจาก LINE หรือ Facebook ให้เปิดหน้านี้ใน Chrome หรือ Safari ก่อน'
+    title: 'ติดตั้ง ', close: 'ปิด', how: 'แตะแชร์ แล้วเลือก<b>เพิ่มไปยังหน้าจอโฮม</b>',
+    note: 'จากนั้นเปิดจากไอคอนหนึ่งครั้งขณะต่ออินเทอร์เน็ต เพื่อบันทึกไว้ใช้ออฟไลน์ หากเปิดจาก LINE หรือ Facebook ให้เปิดหน้านี้ใน Safari ก่อน'
   } : {
-    install: 'Install', open: 'Open without installing', done: 'Installed. Open it from your home screen or app list.',
-    lead: 'Install only this app, with its own icon and offline use.',
-    ios: 'Tap Share, then <b>Add to Home Screen</b>. Then open it from its icon once while online, to save it for offline use.',
-    menu: 'No Install button? Open the browser menu and choose <b>Install</b> or <b>Add to Home screen</b>. If you came from LINE or Facebook, open this page in Chrome or Safari first.'
+    title: 'Install ', close: 'Close', how: 'Tap Share, then <b>Add to Home Screen</b>.',
+    note: 'Then open it from its icon once while online, to save it for offline use. If you came from LINE or Facebook, open this page in Safari first.'
   };
   document.documentElement.lang = th ? 'th' : 'en';
   var theme = recall('medlib-theme'), dark = theme === 'dark' || (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
   document.documentElement.classList.toggle('dark', dark);
   document.querySelector('meta[name="theme-color"]').content = dark ? '#151f32' : '#ffffff';
 
-  var tint = 't-' + MED.tints[part[0]];
-  var icon = '<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + MED.icons[part[1]] + '</svg></span>';
-  var box = document.createElement('div');
-  var windowed = matchMedia('(display-mode: standalone)');
-
-  if (windowed.matches || navigator.standalone) run(); else offer();
+  var frame = document.createElement('iframe');
+  frame.title = app[2]; frame.src = app[3]; frame.allow = 'fullscreen; clipboard-write; web-share; screen-wake-lock; vibrate; autoplay';
+  document.body.className = 'solo';
+  document.body.append(frame);
+  if (installed) { count(); splash(); } else how();
   save();
 
-  function run() {
-    count();
-    box.id = 'splash'; box.className = tint;
-    box.innerHTML = icon + '<b role="status">' + app[2] + '</b><i aria-hidden="true"></i>';
-    var frame = document.createElement('iframe'), start = Date.now();
-    frame.title = app[2]; frame.src = app[3]; frame.allow = 'fullscreen; clipboard-write; web-share; screen-wake-lock; vibrate; autoplay';
-    function end() { box.classList.add('gone'); setTimeout(function () { box.remove(); }, 250); }
+  function splash() {
+    var s = document.createElement('div'), start = Date.now();
+    s.id = 'splash'; s.className = 't-' + MED.tints[part[0]];
+    s.innerHTML = '<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + MED.icons[part[1]] + '</svg></span><b role="status">' + app[2] + '</b><i aria-hidden="true"></i>';
+    function end() { s.classList.add('gone'); setTimeout(function () { s.remove(); }, 250); }
     frame.addEventListener('load', function () { setTimeout(end, Math.max(0, 800 - (Date.now() - start))); });
-    box.addEventListener('click', end);
+    s.addEventListener('click', end);
     setTimeout(end, 6000);
-    document.body.className = 'solo';
-    document.body.append(frame, box);
+    document.body.append(s);
   }
 
-  function offer() {
-    var ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    box.id = 'offer'; box.className = tint;
-    box.innerHTML = icon + '<h1>' + app[2] + '</h1><p>' + W.lead + '</p><button class="pill main" hidden>' + W.install + '</button>' +
-      '<p class="how" role="status">' + (ios ? W.ios : W.menu) + '</p><a class="pill" href="/#/' + path + '">' + W.open + '</a>';
-    document.body.append(box);
-    var button = box.querySelector('button'), how = box.querySelector('.how'), ask;
-    addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); ask = e; button.hidden = false; how.hidden = true; });
-    button.addEventListener('click', function () { ask.prompt(); button.hidden = true; how.hidden = false; }); // a prompt works once; Chrome offers a new one if it is dismissed
-    addEventListener('appinstalled', function () { button.hidden = true; how.hidden = false; how.textContent = W.done; });
-    windowed.addEventListener('change', function (e) { if (e.matches) location.reload(); }); // on a computer the installed app takes over this tab
+  // iPhone and iPad: the steps, over the app. Closing them goes back to the library.
+  function how() {
+    var d = document.createElement('dialog');
+    d.innerHTML = '<div class="gift-head"><h2>' + W.title + app[2] + '</h2><button class="pill round" aria-label="' + W.close + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>' +
+      '<div class="gift-body how"><p>' + W.how + '</p><p>' + W.note + '</p></div>';
+    d.querySelector('button').addEventListener('click', function () { d.close(); });
+    d.addEventListener('close', function () { location.replace('/#/' + path); });
+    document.body.append(d);
+    d.showModal();
   }
 
   // Keep this page and the app for offline use
