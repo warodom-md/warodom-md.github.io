@@ -72,13 +72,33 @@ window.MED = {
     ]],
     ['forensics', '💀', 'FORENSICS', [
       ['time-of-death', '💀', 'Time of Death', '/Time_of_Death_Guide/time-of-death-guide.html', { en: 'Teaching estimate of time since death', th: 'ประมาณเวลาเสียชีวิต เพื่อการสอน', beta: true }]
-    ]]
+    ]],
+    ['emergency', '🚨', 'EMERGENCY & TOXICOLOGY', []],
+    ['geriatrics', '🧓', 'GERIATRICS', []],
+    ['onco', '🎗️', 'ONCO', []],
+    ['psych', '💭', 'PSYCH', []],
+    ['derm', '🧴', 'DERM', []]
   ],
   // One colour per group, used in the chips, cards and menu (names from hub.css). '' is for the apps above the groups.
-  tints: { '': 'teal', genetics: 'teal', cardio: 'emerald', chest: 'rose', ncd: 'sky', endocrine: 'yellow', gi: 'amber', icu: 'blue', neuro: 'fuchsia', id: 'lime', nutrition: 'orange', hemato: 'red', air: 'stone', nephro: 'cyan', palliative: 'slate', forensics: 'violet' },
+  tints: { '': 'teal', genetics: 'teal', cardio: 'emerald', chest: 'rose', ncd: 'sky', endocrine: 'yellow', gi: 'amber', icu: 'blue', neuro: 'fuchsia', id: 'lime', nutrition: 'orange', hemato: 'red', air: 'stone', nephro: 'cyan', palliative: 'slate', forensics: 'violet', emergency: 'orange', geriatrics: 'stone', onco: 'indigo', psych: 'sky', derm: 'rose' },
   // Order of the group cards on the home page (groups left out here appear only in the menu)
-  homeOrder: ['cardio', 'ncd', 'endocrine', 'id', 'chest', 'gi', 'air', 'icu', 'hemato', 'nutrition', 'neuro', 'genetics', 'palliative', 'forensics'],
-  inProgress: ['Ventilator Simulator', 'HAD Drugs', 'GERIATRICS GUIDE', 'ARDS GUIDE', 'PALLIATIVE GUIDE', 'ANEMIA GUIDE', 'PARASITES GUIDE']
+  homeOrder: ['cardio', 'ncd', 'endocrine', 'id', 'chest', 'gi', 'air', 'icu', 'hemato', 'nutrition', 'neuro', 'genetics', 'palliative', 'forensics', 'nephro', 'emergency', 'geriatrics', 'onco', 'psych', 'derm'],
+  // Apps being made, by group: [slug for its icon, name]. The home page shows them, with a dotted line, when In construction is ticked in the filter. They do not open.
+  // When one is published, move it to its group above. A group with no published app says "Pending apps".
+  building: {
+    cardio: [['syncope-guide', 'Syncope Guide'], ['pacemaker-simulator', 'Pacemaker Simulator']],
+    chest: [['pulmonary-hypertension', 'Pulmonary Hypertension']],
+    id: [['parasites-guide', 'PARASITES GUIDE'], ['uti-guide', 'UTI Guide']],
+    gi: [['cirrhosis-guide', 'Cirrhosis Guide']],
+    icu: [['ventilator-simulator', 'Ventilator Simulator'], ['ards-guide', 'ARDS GUIDE'], ['had-drugs', 'HAD Drugs']],
+    hemato: [['anemia-guide', 'ANEMIA GUIDE']],
+    nutrition: [['parenteral-guide', 'Parenteral Guide']],
+    neuro: [['neuro-localizer', 'Neuro Localizer']],
+    palliative: [['palliative-guide', 'PALLIATIVE GUIDE']],
+    nephro: [['electrolytes-guide', 'Electrolytes Guide']],
+    emergency: [['cpr-guide', 'CPR Guide']],
+    geriatrics: [['geriatrics-guide', 'GERIATRICS GUIDE']]
+  }
 };
 
 // Apps that can be installed by themselves, from the Install button shown when they are open.
@@ -156,4 +176,29 @@ MED.words = {
   'genogram-maker': 'family tree inheritance กรรมพันธุ์',
   'opiod-dose': 'morphine fentanyl tramadol oxycodone pain cancer มอร์ฟีน ปวด',
   'time-of-death': 'rigor livor algor mortis postmortem autopsy ชันสูตร'
+};
+
+// The Filter panel on the home page: topics under short headings (a new topic must be added here too, or it has no button),
+// and what kind of app each one is. An app in neither list is a guide.
+MED.filters = {
+  body: ['cardio', 'chest', 'gi', 'endocrine', 'hemato', 'neuro', 'air', 'nephro', 'derm'],
+  general: ['ncd', 'id', 'nutrition', 'genetics', 'geriatrics', 'onco', 'psych'],
+  setting: ['icu', 'emergency', 'palliative', 'forensics']
+};
+MED.kinds = {
+  tool: ['cardio-helper', 'warfarin', 'rr-counter', 'o2-venturi-magic-box', 'dili-timeline', 'bac-calculator', 'genogram-maker', 'opiod-dose', 'time-of-death', 'neuro-localizer'],
+  sim: ['ekg-simulator', 'icd-simulator', 'gait-simulator', 'pacemaker-simulator', 'ventilator-simulator']
+};
+
+// Size of each app in KB, for sorting by size: its own files, without shared fonts. Pathogen Map includes its pictures
+// (29 MB, loaded as they are viewed). Measured 2026-12-23; update a number when an app changes a lot.
+MED.sizes = {
+  'adult-vaccine': 4040, 'rheuma-guide': 2134, 'ons-guide': 1400, 'bronchodilator': 1220,
+  'hiv-guide': 1210, 'anti-arrhythmics': 1030, 'cardio-helper': 1020, 'dm-guide': 1010,
+  'dld-guide': 1000, 'pathogen-map': 30060, 'tb-guide': 850, 'ekg-simulator': 790,
+  'ht-guide': 690, 'genogram-maker': 660, 'diuretics': 650, 'travel-med-guide': 630,
+  'iv-fluids': 620, 'icd-simulator': 540, 'warfarin': 440, 'opiod-dose': 440,
+  'procedures': 490, 'osa-guide': 390, 'cvs-exam': 390, 'adult-dz-screening': 380,
+  'dili-timeline': 290, 'blood-products': 290, 'thyroid-guide': 210, 'time-of-death': 170,
+  'gait-simulator': 120, 'bac-calculator': 100, 'o2-venturi-magic-box': 100, 'rr-counter': 90
 };
