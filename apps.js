@@ -5,9 +5,7 @@
 //            also: further files to save for offline use.
 // Page addresses are the same as on the Google Site: #/cardio/warfarin, #/chest/bronchodilator, ...
 window.MED = {
-  top: [
-    ['genogram-maker', '🧬', 'Genogram Maker', '/pedigree-drawing-tool/', { en: 'Draw a genogram or pedigree', th: 'วาดแผนผังครอบครัวและพงศาวลี' }]
-  ],
+  top: [], // apps shown above the groups
   groups: [
     ['cardio', '💚', 'CARDIO', [
       ['cvs-exam', '❤️', 'CVS Exam', '/CVS_Exam_Guide/cvs-exam-guide.html', { en: 'Cardiovascular examination and auscultation', th: 'การตรวจร่างกายระบบหัวใจและการฟังเสียงหัวใจ' }],
@@ -64,6 +62,9 @@ window.MED = {
       ['rheuma-guide', '🦴', 'RHEUMA Guide', '/Rheum_Care_Planner/rheum-care-planner.html#sle', { en: 'Care planners for rheumatic diseases', th: 'ตัวช่วยวางแผนดูแลโรคข้อและรูมาติก', also: ['/Rheum_Care_Planner/steroid-guide.html'] }]
     ]],
     ['nephro', '💧', 'NEPHRO', []],
+    ['genetics', '🧬', 'GENETICS', [
+      ['genogram-maker', '🧬', 'Genogram Maker', '/pedigree-drawing-tool/', { en: 'Draw a genogram or pedigree', th: 'วาดแผนผังครอบครัวและพงศาวลี' }]
+    ]],
     ['palliative', '🩶', 'PALLIATIVE', [
       ['opiod-dose', '💊', 'Opioid Dose', '/Palliative_Care_Guide/opioid-calculator.html', { en: 'Equianalgesic dose conversion', th: 'คำนวณขนาดยา opioid ที่เทียบเท่ากัน' }]
     ]],
@@ -72,8 +73,8 @@ window.MED = {
     ]]
   ],
   // One colour per group, used in the chips, cards and menu (names from hub.css). '' is for the apps above the groups.
-  tints: { '': 'teal', cardio: 'emerald', chest: 'rose', ncd: 'sky', gi: 'amber', icu: 'blue', neuro: 'fuchsia', id: 'lime', nutrition: 'orange', hemato: 'red', air: 'stone', nephro: 'cyan', palliative: 'slate', forensics: 'violet' },
+  tints: { '': 'teal', genetics: 'teal', cardio: 'emerald', chest: 'rose', ncd: 'sky', gi: 'amber', icu: 'blue', neuro: 'fuchsia', id: 'lime', nutrition: 'orange', hemato: 'red', air: 'stone', nephro: 'cyan', palliative: 'slate', forensics: 'violet' },
   // Order of the group cards on the home page (groups left out here appear only in the menu)
-  homeOrder: ['cardio', 'ncd', 'id', 'chest', 'gi', 'air', 'icu', 'hemato', 'nutrition', 'neuro', 'palliative', 'forensics'],
+  homeOrder: ['cardio', 'ncd', 'id', 'chest', 'gi', 'air', 'icu', 'hemato', 'nutrition', 'neuro', 'genetics', 'palliative', 'forensics'],
   inProgress: ['Ventilator Simulator', 'HAD Drugs', 'GERIATRICS GUIDE', 'ARDS GUIDE', 'PALLIATIVE GUIDE', 'ANEMIA GUIDE', 'PARASITES GUIDE']
 };
