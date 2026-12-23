@@ -14,7 +14,7 @@
     en: {
       other: 'ไทย', otherHint: 'เปลี่ยนเป็นภาษาไทย', home: 'Home', search: 'Search apps', menu: 'Menu', all: 'All', full: 'Full page',
       dark: 'Dark mode', light: 'Light mode', lead: 'Bedside medical apps in one place.', care: 'Decision support for healthcare professionals',
-      solo: 'Install', soloHint: 'Install only this app', install: 'Install app', save: 'Save for offline (25 MB)', none: 'No app matches.', clear: 'Show all apps', showing: 'Showing <b>{0}</b> of <b>{1}</b> apps',
+      solo: 'Install', soloHint: 'Install only this app', soloMenu: 'Open the browser menu and choose <b>Install</b> or <b>Add to Home screen</b>.', soloChat: 'Already installed? Open it from its icon. If you came from LINE or Facebook, open this page in Chrome first.', install: 'Install app', save: 'Save for offline (25 MB)', none: 'No app matches.', clear: 'Show all apps', showing: 'Showing <b>{0}</b> of <b>{1}</b> apps',
       soon: 'In progress', noApps: 'No apps here yet.', fav: 'Favourites', list: 'List', grid: 'Icons', wipe: 'Clear search', similar: 'No exact match for <b>{0}</b>. Closest:', recent: 'Recent', pin: 'Add {0} to favourites', open: 'Show {0} apps',
       ios: 'To install on iPhone or iPad: tap Share, then Add to Home Screen.', saving: 'Saving {0} of {1}…',
       saved: 'All apps are saved and open without internet. Pathogen Map pictures are saved as you view them.',
@@ -26,7 +26,7 @@
     th: {
       other: 'EN', otherHint: 'Switch to English', home: 'หน้าแรก', search: 'ค้นหาแอป', menu: 'เมนู', all: 'ทั้งหมด', full: 'เต็มหน้า',
       dark: 'โหมดมืด', light: 'โหมดสว่าง', lead: 'รวมแอปทางการแพทย์สำหรับใช้ข้างเตียง', care: 'เครื่องมือช่วยตัดสินใจสำหรับบุคลากรทางการแพทย์',
-      solo: 'ติดตั้ง', soloHint: 'ติดตั้งเฉพาะแอปนี้', install: 'ติดตั้งแอป', save: 'บันทึกไว้ใช้ออฟไลน์ (25 MB)', none: 'ไม่พบแอปที่ค้นหา', clear: 'แสดงแอปทั้งหมด', showing: 'แสดง <b>{0}</b> จาก <b>{1}</b> แอป',
+      solo: 'ติดตั้ง', soloHint: 'ติดตั้งเฉพาะแอปนี้', soloMenu: 'เปิดเมนูของเบราว์เซอร์ แล้วเลือก<b>ติดตั้ง</b>หรือ<b>เพิ่มลงในหน้าจอหลัก</b>', soloChat: 'หากติดตั้งแล้ว ให้เปิดจากไอคอน หากเปิดจาก LINE หรือ Facebook ให้เปิดหน้านี้ใน Chrome ก่อน', install: 'ติดตั้งแอป', save: 'บันทึกไว้ใช้ออฟไลน์ (25 MB)', none: 'ไม่พบแอปที่ค้นหา', clear: 'แสดงแอปทั้งหมด', showing: 'แสดง <b>{0}</b> จาก <b>{1}</b> แอป',
       soon: 'กำลังพัฒนา', noApps: 'ยังไม่มีแอปในหมวดนี้', fav: 'รายการโปรด', list: 'รายการ', grid: 'ไอคอน', wipe: 'ล้างคำค้นหา', similar: 'ไม่พบ <b>{0}</b> ตรงตัว รายการที่ใกล้เคียง:', recent: 'เปิดล่าสุด', pin: 'เพิ่ม {0} ในรายการโปรด', open: 'แสดงแอปในหมวด {0}',
       ios: 'ติดตั้งบน iPhone หรือ iPad: แตะแชร์ แล้วเลือกเพิ่มไปยังหน้าจอโฮม', saving: 'กำลังบันทึก {0} จาก {1}…',
       saved: 'บันทึกครบทุกแอปแล้ว เปิดใช้ได้โดยไม่ต้องต่ออินเทอร์เน็ต ภาพใน Pathogen Map จะบันทึกเมื่อเปิดดู',
@@ -320,8 +320,7 @@
     leave(path);
     body.classList.toggle('inapp', !!app);
     $('full').hidden = !app;
-    $('solo').hidden = !app || MED.installable.indexOf(app.path) < 0 || standalone();
-    if (app) $('solo').href = '/' + app.path;
+    offer(app && MED.installable.indexOf(app.path) >= 0 && !standalone() ? app : null);
     var here = app || group;
     $('home').hidden = !here;
     $('pin').hidden = !app;
@@ -350,11 +349,28 @@
 
   // ---- Install, offline ----
   addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); installer = e; homeTools(); });
-  addEventListener('appinstalled', function () { installer = null; homeTools(); });
+  addEventListener('appinstalled', function () { installer = null; $('solo').hidden = true; homeTools(); });
   function standalone() { return matchMedia('(display-mode: standalone)').matches || navigator.standalone; }
+  var ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  // One app by itself: while it is open, this page carries the app's manifest, so the browser offers that app and not the library
+  var solo = null;
+  function offer(app) {
+    var l = document.querySelector('link[rel=manifest]'), url = app ? '/install/' + app.path + '/manifest.webmanifest' : 'manifest.webmanifest';
+    solo = app;
+    $('solo').hidden = !app;
+    if (l.getAttribute('href') !== url) { l.setAttribute('href', url); installer = null; }
+  }
+  $('solo').addEventListener('click', function () {
+    if (ios) { location.href = '/' + solo.path; return; } // Safari installs the page it is on: install.js
+    if (!installer) { $('how-title').textContent = w('solo') + ' ' + solo.name; $('how-menu').innerHTML = w('soloMenu'); $('how-chat').textContent = w('soloChat'); $('how').showModal(); return; }
+    installer.prompt(); installer = null;
+    if (window.caches) caches.open(CACHE).then(function (c) { return c.addAll(['/' + solo.path, '/install.js', solo.url.split('#')[0]]); }).catch(function () {});
+  });
+  $('how-x').addEventListener('click', function () { $('how').close(); });
+  // On a computer the new app takes over this tab: go to the app's own address
+  matchMedia('(display-mode: standalone)').addEventListener('change', function (e) { if (e.matches && solo) location.replace('/' + solo.path); });
   function homeTools() {
     if (!$('install')) return;
-    var ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     $('install').hidden = !installer;
     $('install').onclick = function () { installer.prompt(); installer = null; homeTools(); };
     $('save').hidden = !root;
@@ -403,7 +419,7 @@
     $('find').placeholder = w('search'); $('find').setAttribute('aria-label', w('search'));
     $('none').textContent = w('none');
     $('donate').lastChild.textContent = w('donate'); $('donate').title = w('gift'); $('donate').setAttribute('aria-label', w('gift'));
-    $('gift-title').textContent = w('gift'); $('gift-x').setAttribute('aria-label', w('close')); $('gift-qr').alt = w('qr');
+    $('gift-title').textContent = w('gift'); $('gift-x').setAttribute('aria-label', w('close')); $('how-x').setAttribute('aria-label', w('close')); $('gift-qr').alt = w('qr');
     $('gift-intro').textContent = w('intro'); $('gift-scan').textContent = w('scan'); $('gift-note').textContent = w('free');
     groups.forEach(function (g) { var b = tree.querySelector('[data-group="' + g.path + '"] button'); if (b) b.setAttribute('aria-label', w('open', g.name)); });
     paint();
@@ -427,7 +443,7 @@
   $('gift-x').addEventListener('click', function () { $('gift').close(); });
   $('gift').addEventListener('click', function (e) { if (e.target === this) this.close(); });
 
-  addEventListener('hashchange', function () { drawer(false); if ($('gift').open) $('gift').close(); show(); });
+  addEventListener('hashchange', function () { drawer(false); if ($('gift').open) $('gift').close(); if ($('how').open) $('how').close(); show(); });
   words();
   show();
   // The cards rise in once, when the page is first opened and its opening screen (if any) has gone
