@@ -115,9 +115,12 @@ h1{font-size:clamp(26px,5vw,36px)}
 .card>h2{margin:0 2px 6px}
 .card>h2 a{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 10px;border:1px solid var(--tl);border-radius:8px;background:var(--tb);color:var(--tt);font-size:14px;letter-spacing:.02em}
 .cards li{display:flex;align-items:center}
-a.app{flex:1;min-width:0;display:flex;align-items:center;gap:11px;min-height:56px;padding:6px 4px;border-radius:10px}
+.app{flex:1;min-width:0;display:flex;align-items:center;gap:11px;min-height:56px;padding:6px 4px;border-radius:10px}
 a.app:hover{background:var(--inset)}
 .ico{flex:none;width:40px;height:40px;display:grid;place-items:center;border-radius:10px;background:var(--tb);font-size:20px;line-height:1}
+.wip{cursor:default}
+.wip .ico,.grid .wip .ico{border:2px dotted var(--tt);background:none}
+.app.wip strong{color:var(--soft)}
 .app .txt{flex:1;min-width:0;line-height:1.35}
 .app strong{color:var(--ink);font-size:15px;font-weight:700}
 .app small{display:block;color:var(--soft);font-size:13px}
@@ -146,9 +149,13 @@ a.app:hover{background:var(--inset)}
 .grid .card,.grid ul{display:contents}
 .grid h2,.grid small,.grid .star{display:none}
 .heads.grid h2{display:block;grid-column:1/-1;margin:6px 2px 0}
+.grid .none h2{display:block;grid-column:1/-1;margin:6px 2px 0}
+.none ul:empty{display:none}
+.none:has(ul:empty) h2{margin-bottom:0}
+.grid .wip small{display:block;font-size:11px}
 .grid h2 .mb{display:inline;margin-left:6px;font-size:12px}
 .grid li{display:block!important}
-.grid a.app{height:100%;flex-direction:column;justify-content:flex-start;gap:6px;padding:6px 1px;text-align:center}
+.grid .app{height:100%;flex-direction:column;justify-content:flex-start;gap:6px;padding:6px 1px;text-align:center}
 .grid .ico{width:56px;height:56px;border:1px solid var(--tl);border-radius:16px}
 .grid .ico svg{width:28px;height:28px}
 .grid .app .txt{flex:none;width:100%}
@@ -157,8 +164,6 @@ a.app:hover{background:var(--inset)}
 .grid .tag{margin:2px 0 0;font-size:9px}
 
 h2.sec{margin:28px 2px 12px;font-size:20px}
-.soon{display:flex;flex-wrap:wrap;gap:8px}
-.soon li{padding:5px 11px;border:1px dashed var(--soft);border-radius:8px;color:var(--soft);font-size:13px;font-weight:600}
 .channel{margin:0 2px 8px;font-size:15px}
 .channel a{color:var(--accent)}
 .videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-bottom:16px}
