@@ -60,7 +60,8 @@ window.MED = {
     ]],
     ['nephro', '💧', 'NEPHRO', []],
     ['genetics', '🧬', 'GENETICS', [
-      ['genogram-maker', '🧬', 'Genogram Maker', '/pedigree-drawing-tool/', { en: 'Draw a genogram or pedigree', th: 'วาดแผนผังครอบครัวและพงศาวลี' }]
+      ['genogram-maker', '🧬', 'Genogram Maker', '/pedigree-drawing-tool/', { en: 'Draw a genogram or pedigree', th: 'วาดแผนผังครอบครัวและพงศาวลี' }],
+      ['genes-finder', '🧬', 'Genes Finder', '/Genes_Finder/genes-finder.html', { en: 'Genes, genetic diseases and drug genes', th: 'ค้นหายีน โรคทางพันธุกรรม และยีนกับการใช้ยา' }]
     ]],
     ['palliative', '🩶', 'PALLIATIVE', [
       ['opiod-dose', '💊', 'Opioid Dose', '/Palliative_Care_Guide/opioid-calculator.html', { en: 'Equianalgesic dose conversion', th: 'คำนวณขนาดยา opioid ที่เทียบเท่ากัน', beta: true }]
@@ -108,7 +109,7 @@ MED.installable = [
   'nutrition/ons-guide',
   'hemato/blood-products',
   'air/rheuma-guide',
-  'genetics/genogram-maker',
+  'genetics/genogram-maker', 'genetics/genes-finder',
   'palliative/opiod-dose',
   'forensics/time-of-death'
 ];
@@ -146,6 +147,7 @@ MED.prefs = {
   'blood-products': ['bpg-theme'],
   'rheuma-guide': ['rheum-theme'],
   'genogram-maker': ['bdg-theme', 'ped-lang'],
+  'genes-finder': ['gf-theme', 'gf-lang'],
   'opiod-dose': ['palcare_theme', 'palcare_lang'],
   'time-of-death': ['tod-theme', 'tod-lang']
 };
@@ -159,12 +161,14 @@ MED.log = [
       'Opioid Dose is now marked BETA.',
       'Home page: apps with new content show "Updated" for 14 days.',
       'Save for offline no longer fetches four files the HIV Guide stopped using.',
-      'Every app now shows its version number at the bottom of its page, like this home page. CVS Exam and TB Guide have larger text and buttons on phones.'],
+      'Every app now shows its version number at the bottom of its page, like this home page. CVS Exam and TB Guide have larger text and buttons on phones.',
+      'New app in GENETICS: Genes Finder, with genes, genetic diseases and drug genes.'],
     th: ['ค้นหาด้วยชื่อยาได้ เช่น พิมพ์ losartan เพื่อดูแอปที่มียานี้',
       'Opioid Dose แสดงป้าย BETA แล้ว',
       'หน้าแรก: แอปที่มีเนื้อหาใหม่แสดงป้าย "เพิ่งอัปเดต" 14 วัน',
       'การบันทึกไว้ใช้ออฟไลน์ไม่ดาวน์โหลด 4 ไฟล์ที่ HIV Guide เลิกใช้แล้ว',
-      'ทุกแอปแสดงเลขเวอร์ชันที่ด้านล่างของหน้า เหมือนหน้าแรกนี้ CVS Exam และ TB Guide มีตัวอักษรและปุ่มใหญ่ขึ้นบนโทรศัพท์'] },
+      'ทุกแอปแสดงเลขเวอร์ชันที่ด้านล่างของหน้า เหมือนหน้าแรกนี้ CVS Exam และ TB Guide มีตัวอักษรและปุ่มใหญ่ขึ้นบนโทรศัพท์',
+      'แอปใหม่ในหมวด GENETICS: Genes Finder ค้นหายีน โรคทางพันธุกรรม และยีนกับการใช้ยา'] },
   { v: '1.0.0', date: '2026-12-23',
     en: ['Each app can be installed by itself, or the whole library as one app.',
       'Donate, feedback, language and dark mode are in the top bar for every app.',
@@ -181,7 +185,7 @@ MED.log = [
 // The day each app's content last changed, from the newest entry in its own update log. The home page shows "Updated" for 14 days
 // after it (hub.js), then stops by itself. Change the date when an app's content changes, not for a new look or a fix nobody sees.
 MED.updated = {
-  'warfarin': '2026-12-24', 'dld-guide': '2026-12-23', 'iv-fluids': '2026-12-23', 'procedures': '2026-12-23', 'bac-calculator': '2026-12-23',
+  'genes-finder': '2026-12-24', 'warfarin': '2026-12-24', 'dld-guide': '2026-12-23', 'iv-fluids': '2026-12-23', 'procedures': '2026-12-23', 'bac-calculator': '2026-12-23',
   'rheuma-guide': '2026-12-18', 'rr-counter': '2026-12-16', 'bronchodilator': '2026-12-15', 'tb-guide': '2026-12-13',
   'ekg-simulator': '2026-12-11', 'pathogen-map': '2026-12-11'
 };
@@ -218,6 +222,7 @@ MED.words = {
   'blood-products': 'transfusion prc lprc ffp platelet cryoprecipitate massive anemia ให้เลือด เกล็ดเลือด',
   'rheuma-guide': 'lupus sle rheumatoid arthritis gout vasculitis methotrexate myositis scleroderma steroid prednisolone spondyloarthritis เก๊าท์ สเตียรอยด์',
   'genogram-maker': 'family tree inheritance กรรมพันธุ์',
+  'genes-finder': 'genetic testing dna mutation inheritance chromosome omim acmg pharmacogenomics hla-b cyp2c19 thalassemia g6pd brca hereditary cancer กรรมพันธุ์ ตรวจยีน โครโมโซม เภสัชพันธุศาสตร์ ธาลัสซีเมีย',
   'opiod-dose': 'morphine fentanyl tramadol oxycodone pain cancer มอร์ฟีน ปวด',
   'time-of-death': 'rigor livor algor mortis postmortem autopsy ชันสูตร'
 };
@@ -243,7 +248,7 @@ MED.sizes = {
   'dld-guide': 1000, 'pathogen-map': 30060, 'tb-guide': 850, 'ekg-simulator': 790,
   'ht-guide': 690, 'genogram-maker': 660, 'diuretics': 650, 'travel-med-guide': 630,
   'iv-fluids': 620, 'icd-simulator': 540, 'warfarin': 440, 'opiod-dose': 440,
-  'procedures': 490, 'osa-guide': 390, 'cvs-exam': 390, 'adult-dz-screening': 380,
+  'procedures': 490, 'osa-guide': 390, 'cvs-exam': 390, 'genes-finder': 1000, 'adult-dz-screening': 380,
   'dili-timeline': 290, 'blood-products': 290, 'thyroid-guide': 210, 'time-of-death': 170,
   'gait-simulator': 120, 'bac-calculator': 100, 'o2-venturi-magic-box': 100, 'rr-counter': 90
 };
