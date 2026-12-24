@@ -68,7 +68,7 @@ window.MED = {
       ['genogram-maker', '🧬', 'Genogram Maker', '/pedigree-drawing-tool/', { en: 'Draw a genogram or pedigree', th: 'วาดแผนผังครอบครัวและพงศาวลี' }]
     ]],
     ['palliative', '🩶', 'PALLIATIVE', [
-      ['opiod-dose', '💊', 'Opioid Dose', '/Palliative_Care_Guide/opioid-calculator.html', { en: 'Equianalgesic dose conversion', th: 'คำนวณขนาดยา opioid ที่เทียบเท่ากัน' }]
+      ['opiod-dose', '💊', 'Opioid Dose', '/Palliative_Care_Guide/opioid-calculator.html', { en: 'Equianalgesic dose conversion', th: 'คำนวณขนาดยา opioid ที่เทียบเท่ากัน', beta: true }]
     ]],
     ['forensics', '💀', 'FORENSICS', [
       ['time-of-death', '💀', 'Time of Death', '/Time_of_Death_Guide/time-of-death-guide.html', { en: 'Teaching estimate of time since death', th: 'ประมาณเวลาเสียชีวิต เพื่อการสอน', beta: true }]
@@ -159,6 +159,9 @@ MED.prefs = {
 // Each app keeps its own. Raise the version with each change people can see; one entry a day.
 // The library finds out by itself that a newer version is online (hub.js), so this is only for reading.
 MED.log = [
+  { v: '1.0.1', date: '2026-12-24',
+    en: ['Opioid Dose is now marked BETA.'],
+    th: ['Opioid Dose แสดงป้าย BETA แล้ว'] },
   { v: '1.0.0', date: '2026-12-23',
     en: ['Each app can be installed by itself, or the whole library as one app.',
       'Donate, feedback, language and dark mode are in the top bar for every app.',
