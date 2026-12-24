@@ -48,7 +48,17 @@ main:focus{outline:0}
 #menu,#home{flex:none;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:8px;background:none}
 #menu:hover,#home:hover{background:var(--inset)}
 #where{flex:1;min-width:0;display:flex;align-items:center;gap:8px;min-height:44px;color:var(--ink);font-size:16px;font-weight:800}
-#where b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:inherit}
+#swap{flex:0 999 auto;min-width:0;display:flex;align-items:center;gap:8px;min-height:44px;margin-right:auto;padding:0 6px;border:0;border-radius:8px;background:none;color:var(--ink);font-size:16px;font-weight:800}
+#swap:hover,#swap[aria-expanded=true]{background:var(--inset)}
+#swap>svg{flex:none;color:var(--soft);transition:transform .15s}
+#swap[aria-expanded=true]>svg{transform:rotate(180deg)}
+#swaps{position:absolute;top:calc(100% - 4px);left:calc(10px + env(safe-area-inset-left));width:min(320px,calc(100vw - 20px));max-height:calc(100dvh - 100% - 12px);overflow-y:auto;padding:6px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:0 12px 32px rgba(15,23,42,.22)}
+#swaps h2{margin:8px 8px 4px;color:var(--soft);font-size:12px;font-weight:700}
+#swaps p{padding:10px;font-size:14px}
+#swaps .tiles{display:block;margin:0;padding:0}
+#swaps .tile{min-height:48px;border:0;border-radius:10px;background:none;box-shadow:none;white-space:normal}
+#swaps .tile:hover{background:var(--inset)}
+#where b,#swap b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:inherit}
 .plate{display:inline-block;padding:5px 8px;border-radius:8px;background:#fff;line-height:0}
 #where .plate img{width:62px;height:auto}
 
@@ -130,7 +140,7 @@ a.app:hover{background:var(--inset)}
 .app .txt{flex:1;min-width:0;line-height:1.35}
 .app strong{color:var(--ink);font-size:15px;font-weight:700}
 .app small{display:block;color:var(--soft);font-size:13px}
-.ico svg,#where span>svg,#side .row a span>svg{display:block;color:var(--tt)}
+.ico svg,#where span>svg,#swap span>svg,#side .row a span>svg{display:block;color:var(--tt)}
 #side .row a span>svg{width:20px;height:20px}
 #side a[aria-current] span>svg{color:#fff}
 .star{flex:none;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:10px;background:none;color:var(--soft)}
@@ -251,6 +261,8 @@ dialog::backdrop{background:rgba(15,23,42,.7);backdrop-filter:blur(4px)}
   .inapp #home{margin-left:2px}
   .inapp #bar{gap:6px}
   .inapp #pin{width:38px}
+  #swap{gap:5px;padding:0}
+  #swap>svg{width:12px;height:12px}
   .inapp #more{display:inline-flex}
   .inapp #extra{position:absolute;top:calc(100% - 4px);right:10px;display:grid;min-width:210px;padding:6px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:0 12px 32px rgba(15,23,42,.22);visibility:hidden}
   .inapp #extra.open{visibility:visible}
@@ -259,7 +271,7 @@ dialog::backdrop{background:rgba(15,23,42,.7);backdrop-filter:blur(4px)}
   .inapp #extra svg{width:18px;height:18px}
   .inapp #extra span{display:inline}
 }
-@media (max-width:360px){#bar,.inapp #bar,#where{gap:3px}}
+@media (max-width:360px){#bar,.inapp #bar,#where,#swap{gap:3px}}
 @media (max-width:480px){#extra>*{width:36px;padding:0;flex:none}#extra span,#view span{display:none}#view{width:36px;padding:0;flex:none}}
 @media (max-width:640px){
   .channel{gap:8px;padding:10px}
