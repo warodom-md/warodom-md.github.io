@@ -668,6 +668,56 @@ footer{font-size:12px;color:var(--ink-3);border-top:1px solid var(--rule);paddin
 .zth-hidden{display:none!important}
 @media print{.zth{display:none!important}}
 </style>
+<style id="bedside-skin">
+/* The shared look of the MED Library apps: slate neutrals, indigo for whatever is switched on, one typeface.
+   It comes last, so it wins over the older colours above. The colours of the drawings stay as they are. */
+:root{
+  --ground:#f1f5f9; --surface:#ffffff; --surface-2:#f8fafc; --surface-3:#e2e8f0;
+  --ink:#1e293b; --ink-2:#475569; --ink-3:#5b6b80;
+  --rule:#e2e8f0; --rule-2:#cbd5e1;
+  --acc:#4f46e5; --acc-wash:#eef2ff; --acc-line:#c7d2fe; --on-accent:#ffffff;
+  --shadow:0 0 2px rgba(0,0,0,.12),0 1px 2px rgba(0,0,0,.14);
+  --stage:#f8fafc; --floor:#e2e8f0; --floor-line:#a3b1c6; --tread:#cbd5e1;
+  --sans:"IBM Plex Sans","IBM Plex Sans Thai",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:var(--sans); --cond:var(--sans);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+  --ground:#0b1220; --surface:#151f32; --surface-2:#101a2b; --surface-3:#24324a;
+  --ink:#f1f5f9; --ink-2:#cbd5e1; --ink-3:#94a3b8;
+  --rule:#263449; --rule-2:#33435c;
+  --acc:#a5b4fc; --acc-wash:rgba(99,102,241,.14); --acc-line:rgba(99,102,241,.4); --on-accent:#0b1220;
+  --stage:#101a2b; --floor:#1b2740; --floor-line:#3d4f6d; --tread:#2c3b55;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0b1220; --surface:#151f32; --surface-2:#101a2b; --surface-3:#24324a;
+  --ink:#f1f5f9; --ink-2:#cbd5e1; --ink-3:#94a3b8;
+  --rule:#263449; --rule-2:#33435c;
+  --acc:#a5b4fc; --acc-wash:rgba(99,102,241,.14); --acc-line:rgba(99,102,241,.4); --on-accent:#0b1220;
+  --stage:#101a2b; --floor:#1b2740; --floor-line:#3d4f6d; --tread:#2c3b55;
+}
+:focus-visible{outline:2px solid #6366f1;outline-offset:2px}
+h1{font-weight:800;letter-spacing:0} h2,h3{letter-spacing:0}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:0;text-transform:none}
+.mast .by{font-size:13px;font-weight:600;color:var(--acc)}
+.panel{border-radius:12px}
+.zth,.zf-all{border:1px solid var(--rule);background:var(--surface);color:var(--ink-2);box-shadow:var(--shadow);opacity:1}
+.zf-all{font-weight:700}
+.zf-all:hover{background:var(--surface-2);color:var(--ink)}
+.tcard{border-left-width:1px;border-color:color-mix(in srgb,var(--gc,var(--acc)) 28%,var(--rule))}
+.tcard,.view,.metrics,.cbar{border-radius:12px}
+.pearl p{font-style:normal}
+.tcard .loc,.view .cap .t,.metrics .k,.vars .k,th{font-size:12px;font-weight:600;letter-spacing:0;text-transform:none}
+.ghead{letter-spacing:0;text-transform:none;font-size:12.5px}
+.pill,.rel h4,.latest,.minibtn,.verbtn,.tbtn{letter-spacing:0;text-transform:none}
+.legend{font-size:12px}
+.minibtn{font-size:12px;font-weight:600}
+.verbtn{border-color:var(--rule);box-shadow:var(--shadow);font-size:11px;font-weight:700}
+.tbtn{border-color:var(--rule);font-weight:600}
+.tbtn[aria-pressed=true]{background:#4f46e5;border-color:#4f46e5;color:#fff}
+.patbtn,.iconbtn,.cbar,.cbar-find{border-color:var(--rule)}
+</style>
 
 <div class="wrap">
 
@@ -842,6 +892,7 @@ footer{font-size:12px;color:var(--ink-3);border-top:1px solid var(--rule);paddin
      CHANGELOG  (newest first; bump this on every edit)
   --------------------------------------------------------------- */
   var changelogData = [
+ {"version":"v1.5.2","date":"December 24, 2026","features":["Same look as the other MED Library apps: colours, typeface, buttons and dark mode. The walking figures and every value are unchanged."],"bugs":[]},
  {"version":"v1.5.1","date":"October 11, 2026","features":["Collapsible blocks: every block starts folded except the main one (history, consult note or case text; in the warfarin planner also Setting & situation and the Simple-mode calculator and schedule). Tap a block’s header to unfold or fold it, or use “Expand all / Collapse all” at the top. The app remembers your choices. Copy and Print always include every block."],"bugs":["On a phone the page scrolled sideways (the joint-angle table and the speed slider were wider than the screen); the table now scrolls inside its own box."]},
     {
       version: "v1.4.1",
