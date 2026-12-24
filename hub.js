@@ -308,6 +308,7 @@
     var a = find(apps, b.dataset.p), fav = listOf('medlib-fav'), on = fav.indexOf(a) < 0;
     keepList('medlib-fav', on ? fav.concat(a) : without(fav, a));
     b.setAttribute('aria-pressed', on);
+    count(on ? 'favorite_add' : 'favorite_remove', a);
     if ($('quick') && !query.trim() && only === null && !kind && live) $('quick').innerHTML = quick();
   });
   // On a phone the filter and sort buttons slide away while scrolling down and come back when scrolling up
@@ -464,6 +465,9 @@
     first = false;
     $('where').innerHTML = here ? '<span class="t-' + here.tint + '" aria-hidden="true">' + here.icon + '</span><b>' + esc(here.name) + '</b>' : '<span class="plate"><img src="/assets/logo.png" alt="MED Library" width="62" height="20"></span>';
     document.title = here ? here.name + ' · MED Library' : 'MED Library';
+    // Google: one name and address for everything it records on an app, also by itself (the first view, scrolling, time).
+    // The first address keeps its ?utm part, which says where the visitor came from
+    if (window.gtag) gtag('set', { page_title: app ? app.name : document.title, page_location: location.origin + '/' + (app ? app.path : '') + (counted ? '' : location.search) });
     if (app) {
       // A new frame each time: changing the address of an existing one would add an extra Back step
       carry(app);
@@ -474,8 +478,8 @@
       page.replaceChildren(f);
       $('full').href = app.url;
       // Google does not count a change of the #/ part by itself, so tell it which app was opened (its name and address only)
-      // (not for the app this page starts with: opening the page itself has counted it)
-      if (window.gtag && (counted || app !== start)) gtag('event', 'page_view', { page_title: app.name, page_location: location.origin + '/' + app.path });
+      // (not for the first view: Google counts that by itself when it loads, after this)
+      if (window.gtag && counted) gtag('event', 'page_view');
     } else if (group) {
       page.innerHTML = '<div class="wrap"><h1>' + group.icon + ' ' + esc(group.name) + '</h1><p class="lead count">' + (group.apps.length ? '' : w('noApps')) + '</p>' +
         (group.apps.length || group.building.length ? '<div class="cards">' + card({ tint: group.tint }, group.apps.concat(wip || pending(group) ? group.building : [])) + '</div>' : '') + '</div>';
@@ -492,9 +496,29 @@
 
   // ---- Install, offline ----
   addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); installer = e; homeTools(); });
-  addEventListener('appinstalled', function () { installer = null; $('solo').hidden = true; homeTools(); });
+  addEventListener('appinstalled', function () { once('app_install', solo); installer = null; $('solo').hidden = true; homeTools(); });
   function standalone() { return matchMedia('(display-mode: standalone)').matches || navigator.standalone; }
   var ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  // Tell Google which app was starred or installed: the action and the app's name and address, nothing else.
+  // As the name goes in the page title, the Pages report shows these per app without any setting there
+  function count(event, app) {
+    if (window.gtag) gtag('event', event, { page_title: app ? app.name : 'MED Library', page_location: location.origin + '/' + (app ? app.path : '') });
+  }
+  // An install counts once for each app on a device (no app: the library)
+  function once(event, app) {
+    var k = 'medlib-counted:' + (app ? app.path : '');
+    if (recall(k)) return;
+    keep(k, '1');
+    if (recall(k)) count(event, app);
+  }
+  // Show the browser's install box. A yes counts at once, as on a computer the new app then takes over this tab
+  function ask() {
+    var app = solo;
+    installer.userChoice.then(function (c) { if (c.outcome === 'accepted') once('app_install', app); }).catch(function () {});
+    installer.prompt(); installer = null;
+  }
+  // iPhone and iPad never report an install, so there the first opening from the icon counts
+  addEventListener('load', function () { if (ios && standalone() && navigator.onLine) once('app_install_iphone', start); });
   // One app by itself: while it is open, this page carries the app's manifest, so the browser offers that app and not the library
   var solo = null;
   function offer(app) {
@@ -512,7 +536,7 @@
   $('solo').addEventListener('click', function () {
     if (ios) { location.href = '/' + solo.path; return; } // Safari installs the page it is on: install.js
     if (!installer) { how(solo.name); return; }
-    installer.prompt(); installer = null;
+    ask();
     if (window.caches) caches.open(CACHE).then(function (c) { return c.addAll(['/' + solo.path, '/install.js', solo.url.split('#')[0]]); }).catch(function () {});
   });
   $('how-x').addEventListener('click', function () { $('how').close(); });
@@ -521,7 +545,7 @@
   function homeTools() {
     if (!$('install')) return;
     $('install').hidden = standalone();
-    $('install').onclick = function () { if (installer) { installer.prompt(); installer = null; } else how('MED Library'); };
+    $('install').onclick = function () { if (installer) ask(); else how('MED Library'); };
     $('save').hidden = !root;
     $('save').disabled = saving;
     $('save').onclick = saveAll;
