@@ -224,7 +224,7 @@ MED.words = {
   'tb-guide': 'tuberculosis rifampicin isoniazid pyrazinamide ethambutol mdr',
   'hiv-guide': 'antiretroviral arv art prep pep aids cd4 opportunistic dolutegravir เอดส์ ยาต้านไวรัส',
   'travel-med-guide': 'malaria yellow fever altitude rabies typhoid diarrhea diarrhoea dengue มาลาเรีย ท้องเสีย',
-  'kidney-dose-helper': 'renal dosing dose adjustment creatinine clearance cockcroft-gault egfr ckd ckd-epi hemodialysis haemodialysis dialysis crrt cvvh cvvhd cvvhdf sled antibiotic cefepime co-trimoxazole acyclovir vancomycin digoxin miglitol diabetes เบาหวาน ปรับขนาดยา ไต ไตวาย ไตเรื้อรัง ฟอกเลือด',
+  'kidney-dose-helper': 'renal dosing dose adjustment creatinine clearance cockcroft-gault egfr ckd ckd-epi hemodialysis haemodialysis dialysis crrt cvvh cvvhd cvvhdf sled antibiotic cefepime co-trimoxazole acyclovir vancomycin digoxin levofloxacin gentamicin nitrofurantoin penicillin sacubitril valsartan entresto lixisenatide glipizide glibenclamide glyburide pioglitazone acarbose gliclazide vildagliptin gemigliptin repaglinide mitiglinide miglitol diabetes เบาหวาน ปรับขนาดยา ไต ไตวาย ไตเรื้อรัง ฟอกเลือด',
   'ons-guide': 'tube feeding malnutrition protein calorie kcal โปรตีน พลังงาน',
   'blood-products': 'transfusion prc lprc ffp platelet cryoprecipitate massive anemia ให้เลือด เกล็ดเลือด',
   'rheuma-guide': 'lupus sle rheumatoid arthritis gout vasculitis methotrexate myositis scleroderma steroid prednisolone spondyloarthritis เก๊าท์ สเตียรอยด์',
