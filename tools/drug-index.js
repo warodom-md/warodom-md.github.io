@@ -26,7 +26,8 @@ atovaquone proguanil mefloquine primaquine tafenoquine artesunate artemether chl
 morphine oxycodone fentanyl methadone tramadol codeine hydromorphone buprenorphine pethidine naloxone paracetamol ibuprofen naproxen diclofenac celecoxib etoricoxib gabapentin pregabalin amitriptyline duloxetine
 prednisolone prednisone methylprednisolone hydrocortisone methotrexate leflunomide sulfasalazine hydroxychloroquine azathioprine mycophenolate cyclophosphamide cyclosporine tacrolimus rituximab belimumab anifrolumab tocilizumab adalimumab etanercept infliximab secukinumab tofacitinib baricitinib upadacitinib colchicine allopurinol febuxostat probenecid denosumab alendronate zoledronic
 phenytoin valproate carbamazepine phenobarbital levetiracetam midazolam propofol ketamine etomidate rocuronium succinylcholine norepinephrine epinephrine dopamine dobutamine vasopressin milrinone
-omeprazole acetylcysteine albumin octreotide
+omeprazole famotidine metoclopramide acetylcysteine albumin octreotide
+sulbactam cefoperazone ceftolozane avibactam ceftaroline doripenem teicoplanin daptomycin cephalexin entecavir
 `.trim().split(/\s+/);
 
 (async () => {
