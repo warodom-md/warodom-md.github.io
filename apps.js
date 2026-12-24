@@ -58,7 +58,9 @@ window.MED = {
     ['air', '🦴', 'AIR', [
       ['rheuma-guide', '🦴', 'RHEUMA Guide', '/Rheum_Care_Planner/rheum-care-planner.html#sle', { en: 'Care planners for rheumatic diseases', th: 'ตัวช่วยวางแผนดูแลโรคข้อและรูมาติก', also: ['/Rheum_Care_Planner/steroid-guide.html'] }]
     ]],
-    ['nephro', '💧', 'NEPHRO', []],
+    ['nephro', '💧', 'NEPHRO', [
+      ['kidney-dose-helper', '💧', 'Kidney Dose Helper', 'apps/kidney-dose-helper.html', { en: 'Drug doses by CrCl, eGFR and dialysis', th: 'ขนาดยาตาม CrCl, eGFR และการฟอกเลือด', beta: true }]
+    ]],
     ['genetics', '🧬', 'GENETICS', [
       ['genogram-maker', '🧬', 'Genogram Maker', '/pedigree-drawing-tool/', { en: 'Draw a genogram or pedigree', th: 'วาดแผนผังครอบครัวและพงศาวลี' }],
       ['genes-finder', '🧬', 'Genes Finder', '/Genes_Finder/genes-finder.html', { en: 'Genes, genetic diseases and drug genes', th: 'ค้นหายีน โรคทางพันธุกรรม และยีนกับการใช้ยา' }]
@@ -106,6 +108,7 @@ MED.installable = [
   'icu/iv-fluids', 'icu/procedures',
   'neuro/gait-simulator',
   'id/adult-vaccine', 'id/pathogen-map', 'id/tb-guide', 'id/hiv-guide', 'id/travel-med-guide',
+  'nephro/kidney-dose-helper',
   'nutrition/ons-guide',
   'hemato/blood-products',
   'air/rheuma-guide',
@@ -143,6 +146,7 @@ MED.prefs = {
   'tb-guide': ['tb-guide-theme', 'tb-guide-lang'],
   'hiv-guide': ['hiv-theme', 'hiv-lang2'],
   'travel-med-guide': ['travel-medicine-theme'],
+  'kidney-dose-helper': ['kd-theme', 'kd-lang'],
   'ons-guide': ['enteral-theme'],
   'blood-products': ['bpg-theme'],
   'rheuma-guide': ['rheum-theme'],
@@ -162,13 +166,15 @@ MED.log = [
       'Home page: apps with new content show "Updated" for 14 days.',
       'Save for offline no longer fetches four files the HIV Guide stopped using.',
       'Every app now shows its version number at the bottom of its page, like this home page. CVS Exam and TB Guide have larger text and buttons on phones.',
-      'New app in GENETICS: Genes Finder, with genes, genetic diseases and drug genes.'],
+      'New app in GENETICS: Genes Finder, with genes, genetic diseases and drug genes.',
+      'New app in NEPHRO, marked BETA: Kidney Dose Helper, with doses of 24 drugs for the patient\'s kidney function.'],
     th: ['ค้นหาด้วยชื่อยาได้ เช่น พิมพ์ losartan เพื่อดูแอปที่มียานี้',
       'Opioid Dose แสดงป้าย BETA แล้ว',
       'หน้าแรก: แอปที่มีเนื้อหาใหม่แสดงป้าย "เพิ่งอัปเดต" 14 วัน',
       'การบันทึกไว้ใช้ออฟไลน์ไม่ดาวน์โหลด 4 ไฟล์ที่ HIV Guide เลิกใช้แล้ว',
       'ทุกแอปแสดงเลขเวอร์ชันที่ด้านล่างของหน้า เหมือนหน้าแรกนี้ CVS Exam และ TB Guide มีตัวอักษรและปุ่มใหญ่ขึ้นบนโทรศัพท์',
-      'แอปใหม่ในหมวด GENETICS: Genes Finder ค้นหายีน โรคทางพันธุกรรม และยีนกับการใช้ยา'] },
+      'แอปใหม่ในหมวด GENETICS: Genes Finder ค้นหายีน โรคทางพันธุกรรม และยีนกับการใช้ยา',
+      'แอปใหม่ในหมวด NEPHRO (BETA): Kidney Dose Helper ขนาดยา 24 ชนิดตามการทำงานของไตของผู้ป่วย'] },
   { v: '1.0.0', date: '2026-12-23',
     en: ['Each app can be installed by itself, or the whole library as one app.',
       'Donate, feedback, language and dark mode are in the top bar for every app.',
@@ -185,7 +191,7 @@ MED.log = [
 // The day each app's content last changed, from the newest entry in its own update log. The home page shows "Updated" for 14 days
 // after it (hub.js), then stops by itself. Change the date when an app's content changes, not for a new look or a fix nobody sees.
 MED.updated = {
-  'genes-finder': '2026-12-24', 'warfarin': '2026-12-24', 'dld-guide': '2026-12-23', 'iv-fluids': '2026-12-23', 'procedures': '2026-12-23', 'bac-calculator': '2026-12-23',
+  'kidney-dose-helper': '2026-12-24', 'genes-finder': '2026-12-24', 'warfarin': '2026-12-24', 'dld-guide': '2026-12-23', 'iv-fluids': '2026-12-23', 'procedures': '2026-12-23', 'bac-calculator': '2026-12-23',
   'rheuma-guide': '2026-12-18', 'rr-counter': '2026-12-16', 'bronchodilator': '2026-12-15', 'tb-guide': '2026-12-13',
   'ekg-simulator': '2026-12-11', 'pathogen-map': '2026-12-11'
 };
@@ -218,6 +224,7 @@ MED.words = {
   'tb-guide': 'tuberculosis rifampicin isoniazid pyrazinamide ethambutol mdr',
   'hiv-guide': 'antiretroviral arv art prep pep aids cd4 opportunistic dolutegravir เอดส์ ยาต้านไวรัส',
   'travel-med-guide': 'malaria yellow fever altitude rabies typhoid diarrhea diarrhoea dengue มาลาเรีย ท้องเสีย',
+  'kidney-dose-helper': 'renal dosing dose adjustment creatinine clearance cockcroft-gault egfr ckd ckd-epi hemodialysis haemodialysis dialysis antibiotic cefepime co-trimoxazole acyclovir vancomycin ปรับขนาดยา ไต ไตวาย ไตเรื้อรัง ฟอกเลือด',
   'ons-guide': 'tube feeding malnutrition protein calorie kcal โปรตีน พลังงาน',
   'blood-products': 'transfusion prc lprc ffp platelet cryoprecipitate massive anemia ให้เลือด เกล็ดเลือด',
   'rheuma-guide': 'lupus sle rheumatoid arthritis gout vasculitis methotrexate myositis scleroderma steroid prednisolone spondyloarthritis เก๊าท์ สเตียรอยด์',
@@ -236,7 +243,7 @@ MED.filters = {
 };
 MED.homeOrder = MED.filters.body.concat(MED.filters.general, MED.filters.setting); // order of the topic cards on the home page
 MED.kinds = {
-  tool: ['cardio-helper', 'warfarin', 'rr-counter', 'o2-venturi-magic-box', 'dili-timeline', 'bac-calculator', 'genogram-maker', 'opiod-dose', 'time-of-death', 'neuro-localizer'],
+  tool: ['cardio-helper', 'warfarin', 'rr-counter', 'o2-venturi-magic-box', 'dili-timeline', 'bac-calculator', 'genogram-maker', 'opiod-dose', 'kidney-dose-helper', 'time-of-death', 'neuro-localizer'],
   sim: ['ekg-simulator', 'icd-simulator', 'gait-simulator', 'pacemaker-simulator', 'ventilator-simulator']
 };
 
@@ -249,6 +256,6 @@ MED.sizes = {
   'ht-guide': 690, 'genogram-maker': 660, 'diuretics': 650, 'travel-med-guide': 630,
   'iv-fluids': 620, 'icd-simulator': 540, 'warfarin': 440, 'opiod-dose': 440,
   'procedures': 490, 'osa-guide': 390, 'cvs-exam': 390, 'genes-finder': 1000, 'adult-dz-screening': 380,
-  'dili-timeline': 290, 'blood-products': 290, 'thyroid-guide': 210, 'time-of-death': 170,
+  'kidney-dose-helper': 300, 'dili-timeline': 290, 'blood-products': 290, 'thyroid-guide': 210, 'time-of-death': 170,
   'gait-simulator': 120, 'bac-calculator': 100, 'o2-venturi-magic-box': 100, 'rr-counter': 90
 };

@@ -1,0 +1,33 @@
+{
+  "id": "/nephro/kidney-dose-helper",
+  "name": "Kidney Dose Helper",
+  "short_name": "Kidney Dose Helper",
+  "description": "Drug doses by CrCl, eGFR and dialysis. From MED Library by Mark_Antonee.",
+  "start_url": "/nephro/kidney-dose-helper",
+  "scope": "/nephro/kidney-dose-helper",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#ffffff",
+  "categories": [
+    "medical",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
