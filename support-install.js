@@ -1,5 +1,5 @@
 // Puts support.js into a single-file app, or refreshes the copy that is there.
-// Usage: node support-install.js <app.html or src/shell.html> [at=…] [like=…] [phone=…] [only=feedback] [text=always|never] [th=…] [on=…] [word=…]
+// Usage: node support-install.js <app.html or src/shell.html> [app=…] [at=…] [like=…] [phone=…] [only=feedback] [text=always|never] [th=…] [on=…] [word=…]
 //   The settings are explained in support.js. A refresh keeps the settings that are not given again.
 const fs = require('fs'), path = require('path');
 const OPEN = '<!-- <bedside-support> -->', CLOSE = '<!-- </bedside-support> -->';
