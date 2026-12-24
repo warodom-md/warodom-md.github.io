@@ -2,6 +2,7 @@
 // opens the PromptPay QR code (the picture in assets/support-qr.jpg).
 // Each app carries its own copy (put in by support-install.js), so it still works offline as one file.
 // The settings are on the script tag:
+//   data-app: the app's name in MED Library, filled in the form's question "Which Applications?"
 //   data-at: the header button they go in front of; data-like: the header button they copy their look from
 //   data-phone: on phones, the line they go at the end of, for apps with no room in the header
 //   data-only="feedback": for apps that have their own donate button; the language is then read from that button
@@ -14,7 +15,7 @@
   var me = document.currentScript, set = me.dataset, root = document.documentElement;
   if (window.bedsideSupport || !window.MutationObserver) return;
   window.bedsideSupport = 1;
-  var FORM = 'https://forms.gle/ZMWtPk3WEjFvbkfj6';
+  var FORM = 'https://docs.google.com/forms/d/e/1FAIpQLScbY6YkArLj3KFmyzyeBIFd8iZJ_na9OmV8xD9SywNsKYbRHQ/viewform' + (set.app ? '?usp=pp_url&entry.1402707539=' + encodeURIComponent(set.app) : '');
   var donate = set.only !== 'feedback' && !!window.HTMLDialogElement;
   var QR = '__QR__';
   var T = {

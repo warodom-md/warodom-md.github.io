@@ -446,6 +446,7 @@
     el.animate([{ transform: 'translate(' + (a.left + a.width / 2 - b.left - b.width / 2) + 'px,' + (a.top + a.height / 2 - b.top - b.height / 2) + 'px) scale(' + a.width / b.width + ')' }, { transform: 'none' }],
       { duration: 420, easing: 'cubic-bezier(.16,1,.3,1)' });
   }
+  var ASK = 'https://docs.google.com/forms/d/e/1FAIpQLScbY6YkArLj3KFmyzyeBIFd8iZJ_na9OmV8xD9SywNsKYbRHQ/viewform'; // the feedback form, as in support.js
   function show() {
     var path = route() === 'home' ? '' : route(), app = find(apps, path), group = find(groups, path);
     if (path && !app && !group) {
@@ -458,6 +459,7 @@
     offer(start || (app && MED.installable.indexOf(app.path) >= 0 ? app : null));
     var here = app || group;
     $('home').hidden = !here;
+    $('feedback').href = ASK + (app ? '?usp=pp_url&entry.1402707539=' + encodeURIComponent(app.name) : ''); // fills in the form's question "Which Applications?"
     $('pin').hidden = $('more').hidden = !app;
     if (app) { $('pin').dataset.p = app.path; $('pin').setAttribute('aria-pressed', listOf('medlib-fav').indexOf(app) >= 0); $('pin').setAttribute('aria-label', w('pin', app.name)); }
     if (app) opened(app); else if (first && $('splash')) setTimeout(closer($('splash')), 1000); else splash();
