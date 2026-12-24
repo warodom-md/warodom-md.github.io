@@ -464,6 +464,9 @@
     first = false;
     $('where').innerHTML = here ? '<span class="t-' + here.tint + '" aria-hidden="true">' + here.icon + '</span><b>' + esc(here.name) + '</b>' : '<span class="plate"><img src="/assets/logo.png" alt="MED Library" width="62" height="20"></span>';
     document.title = here ? here.name + ' · MED Library' : 'MED Library';
+    // Google: one name and address for everything it records on an app, also by itself (the first view, scrolling, time).
+    // The first address keeps its ?utm part, which says where the visitor came from
+    if (window.gtag) gtag('set', { page_title: app ? app.name : document.title, page_location: location.origin + '/' + (app ? app.path : '') + (counted ? '' : location.search) });
     if (app) {
       // A new frame each time: changing the address of an existing one would add an extra Back step
       carry(app);
@@ -474,8 +477,8 @@
       page.replaceChildren(f);
       $('full').href = app.url;
       // Google does not count a change of the #/ part by itself, so tell it which app was opened (its name and address only)
-      // (not for the app this page starts with: opening the page itself has counted it)
-      if (window.gtag && (counted || app !== start)) gtag('event', 'page_view', { page_title: app.name, page_location: location.origin + '/' + app.path });
+      // (not for the first view: Google counts that by itself when it loads, after this)
+      if (window.gtag && counted) gtag('event', 'page_view');
     } else if (group) {
       page.innerHTML = '<div class="wrap"><h1>' + group.icon + ' ' + esc(group.name) + '</h1><p class="lead count">' + (group.apps.length ? '' : w('noApps')) + '</p>' +
         (group.apps.length || group.building.length ? '<div class="cards">' + card({ tint: group.tint }, group.apps.concat(wip || pending(group) ? group.building : [])) + '</div>' : '') + '</div>';

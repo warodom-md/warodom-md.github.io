@@ -8,12 +8,7 @@
   window.dataLayer = window.dataLayer || [];
   // Tag Manager may not run custom scripts here: the open app shares this address, so they could read what is typed in it
   dataLayer.push({ 'gtm.blocklist': ['customScripts', 'nonGoogleScripts'] });
-</script>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5WBSD49R"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
 </script>
 <title>MED Library</title>
 <meta name="description" content="Bedside medical apps by Mark_Antonee: cardiology, chest, NCD, ID, ICU and more.">
@@ -76,5 +71,8 @@
 <script src="/apps.js"></script>
 <script src="/icons.js"></script>
 <script src="/hub.js"></script>
+<!-- Tag Manager starts after hub.js, which names the page: a link straight to an app then counts once, as that app -->
+<script>gtag('js', new Date());</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5WBSD49R"></script>
 </body>
 </html>
