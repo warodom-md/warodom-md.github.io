@@ -19,6 +19,8 @@ root address, because a service worker covers only the addresses below its own.
 - `MED.updated` in `apps.js` is the day each app's content last changed. The home page shows "Updated" on it for 14 days.
 - Google Analytics gets one name per app (`hub.js`): views, and the events `favorite_add`, `favorite_remove`, `app_install` and
   `app_install_iphone` (the first opening from a Home Screen icon, as iPhone and iPad report no install). Nothing typed in an app is sent.
+- `drugs.js`: which apps include each drug, for the search. `node tools/drug-index.js` writes it from the live apps; run it after an app
+  gains or loses drugs.
 - `icons.js`: one line icon per app. An app without one shows its emoji from `apps.js`.
 - `hub.css`, `hub.js`: the page itself, in the Bedside UI style of the Adult Bronchodilator Device Guide (English and Thai, light and dark).
 - `apps/`: four apps that existed only as code pasted into the Google Site.

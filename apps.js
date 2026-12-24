@@ -154,11 +154,13 @@ MED.prefs = {
 // Each app keeps its own. Raise the version with each change people can see; one entry a day.
 // The library finds out by itself that a newer version is online (hub.js), so this is only for reading.
 MED.log = [
-  { v: '1.0.2', date: '2026-12-24',
-    en: ['Opioid Dose is now marked BETA.',
+  { v: '1.1.0', date: '2026-12-24',
+    en: ['Search finds drugs: type a name, such as losartan, to see the apps that include it.',
+      'Opioid Dose is now marked BETA.',
       'Home page: apps with new content show "Updated" for 14 days.',
       'Save for offline no longer fetches four files the HIV Guide stopped using.'],
-    th: ['Opioid Dose แสดงป้าย BETA แล้ว',
+    th: ['ค้นหาด้วยชื่อยาได้ เช่น พิมพ์ losartan เพื่อดูแอปที่มียานี้',
+      'Opioid Dose แสดงป้าย BETA แล้ว',
       'หน้าแรก: แอปที่มีเนื้อหาใหม่แสดงป้าย "เพิ่งอัปเดต" 14 วัน',
       'การบันทึกไว้ใช้ออฟไลน์ไม่ดาวน์โหลด 4 ไฟล์ที่ HIV Guide เลิกใช้แล้ว'] },
   { v: '1.0.0', date: '2026-12-23',
@@ -177,7 +179,7 @@ MED.log = [
 // The day each app's content last changed, from the newest entry in its own update log. The home page shows "Updated" for 14 days
 // after it (hub.js), then stops by itself. Change the date when an app's content changes, not for a new look or a fix nobody sees.
 MED.updated = {
-  'dld-guide': '2026-12-23', 'iv-fluids': '2026-12-23', 'procedures': '2026-12-23', 'bac-calculator': '2026-12-23',
+  'warfarin': '2026-12-24', 'dld-guide': '2026-12-23', 'iv-fluids': '2026-12-23', 'procedures': '2026-12-23', 'bac-calculator': '2026-12-23',
   'rheuma-guide': '2026-12-18', 'rr-counter': '2026-12-16', 'bronchodilator': '2026-12-15', 'tb-guide': '2026-12-13',
   'ekg-simulator': '2026-12-11', 'pathogen-map': '2026-12-11'
 };
