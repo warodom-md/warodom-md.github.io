@@ -116,7 +116,7 @@ MED.drugs = {
   empagliflozin: 'dm-guide diuretics cardio-helper ht-guide kidney-dose-helper',
   emtricitabine: 'hiv-guide kidney-dose-helper',
   enalapril: 'ht-guide cardio-helper kidney-dose-helper rheuma-guide',
-  enoxaparin: 'warfarin kidney-dose-helper blood-products cardio-helper',
+  enoxaparin: 'warfarin blood-products kidney-dose-helper cardio-helper',
   entecavir: 'rheuma-guide kidney-dose-helper pathogen-map',
   epinephrine: 'anti-arrhythmics genes-finder bronchodilator',
   eplerenone: 'diuretics cardio-helper ht-guide kidney-dose-helper',
