@@ -12,7 +12,7 @@
   // ---- Words ----
   var WORDS = {
     en: {
-      other: 'ไทย', otherHint: 'เปลี่ยนเป็นภาษาไทย', home: 'Home', search: 'Search apps', menu: 'Menu', all: 'All', full: 'Full page',
+      other: 'ไทย', otherHint: 'เปลี่ยนเป็นภาษาไทย', home: 'Home', search: 'Search apps or drugs', has: 'Includes <b>{0}</b>', menu: 'Menu', all: 'All', full: 'Full page',
       dark: 'Dark mode', light: 'Light mode', lead: 'Bedside medical apps in one place.', care: 'Decision support for healthcare professionals',
       log: 'Update log', fresh: 'Updated', newer: 'New version ready', renew: 'Update', more: 'More', form: 'Feedback', formTitle: 'Send feedback (opens a form in a new tab)', solo: 'Install', soloHint: 'Install only this app', soloMenu: 'Open the browser menu and choose <b>Install</b> or <b>Add to Home screen</b>.', soloChat: 'Already installed? Open it from its icon. If you came from LINE or Facebook, open this page in Chrome first.', install: 'Install app', save: 'Save for offline (25 MB)', none: 'No app matches.', clear: 'Show all apps', showing: '<b>{0}</b> of <b>{1}</b> apps',
       soon: 'In construction', noApps: 'Pending apps', pending: 'Pending', fav: 'Favourites', list: 'List', grid: 'Icons', sort: 'Sort apps', filter: 'Filter', show: 'Show', live: 'Current', making: '<b>{0}</b> in construction', unfilter: 'Clear filter', kind: 'Kind of app', guide: 'Guides', tool: 'Calculators and tools', sim: 'Simulators', body: 'Body systems', general: 'General medicine', setting: 'Care setting', wipeAll: 'Clear', see: 'Show {0} apps', seeOne: 'Show 1 app', seeNone: 'Show', topic: 'By topic', most: 'Most apps', apps: '{0} apps', one: '1 app', az: 'Name A–Z', big: 'Largest first', small: 'Smallest first', wipe: 'Clear search', similar: 'No exact match for <b>{0}</b>. Closest:', recent: 'Recent', pin: 'Add {0} to favourites', open: 'Show {0} apps',
@@ -24,7 +24,7 @@
       scan: 'Scan with a Thai banking app (PromptPay / Thai QR Payment).', free: 'Donations are voluntary and do not change the content of the apps.'
     },
     th: {
-      other: 'EN', otherHint: 'Switch to English', home: 'หน้าแรก', search: 'ค้นหาแอป', menu: 'เมนู', all: 'ทั้งหมด', full: 'เต็มหน้า',
+      other: 'EN', otherHint: 'Switch to English', home: 'หน้าแรก', search: 'ค้นหาแอปหรือชื่อยา', has: 'มี <b>{0}</b>', menu: 'เมนู', all: 'ทั้งหมด', full: 'เต็มหน้า',
       dark: 'โหมดมืด', light: 'โหมดสว่าง', lead: 'รวมแอปทางการแพทย์สำหรับใช้ข้างเตียง', care: 'เครื่องมือช่วยตัดสินใจสำหรับบุคลากรทางการแพทย์',
       log: 'ประวัติการอัปเดต', fresh: 'เพิ่งอัปเดต', newer: 'มีเวอร์ชันใหม่', renew: 'อัปเดต', more: 'เพิ่มเติม', form: 'ข้อเสนอแนะ', formTitle: 'ส่งข้อเสนอแนะ (เปิดแบบฟอร์มในแท็บใหม่)', solo: 'ติดตั้ง', soloHint: 'ติดตั้งเฉพาะแอปนี้', soloMenu: 'เปิดเมนูของเบราว์เซอร์ แล้วเลือก<b>ติดตั้ง</b>หรือ<b>เพิ่มลงในหน้าจอหลัก</b>', soloChat: 'หากติดตั้งแล้ว ให้เปิดจากไอคอน หากเปิดจาก LINE หรือ Facebook ให้เปิดหน้านี้ใน Chrome ก่อน', install: 'ติดตั้งแอป', save: 'บันทึกไว้ใช้ออฟไลน์ (25 MB)', none: 'ไม่พบแอปที่ค้นหา', clear: 'แสดงแอปทั้งหมด', showing: 'แสดง <b>{0}</b> จาก <b>{1}</b> แอป',
       soon: 'กำลังพัฒนา', noApps: 'รอเพิ่มแอป', pending: 'รอเพิ่ม', fav: 'รายการโปรด', list: 'รายการ', grid: 'ไอคอน', sort: 'เรียงลำดับแอป', filter: 'ตัวกรอง', show: 'แสดง', live: 'ใช้งานได้แล้ว', making: 'กำลังพัฒนา <b>{0}</b> แอป', unfilter: 'ล้างตัวกรอง', kind: 'ประเภทแอป', guide: 'คู่มือ', tool: 'เครื่องคำนวณและเครื่องมือ', sim: 'แบบจำลอง', body: 'ระบบร่างกาย', general: 'เวชปฏิบัติทั่วไป', setting: 'บริบทการดูแล', wipeAll: 'ล้าง', see: 'แสดง {0} แอป', seeOne: 'แสดง 1 แอป', seeNone: 'แสดง', topic: 'ตามหมวด', most: 'แอปมากสุดก่อน', apps: '{0} แอป', one: '1 แอป', az: 'ชื่อ A–Z', big: 'ใหญ่สุดก่อน', small: 'เล็กสุดก่อน', wipe: 'ล้างคำค้นหา', similar: 'ไม่พบ <b>{0}</b> ตรงตัว รายการที่ใกล้เคียง:', recent: 'เปิดล่าสุด', pin: 'เพิ่ม {0} ในรายการโปรด', open: 'แสดงแอปในหมวด {0}',
@@ -108,9 +108,10 @@
   // ---- Search: filters the menu by app or group name ----
   $('find').addEventListener('input', function () {
     var q = this.value.trim().toLowerCase(), any = false;
+    var drug = drugged(q);
     var hit = function (el) {
-      var app = el.hasAttribute('data-app') && MED.words[el.querySelector('a').getAttribute('href').split('/').pop()];
-      return (el.textContent + ' ' + (app || '')).toLowerCase().indexOf(q) >= 0;
+      var to = el.hasAttribute('data-app') && el.querySelector('a').getAttribute('href').slice(2), app = to && MED.words[to.split('/').pop()];
+      return !!drug[to] || (el.textContent + ' ' + (app || '')).toLowerCase().indexOf(q) >= 0;
     };
     [].forEach.call(tree.children, function (li) {
       if (li.dataset.part) return;
@@ -145,16 +146,16 @@
       return by === 'az' ? names : (by === 'big' ? size(b) - size(a) : size(a) - size(b)) || names;
     });
   }
-  function row(a, bySize) {
+  function row(a, bySize, drug) {
     if (a.wip) return making(a);
     return '<li><a class="app t-' + a.tint + '" href="#/' + a.path + '"><span class="ico" aria-hidden="true">' + a.icon + '</span><span class="txt"><strong>' + esc(a.opt.home || a.name) + '</strong>' +
-      (a.opt.beta ? '<span class="tag">BETA</span>' : '') + (fresh(a) ? '<span class="tag new">' + w('fresh') + '</span>' : '') + (bySize && size(a) ? '<span class="mb">' + (size(a) >= 1000 ? (size(a) / 1000).toFixed(1).replace('.0', '') + ' MB' : size(a) + ' KB') + '</span>' : '') + '<small>' + esc(a.opt[lang] || '') + '</small></span></a><button class="star t-' + a.tint + '" data-p="' + a.path + '" aria-pressed="' + (listOf('medlib-fav').indexOf(a) >= 0) + '" aria-label="' + esc(w('pin', a.name)) + '">' + STAR + '</button></li>';
+      (a.opt.beta ? '<span class="tag">BETA</span>' : '') + (fresh(a) ? '<span class="tag new">' + w('fresh') + '</span>' : '') + (bySize && size(a) ? '<span class="mb">' + (size(a) >= 1000 ? (size(a) / 1000).toFixed(1).replace('.0', '') + ' MB' : size(a) + ' KB') + '</span>' : '') + '<small>' + (drug ? w('has', drug) : esc(a.opt[lang] || '')) + '</small></span></a><button class="star t-' + a.tint + '" data-p="' + a.path + '" aria-pressed="' + (listOf('medlib-fav').indexOf(a) >= 0) + '" aria-label="' + esc(w('pin', a.name)) + '">' + STAR + '</button></li>';
   }
   function making(b) { // the row of an app being made: not a link
     return '<li><div class="app wip t-' + b.tint + '"><span class="ico" aria-hidden="true">' + b.icon + '</span><span class="txt"><strong>' + esc(b.name) + '</strong><small>' + w('soon') + '</small></span></div></li>';
   }
-  function card(g, list, bySize, count) {
-    return '<section class="card t-' + g.tint + (g.pending ? ' none' : '') + '">' + (g.name ? '<h2>' + link(g) + (g.pending ? '<span class="mb">' + w('noApps') + '</span>' : count ? '<span class="mb">' + w(g.apps.length === 1 ? 'one' : 'apps', g.apps.length) + '</span>' : '') + '</h2>' : '') + '<ul>' + list.map(function (a) { return row(a, bySize); }).join('') + '</ul></section>';
+  function card(g, list, bySize, count, has) {
+    return '<section class="card t-' + g.tint + (g.pending ? ' none' : '') + '">' + (g.name ? '<h2>' + link(g) + (g.pending ? '<span class="mb">' + w('noApps') + '</span>' : count ? '<span class="mb">' + w(g.apps.length === 1 ? 'one' : 'apps', g.apps.length) + '</span>' : '') + '</h2>' : '') + '<ul>' + list.map(function (a) { return row(a, bySize, has && has[a.path]); }).join('') + '</ul></section>';
   }
   // ---- Search: best match first; if nothing matches, the closest spelling ----
   function slugOf(a) { return a.path.split('/').pop(); }
@@ -162,6 +163,16 @@
   function rank(a, q) { // lower is better
     var name = a.name.toLowerCase();
     return name === q ? 0 : name.indexOf(q) === 0 ? 1 : (' ' + name).indexOf(' ' + q) >= 0 ? 2 : name.indexOf(q) >= 0 ? 3 : 4;
+  }
+  // Drug names (drugs.js): { app address: [its place in the drug's list, the drug's name] } for drugs that start with these letters
+  function drugged(q, close) {
+    var out = {};
+    if (q.length < 3 || !MED.drugs) return out;
+    Object.keys(MED.drugs).forEach(function (d) {
+      if (close ? slips(q, d) > (q.length < 8 ? 1 : 2) : d.indexOf(q)) return;
+      MED.drugs[d].split(' ').forEach(function (s, i) { var p = locate(s).path; if (!out[p] || i < out[p][0]) out[p] = [i, d]; });
+    });
+    return out;
   }
   function slips(a, b) { // letters added, missing, wrong or swapped between two words
     var d = [], i, j;
@@ -184,13 +195,23 @@
     }) ? sum : -1;
   }
   function search(q, list) {
-    var words = q.split(/\s+/), score = {};
-    var out = list.filter(function (a) { var t = hay(a); score[a.path] = rank(a, q); return t.indexOf(q) >= 0 || words.every(function (x) { return t.indexOf(x) >= 0; }); });
+    var words = q.split(/\s+/), score = {}, drug = drugged(q), has = {};
+    function pick(a) { if (drug[a.path]) has[a.path] = drug[a.path][1]; return !!drug[a.path]; }
+    var out = list.filter(function (a) {
+      var t = hay(a), d = pick(a);
+      score[a.path] = Math.min(rank(a, q), d ? (q.length < 4 ? 4.5 : 3.5) + drug[a.path][0] / 100 : 9);
+      if (score[a.path] < 3.5) delete has[a.path]; // the app is named after it
+      return d || t.indexOf(q) >= 0 || words.every(function (x) { return t.indexOf(x) >= 0; });
+    });
     var close = !out.length && /^[a-z0-9\s-]+$/.test(q);
-    if (close) out = list.filter(function (a) { score[a.path] = near(a, words); return score[a.path] >= 0; });
+    if (close) { // a misspelt drug, or else a misspelt app
+      if (q.length > 4) drug = drugged(q, true);
+      out = list.filter(function (a) { if (pick(a)) score[a.path] = drug[a.path][0] / 100; return has[a.path]; });
+      if (!out.length) out = list.filter(function (a) { score[a.path] = near(a, words); return score[a.path] >= 0; });
+    }
     var order = out.slice();
     out.sort(function (a, b) { return score[a.path] - score[b.path] || order.indexOf(a) - order.indexOf(b); });
-    return { list: out, close: close && out.length > 0 };
+    return { list: out, close: close && out.length > 0, has: has };
   }
   function kindOf(a) { var s = slugOf(a); return MED.kinds.tool.indexOf(s) >= 0 ? 'tool' : MED.kinds.sim.indexOf(s) >= 0 ? 'sim' : 'guide'; }
   function isKind(a, k) { k = typeof k === 'string' ? k : kind; return !k || kindOf(a) === k; }
@@ -209,7 +230,7 @@
     $('cards').classList.toggle('flat', by !== 'topic' && by !== 'most');
     $('cards').classList.toggle('heads', by === 'most');
     if (by === 'most') shown.sort(function (a, b) { return b.apps.length - a.apps.length; });
-    $('cards').innerHTML = by === 'topic' || by === 'most' ? shown.map(function (g) { return card(g, g.apps, false, by === 'most'); }).join('') : by ? card({ tint: 'teal' }, sorted(all, by), by !== 'az') : found.list.length ? card({ tint: 'teal' }, found.list) : '';
+    $('cards').innerHTML = by === 'topic' || by === 'most' ? shown.map(function (g) { return card(g, g.apps, false, by === 'most'); }).join('') : by ? card({ tint: 'teal' }, sorted(all, by), by !== 'az') : found.list.length ? card({ tint: 'teal' }, found.list, false, false, found.has) : '';
     $('quick').innerHTML = q || only !== null || kind || !live ? '' : quick();
     $('empty').hidden = found.list.length > 0 || !q && shown.length > 0;
     $('qx').hidden = !query; $('lens').hidden = !!query;
