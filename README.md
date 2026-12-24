@@ -16,6 +16,8 @@ root address, because a service worker covers only the addresses below its own.
   and presses the last two itself. It finds them by their labels ("Support this ...", "Send feedback ...", "Dark mode", "ไทย" / "EN"), so keep such labels in a new app.
 - `MED.log` in `apps.js` is the version number and update log of the library, shown at the bottom of the home page. Installed apps
   find a new version by the date of the files on the site, not by this number.
+- Google Analytics gets one name per app (`hub.js`): views, and the events `favorite_add`, `favorite_remove`, `app_install` and
+  `app_install_iphone` (the first opening from a Home Screen icon, as iPhone and iPad report no install). Nothing typed in an app is sent.
 - `icons.js`: one line icon per app. An app without one shows its emoji from `apps.js`.
 - `hub.css`, `hub.js`: the page itself, in the Bedside UI style of the Adult Bronchodilator Device Guide (English and Thai, light and dark).
 - `apps/`: four apps that existed only as code pasted into the Google Site.
