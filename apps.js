@@ -170,7 +170,7 @@ MED.log = [
   { v: '1.1.0', date: '2026-12-24',
     en: ['Search finds drugs: type a name, such as losartan, to see the apps that include it.',
       'Opioid Dose is now marked BETA.',
-      'Topics regrouped: HT Guide is in CARDIO, OSA Guide in CHEST, BAC Calculator in TOXICO, and Adult Vaccine in PREVENTION (was NCD). AIR is now RHEUM. The menu headings are now Internal Medicine, Care setting and Other specialties (PSYCH, PALLIATIVE, FORENSICS). Old links still work.',
+      'Topics regrouped: HT Guide is in CARDIO, OSA Guide in CHEST, BAC Calculator in TOXICO, and Adult Vaccine in PREVENTION (was NCD). AIR is now RHEUM. The menu headings are now Acute care, Internal Medicine and Other specialties (PSYCH, PALLIATIVE, FORENSICS). Old links still work.',
       'Home page: apps with new content show "Updated" for 14 days.',
       'Save for offline no longer fetches four files the HIV Guide stopped using.',
       'Every app now shows its version number at the bottom of its page, like this home page. CVS Exam and TB Guide have larger text and buttons on phones.',
@@ -178,7 +178,7 @@ MED.log = [
       'New app in NEPHRO, marked BETA: Kidney Dose Helper, with doses of 128 drugs for the patient\'s kidney function, and HD, CRRT and SLED doses of 19 antimicrobials.'],
     th: ['ค้นหาด้วยชื่อยาได้ เช่น พิมพ์ losartan เพื่อดูแอปที่มียานี้',
       'Opioid Dose แสดงป้าย BETA แล้ว',
-      'จัดหมวดใหม่: HT Guide อยู่ใน CARDIO, OSA Guide อยู่ใน CHEST, BAC Calculator อยู่ใน TOXICO และ Adult Vaccine อยู่ใน PREVENTION (เดิมคือ NCD) ส่วน AIR เปลี่ยนชื่อเป็น RHEUM หัวข้อในเมนูคือ อายุรศาสตร์ บริบทการดูแล และสาขาอื่น (PSYCH, PALLIATIVE, FORENSICS) ลิงก์เดิมยังใช้ได้',
+      'จัดหมวดใหม่: HT Guide อยู่ใน CARDIO, OSA Guide อยู่ใน CHEST, BAC Calculator อยู่ใน TOXICO และ Adult Vaccine อยู่ใน PREVENTION (เดิมคือ NCD) ส่วน AIR เปลี่ยนชื่อเป็น RHEUM หัวข้อในเมนูคือ ภาวะฉุกเฉินและวิกฤต อายุรศาสตร์ และสาขาอื่น (PSYCH, PALLIATIVE, FORENSICS) ลิงก์เดิมยังใช้ได้',
       'หน้าแรก: แอปที่มีเนื้อหาใหม่แสดงป้าย "เพิ่งอัปเดต" 14 วัน',
       'การบันทึกไว้ใช้ออฟไลน์ไม่ดาวน์โหลด 4 ไฟล์ที่ HIV Guide เลิกใช้แล้ว',
       'ทุกแอปแสดงเลขเวอร์ชันที่ด้านล่างของหน้า เหมือนหน้าแรกนี้ CVS Exam และ TB Guide มีตัวอักษรและปุ่มใหญ่ขึ้นบนโทรศัพท์',
@@ -246,12 +246,12 @@ MED.words = {
 // The three headings that topics stand under, and their order, in the side menu, the Filter panel and the home page.
 // Add a new topic here too. MED.kinds says what kind of app each one is; an app in neither list is a guide.
 MED.filters = {
+  acute: ['emergency', 'toxico', 'icu'],
   medicine: ['neuro', 'endocrine', 'cardio', 'chest', 'gi', 'nephro', 'hemato', 'air', 'derm', // from head to toe, then the whole body
     'ncd', 'id', 'onco', 'geriatrics', 'nutrition', 'genetics'],
-  setting: ['emergency', 'toxico', 'icu'],
   special: ['psych', 'palliative', 'forensics'] // not internal medicine
 };
-MED.homeOrder = MED.filters.medicine.concat(MED.filters.setting, MED.filters.special); // order of the topic cards on the home page
+MED.homeOrder = MED.filters.acute.concat(MED.filters.medicine, MED.filters.special); // order of the topic cards on the home page
 MED.kinds = {
   tool: ['cardio-helper', 'warfarin', 'rr-counter', 'o2-venturi-magic-box', 'dili-timeline', 'bac-calculator', 'genogram-maker', 'opiod-dose', 'kidney-dose-helper', 'time-of-death', 'neuro-localizer'],
   sim: ['ekg-simulator', 'icd-simulator', 'gait-simulator', 'pacemaker-simulator', 'ventilator-simulator']
