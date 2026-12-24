@@ -15,7 +15,7 @@
       other: 'ไทย', otherHint: 'เปลี่ยนเป็นภาษาไทย', home: 'Home', search: 'Search apps or drugs', has: 'Includes <b>{0}</b>', menu: 'Menu', all: 'All', full: 'Full page', swap: 'Switch app', noSwap: 'Apps you star or open are listed here.',
       dark: 'Dark mode', light: 'Light mode', lead: 'Bedside medical apps in one place.', care: 'Decision support for healthcare professionals',
       log: 'Update log', fresh: 'Updated', newer: 'New version ready', renew: 'Update', more: 'More', form: 'Feedback', formTitle: 'Send feedback (opens a form in a new tab)', solo: 'Install', soloHint: 'Install only this app', soloMenu: 'Open the browser menu and choose <b>Install</b> or <b>Add to Home screen</b>.', soloChat: 'Already installed? Open it from its icon. If you came from LINE or Facebook, open this page in Chrome first.', install: 'Install app', save: 'Save for offline (25 MB)', none: 'No app matches.', clear: 'Show all apps', showing: '<b>{0}</b> of <b>{1}</b> apps',
-      soon: 'In construction', noApps: 'Pending apps', pending: 'Pending', fav: 'Favourites', list: 'List', grid: 'Icons', sort: 'Sort apps', filter: 'Filter', show: 'Show', live: 'Current', making: '<b>{0}</b> in construction', unfilter: 'Clear filter', kind: 'Kind of app', guide: 'Guides', tool: 'Calculators and tools', sim: 'Simulators', body: 'Body systems', general: 'General medicine', setting: 'Care setting', wipeAll: 'Clear', see: 'Show {0} apps', seeOne: 'Show 1 app', seeNone: 'Show', topic: 'By topic', most: 'Most apps', apps: '{0} apps', one: '1 app', az: 'Name A–Z', big: 'Largest first', small: 'Smallest first', wipe: 'Clear search', similar: 'No exact match for <b>{0}</b>. Closest:', recent: 'Recent', pin: 'Add {0} to favourites', open: 'Show {0} apps',
+      soon: 'In construction', noApps: 'Pending apps', pending: 'Pending', fav: 'Favourites', list: 'List', grid: 'Icons', sort: 'Sort apps', filter: 'Filter', show: 'Show', live: 'Current', making: '<b>{0}</b> in construction', unfilter: 'Clear filter', kind: 'Kind of app', guide: 'Guides', tool: 'Calculators and tools', sim: 'Simulators', medicine: 'Internal Medicine', acute: 'Acute care', special: 'Other specialties', wipeAll: 'Clear', see: 'Show {0} apps', seeOne: 'Show 1 app', seeNone: 'Show', topic: 'By topic', most: 'Most apps', apps: '{0} apps', one: '1 app', az: 'Name A–Z', big: 'Largest first', small: 'Smallest first', wipe: 'Clear search', similar: 'No exact match for <b>{0}</b>. Closest:', recent: 'Recent', pin: 'Add {0} to favourites', open: 'Show {0} apps',
       ios: 'To install on iPhone or iPad: tap Share, then Add to Home Screen.', saving: 'Saving {0} of {1}…',
       saved: 'All apps are saved and open without internet. Pathogen Map pictures are saved as you view them.',
       partly: 'Not fully saved: {0}. Try again when the connection is better.', cannot: 'This browser could not save the apps.',
@@ -27,7 +27,7 @@
       other: 'EN', otherHint: 'Switch to English', home: 'หน้าแรก', search: 'ค้นหาแอปหรือชื่อยา', has: 'มี <b>{0}</b>', menu: 'เมนู', all: 'ทั้งหมด', full: 'เต็มหน้า', swap: 'สลับแอป', noSwap: 'แอปที่ติดดาวหรือเพิ่งเปิดจะแสดงที่นี่',
       dark: 'โหมดมืด', light: 'โหมดสว่าง', lead: 'รวมแอปทางการแพทย์สำหรับใช้ข้างเตียง', care: 'เครื่องมือช่วยตัดสินใจสำหรับบุคลากรทางการแพทย์',
       log: 'ประวัติการอัปเดต', fresh: 'เพิ่งอัปเดต', newer: 'มีเวอร์ชันใหม่', renew: 'อัปเดต', more: 'เพิ่มเติม', form: 'ข้อเสนอแนะ', formTitle: 'ส่งข้อเสนอแนะ (เปิดแบบฟอร์มในแท็บใหม่)', solo: 'ติดตั้ง', soloHint: 'ติดตั้งเฉพาะแอปนี้', soloMenu: 'เปิดเมนูของเบราว์เซอร์ แล้วเลือก<b>ติดตั้ง</b>หรือ<b>เพิ่มลงในหน้าจอหลัก</b>', soloChat: 'หากติดตั้งแล้ว ให้เปิดจากไอคอน หากเปิดจาก LINE หรือ Facebook ให้เปิดหน้านี้ใน Chrome ก่อน', install: 'ติดตั้งแอป', save: 'บันทึกไว้ใช้ออฟไลน์ (25 MB)', none: 'ไม่พบแอปที่ค้นหา', clear: 'แสดงแอปทั้งหมด', showing: 'แสดง <b>{0}</b> จาก <b>{1}</b> แอป',
-      soon: 'กำลังพัฒนา', noApps: 'รอเพิ่มแอป', pending: 'รอเพิ่ม', fav: 'รายการโปรด', list: 'รายการ', grid: 'ไอคอน', sort: 'เรียงลำดับแอป', filter: 'ตัวกรอง', show: 'แสดง', live: 'ใช้งานได้แล้ว', making: 'กำลังพัฒนา <b>{0}</b> แอป', unfilter: 'ล้างตัวกรอง', kind: 'ประเภทแอป', guide: 'คู่มือ', tool: 'เครื่องคำนวณและเครื่องมือ', sim: 'แบบจำลอง', body: 'ระบบร่างกาย', general: 'เวชปฏิบัติทั่วไป', setting: 'บริบทการดูแล', wipeAll: 'ล้าง', see: 'แสดง {0} แอป', seeOne: 'แสดง 1 แอป', seeNone: 'แสดง', topic: 'ตามหมวด', most: 'แอปมากสุดก่อน', apps: '{0} แอป', one: '1 แอป', az: 'ชื่อ A–Z', big: 'ใหญ่สุดก่อน', small: 'เล็กสุดก่อน', wipe: 'ล้างคำค้นหา', similar: 'ไม่พบ <b>{0}</b> ตรงตัว รายการที่ใกล้เคียง:', recent: 'เปิดล่าสุด', pin: 'เพิ่ม {0} ในรายการโปรด', open: 'แสดงแอปในหมวด {0}',
+      soon: 'กำลังพัฒนา', noApps: 'รอเพิ่มแอป', pending: 'รอเพิ่ม', fav: 'รายการโปรด', list: 'รายการ', grid: 'ไอคอน', sort: 'เรียงลำดับแอป', filter: 'ตัวกรอง', show: 'แสดง', live: 'ใช้งานได้แล้ว', making: 'กำลังพัฒนา <b>{0}</b> แอป', unfilter: 'ล้างตัวกรอง', kind: 'ประเภทแอป', guide: 'คู่มือ', tool: 'เครื่องคำนวณและเครื่องมือ', sim: 'แบบจำลอง', medicine: 'อายุรศาสตร์', acute: 'ภาวะฉุกเฉินและวิกฤต', special: 'สาขาอื่น', wipeAll: 'ล้าง', see: 'แสดง {0} แอป', seeOne: 'แสดง 1 แอป', seeNone: 'แสดง', topic: 'ตามหมวด', most: 'แอปมากสุดก่อน', apps: '{0} แอป', one: '1 แอป', az: 'ชื่อ A–Z', big: 'ใหญ่สุดก่อน', small: 'เล็กสุดก่อน', wipe: 'ล้างคำค้นหา', similar: 'ไม่พบ <b>{0}</b> ตรงตัว รายการที่ใกล้เคียง:', recent: 'เปิดล่าสุด', pin: 'เพิ่ม {0} ในรายการโปรด', open: 'แสดงแอปในหมวด {0}',
       ios: 'ติดตั้งบน iPhone หรือ iPad: แตะแชร์ แล้วเลือกเพิ่มไปยังหน้าจอโฮม', saving: 'กำลังบันทึก {0} จาก {1}…',
       saved: 'บันทึกครบทุกแอปแล้ว เปิดใช้ได้โดยไม่ต้องต่ออินเทอร์เน็ต ภาพใน Pathogen Map จะบันทึกเมื่อเปิดดู',
       partly: 'ยังบันทึกไม่ครบ: {0} ลองใหม่เมื่อสัญญาณดีขึ้น', cannot: 'เบราว์เซอร์นี้บันทึกแอปไม่ได้',
@@ -42,7 +42,7 @@
   // ---- Site map ----
   var ICONS = MED.icons || {};
   function toApp(group) {
-    return function (a) { return { path: (group ? group + '/' : '') + a[0], tint: MED.tints[group], icon: ICONS[a[0]] ? svg(ICONS[a[0]], 22) : a[1], name: a[2], url: a[3].replace(/^(?!\/)/, '/'), opt: a[4] || {} }; };
+    return function (a) { var o = a[4] || {}; return { path: (group ? (o.at || group) + '/' : '') + a[0], group: group, tint: MED.tints[group], icon: ICONS[a[0]] ? svg(ICONS[a[0]], 22) : a[1], name: a[2], url: a[3].replace(/^(?!\/)/, '/'), opt: o }; };
   }
   var top = MED.top.map(toApp(''));
   var groups = MED.groups.map(function (g) { return { path: g[0], tint: MED.tints[g[0]], icon: g[1], name: g[2], apps: g[3].map(toApp(g[0])), building: (MED.building[g[0]] || []).map(function (b) { return { path: g[0] + '/' + b[0], tint: MED.tints[g[0]], icon: svg(ICONS[b[0]], 22), name: b[1], opt: {}, wip: true }; }) }; });
@@ -169,7 +169,7 @@
   }
   // ---- Search: best match first; if nothing matches, the closest spelling ----
   function slugOf(a) { return a.path.split('/').pop(); }
-  function hay(a) { return [find(groups, a.path.split('/')[0]) ? find(groups, a.path.split('/')[0]).name : '', a.name, a.opt.home, a.opt.en, a.opt.th, MED.words[slugOf(a)]].join(' ').toLowerCase(); }
+  function hay(a) { return [find(groups, a.group) ? find(groups, a.group).name : '', a.name, a.opt.home, a.opt.en, a.opt.th, MED.words[slugOf(a)]].join(' ').toLowerCase(); }
   function rank(a, q) { // lower is better
     var name = a.name.toLowerCase();
     return name === q ? 0 : name.indexOf(q) === 0 ? 1 : (' ' + name).indexOf(' ' + q) >= 0 ? 2 : name.indexOf(q) >= 0 ? 3 : 4;
@@ -372,11 +372,11 @@
   // The drug to open the app at: #/nephro/kidney-dose-helper?find=meropenem
   function wanted(app) { return MED.finds.indexOf(slugOf(app)) >= 0 && new URLSearchParams(location.hash.split('?')[1]).get('find') || ''; }
   function mark() {
-    var now = '#/' + route();
+    var now = '#/' + route(), app = find(apps, route());
     [].forEach.call(tree.querySelectorAll('a'), function (a) {
       if (a.getAttribute('href').split('?')[0] === now) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
-    [].forEach.call(tree.querySelectorAll('[data-group]'), function (li) { expand(li, now.split('/')[1] === li.dataset.group); });
+    [].forEach.call(tree.querySelectorAll('[data-group]'), function (li) { expand(li, (app ? app.group : route()) === li.dataset.group); });
   }
   // Pass the language and theme chosen here on to an app, through the settings the app itself saves, so it opens in them
   function carry(app) {

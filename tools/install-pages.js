@@ -46,18 +46,19 @@ const manifest = (p, a) => JSON.stringify({
 (async () => {
   const browser = await chromium.launch(), tab = await browser.newPage();
   for (const p of MED.installable) {
-    const [group, slug] = p.split('/'), a = MED.groups.find((g) => g[0] === group)[3].find((x) => x[0] === slug);
+    // The address may name an older group (at: in apps.js); the colour is that of the group the app is in now
+    const [folder, slug] = p.split('/'), group = MED.groups.find((g) => g[3].some((x) => x[0] === slug)), a = group[3].find((x) => x[0] === slug);
     if (!MED.icons[slug]) throw new Error(p + ' has no icon in icons.js');
     if (MED.installable.some((q) => q !== p && q.startsWith(p))) throw new Error(p + ' is the start of another address, so the two could not be installed together');
     const dir = path.join(root, 'install', p);
     fs.mkdirSync(dir, { recursive: true });
-    fs.mkdirSync(path.join(root, group), { recursive: true });
+    fs.mkdirSync(path.join(root, folder), { recursive: true });
     fs.writeFileSync(path.join(root, p + '.html'), page(p, a));
     fs.writeFileSync(path.join(dir, 'manifest.webmanifest'), manifest(p, a));
     // Same tile as on the home page. Phones cut the corners of the square ones themselves.
     for (const [file, size, round, glyph] of [['icon-192', 192, 22, 58], ['icon-512', 512, 22, 58], ['icon-maskable-512', 512, 0, 46], ['apple-touch-icon', 180, 0, 56]]) {
       await tab.setViewportSize({ width: size, height: size });
-      await tab.setContent(`<style>${css}html,body{background:none}</style><div class="t-${MED.tints[group]}" style="width:100vw;height:100vh;display:grid;place-items:center;border-radius:${round}%;background:var(--tb)">` +
+      await tab.setContent(`<style>${css}html,body{background:none}</style><div class="t-${MED.tints[group[0]]}" style="width:100vw;height:100vh;display:grid;place-items:center;border-radius:${round}%;background:var(--tb)">` +
         `<svg style="width:${glyph}%;color:var(--tt)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${MED.icons[slug]}</svg></div>`);
       await tab.screenshot({ path: path.join(dir, file + '.png'), omitBackground: true });
     }

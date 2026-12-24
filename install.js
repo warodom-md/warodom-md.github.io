@@ -4,8 +4,8 @@
 (function () {
   'use strict';
   var CACHE = 'med-library-v1'; // same name as in sw.js
-  var path = document.body.dataset.app, part = path.split('/'), app;
-  MED.groups.forEach(function (g) { if (g[0] === part[0]) g[3].forEach(function (a) { if (a[0] === part[1]) app = a; }); });
+  var path = document.body.dataset.app, slug = path.split('/')[1], app;
+  MED.groups.forEach(function (g) { g[3].forEach(function (a) { if (a[0] === slug) app = a; }); });
   var url = app[3].replace(/^(?!\/)/, '/'); // this page is one folder down, the addresses in apps.js are not
   function recall(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 

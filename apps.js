@@ -3,7 +3,12 @@
 //   address: "/Repo_Name/file.html" for an app in its own repository, "apps/file.html" for one kept in this folder.
 //   options: en, th: one line on what the app does; beta: shows (BETA) on the home page; home: a different name on the home page;
 //            also: further files to save for offline use.
+//            at: the group in the app's address, when it was moved to another group later. The address stays, so shared links and installed icons keep working.
 // Page addresses are the same as on the Google Site: #/cardio/warfarin, #/chest/bronchodilator, ...
+// For the same reason PREVENTION keeps the slug ncd, and RHEUM the slug air.
+// There is no emoji of a stomach or of kidneys: these two are from Health Icons (https://healthicons.org, MIT License), coloured here.
+var STOMACH = '<svg class="emo" viewBox="4 4 40 40" aria-hidden="true"><path fill="#f0808c" fill-rule="evenodd" d="M16.076 6h6.833c.006 1.136-.303 2.7.494 3.643c1.748 2.07 4.656-.515 7.065-.515c4.33 0 7.006 3.353 8.929 6.774c2.195 3.903 2.102 8.784-.235 12.604c-1.6 2.616-3.577 4.768-6.514 5.907c-4.353 1.688-9.213 1.052-13.271-.946c-1.549-.762-3.55.318-3.55 2.087V42H9v-6.178a9.2 9.2 0 0 1 .687-3.484c2.143-5.24 5.636-4.814 10.511-6.205c3.178-.906 5.069-4.763 2.047-7.2c-1.74-1.403-3.554-2.693-4.718-4.649c-1.544-2.593-1.451-5.387-1.451-8.284"/></svg>',
+  KIDNEYS = '<svg class="emo" viewBox="4 4 40 40" aria-hidden="true"><path fill="#c8553d" d="M12.548 30.753c-10.864-4.582-6.577-20.049.965-22.604c3.129-1.06 6.58 2.457 6.559 4.64c-.01.944-.497 1.865-1.005 2.824c-.666 1.26-1.368 2.585-1.07 4.118c.525 2.7 1.113 7.256-.402 9.418c-1.515 2.163-3.038 2.451-5.047 1.604M34.347 8.149c7.542 2.555 11.83 18.022.965 22.604c-2.009.848-3.532.559-5.047-1.604c-1.515-2.162-.927-6.718-.402-9.418c.298-1.533-.404-2.859-1.07-4.118c-.508-.959-.995-1.88-1.004-2.824c-.022-2.183 3.43-5.7 6.558-4.64"/><path fill="#e9a93c" d="M28.618 22.78l.07.997h.013l.003-.001l-.025.003a1.55 1.55 0 0 0-.616.258c-.29.207-.716.665-.716 1.821v14.466h-2V25.858c0-1.766.71-2.847 1.555-3.45a3.55 3.55 0 0 1 1.46-.603a3 3 0 0 1 .16-.02l.016-.002h.01c0-.001.002-.001.07.997m-9.376 0c-.068.997-.069.997-.07.997h-.012l-.003-.001l.024.003a1.55 1.55 0 0 1 .617.258c.29.207.716.665.716 1.821v14.466h2V25.858c0-1.766-.71-2.847-1.556-3.45a3.55 3.55 0 0 0-1.46-.603a3 3 0 0 0-.16-.02l-.015-.002h-.011c0-.001-.001-.001-.07.997"/></svg>';
 window.MED = {
   top: [], // apps shown above the groups
   groups: [
@@ -13,27 +18,27 @@ window.MED = {
       ['cardio-helper', '❤️', 'CARDIO HELPER', '/CARDIO-SUITE/af-care-suite.html#warf', { en: 'AF, HF, HTN, DOAC, warfarin, peri-op', th: 'AF, HF, HTN, DOAC, warfarin, ก่อนผ่าตัด' }],
       ['warfarin', '💊', 'Warfarin', '/Warfarin_Guide/warfarin-planner.html', { en: 'Warfarin dosing by INR', th: 'ปรับขนาดยา warfarin ตามค่า INR' }],
       ['diuretics', '💊', 'Diuretics', '/Diuretics_Guide/diuretic-guide.html', { en: '24 diuretics at the bedside', th: 'ข้อมูลยาขับปัสสาวะ 24 ชนิด' }],
-      ['anti-arrhythmics', '💊', 'Anti-Arrhythmics', '/Antiarrhythmic_Guide/antiarrhythmic-guide.html', { en: '27 antiarrhythmic and related drugs', th: 'ยาหัวใจเต้นผิดจังหวะ 27 ชนิด' }]
+      ['anti-arrhythmics', '💊', 'Anti-Arrhythmics', '/Antiarrhythmic_Guide/antiarrhythmic-guide.html', { en: '27 antiarrhythmic and related drugs', th: 'ยาหัวใจเต้นผิดจังหวะ 27 ชนิด' }],
+      ['ht-guide', '💚', 'HT Guide', '/HT_Guide/ht-guide.html', { en: 'Hypertension, Thai guideline 2024', th: 'ความดันโลหิตสูง แนวทางไทย 2567', at: 'ncd' }]
     ]],
     ['chest', '🫁', 'CHEST', [
       ['bronchodilator', '🫁', 'Bronchodilator', '/Adult-Bronchodilator-Guide-App/bronchodilator-guide.html', { en: 'Inhaled drugs, asthma and COPD', th: 'ยาสูดพ่นสำหรับโรคหืดและ COPD' }],
       ['rr-counter', '🫁', 'RR Counter', '/RR_Counter/respiratory-rate-counter.html', { en: 'Tap each breath to count the rate', th: 'แตะตามการหายใจเพื่อนับอัตราการหายใจ' }],
       ['o2-venturi-magic-box', '🫁', 'O2 Venturi Magic Box', 'apps/venturi-magic-box.html', { en: 'Air-to-oxygen ratio and total flow', th: 'สัดส่วนอากาศต่อ O2 และ total flow' }],
-      ['icd-simulator', '🫁', 'ICD Simulator', '/ICD_Simulator/', { en: 'Chest drains, bottle and digital', th: 'ระบบระบายทรวงอก แบบขวดและดิจิทัล', beta: true }]
+      ['icd-simulator', '🫁', 'ICD Simulator', '/ICD_Simulator/', { en: 'Chest drains, bottle and digital', th: 'ระบบระบายทรวงอก แบบขวดและดิจิทัล', beta: true }],
+      ['osa-guide', '💤', 'OSA Guide', '/OSA_Guide/osa-guide.html', { en: 'Symptoms, STOP-Bang, Epworth', th: 'อาการ, STOP-Bang และ Epworth score', at: 'ncd' }]
     ]],
-    ['ncd', '🩵', 'NCD', [
+    ['ncd', '🩵', 'PREVENTION', [
       ['adult-dz-screening', '👨‍🦳', 'Adult Dz Screening', '/Adult_Screening_Guide/adult-screening.html', { en: 'Disease screening for Thai adults', th: 'การตรวจคัดกรองโรคในผู้ใหญ่ไทย' }],
-      ['osa-guide', '💤', 'OSA Guide', '/OSA_Guide/osa-guide.html', { en: 'Symptoms, STOP-Bang, Epworth', th: 'อาการ, STOP-Bang และ Epworth score' }],
-      ['ht-guide', '💚', 'HT Guide', '/HT_Guide/ht-guide.html', { en: 'Hypertension, Thai guideline 2024', th: 'ความดันโลหิตสูง แนวทางไทย 2567' }]
+      ['adult-vaccine', '💉', 'Adult Vaccine', '/Adult_Vaccine_Guide/vaccine-guide.html', { en: 'Adult vaccines, IDAT 2026', th: 'วัคซีนผู้ใหญ่และผู้สูงอายุ พ.ศ. 2569', at: 'id' }]
     ]],
     ['endocrine', '🟡', 'ENDOCRINE', [
       ['dm-guide', '🟡', 'DM Guide', '/DM_Guide/dm-guide.html', { en: 'Diabetes medicines and clinical tools', th: 'ยาเบาหวานและเครื่องมือทางคลินิก' }],
       ['dld-guide', '🟡', 'DLD Guide', '/DLD_Guide/dld-guide.html', { en: 'Lipids and CV risk, RCPT 2024', th: 'ไขมันในเลือด แนวทางไทย 2567' }],
       ['thyroid-guide', '🟡', 'Thyroid Guide', '/Thyroid_Guide/thyroid-guide.html', { en: 'Read tests, adjust thyroid drugs', th: 'แปลผลตรวจไทรอยด์และปรับยา' }]
     ]],
-    ['gi', '🍺', 'GI', [
-      ['dili-timeline', '💊', 'DILI Timeline', '/DILI_Timeline/dili-timeline.html', { en: 'Drug-induced liver injury work-up', th: 'ประเมินภาวะตับบาดเจ็บจากยา' }],
-      ['bac-calculator', '🍺', 'BAC Calculator', 'apps/bac-calculator.html', { en: 'Alcohol intake, g/day and blood level', th: 'ปริมาณแอลกอฮอล์ที่ดื่มและระดับในเลือด' }]
+    ['gi', STOMACH, 'GI', [
+      ['dili-timeline', '💊', 'DILI Timeline', '/DILI_Timeline/dili-timeline.html', { en: 'Drug-induced liver injury work-up', th: 'ประเมินภาวะตับบาดเจ็บจากยา' }]
     ]],
     ['icu', '📈', 'ICU', [
       ['iv-fluids', '💧', 'IV Fluids', '/Adult-IV-Guide-App/iv-fluid-guide.html', { en: 'Crystalloid IV fluids compared', th: 'เปรียบเทียบสารน้ำ crystalloid' }],
@@ -43,7 +48,6 @@ window.MED = {
       ['gait-simulator', '🧠', 'GAIT Simulator', 'apps/gait-simulator.html', { en: '26 gait patterns, animated', th: 'จำลองท่าเดินผิดปกติ 26 แบบ' }]
     ]],
     ['id', '🦠', 'ID', [
-      ['adult-vaccine', '💉', 'Adult Vaccine', '/Adult_Vaccine_Guide/vaccine-guide.html', { en: 'Adult vaccines, IDAT 2026', th: 'วัคซีนผู้ใหญ่และผู้สูงอายุ พ.ศ. 2569' }],
       ['pathogen-map', '🦠', 'Pathogen Map', '/Pathogen_Map/pathogen-map.html', { en: 'Pathogens, with pictures', th: 'แผนที่เชื้อก่อโรคพร้อมภาพประกอบ', beta: true }],
       ['tb-guide', '🦠', 'TB Guide', '/TB_Regimen_Guide/tb-regimen-guide.html', { en: 'Adult TB treatment, NTP 2021', th: 'การรักษาวัณโรคในผู้ใหญ่ ตาม NTP 2021' }],
       ['hiv-guide', '🦠', 'HIV GUIDE', '/HIV_Guide/hiv-guide.html', { en: 'HIV treatment and prevention', th: 'การรักษาและป้องกันเอชไอวีในประเทศไทย' }],
@@ -55,10 +59,10 @@ window.MED = {
     ['hemato', '🩸', 'HEMATO', [
       ['blood-products', '🩸', 'Blood Products', '/Blood_Product_Guide/blood-products-guide.html', { en: 'Components, transfusion safety, MTP', th: 'ส่วนประกอบของเลือดและ MTP' }]
     ]],
-    ['air', '🦴', 'AIR', [
+    ['air', '🦴', 'RHEUM', [
       ['rheuma-guide', '🦴', 'RHEUMA Guide', '/Rheum_Care_Planner/rheum-care-planner.html#sle', { en: 'Care planners for rheumatic diseases', th: 'ตัวช่วยวางแผนดูแลโรคข้อและรูมาติก', also: ['/Rheum_Care_Planner/steroid-guide.html'] }]
     ]],
-    ['nephro', '💧', 'NEPHRO', [
+    ['nephro', KIDNEYS, 'NEPHRO', [
       ['kidney-dose-helper', '💧', 'Kidney Dose Helper', 'apps/kidney-dose-helper.html', { en: 'Drug doses by CrCl, eGFR and dialysis', th: 'ขนาดยาตาม CrCl, eGFR และการฟอกเลือด', beta: true }]
     ]],
     ['genetics', '🧬', 'GENETICS', [
@@ -71,14 +75,17 @@ window.MED = {
     ['forensics', '💀', 'FORENSICS', [
       ['time-of-death', '💀', 'Time of Death', '/Time_of_Death_Guide/time-of-death-guide.html', { en: 'Teaching estimate of time since death', th: 'ประมาณเวลาเสียชีวิต เพื่อการสอน', beta: true }]
     ]],
-    ['emergency', '🚨', 'EMERGENCY & TOXICOLOGY', []],
+    ['emergency', '🚨', 'EMERGENCY', []],
+    ['toxico', '🧪', 'TOXICO', [
+      ['bac-calculator', '🍺', 'BAC Calculator', 'apps/bac-calculator.html', { en: 'Alcohol intake, g/day and blood level', th: 'ปริมาณแอลกอฮอล์ที่ดื่มและระดับในเลือด', at: 'gi' }]
+    ]],
     ['geriatrics', '🧓', 'GERIATRICS', []],
     ['onco', '🎗️', 'ONCO', []],
     ['psych', '💭', 'PSYCH', []],
     ['derm', '🧴', 'DERM', []]
   ],
   // One colour per group, used in the chips, cards and menu (names from hub.css). '' is for the apps above the groups.
-  tints: { '': 'teal', genetics: 'teal', cardio: 'emerald', chest: 'rose', ncd: 'sky', endocrine: 'yellow', gi: 'amber', icu: 'blue', neuro: 'fuchsia', id: 'lime', nutrition: 'orange', hemato: 'red', air: 'stone', nephro: 'cyan', palliative: 'slate', forensics: 'violet', emergency: 'orange', geriatrics: 'stone', onco: 'indigo', psych: 'sky', derm: 'rose' },
+  tints: { '': 'teal', genetics: 'teal', cardio: 'emerald', chest: 'rose', ncd: 'sky', endocrine: 'yellow', gi: 'amber', icu: 'blue', neuro: 'fuchsia', id: 'lime', nutrition: 'orange', hemato: 'red', air: 'stone', nephro: 'cyan', palliative: 'slate', forensics: 'violet', emergency: 'orange', toxico: 'amber', geriatrics: 'stone', onco: 'indigo', psych: 'sky', derm: 'rose' },
   // Apps being made, by group: [slug for its icon, name]. The home page shows them, with a dotted line, when In construction is ticked in the filter. They do not open.
   // When one is published, move it to its group above. A group with no published app says "Pending apps".
   building: {
@@ -163,6 +170,7 @@ MED.log = [
   { v: '1.1.0', date: '2026-12-24',
     en: ['Search finds drugs: type a name, such as losartan, to see the apps that include it.',
       'Opioid Dose is now marked BETA.',
+      'Topics regrouped: HT Guide is in CARDIO, OSA Guide in CHEST, BAC Calculator in TOXICO, and Adult Vaccine in PREVENTION (was NCD). AIR is now RHEUM. The menu headings are now Acute care, Internal Medicine and Other specialties (PSYCH, PALLIATIVE, FORENSICS). Old links still work.',
       'Home page: apps with new content show "Updated" for 14 days.',
       'Save for offline no longer fetches four files the HIV Guide stopped using.',
       'Every app now shows its version number at the bottom of its page, like this home page. CVS Exam and TB Guide have larger text and buttons on phones.',
@@ -172,6 +180,7 @@ MED.log = [
       'Tap the name of the open app in the top bar to switch to a favourite or recent app.'],
     th: ['ค้นหาด้วยชื่อยาได้ เช่น พิมพ์ losartan เพื่อดูแอปที่มียานี้',
       'Opioid Dose แสดงป้าย BETA แล้ว',
+      'จัดหมวดใหม่: HT Guide อยู่ใน CARDIO, OSA Guide อยู่ใน CHEST, BAC Calculator อยู่ใน TOXICO และ Adult Vaccine อยู่ใน PREVENTION (เดิมคือ NCD) ส่วน AIR เปลี่ยนชื่อเป็น RHEUM หัวข้อในเมนูคือ ภาวะฉุกเฉินและวิกฤต อายุรศาสตร์ และสาขาอื่น (PSYCH, PALLIATIVE, FORENSICS) ลิงก์เดิมยังใช้ได้',
       'หน้าแรก: แอปที่มีเนื้อหาใหม่แสดงป้าย "เพิ่งอัปเดต" 14 วัน',
       'การบันทึกไว้ใช้ออฟไลน์ไม่ดาวน์โหลด 4 ไฟล์ที่ HIV Guide เลิกใช้แล้ว',
       'ทุกแอปแสดงเลขเวอร์ชันที่ด้านล่างของหน้า เหมือนหน้าแรกนี้ CVS Exam และ TB Guide มีตัวอักษรและปุ่มใหญ่ขึ้นบนโทรศัพท์',
@@ -216,9 +225,9 @@ MED.words = {
   'rr-counter': 'respiratory rate breathing tachypnea tachypnoea',
   'o2-venturi-magic-box': 'fio2 oxygen mask ออกซิเจน',
   'icd-simulator': 'pneumothorax pleural effusion chest tube intercostal drainage air leak suction สายระบายทรวงอก',
-  'adult-dz-screening': 'cancer mammogram colonoscopy hpv hepatitis check-up มะเร็ง ตรวจสุขภาพ',
+  'adult-dz-screening': 'ncd cancer mammogram colonoscopy hpv hepatitis check-up มะเร็ง ตรวจสุขภาพ',
   'osa-guide': 'sleep apnea apnoea snoring cpap นอนกรน หยุดหายใจ',
-  'ht-guide': 'blood pressure amlodipine acei arb stroke โรคหลอดเลือดสมอง',
+  'ht-guide': 'ncd blood pressure amlodipine acei arb stroke โรคหลอดเลือดสมอง',
   'dm-guide': 'insulin metformin hba1c a1c sglt2 glp-1 hypoglycemia dka อินซูลิน น้ำตาล',
   'dld-guide': 'dyslipidemia statin cholesterol ldl triglyceride atorvastatin stroke คอเลสเตอรอล โรคหลอดเลือดสมอง',
   'thyroid-guide': 'tsh levothyroxine methimazole hyperthyroid hypothyroid graves',
@@ -245,11 +254,12 @@ MED.words = {
 // The three headings that topics stand under, and their order, in the side menu, the Filter panel and the home page.
 // Add a new topic here too. MED.kinds says what kind of app each one is; an app in neither list is a guide.
 MED.filters = {
-  body: ['neuro', 'psych', 'endocrine', 'cardio', 'chest', 'gi', 'nephro', 'hemato', 'air', 'derm'], // from head to toe, then the whole body
-  general: ['ncd', 'id', 'onco', 'geriatrics', 'nutrition', 'genetics'],
-  setting: ['emergency', 'icu', 'palliative', 'forensics']
+  acute: ['emergency', 'toxico', 'icu'],
+  medicine: ['neuro', 'endocrine', 'cardio', 'chest', 'gi', 'nephro', 'hemato', 'air', 'derm', // from head to toe, then the whole body
+    'ncd', 'id', 'onco', 'geriatrics', 'nutrition', 'genetics'],
+  special: ['psych', 'palliative', 'forensics'] // not internal medicine
 };
-MED.homeOrder = MED.filters.body.concat(MED.filters.general, MED.filters.setting); // order of the topic cards on the home page
+MED.homeOrder = MED.filters.acute.concat(MED.filters.medicine, MED.filters.special); // order of the topic cards on the home page
 MED.kinds = {
   tool: ['cardio-helper', 'warfarin', 'rr-counter', 'o2-venturi-magic-box', 'dili-timeline', 'bac-calculator', 'genogram-maker', 'opiod-dose', 'kidney-dose-helper', 'time-of-death', 'neuro-localizer'],
   sim: ['ekg-simulator', 'icd-simulator', 'gait-simulator', 'pacemaker-simulator', 'ventilator-simulator']
