@@ -46,12 +46,7 @@ window.MED = {
       ['adult-vaccine', '💉', 'Adult Vaccine', '/Adult_Vaccine_Guide/vaccine-guide.html', { en: 'Adult vaccines, IDAT 2026', th: 'วัคซีนผู้ใหญ่และผู้สูงอายุ พ.ศ. 2569' }],
       ['pathogen-map', '🦠', 'Pathogen Map', '/Pathogen_Map/pathogen-map.html', { en: 'Pathogens, with pictures', th: 'แผนที่เชื้อก่อโรคพร้อมภาพประกอบ', beta: true }],
       ['tb-guide', '🦠', 'TB Guide', '/TB_Regimen_Guide/tb-regimen-guide.html', { en: 'Adult TB treatment, NTP 2021', th: 'การรักษาวัณโรคในผู้ใหญ่ ตาม NTP 2021' }],
-      ['hiv-guide', '🦠', 'HIV GUIDE', '/HIV_Guide/hiv-guide.html', { en: 'HIV treatment and prevention', th: 'การรักษาและป้องกันเอชไอวีในประเทศไทย', also: [
-        'https://unpkg.com/react@18.3.1/umd/react.production.min.js',
-        'https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js',
-        'https://unpkg.com/@babel/standalone@7.26.4/babel.min.js',
-        'https://cdn.tailwindcss.com/3.4.16'
-      ] }],
+      ['hiv-guide', '🦠', 'HIV GUIDE', '/HIV_Guide/hiv-guide.html', { en: 'HIV treatment and prevention', th: 'การรักษาและป้องกันเอชไอวีในประเทศไทย' }],
       ['travel-med-guide', '✈️', 'Travel Med Guide', '/Travel_Med_Guide/travel-medicine.html', { en: 'Travel medicine at the bedside', th: 'เวชศาสตร์การเดินทาง' }]
     ]],
     ['nutrition', '🍎', 'NUTRITION', [
@@ -159,9 +154,13 @@ MED.prefs = {
 // Each app keeps its own. Raise the version with each change people can see; one entry a day.
 // The library finds out by itself that a newer version is online (hub.js), so this is only for reading.
 MED.log = [
-  { v: '1.0.1', date: '2026-12-24',
-    en: ['Opioid Dose is now marked BETA.'],
-    th: ['Opioid Dose แสดงป้าย BETA แล้ว'] },
+  { v: '1.0.2', date: '2026-12-24',
+    en: ['Opioid Dose is now marked BETA.',
+      'Home page: apps with new content show "Updated" for 14 days.',
+      'Save for offline no longer fetches four files the HIV Guide stopped using.'],
+    th: ['Opioid Dose แสดงป้าย BETA แล้ว',
+      'หน้าแรก: แอปที่มีเนื้อหาใหม่แสดงป้าย "เพิ่งอัปเดต" 14 วัน',
+      'การบันทึกไว้ใช้ออฟไลน์ไม่ดาวน์โหลด 4 ไฟล์ที่ HIV Guide เลิกใช้แล้ว'] },
   { v: '1.0.0', date: '2026-12-23',
     en: ['Each app can be installed by itself, or the whole library as one app.',
       'Donate, feedback, language and dark mode are in the top bar for every app.',
@@ -174,6 +173,14 @@ MED.log = [
       'แอปที่ติดตั้งไว้ตรวจหาเวอร์ชันใหม่ทุกครั้งที่กลับมาเปิด',
       'เพิ่มเลขเวอร์ชันและประวัติการอัปเดต'] }
 ];
+
+// The day each app's content last changed, from the newest entry in its own update log. The home page shows "Updated" for 14 days
+// after it (hub.js), then stops by itself. Change the date when an app's content changes, not for a new look or a fix nobody sees.
+MED.updated = {
+  'dld-guide': '2026-12-23', 'iv-fluids': '2026-12-23', 'procedures': '2026-12-23', 'bac-calculator': '2026-12-23',
+  'rheuma-guide': '2026-12-18', 'rr-counter': '2026-12-16', 'bronchodilator': '2026-12-15', 'tb-guide': '2026-12-13',
+  'ekg-simulator': '2026-12-11', 'pathogen-map': '2026-12-11'
+};
 
 // Extra words the search finds an app by, besides its name, its group and its one-line descriptions
 MED.words = {
