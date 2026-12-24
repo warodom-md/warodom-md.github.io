@@ -175,7 +175,9 @@ MED.log = [
       'Save for offline no longer fetches four files the HIV Guide stopped using.',
       'Every app now shows its version number at the bottom of its page, like this home page. CVS Exam and TB Guide have larger text and buttons on phones.',
       'New app in GENETICS: Genes Finder, with genes, genetic diseases and drug genes.',
-      'New app in NEPHRO, marked BETA: Kidney Dose Helper, with doses of 128 drugs for the patient\'s kidney function, and HD, CRRT and SLED doses of 19 antimicrobials.'],
+      'New app in NEPHRO, marked BETA: Kidney Dose Helper, with doses of 128 drugs for the patient\'s kidney function, and HD, CRRT and SLED doses of 19 antimicrobials.',
+      'Search for a drug and tap Kidney Dose Helper or Bronchodilator: the app opens at that drug.',
+      'Tap the name of the open app in the top bar to switch to a favourite or recent app.'],
     th: ['ค้นหาด้วยชื่อยาได้ เช่น พิมพ์ losartan เพื่อดูแอปที่มียานี้',
       'Opioid Dose แสดงป้าย BETA แล้ว',
       'จัดหมวดใหม่: HT Guide อยู่ใน CARDIO, OSA Guide อยู่ใน CHEST, BAC Calculator อยู่ใน TOXICO และ Adult Vaccine อยู่ใน PREVENTION (เดิมคือ NCD) ส่วน AIR เปลี่ยนชื่อเป็น RHEUM หัวข้อในเมนูคือ ภาวะฉุกเฉินและวิกฤต อายุรศาสตร์ และสาขาอื่น (PSYCH, PALLIATIVE, FORENSICS) ลิงก์เดิมยังใช้ได้',
@@ -183,7 +185,9 @@ MED.log = [
       'การบันทึกไว้ใช้ออฟไลน์ไม่ดาวน์โหลด 4 ไฟล์ที่ HIV Guide เลิกใช้แล้ว',
       'ทุกแอปแสดงเลขเวอร์ชันที่ด้านล่างของหน้า เหมือนหน้าแรกนี้ CVS Exam และ TB Guide มีตัวอักษรและปุ่มใหญ่ขึ้นบนโทรศัพท์',
       'แอปใหม่ในหมวด GENETICS: Genes Finder ค้นหายีน โรคทางพันธุกรรม และยีนกับการใช้ยา',
-      'แอปใหม่ในหมวด NEPHRO (BETA): Kidney Dose Helper ขนาดยา 128 ชนิดตามการทำงานของไตของผู้ป่วย และขนาดยาต้านจุลชีพ 19 ชนิดเมื่อทำ HD, CRRT และ SLED'] },
+      'แอปใหม่ในหมวด NEPHRO (BETA): Kidney Dose Helper ขนาดยา 128 ชนิดตามการทำงานของไตของผู้ป่วย และขนาดยาต้านจุลชีพ 19 ชนิดเมื่อทำ HD, CRRT และ SLED',
+      'ค้นหาชื่อยาแล้วแตะ Kidney Dose Helper หรือ Bronchodilator แอปจะเปิดที่ยานั้นทันที',
+      'แตะชื่อแอปที่แถบด้านบนเพื่อสลับไปยังแอปโปรดหรือแอปที่เปิดล่าสุด'] },
   { v: '1.0.0', date: '2026-12-23',
     en: ['Each app can be installed by itself, or the whole library as one app.',
       'Donate, feedback, language and dark mode are in the top bar for every app.',
@@ -204,6 +208,10 @@ MED.updated = {
   'rheuma-guide': '2026-12-18', 'rr-counter': '2026-12-16', 'bronchodilator': '2026-12-15', 'tb-guide': '2026-12-13',
   'ekg-simulator': '2026-12-11', 'pathogen-map': '2026-12-11'
 };
+
+// Apps that can open at a drug: the home search adds #find=meropenem to their address, and the app shows that drug.
+// An app belongs here when its own code reads #find=.
+MED.finds = ['kidney-dose-helper', 'bronchodilator'];
 
 // Extra words the search finds an app by, besides its name, its group and its one-line descriptions
 MED.words = {

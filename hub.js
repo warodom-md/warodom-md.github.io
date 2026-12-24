@@ -12,7 +12,7 @@
   // ---- Words ----
   var WORDS = {
     en: {
-      other: 'ไทย', otherHint: 'เปลี่ยนเป็นภาษาไทย', home: 'Home', search: 'Search apps or drugs', has: 'Includes <b>{0}</b>', menu: 'Menu', all: 'All', full: 'Full page',
+      other: 'ไทย', otherHint: 'เปลี่ยนเป็นภาษาไทย', home: 'Home', search: 'Search apps or drugs', has: 'Includes <b>{0}</b>', menu: 'Menu', all: 'All', full: 'Full page', swap: 'Switch app', noSwap: 'Apps you star or open are listed here.',
       dark: 'Dark mode', light: 'Light mode', lead: 'Bedside medical apps in one place.', care: 'Decision support for healthcare professionals',
       log: 'Update log', fresh: 'Updated', newer: 'New version ready', renew: 'Update', more: 'More', form: 'Feedback', formTitle: 'Send feedback (opens a form in a new tab)', solo: 'Install', soloHint: 'Install only this app', soloMenu: 'Open the browser menu and choose <b>Install</b> or <b>Add to Home screen</b>.', soloChat: 'Already installed? Open it from its icon. If you came from LINE or Facebook, open this page in Chrome first.', install: 'Install app', save: 'Save for offline (25 MB)', none: 'No app matches.', clear: 'Show all apps', showing: '<b>{0}</b> of <b>{1}</b> apps',
       soon: 'In construction', noApps: 'Pending apps', pending: 'Pending', fav: 'Favourites', list: 'List', grid: 'Icons', sort: 'Sort apps', filter: 'Filter', show: 'Show', live: 'Current', making: '<b>{0}</b> in construction', unfilter: 'Clear filter', kind: 'Kind of app', guide: 'Guides', tool: 'Calculators and tools', sim: 'Simulators', medicine: 'Internal Medicine', acute: 'Acute care', special: 'Other specialties', wipeAll: 'Clear', see: 'Show {0} apps', seeOne: 'Show 1 app', seeNone: 'Show', topic: 'By topic', most: 'Most apps', apps: '{0} apps', one: '1 app', az: 'Name A–Z', big: 'Largest first', small: 'Smallest first', wipe: 'Clear search', similar: 'No exact match for <b>{0}</b>. Closest:', recent: 'Recent', pin: 'Add {0} to favourites', open: 'Show {0} apps',
@@ -24,7 +24,7 @@
       scan: 'Scan with a Thai banking app (PromptPay / Thai QR Payment).', free: 'Donations are voluntary and do not change the content of the apps.'
     },
     th: {
-      other: 'EN', otherHint: 'Switch to English', home: 'หน้าแรก', search: 'ค้นหาแอปหรือชื่อยา', has: 'มี <b>{0}</b>', menu: 'เมนู', all: 'ทั้งหมด', full: 'เต็มหน้า',
+      other: 'EN', otherHint: 'Switch to English', home: 'หน้าแรก', search: 'ค้นหาแอปหรือชื่อยา', has: 'มี <b>{0}</b>', menu: 'เมนู', all: 'ทั้งหมด', full: 'เต็มหน้า', swap: 'สลับแอป', noSwap: 'แอปที่ติดดาวหรือเพิ่งเปิดจะแสดงที่นี่',
       dark: 'โหมดมืด', light: 'โหมดสว่าง', lead: 'รวมแอปทางการแพทย์สำหรับใช้ข้างเตียง', care: 'เครื่องมือช่วยตัดสินใจสำหรับบุคลากรทางการแพทย์',
       log: 'ประวัติการอัปเดต', fresh: 'เพิ่งอัปเดต', newer: 'มีเวอร์ชันใหม่', renew: 'อัปเดต', more: 'เพิ่มเติม', form: 'ข้อเสนอแนะ', formTitle: 'ส่งข้อเสนอแนะ (เปิดแบบฟอร์มในแท็บใหม่)', solo: 'ติดตั้ง', soloHint: 'ติดตั้งเฉพาะแอปนี้', soloMenu: 'เปิดเมนูของเบราว์เซอร์ แล้วเลือก<b>ติดตั้ง</b>หรือ<b>เพิ่มลงในหน้าจอหลัก</b>', soloChat: 'หากติดตั้งแล้ว ให้เปิดจากไอคอน หากเปิดจาก LINE หรือ Facebook ให้เปิดหน้านี้ใน Chrome ก่อน', install: 'ติดตั้งแอป', save: 'บันทึกไว้ใช้ออฟไลน์ (25 MB)', none: 'ไม่พบแอปที่ค้นหา', clear: 'แสดงแอปทั้งหมด', showing: 'แสดง <b>{0}</b> จาก <b>{1}</b> แอป',
       soon: 'กำลังพัฒนา', noApps: 'รอเพิ่มแอป', pending: 'รอเพิ่ม', fav: 'รายการโปรด', list: 'รายการ', grid: 'ไอคอน', sort: 'เรียงลำดับแอป', filter: 'ตัวกรอง', show: 'แสดง', live: 'ใช้งานได้แล้ว', making: 'กำลังพัฒนา <b>{0}</b> แอป', unfilter: 'ล้างตัวกรอง', kind: 'ประเภทแอป', guide: 'คู่มือ', tool: 'เครื่องคำนวณและเครื่องมือ', sim: 'แบบจำลอง', medicine: 'อายุรศาสตร์', acute: 'ภาวะฉุกเฉินและวิกฤต', special: 'สาขาอื่น', wipeAll: 'ล้าง', see: 'แสดง {0} แอป', seeOne: 'แสดง 1 แอป', seeNone: 'แสดง', topic: 'ตามหมวด', most: 'แอปมากสุดก่อน', apps: '{0} แอป', one: '1 แอป', az: 'ชื่อ A–Z', big: 'ใหญ่สุดก่อน', small: 'เล็กสุดก่อน', wipe: 'ล้างคำค้นหา', similar: 'ไม่พบ <b>{0}</b> ตรงตัว รายการที่ใกล้เคียง:', recent: 'เปิดล่าสุด', pin: 'เพิ่ม {0} ในรายการโปรด', open: 'แสดงแอปในหมวด {0}',
@@ -66,9 +66,9 @@
   function keepList(k, list) { keep(k, JSON.stringify(list.map(function (a) { return a.path; }))); }
   function without(list, a) { return list.filter(function (x) { return x !== a; }); }
   function opened(a) { keepList('medlib-recent', [a].concat(without(listOf('medlib-recent'), a)).slice(0, 12)); }
-  function quick() {
-    var fav = listOf('medlib-fav'), recent = listOf('medlib-recent').filter(function (a) { return fav.indexOf(a) < 0; }).slice(0, 4);
-    return [['fav', fav], ['recent', recent]].map(function (x) {
+  function quick(open) { // open: the app on the screen, which the list under its name leaves out
+    var fav = listOf('medlib-fav'), recent = listOf('medlib-recent').filter(function (a) { return fav.indexOf(a) < 0 && a !== open; }).slice(0, 4);
+    return [['fav', without(fav, open)], ['recent', recent]].map(function (x) {
       return x[1].length ? '<section><h2>' + w(x[0]) + '</h2><ul class="tiles">' + x[1].map(function (a) {
         return '<li><a class="tile t-' + a.tint + '" href="#/' + a.path + '"><span class="ico" aria-hidden="true">' + a.icon + '</span>' + esc(a.opt.home || a.name) + '</a></li>';
       }).join('') + '</ul></section>' : '';
@@ -109,8 +109,12 @@
   $('find').addEventListener('input', function () {
     var q = this.value.trim().toLowerCase(), any = false;
     var drug = drugged(q);
+    [].forEach.call(tree.querySelectorAll('[data-app] a'), function (l) { // an app found by a drug opens at it, as on the home page
+      var a = find(apps, l.getAttribute('href').slice(2).split('?')[0]), d = drug[a.path];
+      l.setAttribute('href', rank(a, q) < 4 ? '#/' + a.path : goal(a, d && d[1], q.length > 2 && q));
+    });
     var hit = function (el) {
-      var to = el.hasAttribute('data-app') && el.querySelector('a').getAttribute('href').slice(2), app = to && MED.words[to.split('/').pop()];
+      var to = el.hasAttribute('data-app') && el.querySelector('a').getAttribute('href').slice(2).split('?')[0], app = to && MED.words[to.split('/').pop()];
       return !!drug[to] || (el.textContent + ' ' + (app || '')).toLowerCase().indexOf(q) >= 0;
     };
     [].forEach.call(tree.children, function (li) {
@@ -146,16 +150,22 @@
       return by === 'az' ? names : (by === 'big' ? size(b) - size(a) : size(a) - size(b)) || names;
     });
   }
-  function row(a, bySize, drug) {
+  // The address of an app in a search result. An app that can open at a drug (MED.finds) gets the drug's name, or, where the
+  // search found the app by other words, what was typed; the app leaves out words it has no drug for
+  function goal(a, drug, typed) {
+    var text = MED.finds.indexOf(slugOf(a)) >= 0 && (drug || typed);
+    return '#/' + a.path + (text ? '?find=' + encodeURIComponent(text) : '');
+  }
+  function row(a, bySize, drug, typed) {
     if (a.wip) return making(a);
-    return '<li><a class="app t-' + a.tint + '" href="#/' + a.path + '"><span class="ico" aria-hidden="true">' + a.icon + '</span><span class="txt"><strong>' + esc(a.opt.home || a.name) + '</strong>' +
+    return '<li><a class="app t-' + a.tint + '" href="' + goal(a, drug, typed) + '"><span class="ico" aria-hidden="true">' + a.icon + '</span><span class="txt"><strong>' + esc(a.opt.home || a.name) + '</strong>' +
       (a.opt.beta ? '<span class="tag">BETA</span>' : '') + (fresh(a) ? '<span class="tag new">' + w('fresh') + '</span>' : '') + (bySize && size(a) ? '<span class="mb">' + (size(a) >= 1000 ? (size(a) / 1000).toFixed(1).replace('.0', '') + ' MB' : size(a) + ' KB') + '</span>' : '') + '<small>' + (drug ? w('has', drug) : esc(a.opt[lang] || '')) + '</small></span></a><button class="star t-' + a.tint + '" data-p="' + a.path + '" aria-pressed="' + (listOf('medlib-fav').indexOf(a) >= 0) + '" aria-label="' + esc(w('pin', a.name)) + '">' + STAR + '</button></li>';
   }
   function making(b) { // the row of an app being made: not a link
     return '<li><div class="app wip t-' + b.tint + '"><span class="ico" aria-hidden="true">' + b.icon + '</span><span class="txt"><strong>' + esc(b.name) + '</strong><small>' + w('soon') + '</small></span></div></li>';
   }
-  function card(g, list, bySize, count, has) {
-    return '<section class="card t-' + g.tint + (g.pending ? ' none' : '') + '">' + (g.name ? '<h2>' + link(g) + (g.pending ? '<span class="mb">' + w('noApps') + '</span>' : count ? '<span class="mb">' + w(g.apps.length === 1 ? 'one' : 'apps', g.apps.length) + '</span>' : '') + '</h2>' : '') + '<ul>' + list.map(function (a) { return row(a, bySize, has && has[a.path]); }).join('') + '</ul></section>';
+  function card(g, list, bySize, count, found) {
+    return '<section class="card t-' + g.tint + (g.pending ? ' none' : '') + '">' + (g.name ? '<h2>' + link(g) + (g.pending ? '<span class="mb">' + w('noApps') + '</span>' : count ? '<span class="mb">' + w(g.apps.length === 1 ? 'one' : 'apps', g.apps.length) + '</span>' : '') + '</h2>' : '') + '<ul>' + list.map(function (a) { return row(a, bySize, found && found.has[a.path], found && found.typed[a.path]); }).join('') + '</ul></section>';
   }
   // ---- Search: best match first; if nothing matches, the closest spelling ----
   function slugOf(a) { return a.path.split('/').pop(); }
@@ -195,12 +205,13 @@
     }) ? sum : -1;
   }
   function search(q, list) {
-    var words = q.split(/\s+/), score = {}, drug = drugged(q), has = {};
+    var words = q.split(/\s+/), score = {}, drug = drugged(q), has = {}, typed = {};
     function pick(a) { if (drug[a.path]) has[a.path] = drug[a.path][1]; return !!drug[a.path]; }
     var out = list.filter(function (a) {
       var t = hay(a), d = pick(a);
       score[a.path] = Math.min(rank(a, q), d ? (q.length < 4 ? 4.5 : 3.5) + drug[a.path][0] / 100 : 9);
       if (score[a.path] < 3.5) delete has[a.path]; // the app is named after it
+      else if (q.length > 2) typed[a.path] = q;
       return d || t.indexOf(q) >= 0 || words.every(function (x) { return t.indexOf(x) >= 0; });
     });
     var close = !out.length && /^[a-z0-9\s-]+$/.test(q);
@@ -211,7 +222,7 @@
     }
     var order = out.slice();
     out.sort(function (a, b) { return score[a.path] - score[b.path] || order.indexOf(a) - order.indexOf(b); });
-    return { list: out, close: close && out.length > 0, has: has };
+    return { list: out, close: close && out.length > 0, has: has, typed: typed };
   }
   function kindOf(a) { var s = slugOf(a); return MED.kinds.tool.indexOf(s) >= 0 ? 'tool' : MED.kinds.sim.indexOf(s) >= 0 ? 'sim' : 'guide'; }
   function isKind(a, k) { k = typeof k === 'string' ? k : kind; return !k || kindOf(a) === k; }
@@ -230,7 +241,7 @@
     $('cards').classList.toggle('flat', by !== 'topic' && by !== 'most');
     $('cards').classList.toggle('heads', by === 'most');
     if (by === 'most') shown.sort(function (a, b) { return b.apps.length - a.apps.length; });
-    $('cards').innerHTML = by === 'topic' || by === 'most' ? shown.map(function (g) { return card(g, g.apps, false, by === 'most'); }).join('') : by ? card({ tint: 'teal' }, sorted(all, by), by !== 'az') : found.list.length ? card({ tint: 'teal' }, found.list, false, false, found.has) : '';
+    $('cards').innerHTML = by === 'topic' || by === 'most' ? shown.map(function (g) { return card(g, g.apps, false, by === 'most'); }).join('') : by ? card({ tint: 'teal' }, sorted(all, by), by !== 'az') : found.list.length ? card({ tint: 'teal' }, found.list, false, false, found) : '';
     $('quick').innerHTML = q || only !== null || kind || !live ? '' : quick();
     $('empty').hidden = found.list.length > 0 || !q && shown.length > 0;
     $('qx').hidden = !query; $('lens').hidden = !!query;
@@ -347,7 +358,7 @@
   // opened app's row is what stays put.
   history.scrollRestoration = 'manual';
   var place = null;
-  function rowTop(path) { var el = page.querySelector('#cards a[href="#/' + path + '"]'); return el ? el.getBoundingClientRect().top + scrollY : null; }
+  function rowTop(path) { var el = page.querySelector('#cards a[href="#/' + path + '"],#cards a[href^="#/' + path + '?"]'); return el ? el.getBoundingClientRect().top + scrollY : null; }
   function leave(path) { if ($('cards')) place = { y: scrollY, path: path, top: rowTop(path) }; }
   function back() {
     var p = place, now = p && p.y > 0 && p.top !== null ? rowTop(p.path) : null;
@@ -357,11 +368,13 @@
   // A damaged address (a broken % code) counts as unknown, and show() then opens the home page
   // Opened from an app's own icon (install.js), this page is at the app's address, /cardio/warfarin, and starts with that app
   var start = find(apps, location.pathname.slice(1));
-  function route() { if (start && !location.hash) return start.path; try { return decodeURI(location.hash.replace(/^#\/?/, '')).replace(/\/$/, ''); } catch (e) { return '?'; } }
+  function route() { if (start && !location.hash) return start.path; try { return decodeURI(location.hash.replace(/^#\/?/, '').split('?')[0]).replace(/\/$/, ''); } catch (e) { return '?'; } }
+  // The drug to open the app at: #/nephro/kidney-dose-helper?find=meropenem
+  function wanted(app) { return MED.finds.indexOf(slugOf(app)) >= 0 && new URLSearchParams(location.hash.split('?')[1]).get('find') || ''; }
   function mark() {
     var now = '#/' + route(), app = find(apps, route());
     [].forEach.call(tree.querySelectorAll('a'), function (a) {
-      if (a.getAttribute('href') === now) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      if (a.getAttribute('href').split('?')[0] === now) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
     [].forEach.call(tree.querySelectorAll('[data-group]'), function (li) { expand(li, (app ? app.group : route()) === li.dataset.group); });
   }
@@ -481,13 +494,14 @@
     offer(start || (app && MED.installable.indexOf(app.path) >= 0 ? app : null));
     var here = app || group;
     $('home').hidden = !here;
+    $('swap').hidden = !app; $('where').hidden = !!app;
     $('feedback').href = ASK + (app ? '?usp=pp_url&entry.1402707539=' + encodeURIComponent(app.name) : ''); // fills in the form's question "Which Applications?"
     $('pin').hidden = $('more').hidden = !app;
     if (app) { $('pin').dataset.p = app.path; $('pin').setAttribute('aria-pressed', listOf('medlib-fav').indexOf(app) >= 0); $('pin').setAttribute('aria-label', w('pin', app.name)); }
     if (app) opened(app); else if (first && $('splash')) setTimeout(closer($('splash')), 1000); else splash();
     var counted = !first;
     first = false;
-    $('where').innerHTML = here ? '<span class="t-' + here.tint + '" aria-hidden="true">' + here.icon + '</span><b>' + esc(here.name) + '</b>' : '<span class="plate"><img src="/assets/logo.png" alt="MED Library" width="62" height="20"></span>';
+    $(app ? 'swap' : 'where').innerHTML = here ? '<span class="t-' + here.tint + '" aria-hidden="true">' + here.icon + '</span><b>' + esc(here.name) + '</b>' + (app ? chevron : '') : '<span class="plate"><img src="/assets/logo.png" alt="MED Library" width="62" height="20"></span>';
     document.title = here ? here.name + ' · MED Library' : 'MED Library';
     // Google: one name and address for everything it records on an app, also by itself (the first view, scrolling, time).
     // The first address keeps its ?utm part, which says where the visitor came from
@@ -495,12 +509,13 @@
     if (app) {
       // A new frame each time: changing the address of an existing one would add an extra Back step
       carry(app);
+      var at = app.url + (wanted(app) ? '#find=' + encodeURIComponent(wanted(app)) : '');
       var f = document.createElement('iframe');
-      f.title = app.name; f.src = app.url; f.allow = 'fullscreen; clipboard-write; web-share; screen-wake-lock; vibrate; autoplay';
+      f.title = app.name; f.src = at; f.allow = 'fullscreen; clipboard-write; web-share; screen-wake-lock; vibrate; autoplay';
       f.addEventListener('load', adopt);
       splash(app, f);
       page.replaceChildren(f);
-      $('full').href = app.url;
+      $('full').href = at;
       // Google does not count a change of the #/ part by itself, so tell it which app was opened (its name and address only)
       // (not for the first view: Google counts that by itself when it loads, after this)
       if (window.gtag && counted) gtag('event', 'page_view');
@@ -513,7 +528,7 @@
       $('renew').onclick = renew;
     }
     if (newer && !app) renew(true); else ready();
-    adopt(); more(false);
+    adopt(); more(false); swap(false);
     mark();
     if (here) scrollTo(0, 0); else back();
   }
@@ -652,6 +667,7 @@
     $('lang').textContent = w('other'); $('lang').title = w('otherHint'); $('lang').setAttribute('aria-label', w('otherHint'));
     $('solo').lastChild.textContent = w('solo'); $('solo').title = w('soloHint'); $('solo').setAttribute('aria-label', w('soloHint'));
     $('full').lastChild.textContent = w('full'); $('full').title = w('full'); $('full').setAttribute('aria-label', w('full'));
+    $('swap').title = w('swap'); $('swaps').setAttribute('aria-label', w('swap'));
     $('menu').setAttribute('aria-label', w('menu')); $('more').title = w('more'); $('more').setAttribute('aria-label', w('more'));
     [].forEach.call(tree.querySelectorAll('.part'), function (h) { h.textContent = w(h.dataset.part); });
     [].forEach.call(tree.querySelectorAll('.soon small'), function (t) { t.textContent = w('pending'); });
@@ -686,10 +702,20 @@
 
   // ---- Three dots (phones) ----
   function more(open) { $('extra').classList.toggle('open', open); $('more').setAttribute('aria-expanded', open); }
-  $('more').addEventListener('click', function (e) { e.stopPropagation(); more(!$('extra').classList.contains('open')); });
+  $('more').addEventListener('click', function (e) { e.stopPropagation(); swap(false); more(!$('extra').classList.contains('open')); });
   document.addEventListener('click', function () { more(false); });
   addEventListener('blur', function () { more(false); }); // a tap in the app
   addEventListener('keydown', function (e) { if (e.key === 'Escape') more(false); });
+
+  // ---- The name of the open app: favourites and recent apps, to switch without going home ----
+  function swap(open) {
+    if (open) $('swaps').innerHTML = quick(find(apps, route())) || '<p>' + w('noSwap') + '</p>';
+    $('swaps').hidden = !open; $('swap').setAttribute('aria-expanded', open);
+  }
+  $('swap').addEventListener('click', function (e) { e.stopPropagation(); more(false); swap($('swaps').hidden); });
+  document.addEventListener('click', function (e) { if (!e.target.closest('#swaps')) swap(false); });
+  addEventListener('blur', function () { swap(false); }); // a tap in the app
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('swaps').hidden) { swap(false); $('swap').focus(); } });
 
   // ---- Donate pop-up (Escape closes it by itself) ----
   $('donate').addEventListener('click', function () { $('gift').showModal(); });
