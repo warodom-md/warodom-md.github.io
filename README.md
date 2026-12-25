@@ -30,6 +30,9 @@ root address, because a service worker covers only the addresses below its own.
 - `hub.css`, `hub.js`: the page itself, in the Bedside UI style of the Adult Bronchodilator Device Guide (English and Thai, light and dark).
 - `apps/`: four apps that existed only as code pasted into the Google Site.
 - `assets/support-qr.jpg`: the PromptPay QR code, the same image as the Donate button in the other apps.
+- `tools/check.js`: the checks GitHub runs on each pull request (`.github/workflows/checks.yml`): the lists in `apps.js`, links, every app opened
+  on a phone and a computer without errors or sideways scrolling, and again offline. The pull request shows pass or fail; its Details page lists
+  what to fix. By hand: `node tools/check.js`. It does not read the medical content.
 - `sw.js`: offline support. The network comes first; the saved copy is used when it fails or takes over 5 seconds.
 
 Page addresses match the Google Site: `/chest/bronchodilator` is `#/chest/bronchodilator`.

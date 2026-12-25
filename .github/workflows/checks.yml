@@ -1,0 +1,48 @@
+# Checks each pull request, so it shows pass or fail before it is merged. Merging publishes the site.
+name: MED Library checks
+on:
+  pull_request:
+  workflow_dispatch: # by hand, from the Actions tab
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    name: Apps, links, phone layout, offline
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Get the test browser
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Check
+        run: node tools/check.js
+      - name: Install pages match apps.js
+        if: ${{ !cancelled() }}
+        run: |
+          node tools/install-pages.js > /dev/null
+          if [ -n "$(git status --porcelain -- '*.html' '*.webmanifest')" ]; then
+            git status --short -- '*.html' '*.webmanifest'
+            echo "::error title=Install pages::A name, address or description changed in apps.js. Run: node tools/install-pages.js"
+            exit 1
+          fi
+      - name: App details are up to date (does not block)
+        if: ${{ !cancelled() && hashFiles('tools/collect.js') != '' }}
+        run: node tools/collect.js --check || echo "::warning title=App details::Out of date, or an app could not be read. Run node tools/collect.js"
+      - name: Keep pictures of what failed
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: pictures-of-what-failed
+          path: check-output
+          if-no-files-found: ignore
