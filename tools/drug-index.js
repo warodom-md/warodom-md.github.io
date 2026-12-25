@@ -30,6 +30,7 @@ omeprazole famotidine metoclopramide acetylcysteine albumin octreotide
 sulbactam cefoperazone ceftolozane avibactam ceftaroline doripenem teicoplanin daptomycin cephalexin entecavir
 cefuroxime cefoxitin cefdinir cefotaxime aztreonam cefiderocol famciclovir nirmatrelvir bivalirudin tirofiban eptifibatide ertugliflozin exenatide miglitol topiramate lacosamide memantine amantadine pramipexole risperidone venlafaxine lithium levocetirizine risedronate ibandronate mirabegron solifenacin
 tobramycin plazomicin cloxacillin dicloxacillin nafcillin oxacillin benzathine cefadroxil cefaclor cefprozil cefpodoxime cefditoren cefotetan ceftobiprole vaborbactam relebactam durlobactam enmetazobactam norfloxacin sitafloxacin delafloxacin minocycline tigecycline eravacycline omadacycline tinidazole tedizolid telavancin dalbavancin oritavancin polymyxin isavuconazole posaconazole caspofungin micafungin anidulafungin terbinafine ribavirin letermovir peramivir baloxavir remdesivir
+roxithromycin fidaxomicin lincomycin chloramphenicol tetracycline fusidic gemifloxacin ceftibuten cefradine sultamicillin temocillin pivmecillinam sulopenem gepotidacin methenamine lefamulin quinupristin aminosalicylic
 `.trim().split(/\s+/);
 
 (async () => {
