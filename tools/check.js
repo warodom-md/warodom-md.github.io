@@ -4,11 +4,15 @@
 //   Links    every app, and every file saved for offline use, answers; other sites are only warned about
 //   Pages    home page, topics and every app open without an error or sideways scrolling, on a phone and a computer
 //   Offline  after "Save all apps for offline use", the home page and every app open without the server
+// One app from its own repository, before it is published there (.github/workflows/app-checks.yml): node tools/check.js --app DM_Guide=../dm_guide
+//   opens that app inside the live library, from that folder. Offline then means: once opened, it opens again without the server
 // Files of this repository are served from this folder. The apps in other repositories come from the live site.
 const fs = require('fs'), path = require('path'), http = require('http'), { chromium } = require('playwright');
 const root = path.join(__dirname, '..'), out = path.join(root, 'check-output'), SITE = 'https://warodom-md.github.io';
 const PHONE = { width: 375, height: 740 }, COMPUTER = { width: 1280, height: 800 };
-const only = process.argv.slice(2), wanted = ['Lists', 'Links', 'Pages', 'Offline'].filter((p) => !only.length || only.includes(p.toLowerCase()));
+const only = process.argv.slice(2), at = only.indexOf('--app');
+const [repo, folder] = at < 0 ? [] : only.splice(at, 2)[1].split('='); // the app to check by itself, and where its files are
+const wanted = (repo ? ['Links', 'Pages', 'Offline'] : ['Lists', 'Links', 'Pages', 'Offline']).filter((p) => !only.length || only.includes(p.toLowerCase()));
 const failed = [], warned = [], count = {};
 const fail = (part, where, what) => failed.push([part, where, what]);
 const test = (part, where, ok, what) => { count[part] = (count[part] || 0) + 1; if (!ok) fail(part, where, what); };
@@ -52,12 +56,12 @@ async function get(url, tries = 3) {
   }
 }
 async function answer(address) {
-  const p = decodeURIComponent(address.split(/[?#]/)[0]), file = path.join(root, p);
-  if (!file.startsWith(root)) return { status: 404 };
+  const p = decodeURIComponent(address.split(/[?#]/)[0]), own = repo && p.startsWith(`/${repo}/`);
+  const base = own ? path.resolve(folder) : root, file = path.join(base, own ? p.slice(repo.length + 1) : p);
+  if (!file.startsWith(base)) return { status: 404 };
   for (const f of [file, file + '.html', path.join(file, 'index.html')])
     if (fs.existsSync(f) && fs.statSync(f).isFile()) return { status: 200, type: TYPES[path.extname(f).slice(1)] || 'application/octet-stream', body: fs.readFileSync(f) };
-  const folder = p.split('/')[1];
-  if (!p.slice(1).includes('/') || fs.existsSync(path.join(root, folder))) return { status: 404 }; // it should be in this repository
+  if (own || !p.slice(1).includes('/') || fs.existsSync(path.join(root, p.split('/')[1]))) return { status: 404 }; // it should be in this repository
   return live[p] = live[p] || get(SITE + encodeURI(p));
 }
 const serve = async (req, res) => {
@@ -74,11 +78,13 @@ async function start() {
 // ---- Links ----
 async function links(MED, apps, outside) {
   const files = apps.flatMap((a) => [a.url].concat(a.opt.also || []).filter((u) => !/^http/.test(u)).map((u) => [a.name, u.replace(/^(?!\/)/, '/')]));
-  for (const p of MED.installable) for (const f of ['manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png']) files.push(['Install ' + p, `/install/${p}/${f}`]);
-  for (const p of MED.installable) files.push(['Install ' + p, '/' + p]);
-  for (const f of ['index.html', 'manifest.webmanifest']) // pictures, styles and scripts of the home page
+  if (!repo) for (const p of MED.installable) for (const f of ['manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png']) files.push(['Install ' + p, `/install/${p}/${f}`]);
+  if (!repo) for (const p of MED.installable) files.push(['Install ' + p, '/' + p]);
+  if (!repo) for (const f of ['index.html', 'manifest.webmanifest']) // pictures, styles and scripts of the home page
     for (const m of fs.readFileSync(path.join(root, f), 'utf8').matchAll(/"(?:src|href)"?\s*[:=]\s*"([^"#]+)"|(?:src|href)="([^"#]+)"/g)) if (!/^(https?|data):/.test(m[1] || m[2])) files.push([f, (m[1] || m[2]).replace(/^(?!\/)/, '/')]);
   await Promise.all(files.map(async ([where, u]) => { const r = await answer(u); test('Links', where, r.status === 200, `${u} answers ${r.status}`); }));
+  // The home page takes the app's dates from this line, and a rebuild from a source without it drops it (tools/collect.js)
+  if (repo) for (const a of apps) if (a.url.startsWith(`/${repo}/`) && !/<meta name="medlib"/.test((await answer(a.url)).body)) warned.push(['Links', a.name, 'the page has no <meta name="medlib"> line, so the home page does not see its new dates']);
   // Other sites may refuse robots or be down for an hour, and that should not hold back an update
   await Promise.all(outside.map(async (u) => { const r = await get(u, 2); if (r.status === 404 || r.status === 410) warned.push(['Links', 'Home page', `${u} answers ${r.status}`]); }));
 }
@@ -92,6 +98,7 @@ async function open(size, lang, theme, more) {
   return c;
 }
 // Open one address and note what is wrong with it. Gives back the links to other sites
+// app: true for an app inside the library, 'alone' for one at its own address, where it shows its own buttons
 async function look(part, base, c, where, hash, app) {
   const page = await c.newPage(), wrong = new Set();
   page.on('pageerror', (e) => wrong.add('error in the page: ' + String(e.message).split('\n')[0].slice(0, 200)));
@@ -99,11 +106,11 @@ async function look(part, base, c, where, hash, app) {
   try {
     await page.goto(base + '/' + hash, { waitUntil: 'load', timeout: 60000 });
     let frame = page.mainFrame();
-    if (app) {
+    if (app === true) {
       const el = await page.waitForSelector('#page > iframe', { timeout: 10000 });
       frame = await el.contentFrame();
       await frame.waitForLoadState('load', { timeout: 60000 });
-    } else await page.waitForSelector('#page h1', { timeout: 10000 });
+    } else if (!app) await page.waitForSelector('#page h1', { timeout: 10000 });
     // An app is open when it shows words; some draw themselves a moment after loading, or show them in a page inside (CARDIO HELPER, RHEUMA Guide)
     await frame.waitForFunction((least) => {
       const words = (d) => !d || !d.body ? 0 : d.body.innerText.trim().length + [...d.querySelectorAll('iframe')].reduce((n, f) => n + (f.getClientRects().length ? words(f.contentDocument) : 0), 0);
@@ -129,8 +136,9 @@ async function pages(MED, apps) {
   const outside = new Set(), jobs = [];
   for (const [device, size] of [['phone', PHONE], ['computer', COMPUTER]]) for (const [lang, theme] of [['en', 'light'], ['th', 'dark']]) {
     const c = await open(size, lang, theme, { serviceWorkers: 'block' }), how = ` (${device}, ${lang === 'th' ? 'Thai' : 'English'}, ${theme})`;
-    jobs.push(async () => (await look('Pages', base, c, 'Home page' + how, '')).forEach((u) => outside.add(u)));
-    if (device === 'phone') MED.groups.forEach((g) => jobs.push(() => look('Pages', base, c, 'Topic ' + g[2] + how, '#/' + g[0])));
+    if (!repo) jobs.push(async () => (await look('Pages', base, c, 'Home page' + how, '')).forEach((u) => outside.add(u)));
+    if (!repo && device === 'phone') MED.groups.forEach((g) => jobs.push(() => look('Pages', base, c, 'Topic ' + g[2] + how, '#/' + g[0])));
+    if (repo) apps.forEach((a) => jobs.push(() => look('Pages', base, c, a.name + ' by itself' + how, a.url.slice(1), 'alone')));
     if (device === 'phone' || lang === 'en') apps.forEach((a) => jobs.push(() => look('Pages', base, c, a.name + how, '#/' + a.path, true)));
   }
   await several(jobs);
@@ -144,16 +152,19 @@ async function offline(apps) {
   try {
     await page.goto(base + '/');
     await page.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 30000 }).catch(() => { throw new Error('the offline copy did not start; a file named in SHELL (sw.js) may be missing'); });
-    await page.click('#menu', { timeout: 10000 }); // on a phone the button is in the side menu
-    await page.click('#keep', { timeout: 10000 });
-    await page.waitForFunction(() => { const n = document.getElementById('keep-note').textContent; return n && !/^Saving/.test(n); }, null, { timeout: 300000 });
-    const note = await page.textContent('#keep-note');
-    test('Offline', 'Save all apps', /^All apps are saved/.test(note), note);
+    if (repo) await several(apps.map((a) => () => look('Offline', base, c, a.name + ' (first opening)', '#/' + a.path, true)));
+    else {
+      await page.click('#menu', { timeout: 10000 }); // on a phone the button is in the side menu
+      await page.click('#keep', { timeout: 10000 });
+      await page.waitForFunction(() => { const n = document.getElementById('keep-note').textContent; return n && !/^Saving/.test(n); }, null, { timeout: 300000 });
+      const note = await page.textContent('#keep-note');
+      test('Offline', 'Save all apps', /^All apps are saved/.test(note), note);
+    }
   } catch (e) { test('Offline', 'Save all apps', false, 'did not work: ' + e.message.split('\n')[0]); await c.close(); return; }
   await page.close();
   await c.setOffline(true);
   await new Promise((ok) => { server.close(ok); server.closeAllConnections(); });
-  await several([() => look('Offline', base, c, 'Home page', '')].concat(apps.map((a) => () => look('Offline', base, c, a.name, '#/' + a.path, true))));
+  await several((repo ? [] : [() => look('Offline', base, c, 'Home page', '')]).concat(apps.map((a) => () => look('Offline', base, c, a.name, '#/' + a.path, true))));
   await c.close();
 }
 
@@ -179,7 +190,9 @@ function report() {
 (async () => {
   fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out);
   try {
-    const { MED, apps } = lists();
+    const { MED, apps: all } = lists(), apps = all.filter((a) => !repo || [a.url].concat(a.opt.also || []).some((u) => u.startsWith(`/${repo}/`)));
+    if (repo) failed.length = 0; // the library's own lists are not this app's fault
+    if (!apps.length) throw new Error(repo + ' has no app in the library');
     const run = (part, f) => (wanted.includes(part) ? f() : []);
     browser = await chromium.launch();
     await Promise.all([
