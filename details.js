@@ -88,7 +88,7 @@ MED.sizes = {
   'tb-guide': 880,
   'thyroid-guide': 270,
   'time-of-death': 240,
-  'toxicology-guide': 450,
+  'toxicology-guide': 590,
   'travel-med-guide': 660,
   'warfarin': 590
 };
