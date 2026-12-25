@@ -167,6 +167,9 @@ MED.prefs = {
 // Each app keeps its own. Raise the version with each change people can see; one entry a day.
 // The library finds out by itself that a newer version is online (hub.js), so this is only for reading.
 MED.log = [
+  { v: '1.1.1', date: '2026-12-25',
+    en: ['Kidney Dose Helper: 23 more antibacterial and tuberculosis drugs, 234 in all, and more Thai-registered labels.'],
+    th: ['Kidney Dose Helper: เพิ่มยาต้านแบคทีเรียและยาวัณโรคอีก 23 ชนิด รวมเป็น 234 ชนิด และเพิ่มฉลากยาที่ขึ้นทะเบียนในไทย'] },
   { v: '1.1.0', date: '2026-12-24',
     en: ['Search finds drugs: type a name, such as losartan, to see the apps that include it.',
       'Opioid Dose is now marked BETA.',
@@ -204,7 +207,7 @@ MED.log = [
 // The day each app's content last changed, from the newest entry in its own update log. The home page shows "Updated" for 14 days
 // after it (hub.js), then stops by itself. Change the date when an app's content changes, not for a new look or a fix nobody sees.
 MED.updated = {
-  'kidney-dose-helper': '2026-12-24', 'genes-finder': '2026-12-24', 'warfarin': '2026-12-24', 'dld-guide': '2026-12-23', 'iv-fluids': '2026-12-23', 'procedures': '2026-12-23', 'bac-calculator': '2026-12-23',
+  'kidney-dose-helper': '2026-12-25', 'genes-finder': '2026-12-24', 'warfarin': '2026-12-24', 'dld-guide': '2026-12-23', 'iv-fluids': '2026-12-23', 'procedures': '2026-12-23', 'bac-calculator': '2026-12-23',
   'rheuma-guide': '2026-12-18', 'rr-counter': '2026-12-16', 'bronchodilator': '2026-12-15', 'tb-guide': '2026-12-13',
   'ekg-simulator': '2026-12-11', 'pathogen-map': '2026-12-11'
 };
@@ -241,7 +244,7 @@ MED.words = {
   'tb-guide': 'tuberculosis rifampicin isoniazid pyrazinamide ethambutol mdr',
   'hiv-guide': 'antiretroviral arv art prep pep aids cd4 opportunistic dolutegravir เอดส์ ยาต้านไวรัส',
   'travel-med-guide': 'malaria yellow fever altitude rabies typhoid diarrhea diarrhoea dengue มาลาเรีย ท้องเสีย',
-  'kidney-dose-helper': 'renal dosing dose adjustment creatinine clearance cockcroft-gault egfr ckd ckd-epi hemodialysis haemodialysis dialysis crrt cvvh cvvhd cvvhdf sled antibiotic cefepime co-trimoxazole acyclovir vancomycin digoxin levofloxacin gentamicin nitrofurantoin penicillin sacubitril valsartan entresto lixisenatide glipizide glibenclamide glyburide pioglitazone acarbose gliclazide vildagliptin gemigliptin repaglinide mitiglinide miglitol diabetes tuberculosis tb rifampicin rifampin antifungal antiviral hiv bictegravir biktarvy atovaquone proguanil malarone durlobactam enmetazobactam วัณโรค เบาหวาน ปรับขนาดยา ไต ไตวาย ไตเรื้อรัง ฟอกเลือด',
+  'kidney-dose-helper': 'renal dosing dose adjustment creatinine clearance cockcroft-gault egfr ckd ckd-epi hemodialysis haemodialysis dialysis crrt cvvh cvvhd cvvhdf sled antibiotic cefepime co-trimoxazole acyclovir vancomycin digoxin levofloxacin gentamicin nitrofurantoin penicillin sacubitril valsartan entresto lixisenatide glipizide glibenclamide glyburide pioglitazone acarbose gliclazide vildagliptin gemigliptin repaglinide mitiglinide miglitol diabetes tuberculosis tb rifampicin rifampin antifungal antiviral hiv bictegravir biktarvy atovaquone proguanil malarone durlobactam enmetazobactam roxithromycin rifaximin fidaxomicin lincomycin chloramphenicol tetracycline fusidic acid fucidin gemifloxacin ceftibuten cefradine cephradine cefoperazone sultamicillin unasyn temocillin pivmecillinam sulopenem gepotidacin methenamine lefamulin quinupristin dalfopristin rifapentine ethionamide prothionamide aminosalicylic pas clofazimine วัณโรค เบาหวาน ปรับขนาดยา ไต ไตวาย ไตเรื้อรัง ฟอกเลือด',
   'ons-guide': 'tube feeding malnutrition protein calorie kcal โปรตีน พลังงาน',
   'blood-products': 'transfusion prc lprc ffp platelet cryoprecipitate massive anemia ให้เลือด เกล็ดเลือด',
   'rheuma-guide': 'lupus sle rheumatoid arthritis gout vasculitis methotrexate myositis scleroderma steroid prednisolone spondyloarthritis เก๊าท์ สเตียรอยด์',
