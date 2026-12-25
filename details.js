@@ -17,7 +17,7 @@ MED.updated = {
   'rheuma-guide': '2026-12-25',
   'rr-counter': '2026-12-16',
   'tb-guide': '2026-12-13',
-  'toxicology-guide': '2026-12-25',
+  'toxicology-guide': '2026-12-26',
   'warfarin': '2026-12-24'
 };
 // The month each app's content was last checked against its sources. An app that is not here has no such check on record and shows N/A.
@@ -88,7 +88,7 @@ MED.sizes = {
   'tb-guide': 880,
   'thyroid-guide': 270,
   'time-of-death': 240,
-  'toxicology-guide': 590,
+  'toxicology-guide': 660,
   'travel-med-guide': 660,
   'warfarin': 590
 };
