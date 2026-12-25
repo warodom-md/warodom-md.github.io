@@ -14,7 +14,7 @@
     en: {
       other: 'ไทย', otherHint: 'เปลี่ยนเป็นภาษาไทย', home: 'Home', search: 'Search apps or drugs', has: 'Includes <b>{0}</b>', menu: 'Menu', all: 'All', full: 'Full page', swap: 'Switch app', noSwap: 'Apps you star or open are listed here.',
       dark: 'Dark mode', light: 'Light mode', lead: 'Bedside medical apps in one place.', care: 'Decision support for healthcare professionals',
-      log: 'Update log', fresh: 'Updated', newer: 'New version ready', renew: 'Update', more: 'More', form: 'Feedback', formTitle: 'Send feedback (opens a form in a new tab)', solo: 'Install', soloHint: 'Install only this app', soloMenu: 'Open the browser menu and choose <b>Install</b> or <b>Add to Home screen</b>.', soloChat: 'Already installed? Open it from its icon. If you came from LINE or Facebook, open this page in Chrome first.', install: 'Install app', save: 'Save for offline (25 MB)', none: 'No app matches.', clear: 'Show all apps', showing: '<b>{0}</b> of <b>{1}</b> apps',
+      log: 'Update log', checked: 'Sources checked: {0}', fresh: 'Updated', newer: 'New version ready', renew: 'Update', more: 'More', form: 'Feedback', formTitle: 'Send feedback (opens a form in a new tab)', solo: 'Install', soloHint: 'Install only this app', soloMenu: 'Open the browser menu and choose <b>Install</b> or <b>Add to Home screen</b>.', soloChat: 'Already installed? Open it from its icon. If you came from LINE or Facebook, open this page in Chrome first.', install: 'Install app', save: 'Save for offline (25 MB)', none: 'No app matches.', clear: 'Show all apps', showing: '<b>{0}</b> of <b>{1}</b> apps',
       soon: 'In construction', noApps: 'Pending apps', pending: 'Pending', fav: 'Favourites', list: 'List', grid: 'Icons', sort: 'Sort apps', filter: 'Filter', show: 'Show', live: 'Current', making: '<b>{0}</b> in construction', unfilter: 'Clear filter', kind: 'Kind of app', guide: 'Guides', tool: 'Calculators and tools', sim: 'Simulators', medicine: 'Internal Medicine', acute: 'Acute care', special: 'Other specialties', wipeAll: 'Clear', see: 'Show {0} apps', seeOne: 'Show 1 app', seeNone: 'Show', topic: 'By topic', most: 'Most apps', apps: '{0} apps', one: '1 app', az: 'Name A–Z', big: 'Largest first', small: 'Smallest first', wipe: 'Clear search', similar: 'No exact match for <b>{0}</b>. Closest:', recent: 'Recent', pin: 'Add {0} to favourites', open: 'Show {0} apps',
       ios: 'To install on iPhone or iPad: tap Share, then Add to Home Screen.', saving: 'Saving {0} of {1}…',
       saved: 'All apps are saved and open without internet. Pathogen Map pictures are saved as you view them.',
@@ -26,7 +26,7 @@
     th: {
       other: 'EN', otherHint: 'Switch to English', home: 'หน้าแรก', search: 'ค้นหาแอปหรือชื่อยา', has: 'มี <b>{0}</b>', menu: 'เมนู', all: 'ทั้งหมด', full: 'เต็มหน้า', swap: 'สลับแอป', noSwap: 'แอปที่ติดดาวหรือเพิ่งเปิดจะแสดงที่นี่',
       dark: 'โหมดมืด', light: 'โหมดสว่าง', lead: 'รวมแอปทางการแพทย์สำหรับใช้ข้างเตียง', care: 'เครื่องมือช่วยตัดสินใจสำหรับบุคลากรทางการแพทย์',
-      log: 'ประวัติการอัปเดต', fresh: 'เพิ่งอัปเดต', newer: 'มีเวอร์ชันใหม่', renew: 'อัปเดต', more: 'เพิ่มเติม', form: 'ข้อเสนอแนะ', formTitle: 'ส่งข้อเสนอแนะ (เปิดแบบฟอร์มในแท็บใหม่)', solo: 'ติดตั้ง', soloHint: 'ติดตั้งเฉพาะแอปนี้', soloMenu: 'เปิดเมนูของเบราว์เซอร์ แล้วเลือก<b>ติดตั้ง</b>หรือ<b>เพิ่มลงในหน้าจอหลัก</b>', soloChat: 'หากติดตั้งแล้ว ให้เปิดจากไอคอน หากเปิดจาก LINE หรือ Facebook ให้เปิดหน้านี้ใน Chrome ก่อน', install: 'ติดตั้งแอป', save: 'บันทึกไว้ใช้ออฟไลน์ (25 MB)', none: 'ไม่พบแอปที่ค้นหา', clear: 'แสดงแอปทั้งหมด', showing: 'แสดง <b>{0}</b> จาก <b>{1}</b> แอป',
+      log: 'ประวัติการอัปเดต', checked: 'ตรวจสอบแหล่งอ้างอิงล่าสุด: {0}', fresh: 'เพิ่งอัปเดต', newer: 'มีเวอร์ชันใหม่', renew: 'อัปเดต', more: 'เพิ่มเติม', form: 'ข้อเสนอแนะ', formTitle: 'ส่งข้อเสนอแนะ (เปิดแบบฟอร์มในแท็บใหม่)', solo: 'ติดตั้ง', soloHint: 'ติดตั้งเฉพาะแอปนี้', soloMenu: 'เปิดเมนูของเบราว์เซอร์ แล้วเลือก<b>ติดตั้ง</b>หรือ<b>เพิ่มลงในหน้าจอหลัก</b>', soloChat: 'หากติดตั้งแล้ว ให้เปิดจากไอคอน หากเปิดจาก LINE หรือ Facebook ให้เปิดหน้านี้ใน Chrome ก่อน', install: 'ติดตั้งแอป', save: 'บันทึกไว้ใช้ออฟไลน์ (25 MB)', none: 'ไม่พบแอปที่ค้นหา', clear: 'แสดงแอปทั้งหมด', showing: 'แสดง <b>{0}</b> จาก <b>{1}</b> แอป',
       soon: 'กำลังพัฒนา', noApps: 'รอเพิ่มแอป', pending: 'รอเพิ่ม', fav: 'รายการโปรด', list: 'รายการ', grid: 'ไอคอน', sort: 'เรียงลำดับแอป', filter: 'ตัวกรอง', show: 'แสดง', live: 'ใช้งานได้แล้ว', making: 'กำลังพัฒนา <b>{0}</b> แอป', unfilter: 'ล้างตัวกรอง', kind: 'ประเภทแอป', guide: 'คู่มือ', tool: 'เครื่องคำนวณและเครื่องมือ', sim: 'แบบจำลอง', medicine: 'อายุรศาสตร์', acute: 'ภาวะฉุกเฉินและวิกฤต', special: 'สาขาอื่น', wipeAll: 'ล้าง', see: 'แสดง {0} แอป', seeOne: 'แสดง 1 แอป', seeNone: 'แสดง', topic: 'ตามหมวด', most: 'แอปมากสุดก่อน', apps: '{0} แอป', one: '1 แอป', az: 'ชื่อ A–Z', big: 'ใหญ่สุดก่อน', small: 'เล็กสุดก่อน', wipe: 'ล้างคำค้นหา', similar: 'ไม่พบ <b>{0}</b> ตรงตัว รายการที่ใกล้เคียง:', recent: 'เปิดล่าสุด', pin: 'เพิ่ม {0} ในรายการโปรด', open: 'แสดงแอปในหมวด {0}',
       ios: 'ติดตั้งบน iPhone หรือ iPad: แตะแชร์ แล้วเลือกเพิ่มไปยังหน้าจอโฮม', saving: 'กำลังบันทึก {0} จาก {1}…',
       saved: 'บันทึกครบทุกแอปแล้ว เปิดใช้ได้โดยไม่ต้องต่ออินเทอร์เน็ต ภาพใน Pathogen Map จะบันทึกเมื่อเปิดดู',
@@ -432,6 +432,17 @@
   }
   function agree(d) { match(d); setTimeout(match, 700, d); } // the second look is for quick taps and slow pages
   function each(f) { var fr = page.querySelector(':scope > iframe'); if (fr) docs(fr).forEach(f); }
+  function sourced(d) { // the month its sources were last checked (MED.checked), under the version number of the app (version.js)
+    var app = find(apps, route()), line = d.getElementById('bv-line'), note = d.getElementById('medlib-checked');
+    if (!line || !app) return;
+    if (!note) {
+      note = d.createElement('span');
+      note.id = 'medlib-checked'; note.style.cssText = 'display:block;margin-top:10px;font-size:12px;line-height:1.4;opacity:.75';
+      line.appendChild(note);
+    }
+    var on = MED.checked[slugOf(app)], t = w('checked', on ? new Date(on + '-01T00:00').toLocaleDateString(lang === 'th' ? 'th-TH' : 'en-GB', { month: 'short', year: 'numeric' }) : 'N/A');
+    if (note.textContent !== t) note.textContent = t;
+  }
   function adopt() {
     var tongue = false;
     each(function (d) {
@@ -441,6 +452,7 @@
         css.id = 'medlib-bar'; css.textContent = '[data-in-bar],.bd-pair,button:is(' + GIFT + '),a:is(' + FORM + '){display:none!important}';
         d.head.appendChild(css);
       }
+      sourced(d);
       var o = own(d);
       if (o && o.lang) tongue = true;
     });
