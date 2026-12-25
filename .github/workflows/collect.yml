@@ -1,0 +1,32 @@
+# Every morning (06:10 in Thailand): reads the live apps with tools/collect.js. When details.js or drugs.js would change, it puts the
+# change in a pull request, so nothing reaches the live site until that is merged. It can also be started by hand (Run workflow).
+# Opening the pull request needs Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests".
+name: Collect app details
+on:
+  schedule:
+    - cron: '10 23 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency: collect
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: node tools/collect.js | tee "$RUNNER_TEMP/changes.txt"
+        shell: bash # stops when collect.js fails, also before the pipe
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet -- details.js drugs.js && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c collected-details
+          git commit -m 'Update app details from the live apps' -- details.js drugs.js
+          git push --force origin collected-details
+          if [ -n "$(gh pr list --head collected-details --state open --json number --jq '.[].number')" ]; then exit 0; fi
+          { echo 'Written by tools/collect.js from the live apps.'; echo '```'; cat "$RUNNER_TEMP/changes.txt"; echo '```'; } > "$RUNNER_TEMP/body.md"
+          gh pr create --base main --head collected-details --title 'Update app details from the live apps' --body-file "$RUNNER_TEMP/body.md"

@@ -1,11 +1,7 @@
-// Which apps include each drug: writes drugs.js, used by the search in hub.js.
-//   node tools/drug-index.js          reads the apps on the live site
-//   node tools/drug-index.js FOLDER   reads FOLDER/<app slug>.html instead
+// Which apps include each drug, for drugs.js, used by the search in hub.js. tools/collect.js runs this with the text of every app.
 // A drug counts for an app when its name is there at least MIN times. Most mentions first, with less weight in a long app.
-// Add a name to NAMES to make it searchable. Run this again after an app gains or loses drugs.
-const fs = require('fs'), path = require('path');
-const MED = new Function('var MED = {}, window = { set MED(v) { MED = v; } };' + fs.readFileSync(path.join(__dirname, '../apps.js'), 'utf8') + ';return MED;')();
-const MIN = 3, SITE = 'https://warodom-md.github.io';
+// Add a name to NAMES to make it searchable.
+const MIN = 3;
 
 const NAMES = `
 amlodipine nifedipine felodipine lercanidipine manidipine nicardipine diltiazem verapamil
@@ -33,26 +29,20 @@ tobramycin plazomicin cloxacillin dicloxacillin nafcillin oxacillin benzathine c
 roxithromycin fidaxomicin lincomycin chloramphenicol tetracycline fusidic gemifloxacin ceftibuten cefradine sultamicillin temocillin pivmecillinam sulopenem gepotidacin methenamine lefamulin quinupristin aminosalicylic
 `.trim().split(/\s+/);
 
-(async () => {
-  const apps = MED.groups.flatMap((g) => g[3].map((a) => ({ slug: a[0], urls: [a[3].split('#')[0]].concat(((a[4] || {}).also || []).filter((u) => u[0] === '/')) })));
-  const count = {};
-  await Promise.all(apps.map(async (a) => {
-    let text = '';
-    for (const u of a.urls) {
-      if (process.argv[2]) { if (u === a.urls[0]) text += fs.readFileSync(path.join(process.argv[2], a.slug + '.html'), 'utf8'); continue; }
-      const r = await fetch(SITE + u.replace(/^(?!\/)/, '/'));
-      if (!r.ok) throw new Error(u + ' ' + r.status); // never write a list with an app missing
-      text += await r.text();
-    }
-    const n = count[a.slug] = { all: 0 };
-    for (const x of text.replace(/base64,[A-Za-z0-9+/=]+/g, ' ').replace(/\\[nrt]/g, ' ').toLowerCase().match(/[a-z]{5,}/g) || []) { n[x] = (n[x] || 0) + 1; n.all++; }
-  }));
+// texts: { app slug: the text of its files }
+module.exports = (texts) => {
+  const count = {}, slugs = Object.keys(texts);
+  for (const s of slugs) {
+    const n = count[s] = { all: 0 };
+    for (const x of texts[s].replace(/base64,[A-Za-z0-9+/=]+/g, ' ').replace(/\\[nrt]/g, ' ').toLowerCase().match(/[a-z]{5,}/g) || []) { n[x] = (n[x] || 0) + 1; n.all++; }
+  }
   const weight = (s, d) => count[s][d] / Math.sqrt(count[s].all);
   const lines = [], none = [];
   [...new Set(NAMES)].sort().forEach((d) => {
-    const at = apps.map((a) => a.slug).filter((s) => (count[s][d] || 0) >= MIN).sort((a, b) => weight(b, d) - weight(a, d));
+    const at = slugs.filter((s) => (count[s][d] || 0) >= MIN).sort((a, b) => weight(b, d) - weight(a, d));
     if (at.length) lines.push(`  ${d}: '${at.join(' ')}'`); else none.push(d);
   });
-  fs.writeFileSync(path.join(__dirname, '../drugs.js'), '// Written by tools/drug-index.js: the apps that include each drug, where it matters most first. Do not edit by hand.\nMED.drugs = {\n' + lines.join(',\n') + '\n};\n');
-  console.log(lines.length + ' drugs. In no app: ' + none.join(' '));
-})();
+  return { lines, none };
+};
+
+if (require.main === module) require('./collect.js'); // the command that writes the files
