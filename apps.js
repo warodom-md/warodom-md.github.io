@@ -169,9 +169,11 @@ MED.prefs = {
 MED.log = [
   { v: '1.1.1', date: '2026-12-25',
     en: ['Under its version number, each app shows the month its sources were last checked. N/A means no check is on record.',
+      'Search for a drug and tap DM Guide, DLD Guide or Anti-Arrhythmics: the app opens at that drug.',
       'Home page: "Updated" now also marks DM Guide, HT Guide, Genogram Maker, CARDIO HELPER, EKG Simulator and RHEUMA Guide.',
       'Kidney Dose Helper: 23 more antibacterial and tuberculosis drugs, 234 in all, and more Thai-registered labels. New "My drugs" list: all of a patient\'s drugs and doses together.'],
     th: ['แต่ละแอปแสดงเดือนที่ตรวจสอบแหล่งอ้างอิงล่าสุด ใต้เลขเวอร์ชัน N/A คือไม่มีบันทึกการตรวจสอบ',
+      'ค้นหาชื่อยาแล้วแตะ DM Guide, DLD Guide หรือ Anti-Arrhythmics แอปจะเปิดที่ยานั้นทันที',
       'หน้าแรก: ป้าย "เพิ่งอัปเดต" แสดงที่ DM Guide, HT Guide, Genogram Maker, CARDIO HELPER, EKG Simulator และ RHEUMA Guide ด้วย',
       'Kidney Dose Helper: เพิ่มยาต้านแบคทีเรียและยาวัณโรคอีก 23 ชนิด รวมเป็น 234 ชนิด และเพิ่มฉลากยาที่ขึ้นทะเบียนในไทย มี "ยาของผู้ป่วย" ใหม่ ดูขนาดยาทุกตัวของผู้ป่วยพร้อมกัน'] },
   { v: '1.1.0', date: '2026-12-24',
@@ -231,7 +233,7 @@ MED.checked = {
 
 // Apps that can open at a drug: the home search adds #find=meropenem to their address, and the app shows that drug.
 // An app belongs here when its own code reads #find=.
-MED.finds = ['kidney-dose-helper', 'bronchodilator'];
+MED.finds = ['kidney-dose-helper', 'bronchodilator', 'dm-guide', 'dld-guide', 'anti-arrhythmics'];
 
 // Extra words the search finds an app by, besides its name, its group and its one-line descriptions
 MED.words = {
