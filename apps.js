@@ -15,7 +15,7 @@ window.MED = {
     ['cardio', '💚', 'CARDIO', [
       ['cvs-exam', '❤️', 'CVS Exam', '/CVS_Exam_Guide/cvs-exam-guide.html', { en: 'Heart exam and auscultation', th: 'การตรวจและฟังเสียงหัวใจ' }],
       ['ekg-simulator', '❤️', 'EKG Simulator', '/EKG_SIMULATOR/ekg-simulator.html', { en: '60 live rhythms and patterns', th: 'จำลอง EKG 60 รูปแบบแบบเคลื่อนไหว', beta: true }],
-      ['cardio-helper', '❤️', 'CARDIO HELPER', '/CARDIO-SUITE/af-care-suite.html#warf', { en: 'AF, HF, HTN, DOAC, warfarin, peri-op', th: 'AF, HF, HTN, DOAC, warfarin, ก่อนผ่าตัด' }],
+      ['cardio-helper', '❤️', 'Cardio Helper', '/CARDIO-SUITE/af-care-suite.html#warf', { en: 'AF, HF, HTN, DOAC, warfarin, peri-op', th: 'AF, HF, HTN, DOAC, warfarin, ก่อนผ่าตัด' }],
       ['warfarin', '💊', 'Warfarin', '/Warfarin_Guide/warfarin-planner.html', { en: 'Warfarin dosing by INR', th: 'ปรับขนาดยา warfarin ตามค่า INR' }],
       ['diuretics', '💊', 'Diuretics', '/Diuretics_Guide/diuretic-guide.html', { en: '24 diuretics at the bedside', th: 'ข้อมูลยาขับปัสสาวะ 24 ชนิด' }],
       ['anti-arrhythmics', '💊', 'Anti-Arrhythmics', '/Antiarrhythmic_Guide/antiarrhythmic-guide.html', { en: '27 antiarrhythmic and related drugs', th: 'ยาหัวใจเต้นผิดจังหวะ 27 ชนิด' }],
@@ -42,7 +42,7 @@ window.MED = {
     ]],
     ['icu', '📈', 'ICU', [
       ['iv-fluids', '💧', 'IV Fluids', '/Adult-IV-Guide-App/iv-fluid-guide.html', { en: 'Crystalloid IV fluids compared', th: 'เปรียบเทียบสารน้ำ crystalloid' }],
-      ['procedures', '💉', 'Procedures', 'apps/bedside-consent-advisor.html', { en: 'Indications, risks and consent', th: 'ข้อบ่งชี้ ความเสี่ยง และความยินยอม', home: 'Procedures Advise' }]
+      ['procedures', '💉', 'Procedures', 'apps/bedside-consent-advisor.html', { en: 'Indications, risks and consent', th: 'ข้อบ่งชี้ ความเสี่ยง และความยินยอม', home: 'Procedures Advice' }]
     ]],
     ['neuro', '🧠', 'NEURO', [
       ['gait-simulator', '🧠', 'GAIT Simulator', 'apps/gait-simulator.html', { en: '26 gait patterns, animated', th: 'จำลองท่าเดินผิดปกติ 26 แบบ' }]
@@ -50,7 +50,7 @@ window.MED = {
     ['id', '🦠', 'ID', [
       ['pathogen-map', '🦠', 'Pathogen Map', '/Pathogen_Map/pathogen-map.html', { en: 'Pathogens, with pictures', th: 'แผนที่เชื้อก่อโรคพร้อมภาพประกอบ', beta: true }],
       ['tb-guide', '🦠', 'TB Guide', '/TB_Regimen_Guide/tb-regimen-guide.html', { en: 'Adult TB treatment, NTP 2021', th: 'การรักษาวัณโรคในผู้ใหญ่ ตาม NTP 2021' }],
-      ['hiv-guide', '🦠', 'HIV GUIDE', '/HIV_Guide/hiv-guide.html', { en: 'HIV treatment and prevention', th: 'การรักษาและป้องกันเอชไอวีในประเทศไทย' }],
+      ['hiv-guide', '🦠', 'HIV Guide', '/HIV_Guide/hiv-guide.html', { en: 'HIV treatment and prevention', th: 'การรักษาและป้องกันเอชไอวีในประเทศไทย' }],
       ['travel-med-guide', '✈️', 'Travel Med Guide', '/Travel_Med_Guide/travel-medicine.html', { en: 'Travel medicine at the bedside', th: 'เวชศาสตร์การเดินทาง' }]
     ]],
     ['nutrition', '🍎', 'NUTRITION', [
@@ -170,11 +170,17 @@ MED.log = [
   { v: '1.1.1', date: '2026-12-25',
     en: ['Under its version number, each app shows the month its sources were last checked. N/A means no check is on record.',
       'Search for a drug and tap DM Guide, DLD Guide or Anti-Arrhythmics: the app opens at that drug.',
-      'Home page: "Updated" now also marks DM Guide, HT Guide, Genogram Maker, CARDIO HELPER, EKG Simulator and RHEUMA Guide.',
+      'Home page: "Updated" now also marks DM Guide, HT Guide, Genogram Maker, Cardio Helper, EKG Simulator and RHEUMA Guide. The mark is now a small dot, shown for 7 days.',
+      'Home page on phones: apps start higher up. "Save for offline" is in the side menu, and "Install app" is beside the title.',
+      'Tap the empty search box to see your recent searches and examples. Recent searches stay on this device.',
+      'Names tidied: Cardio Helper, HIV Guide and Procedures Advice.',
       'Kidney Dose Helper: 23 more antibacterial and tuberculosis drugs, 234 in all, and more Thai-registered labels. New "My drugs" list: all of a patient\'s drugs and doses together.'],
     th: ['แต่ละแอปแสดงเดือนที่ตรวจสอบแหล่งอ้างอิงล่าสุด ใต้เลขเวอร์ชัน N/A คือไม่มีบันทึกการตรวจสอบ',
       'ค้นหาชื่อยาแล้วแตะ DM Guide, DLD Guide หรือ Anti-Arrhythmics แอปจะเปิดที่ยานั้นทันที',
-      'หน้าแรก: ป้าย "เพิ่งอัปเดต" แสดงที่ DM Guide, HT Guide, Genogram Maker, CARDIO HELPER, EKG Simulator และ RHEUMA Guide ด้วย',
+      'หน้าแรก: ป้าย "เพิ่งอัปเดต" แสดงที่ DM Guide, HT Guide, Genogram Maker, Cardio Helper, EKG Simulator และ RHEUMA Guide ด้วย ป้ายนี้เปลี่ยนเป็นจุดเล็ก แสดง 7 วัน',
+      'หน้าแรกบนโทรศัพท์: รายการแอปอยู่สูงขึ้น ปุ่ม "บันทึกไว้ใช้ออฟไลน์" ย้ายไปอยู่ในเมนูด้านข้าง และปุ่ม "ติดตั้งแอป" อยู่ข้างชื่อ',
+      'แตะช่องค้นหาที่ว่างเพื่อดูคำที่ค้นหาล่าสุดและตัวอย่าง คำที่ค้นหาเก็บไว้ในเครื่องนี้เท่านั้น',
+      'ปรับชื่อแอป: Cardio Helper, HIV Guide และ Procedures Advice',
       'Kidney Dose Helper: เพิ่มยาต้านแบคทีเรียและยาวัณโรคอีก 23 ชนิด รวมเป็น 234 ชนิด และเพิ่มฉลากยาที่ขึ้นทะเบียนในไทย มี "ยาของผู้ป่วย" ใหม่ ดูขนาดยาทุกตัวของผู้ป่วยพร้อมกัน'] },
   { v: '1.1.0', date: '2026-12-24',
     en: ['Search finds drugs: type a name, such as losartan, to see the apps that include it.',
@@ -216,6 +222,9 @@ MED.updated = {}; MED.checked = {}; MED.sizes = {};
 // Apps that can open at a drug: the home search adds #find=meropenem to their address, and the app shows that drug.
 // An app belongs here when its own code reads #find=.
 MED.finds = ['kidney-dose-helper', 'bronchodilator', 'dm-guide', 'dld-guide', 'anti-arrhythmics'];
+
+// Examples shown under the empty search box. Most are drugs, so people see that the search finds those too
+MED.tries = ['amiodarone', 'meropenem', 'metformin', 'gout', 'chest tube'];
 
 // Extra words the search finds an app by, besides its name, its group and its one-line descriptions
 MED.words = {
