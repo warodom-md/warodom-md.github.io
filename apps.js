@@ -217,7 +217,7 @@ MED.updated = {
 
 // The month each app's content was last checked against its sources, shown beside its version number as "Sources checked" (hub.js).
 // It comes from the app's own page or update log. Change it only after such a check, not for a new look or one corrected line.
-// An app that is not here has no such check on record and shows N/A. Genogram Maker has no version number, so it shows nothing.
+// An app that is not here has no such check on record and shows N/A. Genogram Maker shows its own, in its Help tab.
 MED.checked = {
   'bronchodilator': '2026-12', 'cardio-helper': '2026-12', 'warfarin': '2026-12', 'rr-counter': '2026-12', 'dm-guide': '2026-12', 'dld-guide': '2026-12',
   'procedures': '2026-12', 'pathogen-map': '2026-12', 'tb-guide': '2026-12', 'rheuma-guide': '2026-12', 'kidney-dose-helper': '2026-12',
