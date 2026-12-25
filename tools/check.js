@@ -144,9 +144,10 @@ async function offline(apps) {
   try {
     await page.goto(base + '/');
     await page.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 30000 }).catch(() => { throw new Error('the offline copy did not start; a file named in SHELL (sw.js) may be missing'); });
-    await page.click('#save', { timeout: 10000 });
-    await page.waitForFunction(() => { const n = document.getElementById('note').textContent; return n && !/^Saving/.test(n); }, null, { timeout: 300000 });
-    const note = await page.textContent('#note');
+    await page.click('#menu', { timeout: 10000 }); // on a phone the button is in the side menu
+    await page.click('#keep', { timeout: 10000 });
+    await page.waitForFunction(() => { const n = document.getElementById('keep-note').textContent; return n && !/^Saving/.test(n); }, null, { timeout: 300000 });
+    const note = await page.textContent('#keep-note');
     test('Offline', 'Save all apps', /^All apps are saved/.test(note), note);
   } catch (e) { test('Offline', 'Save all apps', false, 'did not work: ' + e.message.split('\n')[0]); await c.close(); return; }
   await page.close();
