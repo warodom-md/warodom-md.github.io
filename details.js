@@ -74,7 +74,7 @@ MED.sizes = {
   'ht-guide': 760,
   'icd-simulator': 600,
   'iv-fluids': 650,
-  'kidney-dose-helper': 640,
+  'kidney-dose-helper': 760,
   'o2-venturi-magic-box': 150,
   'ons-guide': 1430,
   'opiod-dose': 500,
