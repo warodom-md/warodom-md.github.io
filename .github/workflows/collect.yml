@@ -9,6 +9,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  actions: write # to start checks.yml
 concurrency: collect
 jobs:
   collect:
@@ -27,6 +28,7 @@ jobs:
           git switch -c collected-details
           git commit -m 'Update app details from the live apps' -- details.js drugs.js
           git push --force origin collected-details
+          gh workflow run checks.yml --ref collected-details # GitHub does not start it by itself for a pull request made here
           if [ -n "$(gh pr list --head collected-details --state open --json number --jq '.[].number')" ]; then exit 0; fi
           { echo 'Written by tools/collect.js from the live apps.'; echo '```'; cat "$RUNNER_TEMP/changes.txt"; echo '```'; } > "$RUNNER_TEMP/body.md"
           gh pr create --base main --head collected-details --title 'Update app details from the live apps' --body-file "$RUNNER_TEMP/body.md"
