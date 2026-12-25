@@ -171,9 +171,9 @@ MED.prefs = {
 // The library finds out by itself that a newer version is online (hub.js), so this is only for reading.
 MED.log = [
   { v: '1.1.2', date: '2026-12-26',
-    en: ['Toxicology Guide: 36 more poisonings, 53 in all, from Ramathibodi Poison Center. Filter, sort and an icon on every card.',
+    en: ['Toxicology Guide: 36 more poisonings, 53 in all, from Ramathibodi Poison Center. 7 more from other sources, radiation and alcohol among them. Filter, sort and an icon on every card.',
       'Kidney Dose Helper: 34 common ward drugs, 293 in all: amlodipine, aspirin, omeprazole, phenytoin, diuretics, blood pressure drugs, statins, heparin, warfarin, paracetamol and others.'],
-    th: ['Toxicology Guide: เพิ่มภาวะพิษ 36 หัวข้อ รวมเป็น 53 หัวข้อ จากศูนย์พิษวิทยารามาธิบดี มีตัวกรอง การเรียงลำดับ และไอคอนบนทุกการ์ด',
+    th: ['Toxicology Guide: เพิ่มภาวะพิษ 36 หัวข้อ รวมเป็น 53 หัวข้อ จากศูนย์พิษวิทยารามาธิบดี และอีก 7 หัวข้อจากแหล่งอื่น เช่น รังสีและสุรา มีตัวกรอง การเรียงลำดับ และไอคอนบนทุกการ์ด',
       'Kidney Dose Helper: เพิ่มยาที่ใช้บ่อยในหอผู้ป่วย 34 ชนิด รวมเป็น 293 ชนิด: amlodipine, aspirin, omeprazole, phenytoin, ยาขับปัสสาวะ ยาลดความดันโลหิต statin, heparin, warfarin, paracetamol และอื่น ๆ'] },
   { v: '1.1.1', date: '2026-12-25',
     en: ['Under its version number, each app shows the month its sources were last checked. N/A means no check is on record.',
