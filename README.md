@@ -16,13 +16,15 @@ root address, because a service worker covers only the addresses below its own.
   and presses the last two itself. It finds them by their labels ("Support this ...", "Send feedback ...", "Dark mode", "ไทย" / "EN"), so keep such labels in a new app.
 - `MED.log` in `apps.js` is the version number and update log of the library, shown at the bottom of the home page. Installed apps
   find a new version by the date of the files on the site, not by this number.
-- `MED.updated` in `apps.js` is the day each app's content last changed. The home page shows "Updated" on it for 14 days.
-- `MED.checked` in `apps.js` is the month each app's content was last checked against its sources. `hub.js` shows it under the app's version
-  number. Change it only after such a check; an app without one shows N/A.
+- `details.js`: the day each app's content last changed ("Updated" on the home page), the month it was last checked against its sources
+  ("Sources checked" under the app's version number, N/A without one) and its size. `node tools/collect.js` writes it from the live apps.
+  Each app holds its own dates, in its `<head>` and in its source shell if it has one. Change them there, together with the app's content:
+  `<meta name="medlib" content="updated=2026-12-24; checked=2026-12">`. Change `checked` only after a real check. A new app needs this line too.
+- `.github/workflows/collect.yml` runs the tool every morning and opens a pull request when something changed.
 - Google Analytics gets one name per app (`hub.js`): views, and the events `favorite_add`, `favorite_remove`, `app_install` and
   `app_install_iphone` (the first opening from a Home Screen icon, as iPhone and iPad report no install). Nothing typed in an app is sent.
-- `drugs.js`: which apps include each drug, for the search. `node tools/drug-index.js` writes it from the live apps; run it after an app
-  gains or loses drugs.
+- `drugs.js`: which apps include each drug, for the search. `node tools/collect.js` writes it too; the drug names it looks for are in
+  `tools/drug-index.js`.
 - `icons.js`: one line icon per app. An app without one shows its emoji from `apps.js`.
 - `hub.css`, `hub.js`: the page itself, in the Bedside UI style of the Adult Bronchodilator Device Guide (English and Thai, light and dark).
 - `apps/`: four apps that existed only as code pasted into the Google Site.

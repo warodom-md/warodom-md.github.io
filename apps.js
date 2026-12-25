@@ -210,26 +210,8 @@ MED.log = [
       'เพิ่มเลขเวอร์ชันและประวัติการอัปเดต'] }
 ];
 
-// The day each app's content last changed, from the newest entry in its own update log. The home page shows "Updated" for 14 days
-// after it (hub.js), then stops by itself. Change the date when an app's content changes, not for a new look or a fix nobody sees.
-MED.updated = {
-  'ekg-simulator': '2026-12-25', 'rheuma-guide': '2026-12-25', 'kidney-dose-helper': '2026-12-25',
-  'genes-finder': '2026-12-24', 'warfarin': '2026-12-24', 'cardio-helper': '2026-12-24', 'bronchodilator': '2026-12-24', 'dm-guide': '2026-12-24', 'ht-guide': '2026-12-24', 'genogram-maker': '2026-12-24',
-  'dld-guide': '2026-12-23', 'iv-fluids': '2026-12-23', 'procedures': '2026-12-23', 'bac-calculator': '2026-12-23',
-  'rr-counter': '2026-12-16', 'tb-guide': '2026-12-13', 'pathogen-map': '2026-12-11'
-};
-
-// The month each app's content was last checked against its sources, shown beside its version number as "Sources checked" (hub.js).
-// It comes from the app's own page or update log. Change it only after such a check, not for a new look or one corrected line.
-// An app that is not here has no such check on record and shows N/A. Genogram Maker shows its own, in its Help tab.
-MED.checked = {
-  'bronchodilator': '2026-12', 'cardio-helper': '2026-12', 'warfarin': '2026-12', 'rr-counter': '2026-12', 'dm-guide': '2026-12', 'dld-guide': '2026-12',
-  'procedures': '2026-12', 'pathogen-map': '2026-12', 'tb-guide': '2026-12', 'rheuma-guide': '2026-12', 'kidney-dose-helper': '2026-12',
-  'genes-finder': '2026-12', 'bac-calculator': '2026-12',
-  'diuretics': '2026-11', 'anti-arrhythmics': '2026-11', 'icd-simulator': '2026-11', 'osa-guide': '2026-11', 'adult-dz-screening': '2026-11',
-  'adult-vaccine': '2026-11', 'hiv-guide': '2026-11', 'travel-med-guide': '2026-11', 'opiod-dose': '2026-11', 'time-of-death': '2026-11',
-  'cvs-exam': '2026-10', 'ht-guide': '2026-10', 'thyroid-guide': '2026-10', 'dili-timeline': '2026-10', 'iv-fluids': '2026-10', 'ons-guide': '2026-10'
-};
+// Filled by details.js, which tools/collect.js writes from the apps themselves. Empty here, so that the page also works without that file.
+MED.updated = {}; MED.checked = {}; MED.sizes = {};
 
 // Apps that can open at a drug: the home search adds #find=meropenem to their address, and the app shows that drug.
 // An app belongs here when its own code reads #find=.
@@ -285,17 +267,4 @@ MED.homeOrder = MED.filters.acute.concat(MED.filters.medicine, MED.filters.speci
 MED.kinds = {
   tool: ['cardio-helper', 'warfarin', 'rr-counter', 'o2-venturi-magic-box', 'dili-timeline', 'bac-calculator', 'genogram-maker', 'opiod-dose', 'kidney-dose-helper', 'time-of-death', 'neuro-localizer'],
   sim: ['ekg-simulator', 'icd-simulator', 'gait-simulator', 'pacemaker-simulator', 'ventilator-simulator']
-};
-
-// Size of each app in KB, for sorting by size: its own files, without shared fonts. Pathogen Map includes its pictures
-// (29 MB, loaded as they are viewed). Measured 2026-12-23; update a number when an app changes a lot.
-MED.sizes = {
-  'adult-vaccine': 4040, 'rheuma-guide': 2134, 'ons-guide': 1400, 'bronchodilator': 1220,
-  'hiv-guide': 1210, 'anti-arrhythmics': 1030, 'cardio-helper': 1020, 'dm-guide': 1010,
-  'dld-guide': 1000, 'pathogen-map': 30060, 'tb-guide': 850, 'ekg-simulator': 790,
-  'ht-guide': 690, 'genogram-maker': 660, 'diuretics': 650, 'travel-med-guide': 630,
-  'iv-fluids': 620, 'icd-simulator': 540, 'warfarin': 440, 'opiod-dose': 440,
-  'procedures': 490, 'osa-guide': 390, 'cvs-exam': 390, 'genes-finder': 1000, 'adult-dz-screening': 380,
-  'kidney-dose-helper': 560, 'dili-timeline': 290, 'blood-products': 290, 'thyroid-guide': 210, 'time-of-death': 170,
-  'gait-simulator': 120, 'bac-calculator': 100, 'o2-venturi-magic-box': 100, 'rr-counter': 90
 };
