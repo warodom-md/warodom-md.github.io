@@ -171,8 +171,8 @@ MED.prefs = {
 // The library finds out by itself that a newer version is online (hub.js), so this is only for reading.
 MED.log = [
   { v: '1.1.2', date: '2026-12-26',
-    en: ['Toxicology Guide: 29 more poisonings, 46 in all, from Ramathibodi Poison Center.'],
-    th: ['Toxicology Guide: เพิ่มภาวะพิษ 29 หัวข้อ รวมเป็น 46 หัวข้อ จากศูนย์พิษวิทยารามาธิบดี'] },
+    en: ['Toxicology Guide: 36 more poisonings, 53 in all, from Ramathibodi Poison Center.'],
+    th: ['Toxicology Guide: เพิ่มภาวะพิษ 36 หัวข้อ รวมเป็น 53 หัวข้อ จากศูนย์พิษวิทยารามาธิบดี'] },
   { v: '1.1.1', date: '2026-12-25',
     en: ['Under its version number, each app shows the month its sources were last checked. N/A means no check is on record.',
       'Search for a drug and tap DM Guide, DLD Guide or Anti-Arrhythmics: the app opens at that drug.',
@@ -254,7 +254,7 @@ MED.words = {
   'thyroid-guide': 'tsh levothyroxine methimazole hyperthyroid hypothyroid graves',
   'dili-timeline': 'hepatitis alt rucam jaundice ตับอักเสบ',
   'bac-calculator': 'ethanol blood alcohol standard drink beer driving เหล้า เบียร์ สุรา เมา',
-  'toxicology-guide': 'poison poisoning iron lithium cannabis hyperemesis opioid withdrawal cows glufosinate strychnine phosphorus diethylene glycol butanol djenkol ลูกเนียง กัญชา overdose antidote hydroxocobalamin antivenom snake bite mushroom organophosphate paraquat methanol cyanide tca paracetamol nac colchicine phosphide opioid digoxin rodenticide superwarfarin ergotism serotonin syndrome nms malignant hyperthermia glyphosate 2,4-d propanil pyrethroid ethylene glycol hydrofluoric acid hydrogen sulfide methemoglobinemia lead arsenic mercury jellyfish botulism 1367 งูกัด เห็ดพิษ ยาฆ่าแมลง พาราควอต กินยาเกินขนาด ยาต้านพิษ เซรุ่ม สารพิษ',
+  'toxicology-guide': 'poison poisoning benzodiazepine flumazenil aspirin salicylate carbon monoxide puffer fish tetrodotoxin acid alkali corrosive toilet cleaner bleach thinner toluene ปลาปักเป้า น้ำยาล้างห้องน้ำ ไฮเตอร์ ทินเนอร์ iron lithium cannabis hyperemesis opioid withdrawal cows glufosinate strychnine phosphorus diethylene glycol butanol djenkol ลูกเนียง กัญชา overdose antidote hydroxocobalamin antivenom snake bite mushroom organophosphate paraquat methanol cyanide tca paracetamol nac colchicine phosphide opioid digoxin rodenticide superwarfarin ergotism serotonin syndrome nms malignant hyperthermia glyphosate 2,4-d propanil pyrethroid ethylene glycol hydrofluoric acid hydrogen sulfide methemoglobinemia lead arsenic mercury jellyfish botulism 1367 งูกัด เห็ดพิษ ยาฆ่าแมลง พาราควอต กินยาเกินขนาด ยาต้านพิษ เซรุ่ม สารพิษ',
   'iv-fluids': 'saline nss ringer acetar dextrose sodium resuscitation น้ำเกลือ',
   'procedures': 'ecmo intubation central line central venous arterial line lumbar puncture thoracentesis paracentesis colonoscopy gastroscopy bronchoscopy cpr defibrillation pci angiography nasogastric arthrocentesis pleural biopsy ใส่ท่อ เจาะ ส่องกล้อง',
   'gait-simulator': 'walking parkinson ataxia stroke trendelenburg neuropathic เดิน โรคหลอดเลือดสมอง',
