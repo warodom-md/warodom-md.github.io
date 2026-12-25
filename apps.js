@@ -168,8 +168,12 @@ MED.prefs = {
 // The library finds out by itself that a newer version is online (hub.js), so this is only for reading.
 MED.log = [
   { v: '1.1.1', date: '2026-12-25',
-    en: ['Kidney Dose Helper: 23 more antibacterial and tuberculosis drugs, 234 in all, and more Thai-registered labels.'],
-    th: ['Kidney Dose Helper: เพิ่มยาต้านแบคทีเรียและยาวัณโรคอีก 23 ชนิด รวมเป็น 234 ชนิด และเพิ่มฉลากยาที่ขึ้นทะเบียนในไทย'] },
+    en: ['Under its version number, each app shows the month its sources were last checked. N/A means no check is on record.',
+      'Home page: "Updated" now also marks DM Guide, HT Guide, Genogram Maker, CARDIO HELPER, EKG Simulator and RHEUMA Guide.',
+      'Kidney Dose Helper: 23 more antibacterial and tuberculosis drugs, 234 in all, and more Thai-registered labels.'],
+    th: ['แต่ละแอปแสดงเดือนที่ตรวจสอบแหล่งอ้างอิงล่าสุด ใต้เลขเวอร์ชัน N/A คือไม่มีบันทึกการตรวจสอบ',
+      'หน้าแรก: ป้าย "เพิ่งอัปเดต" แสดงที่ DM Guide, HT Guide, Genogram Maker, CARDIO HELPER, EKG Simulator และ RHEUMA Guide ด้วย',
+      'Kidney Dose Helper: เพิ่มยาต้านแบคทีเรียและยาวัณโรคอีก 23 ชนิด รวมเป็น 234 ชนิด และเพิ่มฉลากยาที่ขึ้นทะเบียนในไทย'] },
   { v: '1.1.0', date: '2026-12-24',
     en: ['Search finds drugs: type a name, such as losartan, to see the apps that include it.',
       'Opioid Dose is now marked BETA.',
@@ -207,9 +211,22 @@ MED.log = [
 // The day each app's content last changed, from the newest entry in its own update log. The home page shows "Updated" for 14 days
 // after it (hub.js), then stops by itself. Change the date when an app's content changes, not for a new look or a fix nobody sees.
 MED.updated = {
-  'kidney-dose-helper': '2026-12-25', 'genes-finder': '2026-12-24', 'warfarin': '2026-12-24', 'dld-guide': '2026-12-23', 'iv-fluids': '2026-12-23', 'procedures': '2026-12-23', 'bac-calculator': '2026-12-23',
-  'rheuma-guide': '2026-12-18', 'rr-counter': '2026-12-16', 'bronchodilator': '2026-12-15', 'tb-guide': '2026-12-13',
-  'ekg-simulator': '2026-12-11', 'pathogen-map': '2026-12-11'
+  'ekg-simulator': '2026-12-25', 'rheuma-guide': '2026-12-25', 'kidney-dose-helper': '2026-12-25',
+  'genes-finder': '2026-12-24', 'warfarin': '2026-12-24', 'cardio-helper': '2026-12-24', 'bronchodilator': '2026-12-24', 'dm-guide': '2026-12-24', 'ht-guide': '2026-12-24', 'genogram-maker': '2026-12-24',
+  'dld-guide': '2026-12-23', 'iv-fluids': '2026-12-23', 'procedures': '2026-12-23', 'bac-calculator': '2026-12-23',
+  'rr-counter': '2026-12-16', 'tb-guide': '2026-12-13', 'pathogen-map': '2026-12-11'
+};
+
+// The month each app's content was last checked against its sources, shown beside its version number as "Sources checked" (hub.js).
+// It comes from the app's own page or update log. Change it only after such a check, not for a new look or one corrected line.
+// An app that is not here has no such check on record and shows N/A. Genogram Maker shows its own, in its Help tab.
+MED.checked = {
+  'bronchodilator': '2026-12', 'cardio-helper': '2026-12', 'warfarin': '2026-12', 'rr-counter': '2026-12', 'dm-guide': '2026-12', 'dld-guide': '2026-12',
+  'procedures': '2026-12', 'pathogen-map': '2026-12', 'tb-guide': '2026-12', 'rheuma-guide': '2026-12', 'kidney-dose-helper': '2026-12',
+  'genes-finder': '2026-12', 'bac-calculator': '2026-12',
+  'diuretics': '2026-11', 'anti-arrhythmics': '2026-11', 'icd-simulator': '2026-11', 'osa-guide': '2026-11', 'adult-dz-screening': '2026-11',
+  'adult-vaccine': '2026-11', 'hiv-guide': '2026-11', 'travel-med-guide': '2026-11', 'opiod-dose': '2026-11', 'time-of-death': '2026-11',
+  'cvs-exam': '2026-10', 'ht-guide': '2026-10', 'thyroid-guide': '2026-10', 'dili-timeline': '2026-10', 'iv-fluids': '2026-10', 'ons-guide': '2026-10'
 };
 
 // Apps that can open at a drug: the home search adds #find=meropenem to their address, and the app shows that drug.
