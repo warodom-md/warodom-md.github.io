@@ -16,7 +16,8 @@ root address, because a service worker covers only the addresses below its own.
   and presses the last two itself. It finds them by their labels ("Support this ...", "Send feedback ...", "Dark mode", "ไทย" / "EN"), so keep such labels in a new app.
 - `MED.log` in `apps.js` is the version number and update log of the library, shown at the bottom of the home page. Installed apps
   find a new version by the date of the files on the site, not by this number.
-- `MED.updated` in `apps.js` is the day each app's content last changed. The home page shows "Updated" on it for 14 days.
+- `MED.updated` in `apps.js` is the day each app's content last changed. The home page shows a dot, "Updated", on it for 7 days.
+- `MED.tries` in `apps.js` are the examples under the empty search box. Recent searches are kept on the device only.
 - `MED.checked` in `apps.js` is the month each app's content was last checked against its sources. `hub.js` shows it under the app's version
   number. Change it only after such a check; an app without one shows N/A.
 - Google Analytics gets one name per app (`hub.js`): views, and the events `favorite_add`, `favorite_remove`, `app_install` and

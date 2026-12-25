@@ -52,6 +52,6 @@ async function saved(req) {
 function offline() {
   return new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="color-scheme" content="light dark"><title>Offline</title>' +
     '<body style="font:17px/1.5 system-ui,sans-serif;padding:32px;text-align:center"><p>You are offline and this app is not saved on this device yet.</p>' +
-    '<p>Connect to the internet and open it once, or use “Save all apps for offline use” on the MED Library home page.</p>',
+    '<p>Connect to the internet and open it once, or use “Save for offline” on the MED Library home page (on a phone, in its menu).</p>',
     { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 }

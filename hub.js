@@ -15,7 +15,7 @@
       other: 'ไทย', otherHint: 'เปลี่ยนเป็นภาษาไทย', home: 'Home', search: 'Search apps or drugs', has: 'Includes <b>{0}</b>', menu: 'Menu', all: 'All', full: 'Full page', swap: 'Switch app', noSwap: 'Apps you star or open are listed here.',
       dark: 'Dark mode', light: 'Light mode', lead: 'Bedside medical apps in one place.', care: 'Decision support for healthcare professionals',
       log: 'Update log', checked: 'Sources checked: {0}', fresh: 'Updated', newer: 'New version ready', renew: 'Update', more: 'More', form: 'Feedback', formTitle: 'Send feedback (opens a form in a new tab)', solo: 'Install', soloHint: 'Install only this app', soloMenu: 'Open the browser menu and choose <b>Install</b> or <b>Add to Home screen</b>.', soloChat: 'Already installed? Open it from its icon. If you came from LINE or Facebook, open this page in Chrome first.', install: 'Install app', save: 'Save for offline (25 MB)', none: 'No app matches.', clear: 'Show all apps', showing: '<b>{0}</b> of <b>{1}</b> apps',
-      soon: 'In construction', noApps: 'Pending apps', pending: 'Pending', fav: 'Favourites', list: 'List', grid: 'Icons', sort: 'Sort apps', filter: 'Filter', show: 'Show', live: 'Current', making: '<b>{0}</b> in construction', unfilter: 'Clear filter', kind: 'Kind of app', guide: 'Guides', tool: 'Calculators and tools', sim: 'Simulators', medicine: 'Internal Medicine', acute: 'Acute care', special: 'Other specialties', wipeAll: 'Clear', see: 'Show {0} apps', seeOne: 'Show 1 app', seeNone: 'Show', topic: 'By topic', most: 'Most apps', apps: '{0} apps', one: '1 app', az: 'Name A–Z', big: 'Largest first', small: 'Smallest first', wipe: 'Clear search', similar: 'No exact match for <b>{0}</b>. Closest:', recent: 'Recent', pin: 'Add {0} to favourites', open: 'Show {0} apps',
+      soon: 'In construction', noApps: 'Pending apps', pending: 'Pending', fav: 'Favourites', list: 'List', grid: 'Icons', sort: 'Sort apps', filter: 'Filter', show: 'Show', live: 'Current', making: '<b>{0}</b> in construction', unfilter: 'Clear filter', kind: 'Kind of app', guide: 'Guides', tool: 'Calculators and tools', sim: 'Simulators', medicine: 'Internal Medicine', acute: 'Acute care', special: 'Other specialties', wipeAll: 'Clear', see: 'Show {0} apps', seeOne: 'Show 1 app', seeNone: 'Show', topic: 'By topic', most: 'Most apps', tries: 'Try', past: 'Recent searches', forget: 'Clear recent searches', apps: '{0} apps', one: '1 app', az: 'Name A–Z', big: 'Largest first', small: 'Smallest first', wipe: 'Clear search', similar: 'No exact match for <b>{0}</b>. Closest:', recent: 'Recent', pin: 'Add {0} to favourites', open: 'Show {0} apps',
       ios: 'To install on iPhone or iPad: tap Share, then Add to Home Screen.', saving: 'Saving {0} of {1}…',
       saved: 'All apps are saved and open without internet. Pathogen Map pictures are saved as you view them.',
       partly: 'Not fully saved: {0}. Try again when the connection is better.', cannot: 'This browser could not save the apps.',
@@ -27,7 +27,7 @@
       other: 'EN', otherHint: 'Switch to English', home: 'หน้าแรก', search: 'ค้นหาแอปหรือชื่อยา', has: 'มี <b>{0}</b>', menu: 'เมนู', all: 'ทั้งหมด', full: 'เต็มหน้า', swap: 'สลับแอป', noSwap: 'แอปที่ติดดาวหรือเพิ่งเปิดจะแสดงที่นี่',
       dark: 'โหมดมืด', light: 'โหมดสว่าง', lead: 'รวมแอปทางการแพทย์สำหรับใช้ข้างเตียง', care: 'เครื่องมือช่วยตัดสินใจสำหรับบุคลากรทางการแพทย์',
       log: 'ประวัติการอัปเดต', checked: 'ตรวจสอบแหล่งอ้างอิงล่าสุด: {0}', fresh: 'เพิ่งอัปเดต', newer: 'มีเวอร์ชันใหม่', renew: 'อัปเดต', more: 'เพิ่มเติม', form: 'ข้อเสนอแนะ', formTitle: 'ส่งข้อเสนอแนะ (เปิดแบบฟอร์มในแท็บใหม่)', solo: 'ติดตั้ง', soloHint: 'ติดตั้งเฉพาะแอปนี้', soloMenu: 'เปิดเมนูของเบราว์เซอร์ แล้วเลือก<b>ติดตั้ง</b>หรือ<b>เพิ่มลงในหน้าจอหลัก</b>', soloChat: 'หากติดตั้งแล้ว ให้เปิดจากไอคอน หากเปิดจาก LINE หรือ Facebook ให้เปิดหน้านี้ใน Chrome ก่อน', install: 'ติดตั้งแอป', save: 'บันทึกไว้ใช้ออฟไลน์ (25 MB)', none: 'ไม่พบแอปที่ค้นหา', clear: 'แสดงแอปทั้งหมด', showing: 'แสดง <b>{0}</b> จาก <b>{1}</b> แอป',
-      soon: 'กำลังพัฒนา', noApps: 'รอเพิ่มแอป', pending: 'รอเพิ่ม', fav: 'รายการโปรด', list: 'รายการ', grid: 'ไอคอน', sort: 'เรียงลำดับแอป', filter: 'ตัวกรอง', show: 'แสดง', live: 'ใช้งานได้แล้ว', making: 'กำลังพัฒนา <b>{0}</b> แอป', unfilter: 'ล้างตัวกรอง', kind: 'ประเภทแอป', guide: 'คู่มือ', tool: 'เครื่องคำนวณและเครื่องมือ', sim: 'แบบจำลอง', medicine: 'อายุรศาสตร์', acute: 'ภาวะฉุกเฉินและวิกฤต', special: 'สาขาอื่น', wipeAll: 'ล้าง', see: 'แสดง {0} แอป', seeOne: 'แสดง 1 แอป', seeNone: 'แสดง', topic: 'ตามหมวด', most: 'แอปมากสุดก่อน', apps: '{0} แอป', one: '1 แอป', az: 'ชื่อ A–Z', big: 'ใหญ่สุดก่อน', small: 'เล็กสุดก่อน', wipe: 'ล้างคำค้นหา', similar: 'ไม่พบ <b>{0}</b> ตรงตัว รายการที่ใกล้เคียง:', recent: 'เปิดล่าสุด', pin: 'เพิ่ม {0} ในรายการโปรด', open: 'แสดงแอปในหมวด {0}',
+      soon: 'กำลังพัฒนา', noApps: 'รอเพิ่มแอป', pending: 'รอเพิ่ม', fav: 'รายการโปรด', list: 'รายการ', grid: 'ไอคอน', sort: 'เรียงลำดับแอป', filter: 'ตัวกรอง', show: 'แสดง', live: 'ใช้งานได้แล้ว', making: 'กำลังพัฒนา <b>{0}</b> แอป', unfilter: 'ล้างตัวกรอง', kind: 'ประเภทแอป', guide: 'คู่มือ', tool: 'เครื่องคำนวณและเครื่องมือ', sim: 'แบบจำลอง', medicine: 'อายุรศาสตร์', acute: 'ภาวะฉุกเฉินและวิกฤต', special: 'สาขาอื่น', wipeAll: 'ล้าง', see: 'แสดง {0} แอป', seeOne: 'แสดง 1 แอป', seeNone: 'แสดง', topic: 'ตามหมวด', most: 'แอปมากสุดก่อน', tries: 'ลองค้นหา', past: 'ค้นหาล่าสุด', forget: 'ล้างประวัติการค้นหา', apps: '{0} แอป', one: '1 แอป', az: 'ชื่อ A–Z', big: 'ใหญ่สุดก่อน', small: 'เล็กสุดก่อน', wipe: 'ล้างคำค้นหา', similar: 'ไม่พบ <b>{0}</b> ตรงตัว รายการที่ใกล้เคียง:', recent: 'เปิดล่าสุด', pin: 'เพิ่ม {0} ในรายการโปรด', open: 'แสดงแอปในหมวด {0}',
       ios: 'ติดตั้งบน iPhone หรือ iPad: แตะแชร์ แล้วเลือกเพิ่มไปยังหน้าจอโฮม', saving: 'กำลังบันทึก {0} จาก {1}…',
       saved: 'บันทึกครบทุกแอปแล้ว เปิดใช้ได้โดยไม่ต้องต่ออินเทอร์เน็ต ภาพใน Pathogen Map จะบันทึกเมื่อเปิดดู',
       partly: 'ยังบันทึกไม่ครบ: {0} ลองใหม่เมื่อสัญญาณดีขึ้น', cannot: 'เบราว์เซอร์นี้บันทึกแอปไม่ได้',
@@ -142,7 +142,7 @@
   var SORTS = ['topic', 'most', 'az', 'big', 'small'];
   function sorting() { var s = recall('medlib-sort'); return SORTS.indexOf(s) > 0 ? s : 'topic'; }
   function size(a) { return MED.sizes[a.path.split('/').pop()] || 0; }
-  function fresh(a) { return Date.now() - new Date(MED.updated[a.path.split('/').pop()] || 0) < 14 * 864e5; } // its content changed in the last 14 days
+  function fresh(a) { return Date.now() - new Date(MED.updated[a.path.split('/').pop()] || 0) < 7 * 864e5; } // its content changed in the last 7 days
   function sorted(list, by) {
     return list.slice().sort(function (a, b) {
       var names = (a.opt.home || a.name).localeCompare(b.opt.home || b.name, 'en', { sensitivity: 'base' });
@@ -158,8 +158,8 @@
   }
   function row(a, bySize, drug, typed) {
     if (a.wip) return making(a);
-    return '<li><a class="app t-' + a.tint + '" href="' + goal(a, drug, typed) + '"><span class="ico" aria-hidden="true">' + a.icon + '</span><span class="txt"><strong>' + esc(a.opt.home || a.name) + '</strong>' +
-      (a.opt.beta ? '<span class="tag">BETA</span>' : '') + (fresh(a) ? '<span class="tag new">' + w('fresh') + '</span>' : '') + (bySize && size(a) ? '<span class="mb">' + (size(a) >= 1000 ? (size(a) / 1000).toFixed(1).replace('.0', '') + ' MB' : size(a) + ' KB') + '</span>' : '') + '<small>' + (drug ? w('has', drug) : esc(a.opt[lang] || '')) + '</small></span></a><button class="star t-' + a.tint + '" data-p="' + a.path + '" aria-pressed="' + (listOf('medlib-fav').indexOf(a) >= 0) + '" aria-label="' + esc(w('pin', a.name)) + '">' + STAR + '</button></li>';
+    return '<li><a class="app t-' + a.tint + '" href="' + goal(a, drug, typed) + '"><span class="ico' + (fresh(a) ? ' new" title="' + w('fresh') : '') + '" aria-hidden="true">' + a.icon + '</span><span class="txt"><strong>' + esc(a.opt.home || a.name) + '</strong>' +
+      (a.opt.beta ? '<span class="tag">BETA</span>' : '') + (fresh(a) ? '<span class="sr"> ' + w('fresh') + '</span>' : '') + (bySize && size(a) ? '<span class="mb">' + (size(a) >= 1000 ? (size(a) / 1000).toFixed(1).replace('.0', '') + ' MB' : size(a) + ' KB') + '</span>' : '') + '<small>' + (drug ? w('has', drug) : esc(a.opt[lang] || '')) + '</small></span></a><button class="star t-' + a.tint + '" data-p="' + a.path + '" aria-pressed="' + (listOf('medlib-fav').indexOf(a) >= 0) + '" aria-label="' + esc(w('pin', a.name)) + '">' + STAR + '</button></li>';
   }
   function making(b) { // the row of an app being made: not a link
     return '<li><div class="app wip t-' + b.tint + '"><span class="ico" aria-hidden="true">' + b.icon + '</span><span class="txt"><strong>' + esc(b.name) + '</strong><small>' + w('soon') + '</small></span></div></li>';
@@ -235,7 +235,7 @@
       .map(function (g) { return { path: g.path, name: g.name, icon: g.icon, tint: g.tint, apps: seen(g).filter(isKind), pending: pending(g) }; })
       .filter(function (g) { return (g.apps.length || g.pending && wip && !kind) && (only === null || only === g.path); });
     var all = [].concat.apply([], shown.map(function (g) { return g.apps; })), found = q ? search(q, all) : { list: all };
-    $('count').innerHTML = found.close ? w('similar', esc(query.trim())) : [live && w('showing', found.list.filter(function (a) { return !a.wip; }).length, apps.length), wip && w('making', found.list.filter(function (a) { return a.wip; }).length)].filter(Boolean).join(' · ');
+    $('count').innerHTML = found.close ? w('similar', esc(query.trim())) : [live && w('showing', found.list.filter(function (a) { return !a.wip; }).length, apps.length), wip && w('making', found.list.filter(function (a) { return a.wip; }).length), found.list.some(fresh) && '<span class="new">' + w('fresh') + '</span>'].filter(Boolean).join(' · '); // the last one says what the dot means
     var by = q ? '' : all.length ? sorting() : 'topic'; // a search keeps its best match first
     $('sort').hidden = !!q;
     $('cards').classList.toggle('flat', by !== 'topic' && by !== 'most');
@@ -252,7 +252,7 @@
     $('filter').setAttribute('aria-label', w('filter') + (name ? ': ' + name : ''));
     $('unfilter').hidden = $('reset').disabled = !name;
     $('see').textContent = !found.list.length ? w('seeNone') : found.list.length === 1 ? w('seeOne') : w('see', found.list.length);
-    [].forEach.call(document.querySelectorAll('.chip'), function (c) { // each number counts what the other part of the filter leaves
+    [].forEach.call($('topics').querySelectorAll('.chip'), function (c) { // each number counts what the other part of the filter leaves
       var k = c.dataset.k, s = c.dataset.s, t = find(groups, c.dataset.g), on = s ? (s === 'live' ? live : wip) : k ? k === kind : c.dataset.g === only;
       var from = g ? [g] : groups, all = function (x) { return [].concat.apply([], from.map(x)); };
       var n = (s ? all(function (x) { return s === 'live' ? x.apps : x.building; }).filter(isKind) : k ? all(seen).filter(function (a) { return isKind(a, k); }) : seen(t).filter(isKind)).length;
@@ -279,7 +279,7 @@
   function home() {
     return '<div class="wrap"><header class="head"><div><div class="title"><h1>MED Library</h1><p class="by">by Mark_Antonee RA54</p></div><p class="lead">' + w('lead') + '</p><p class="care">' + w('care') + '</p></div>' +
       '<div class="tools"><button id="install" class="pill main" hidden>' + w('install') + '</button><button id="save" class="pill" hidden>' + w('save') + '</button><p id="note" role="status"></p></div></header>' +
-      '<div class="finder"><div class="search"><input id="q" type="search" autocomplete="off" placeholder="' + w('search') + '" enterkeyhint="go" aria-label="' + w('search') + '"><span id="lens">' + LENS + '</span><button id="qx" aria-label="' + w('wipe') + '" hidden>' + CROSS + '</button></div>' +
+      '<div class="finder"><div class="search"><input id="q" type="search" autocomplete="off" placeholder="' + w('search') + '" enterkeyhint="go" aria-label="' + w('search') + '"><span id="lens">' + LENS + '</span><button id="qx" aria-label="' + w('wipe') + '" hidden>' + CROSS + '</button><div id="hints" hidden></div></div>' +
       '<div class="line"><button id="filter" class="pill" aria-expanded="false" aria-controls="topics"></button><select id="sort" class="pill" aria-label="' + w('sort') + '">' + SORTS.map(function (s) { return '<option value="' + s + '"' + (s === sorting() ? ' selected' : '') + '>' + w(s) + '</option>'; }).join('') + '</select><button id="view" class="pill"></button>' +
       '<div id="topics" role="group" aria-label="' + w('filter') + '" hidden>' + part('show', ['live', 'wip'].map(function (s) { return chip('all tick', 'data-s="' + s + '"', w(s === 'live' ? 'live' : 'soon')); })) +
       part('kind', ['guide', 'tool', 'sim'].map(function (k) { return chip('all', 'data-k="' + k + '"', w(k)); })) +
@@ -308,12 +308,36 @@
   }
   document.addEventListener('click', function (e) { if ($('topics') && !$('topics').hidden && !e.target.closest('.line')) topics(false); });
   addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('topics') && !$('topics').hidden) { topics(false); $('filter').focus(); } });
+  // Under the empty search box: what was searched before on this device, and examples (MED.tries)
+  function past() { var l; try { l = JSON.parse(recall('medlib-searches')); } catch (e) {} return Array.isArray(l) ? l.map(String) : []; }
+  function searched() { // kept once a search has opened an app
+    var q = query.trim(), low = q.toLowerCase();
+    if (q) keep('medlib-searches', JSON.stringify([q].concat(past().filter(function (x) { return x.toLowerCase() !== low; })).slice(0, 5)));
+  }
+  function hints(open) {
+    var old = past(), low = old.map(function (x) { return x.toLowerCase(); });
+    function list(name, words) { return words.length ? '<h3>' + w(name) + (name === 'past' ? '<button id="forget" aria-label="' + w('forget') + '">' + w('wipeAll') + '</button>' : '') + '</h3><div class="chips">' + words.map(function (x) { return '<button class="chip all" data-q="' + esc(x) + '">' + esc(x) + '</button>'; }).join('') + '</div>' : ''; }
+    $('hints').hidden = !open || !!query;
+    if (!$('hints').hidden) $('hints').innerHTML = list('past', old) + list('tries', MED.tries.filter(function (x) { return low.indexOf(x) < 0; }));
+  }
+  document.addEventListener('click', function (e) { if ($('hints') && !e.target.closest('.search')) hints(false); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('hints') && !$('hints').hidden) { $('q').focus(); hints(false); } });
   function wireHome() {
     $('q').value = query;
-    $('q').addEventListener('input', function () { query = this.value; results(); });
+    $('q').addEventListener('input', function () { query = this.value; results(); hints(true); });
+    ['focus', 'click'].forEach(function (on) { $('q').addEventListener(on, function () { hints(true); }); });
+    document.querySelector('.search').addEventListener('focusout', function (e) { if (e.relatedTarget && !this.contains(e.relatedTarget)) hints(false); });
+    $('hints').addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      if (b.id === 'forget') { keep('medlib-searches', '[]'); $('q').focus(); hints(true); e.stopPropagation(); return; }
+      query = $('q').value = b.dataset.q; results(); hints(false);
+      if (!e.detail) $('q').focus(); // chosen with the keyboard; after a tap the phone's keyboard stays away from the results
+    });
+    $('cards').addEventListener('click', function (e) { if (e.target.closest('a.app')) searched(); });
     $('q').addEventListener('keydown', function (e) {
       var a = e.key === 'Enter' && !e.isComposing && query.trim() && $('cards').querySelector('a.app');
-      if (a) location.hash = a.getAttribute('href');
+      if (a) { searched(); location.hash = a.getAttribute('href'); }
     });
     $('qx').addEventListener('click', function () { query = $('q').value = ''; results(); $('q').focus(); });
     $('sort').addEventListener('change', function () { keep('medlib-sort', this.value); results(); });
@@ -594,13 +618,15 @@
   // On a computer the new app takes over this tab: go to the app's own address
   matchMedia('(display-mode: standalone)').addEventListener('change', function (e) { if (e.matches && solo) location.replace('/' + solo.path); });
   function homeTools() {
+    var text = note ? w.apply(null, note) : '';
+    $('keep').hidden = !root; $('keep').disabled = saving; $('keep-text').textContent = w('save'); $('keep-note').textContent = text;
     if (!$('install')) return;
     $('install').hidden = standalone();
     $('install').onclick = function () { if (installer) ask(); else how('MED Library'); };
     $('save').hidden = !root;
     $('save').disabled = saving;
     $('save').onclick = saveAll;
-    $('note').textContent = note ? w.apply(null, note) : '';
+    $('note').textContent = text;
   }
   function tell() { note = arguments; homeTools(); } // kept as words + values, so it follows the language
   function saveAll() {
@@ -624,6 +650,7 @@
       if (failed.length) tell('partly', failed.join(', ')); else tell('saved');
     }, function () { saving = false; tell('cannot'); });
   }
+  $('keep').addEventListener('click', saveAll); // the same button in the side menu, for phones
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('/sw.js').then(function (r) {
       // Apps in other repositories can open offline only when this page is at the root of the site
@@ -686,6 +713,7 @@
     $('homelink').textContent = w('home'); $('home').title = w('home'); $('home').setAttribute('aria-label', w('home'));
     $('find').placeholder = w('search'); $('find').setAttribute('aria-label', w('search'));
     $('none').textContent = w('none');
+    homeTools();
     $('donate').lastChild.textContent = w('donate'); $('donate').title = w('gift'); $('donate').setAttribute('aria-label', w('gift'));
     $('feedback').lastChild.textContent = w('form'); $('feedback').title = w('formTitle'); $('feedback').setAttribute('aria-label', w('formTitle'));
     $('gift-title').textContent = w('gift'); $('gift-x').setAttribute('aria-label', w('close')); $('how-x').setAttribute('aria-label', w('close')); $('log-x').setAttribute('aria-label', w('close')); $('newer-x').setAttribute('aria-label', w('close'));

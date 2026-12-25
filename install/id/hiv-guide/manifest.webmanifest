@@ -1,7 +1,7 @@
 {
   "id": "/id/hiv-guide",
-  "name": "HIV GUIDE",
-  "short_name": "HIV GUIDE",
+  "name": "HIV Guide",
+  "short_name": "HIV Guide",
   "description": "HIV treatment and prevention. From MED Library by Mark_Antonee.",
   "start_url": "/id/hiv-guide",
   "scope": "/id/hiv-guide",
