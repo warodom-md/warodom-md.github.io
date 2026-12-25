@@ -171,8 +171,10 @@ MED.prefs = {
 // The library finds out by itself that a newer version is online (hub.js), so this is only for reading.
 MED.log = [
   { v: '1.1.2', date: '2026-12-26',
-    en: ['Kidney Dose Helper: 34 common ward drugs, 293 in all: amlodipine, aspirin, omeprazole, phenytoin, diuretics, blood pressure drugs, statins, heparin, warfarin, paracetamol and others.'],
-    th: ['Kidney Dose Helper: เพิ่มยาที่ใช้บ่อยในหอผู้ป่วย 34 ชนิด รวมเป็น 293 ชนิด: amlodipine, aspirin, omeprazole, phenytoin, ยาขับปัสสาวะ ยาลดความดันโลหิต statin, heparin, warfarin, paracetamol และอื่น ๆ'] },
+    en: ['Toxicology Guide: 36 more poisonings, 53 in all, from Ramathibodi Poison Center. 7 more from other sources, radiation and alcohol among them. Filter, sort and an icon on every card.',
+      'Kidney Dose Helper: 34 common ward drugs, 293 in all: amlodipine, aspirin, omeprazole, phenytoin, diuretics, blood pressure drugs, statins, heparin, warfarin, paracetamol and others.'],
+    th: ['Toxicology Guide: เพิ่มภาวะพิษ 36 หัวข้อ รวมเป็น 53 หัวข้อ จากศูนย์พิษวิทยารามาธิบดี และอีก 7 หัวข้อจากแหล่งอื่น เช่น รังสีและสุรา มีตัวกรอง การเรียงลำดับ และไอคอนบนทุกการ์ด',
+      'Kidney Dose Helper: เพิ่มยาที่ใช้บ่อยในหอผู้ป่วย 34 ชนิด รวมเป็น 293 ชนิด: amlodipine, aspirin, omeprazole, phenytoin, ยาขับปัสสาวะ ยาลดความดันโลหิต statin, heparin, warfarin, paracetamol และอื่น ๆ'] },
   { v: '1.1.1', date: '2026-12-25',
     en: ['Under its version number, each app shows the month its sources were last checked. N/A means no check is on record.',
       'Search for a drug and tap DM Guide, DLD Guide or Anti-Arrhythmics: the app opens at that drug.',
@@ -254,7 +256,7 @@ MED.words = {
   'thyroid-guide': 'tsh levothyroxine methimazole hyperthyroid hypothyroid graves',
   'dili-timeline': 'hepatitis alt rucam jaundice ตับอักเสบ',
   'bac-calculator': 'ethanol blood alcohol standard drink beer driving เหล้า เบียร์ สุรา เมา',
-  'toxicology-guide': 'poison poisoning overdose antidote hydroxocobalamin antivenom snake bite mushroom organophosphate paraquat methanol cyanide tca paracetamol nac colchicine phosphide 1367 งูกัด เห็ดพิษ ยาฆ่าแมลง พาราควอต กินยาเกินขนาด ยาต้านพิษ เซรุ่ม สารพิษ',
+  'toxicology-guide': 'poison poisoning benzodiazepine flumazenil aspirin salicylate carbon monoxide puffer fish tetrodotoxin acid alkali corrosive toilet cleaner bleach detergent shampoo ผงซักฟอก thinner toluene ปลาปักเป้า น้ำยาล้างห้องน้ำ ไฮเตอร์ ทินเนอร์ iron lithium cannabis hyperemesis opioid withdrawal cows glufosinate strychnine phosphorus diethylene glycol butanol djenkol ลูกเนียง กัญชา overdose antidote hydroxocobalamin antivenom snake bite mushroom organophosphate paraquat methanol cyanide tca paracetamol nac colchicine phosphide opioid digoxin rodenticide superwarfarin ergotism serotonin syndrome nms malignant hyperthermia glyphosate 2,4-d propanil pyrethroid ethylene glycol hydrofluoric acid hydrogen sulfide methemoglobinemia lead arsenic mercury jellyfish botulism 1367 งูกัด เห็ดพิษ ยาฆ่าแมลง พาราควอต กินยาเกินขนาด ยาต้านพิษ เซรุ่ม สารพิษ',
   'iv-fluids': 'saline nss ringer acetar dextrose sodium resuscitation น้ำเกลือ',
   'procedures': 'ecmo intubation central line central venous arterial line lumbar puncture thoracentesis paracentesis colonoscopy gastroscopy bronchoscopy cpr defibrillation pci angiography nasogastric arthrocentesis pleural biopsy ใส่ท่อ เจาะ ส่องกล้อง',
   'gait-simulator': 'walking parkinson ataxia stroke trendelenburg neuropathic เดิน โรคหลอดเลือดสมอง',
