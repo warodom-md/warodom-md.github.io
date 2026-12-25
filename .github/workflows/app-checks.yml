@@ -1,0 +1,60 @@
+# The checks for one app, called from the app's own repository (its .github/workflows/checks.yml):
+#   jobs:
+#     check:
+#       uses: warodom-md/warodom-md.github.io/.github/workflows/app-checks.yml@main
+#       with:
+#         tests: node test.js   # the app's own tests, if it has any. $CHROME is a browser they can use
+name: App checks
+on:
+  workflow_call:
+    inputs:
+      tests:
+        description: Command for the app's own tests, run in its folder
+        type: string
+        default: ''
+      library:
+        description: Branch of the library to check with
+        type: string
+        default: main
+permissions:
+  contents: read
+jobs:
+  check:
+    name: App, phone layout, offline
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: app
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: warodom-md/warodom-md.github.io
+          ref: ${{ inputs.library }}
+          path: library
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Get the test browser
+        working-directory: library
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.63.0
+          npx playwright install --with-deps chromium
+          echo "CHROME=$(node -p "require('playwright').chromium.executablePath()")" >> "$GITHUB_ENV"
+      - name: Check the app inside the library
+        working-directory: library
+        run: node tools/check.js --app "${{ github.event.repository.name }}=../app"
+      - name: The app's own tests
+        if: ${{ !cancelled() && inputs.tests != '' }}
+        working-directory: app
+        run: ${{ inputs.tests }}
+      - name: Keep pictures of what failed
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: pictures-of-what-failed
+          path: library/check-output
+          if-no-files-found: ignore

@@ -33,6 +33,8 @@ root address, because a service worker covers only the addresses below its own.
 - `tools/check.js`: the checks GitHub runs on each pull request (`.github/workflows/checks.yml`): the lists in `apps.js`, links, every app opened
   on a phone and a computer without errors or sideways scrolling, and again offline. The pull request shows pass or fail; its Details page lists
   what to fix. By hand: `node tools/check.js`. It does not read the medical content.
+- `.github/workflows/app-checks.yml`: the same checks for one app, run by the app's own repository before it is published. That repository has a
+  short `.github/workflows/checks.yml` that calls this one, with the command of the app's own tests if it has any.
 - `sw.js`: offline support. The network comes first; the saved copy is used when it fails or takes over 5 seconds.
 
 Page addresses match the Google Site: `/chest/bronchodilator` is `#/chest/bronchodilator`.
