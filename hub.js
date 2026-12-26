@@ -12,7 +12,7 @@
   // ---- Words ----
   var WORDS = {
     en: {
-      other: 'ไทย', otherHint: 'เปลี่ยนเป็นภาษาไทย', home: 'Home', search: 'Search apps, drugs, poisons', has: 'Includes <b>{0}</b>', menu: 'Menu', all: 'All', full: 'Full page', swap: 'Switch app', noSwap: 'Apps you star or open are listed here.',
+      other: 'ไทย', otherHint: 'เปลี่ยนเป็นภาษาไทย', home: 'Home', search: 'Search apps, drugs, poisons', has: 'Includes <b>{0}</b>', menu: 'Menu', all: 'All', swap: 'Switch app', noSwap: 'Apps you star or open are listed here.',
       dark: 'Dark mode', light: 'Light mode', lead: 'Bedside medical apps in one place.', care: 'Decision support for healthcare professionals',
       log: 'Update log', checked: 'Sources checked: {0}', fresh: 'Updated', newer: 'New version ready', renew: 'Update', more: 'More', form: 'Feedback', formTitle: 'Send feedback (opens a form in a new tab)', solo: 'Install', soloHint: 'Install only this app', soloMenu: 'Open the browser menu and choose <b>Install</b> or <b>Add to Home screen</b>.', soloChat: 'Already installed? Open it from its icon. If you came from LINE or Facebook, open this page in Chrome first.', install: 'Install app', save: 'Save for offline (25 MB)', none: 'No app matches.', clear: 'Show all apps', showing: '<b>{0}</b> of <b>{1}</b> apps',
       soon: 'In construction', noApps: 'Pending apps', pending: 'Pending', fav: 'Favourites', list: 'List', grid: 'Icons', sort: 'Sort apps', filter: 'Filter', show: 'Show', live: 'Current', making: '<b>{0}</b> in construction', unfilter: 'Clear filter', kind: 'Kind of app', guide: 'Guides', tool: 'Calculators and tools', sim: 'Simulators', medicine: 'Internal Medicine', acute: 'Acute care', special: 'Other specialties', wipeAll: 'Clear', see: 'Show {0} apps', seeOne: 'Show 1 app', seeNone: 'Show', topic: 'By topic', most: 'Most apps', tries: 'Try', past: 'Recent searches', forget: 'Clear recent searches', apps: '{0} apps', one: '1 app', az: 'Name A–Z', big: 'Largest first', small: 'Smallest first', wipe: 'Clear search', similar: 'No exact match for <b>{0}</b>. Closest:', recent: 'Recent', pin: 'Add {0} to favourites', open: 'Show {0} apps',
@@ -24,7 +24,7 @@
       scan: 'Scan with a Thai banking app (PromptPay / Thai QR Payment).', free: 'Donations are voluntary and do not change the content of the apps.'
     },
     th: {
-      other: 'EN', otherHint: 'Switch to English', home: 'หน้าแรก', search: 'ค้นหาแอป ยา หรือสารพิษ', has: 'มี <b>{0}</b>', menu: 'เมนู', all: 'ทั้งหมด', full: 'เต็มหน้า', swap: 'สลับแอป', noSwap: 'แอปที่ติดดาวหรือเพิ่งเปิดจะแสดงที่นี่',
+      other: 'EN', otherHint: 'Switch to English', home: 'หน้าแรก', search: 'ค้นหาแอป ยา หรือสารพิษ', has: 'มี <b>{0}</b>', menu: 'เมนู', all: 'ทั้งหมด', swap: 'สลับแอป', noSwap: 'แอปที่ติดดาวหรือเพิ่งเปิดจะแสดงที่นี่',
       dark: 'โหมดมืด', light: 'โหมดสว่าง', lead: 'รวมแอปทางการแพทย์สำหรับใช้ข้างเตียง', care: 'เครื่องมือช่วยตัดสินใจสำหรับบุคลากรทางการแพทย์',
       log: 'ประวัติการอัปเดต', checked: 'ตรวจสอบแหล่งอ้างอิงล่าสุด: {0}', fresh: 'เพิ่งอัปเดต', newer: 'มีเวอร์ชันใหม่', renew: 'อัปเดต', more: 'เพิ่มเติม', form: 'ข้อเสนอแนะ', formTitle: 'ส่งข้อเสนอแนะ (เปิดแบบฟอร์มในแท็บใหม่)', solo: 'ติดตั้ง', soloHint: 'ติดตั้งเฉพาะแอปนี้', soloMenu: 'เปิดเมนูของเบราว์เซอร์ แล้วเลือก<b>ติดตั้ง</b>หรือ<b>เพิ่มลงในหน้าจอหลัก</b>', soloChat: 'หากติดตั้งแล้ว ให้เปิดจากไอคอน หากเปิดจาก LINE หรือ Facebook ให้เปิดหน้านี้ใน Chrome ก่อน', install: 'ติดตั้งแอป', save: 'บันทึกไว้ใช้ออฟไลน์ (25 MB)', none: 'ไม่พบแอปที่ค้นหา', clear: 'แสดงแอปทั้งหมด', showing: 'แสดง <b>{0}</b> จาก <b>{1}</b> แอป',
       soon: 'กำลังพัฒนา', noApps: 'รอเพิ่มแอป', pending: 'รอเพิ่ม', fav: 'รายการโปรด', list: 'รายการ', grid: 'ไอคอน', sort: 'เรียงลำดับแอป', filter: 'ตัวกรอง', show: 'แสดง', live: 'ใช้งานได้แล้ว', making: 'กำลังพัฒนา <b>{0}</b> แอป', unfilter: 'ล้างตัวกรอง', kind: 'ประเภทแอป', guide: 'คู่มือ', tool: 'เครื่องคำนวณและเครื่องมือ', sim: 'แบบจำลอง', medicine: 'อายุรศาสตร์', acute: 'ภาวะฉุกเฉินและวิกฤต', special: 'สาขาอื่น', wipeAll: 'ล้าง', see: 'แสดง {0} แอป', seeOne: 'แสดง 1 แอป', seeNone: 'แสดง', topic: 'ตามหมวด', most: 'แอปมากสุดก่อน', tries: 'ลองค้นหา', past: 'ค้นหาล่าสุด', forget: 'ล้างประวัติการค้นหา', apps: '{0} แอป', one: '1 แอป', az: 'ชื่อ A–Z', big: 'ใหญ่สุดก่อน', small: 'เล็กสุดก่อน', wipe: 'ล้างคำค้นหา', similar: 'ไม่พบ <b>{0}</b> ตรงตัว รายการที่ใกล้เคียง:', recent: 'เปิดล่าสุด', pin: 'เพิ่ม {0} ในรายการโปรด', open: 'แสดงแอปในหมวด {0}',
@@ -527,7 +527,6 @@
     }
     leave(path);
     body.classList.toggle('inapp', !!app);
-    $('full').hidden = !app;
     offer(start || (app && MED.installable.indexOf(app.path) >= 0 ? app : null));
     var here = app || group;
     $('home').hidden = !here;
@@ -546,13 +545,13 @@
     if (app) {
       // A new frame each time: changing the address of an existing one would add an extra Back step
       carry(app);
-      var at = app.url + (wanted(app) ? '#find=' + encodeURIComponent(wanted(app)) : '');
+      var place = new URLSearchParams(location.hash.split('?')[1]).get('at'); // a place in the app, from a link to the app's own address (library.js)
+      var at = place ? app.url.split('#')[0] + '#' + place : app.url + (wanted(app) ? '#find=' + encodeURIComponent(wanted(app)) : '');
       var f = document.createElement('iframe');
       f.title = app.name; f.src = at; f.allow = 'fullscreen; clipboard-write; web-share; screen-wake-lock; vibrate; autoplay';
       f.addEventListener('load', adopt);
       splash(app, f);
       page.replaceChildren(f);
-      $('full').href = at;
       // Google does not count a change of the #/ part by itself, so tell it which app was opened (its name and address only)
       // (not for the first view: Google counts that by itself when it loads, after this)
       if (window.gtag && counted) gtag('event', 'page_view');
@@ -706,7 +705,6 @@
     document.documentElement.lang = lang;
     $('lang').textContent = w('other'); $('lang').title = w('otherHint'); $('lang').setAttribute('aria-label', w('otherHint'));
     $('solo').lastChild.textContent = w('solo'); $('solo').title = w('soloHint'); $('solo').setAttribute('aria-label', w('soloHint'));
-    $('full').lastChild.textContent = w('full'); $('full').title = w('full'); $('full').setAttribute('aria-label', w('full'));
     $('swap').title = w('swap'); $('swaps').setAttribute('aria-label', w('swap'));
     $('menu').setAttribute('aria-label', w('menu')); $('more').title = w('more'); $('more').setAttribute('aria-label', w('more'));
     [].forEach.call(tree.querySelectorAll('.part'), function (h) { h.textContent = w(h.dataset.part); });
