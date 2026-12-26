@@ -1,6 +1,6 @@
-// The page of one app at its own address (/cardio/warfarin). Opened from its installed icon it is the library, starting with that app.
-// In a browser it goes to the app in the library, except on iPhone and iPad: there the Install button (hub.js) comes here,
-// because Safari installs the page it is on. The pages are written by tools/install-pages.js.
+// The page of one app at its own address (/cardio/warfarin): the library, with its top bar, starting with that app.
+// Google lists these addresses (sitemap.xml), and installed icons open them. On iPhone and iPad the Install button (hub.js)
+// comes here with ?install, because Safari installs the page it is on. The pages are written by tools/install-pages.js.
 (function () {
   'use strict';
   var CACHE = 'med-library-v1'; // same name as in sw.js
@@ -12,12 +12,16 @@
   var installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   var ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   save();
-  if (installed) {
-    // The library's own page, shown at this address: a move to /index.html would leave the installed app
-    fetch('/index.html').then(function (r) { return r.text(); }).then(function (html) { document.open(); document.write(html); document.close(); });
+  if (installed || !ios || location.search !== '?install') {
+    // The library's own page, shown at this address: a move to /index.html would leave the installed app, and Google would list only the home page.
+    // It keeps this page's own lines for Google: title, description, address, and noindex if it has one
+    var own = [].map.call(document.querySelectorAll('title,meta[name=description],link[rel=canonical],meta[name=robots]'), function (e) { return e.outerHTML; }).join('');
+    fetch('/index.html').then(function (r) { return r.text(); }).then(function (html) {
+      html = html.replace(/<title>.*?<\/title>\s*<meta name="description"[^>]*>/, function () { return own; });
+      document.open(); document.write(html); document.close();
+    });
     return;
   }
-  if (!ios) { location.replace('/#/' + path); return; }
 
   var th = recall('medlib-lang') === 'th';
   var W = th ? {

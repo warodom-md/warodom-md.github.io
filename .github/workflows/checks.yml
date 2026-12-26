@@ -27,13 +27,13 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Check
         run: node tools/check.js
-      - name: Install pages match apps.js
+      - name: Install pages and sitemap match apps.js
         if: ${{ !cancelled() }}
         run: |
           node tools/install-pages.js > /dev/null
-          if [ -n "$(git status --porcelain -- '*.html' '*.webmanifest')" ]; then
-            git status --short -- '*.html' '*.webmanifest'
-            echo "::error title=Install pages::A name, address or description changed in apps.js. Run: node tools/install-pages.js"
+          if [ -n "$(git status --porcelain -- '*.html' '*.webmanifest' sitemap.xml)" ]; then
+            git status --short -- '*.html' '*.webmanifest' sitemap.xml
+            echo "::error title=Install pages and sitemap::A name, address, description or beta mark changed in apps.js. Run: node tools/install-pages.js"
             exit 1
           fi
       - name: App details are up to date (does not block)
