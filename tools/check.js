@@ -141,6 +141,7 @@ async function pages(MED, apps) {
     if (!repo && device === 'phone') MED.groups.forEach((g) => jobs.push(() => look('Pages', base, c, 'Topic ' + g[2] + how, '#/' + g[0])));
     if (repo) apps.forEach((a) => jobs.push(() => look('Pages', base, c, a.name + ' by itself' + how, a.url.slice(1), 'alone')));
     if (device === 'phone' || lang === 'en') apps.forEach((a) => jobs.push(() => look('Pages', base, c, a.name + how, '#/' + a.path, true)));
+    if (!repo && device === 'phone' && lang === 'en') MED.installable.forEach((p) => jobs.push(() => look('Pages', base, c, p + ' at its own address', p, true))); // as from Google
   }
   await several(jobs);
   return [...outside];

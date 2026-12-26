@@ -7,15 +7,16 @@ const window = {};
 new Function('window', 'var MED;' + read('apps.js').replace('window.MED =', 'MED = window.MED =') + read('icons.js'))(window);
 const MED = window.MED, css = read('hub.css'), esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
+const site = 'https://warodom-md.github.io/';
 const page = (p, a) => `<!doctype html>
 <!-- Written by tools/install-pages.js: change it there -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(a[2])}</title>
+<title>${esc(a[2])} · MED Library</title>
 <meta name="description" content="${esc(a[4].en)}. From MED Library by Mark_Antonee.">
-<meta name="robots" content="noindex">
+${a[4].beta ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${site}${p}">`}
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-title" content="${esc(a[2])}">
 <link rel="manifest" href="/install/${p}/manifest.webmanifest">
@@ -44,11 +45,11 @@ const manifest = (p, a) => JSON.stringify({
   ]
 }, null, 2) + '\n';
 
-// The home page and each app at its own address: the install pages are kept out of Google (noindex). Apps marked beta join when the mark goes.
-const site = 'https://warodom-md.github.io/';
-const urls = [site].concat(MED.groups.flatMap((g) => g[3]).filter((a) => !a[4].beta).map((a) => new URL(a[3].split('#')[0], site).href));
+// The home page and the page of each app inside the library, never the app's own file, which has no top bar. Apps marked beta join when the mark goes.
+const beta = new Set(MED.groups.flatMap((g) => g[3]).filter((a) => a[4].beta).map((a) => a[0]));
+const urls = [site].concat(MED.installable.filter((p) => !beta.has(p.split('/')[1])).map((p) => site + p));
 fs.writeFileSync(path.join(root, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  [...new Set(urls)].map((u) => `<url><loc>${esc(u)}</loc></url>\n`).join('') + '</urlset>\n');
+  urls.map((u) => `<url><loc>${esc(u)}</loc></url>\n`).join('') + '</urlset>\n');
 
 (async () => {
   const browser = await chromium.launch(), tab = await browser.newPage();
