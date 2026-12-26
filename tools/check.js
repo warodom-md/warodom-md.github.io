@@ -19,7 +19,7 @@ const test = (part, where, ok, what) => { count[part] = (count[part] || 0) + 1; 
 
 // ---- Lists ----
 function lists() {
-  const window = {}, code = ['apps.js', 'details.js', 'icons.js', 'drugs.js'].filter((f) => fs.existsSync(path.join(root, f))).map((f) => fs.readFileSync(path.join(root, f), 'utf8')).join('\n');
+  const window = {}, code = ['apps.js', 'details.js', 'icons.js', 'drugs.js', 'privacy.js'].filter((f) => fs.existsSync(path.join(root, f))).map((f) => fs.readFileSync(path.join(root, f), 'utf8')).join('\n');
   new Function('window', 'var MED;' + code.replace('window.MED =', 'MED = window.MED ='))(window);
   const MED = window.MED, apps = MED.groups.flatMap((g) => g[3].map((a) => ({ slug: a[0], name: a[2], url: a[3], opt: a[4] || {}, group: g[0], path: ((a[4] || {}).at || g[0]) + '/' + a[0] })));
   const slugs = apps.map((a) => a.slug), making = Object.values(MED.building).flat().map((b) => b[0]), topics = MED.groups.map((g) => g[0]);
@@ -38,9 +38,11 @@ function lists() {
   known('drugs.js', [...new Set(Object.values(MED.drugs).join(' ').split(' '))]);
   MED.installable.forEach((p) => test('Lists', 'MED.installable', apps.some((a) => a.path === p), `"${p}" is not the address of an app`));
   topics.forEach((t) => test('Lists', t, MED.homeOrder.includes(t) && MED.tints[t], 'this topic has no place in MED.filters or no colour in MED.tints'));
+  const shape = (p) => [p.short.length, ...p.parts.map((x) => x[1].length)];
   const day = (s) => /^\d{4}-\d\d(-\d\d)?$/.test(s) && !isNaN(new Date(s)) && new Date(s) < Date.now() + 864e5; // Thailand is ahead of GitHub's clock
   for (const list of ['updated', 'checked']) for (const s in MED[list]) test('Lists', 'MED.' + list, day(MED[list][s]), `"${s}" has a wrong or future date: ${MED[list][s]}`);
   for (const l of MED.log) test('Lists', 'Update log ' + l.v, day(l.date) && l.en.length === l.th.length, 'has a wrong date, or not the same number of English and Thai lines');
+  test('Lists', 'privacy.js', day(MED.privacy.date) && JSON.stringify(shape(MED.privacy.en)) === JSON.stringify(shape(MED.privacy.th)), 'has a wrong date, or not the same parts and lines in English and Thai');
   return { MED, apps };
 }
 
@@ -139,7 +141,7 @@ async function pages(MED, apps) {
   const outside = new Set(), jobs = [];
   for (const [device, size] of [['phone', PHONE], ['computer', COMPUTER]]) for (const [lang, theme] of [['en', 'light'], ['th', 'dark']]) {
     const c = await open(size, lang, theme, { serviceWorkers: 'block' }), how = ` (${device}, ${lang === 'th' ? 'Thai' : 'English'}, ${theme})`;
-    if (!repo) jobs.push(async () => (await look('Pages', base, c, 'Home page' + how, '')).forEach((u) => outside.add(u)));
+    if (!repo) jobs.push(async () => (await look('Pages', base, c, 'Home page' + how, '')).forEach((u) => outside.add(u)), async () => (await look('Pages', base, c, 'Privacy page' + how, '#/privacy')).forEach((u) => outside.add(u)));
     if (!repo && device === 'phone') MED.groups.forEach((g) => jobs.push(() => look('Pages', base, c, 'Topic ' + g[2] + how, '#/' + g[0])));
     if (repo) apps.forEach((a) => jobs.push(() => look('Pages', base, c, a.name + ' by itself' + how, a.url.slice(1), 'alone')));
     if (device === 'phone' || lang === 'en') apps.forEach((a) => jobs.push(() => look('Pages', base, c, a.name + how, '#/' + a.path, true)));

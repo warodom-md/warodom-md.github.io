@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- Google Tag Manager: visits to this page, and which apps are opened, starred or installed from it (hub.js), but nothing inside the apps. Its tags are set at tagmanager.google.com -->
+<!-- Google Tag Manager: visits to this page, and which apps are opened, starred or installed from it (hub.js), but nothing inside the apps. hub.js loads it, and only after the visitor taps Allow. Its tags are set at tagmanager.google.com -->
 <script>
   window.dataLayer = window.dataLayer || [];
   // Tag Manager may not run custom scripts here: the open app shares this address, so they could read what is typed in it
@@ -69,15 +69,14 @@
   <div id="log-list"></div>
 </dialog>
 <div id="newer" role="status" hidden><span></span><button id="newer-go" class="pill main"></button><button id="newer-x"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+<section id="ask" aria-labelledby="ask-title" hidden><p><b id="ask-title"></b> <span id="ask-text"></span> <a href="#/privacy"></a></p><div><button id="ask-no" class="pill"></button><button id="ask-yes" class="pill"></button></div></section>
 <noscript>This page needs JavaScript.</noscript>
 <script src="/motion.js"></script>
 <script src="/apps.js"></script>
 <script src="/details.js"></script>
 <script src="/drugs.js"></script>
 <script src="/icons.js"></script>
+<script src="/privacy.js"></script>
 <script src="/hub.js"></script>
-<!-- Tag Manager starts after hub.js, which names the page: a link straight to an app then counts once, as that app -->
-<script>gtag('js', new Date());</script>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5WBSD49R"></script>
 </body>
 </html>
