@@ -1,5 +1,6 @@
 // One line icon per app, by its slug in apps.js. An app with no icon here shows its emoji from apps.js instead.
-// Drawn on a 24 x 24 grid. From Lucide (https://lucide.dev, ISC License, Copyright (c) Lucide Icons and Contributors), except thyroid-guide.
+// Drawn on a 24 x 24 grid. From Lucide (https://lucide.dev, ISC License, Copyright (c) Lucide Icons and Contributors), except thyroid-guide and
+// bronchodilator (an inhaler, after the Seretide Evohaler picture in that app).
 window.MED.icons = {
   'cvs-exam': '<path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/>',
   'ekg-simulator': '<path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/>',
@@ -7,7 +8,7 @@ window.MED.icons = {
   'warfarin': '<path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7"/><path d="m8.5 8.5 7 7"/>',
   'diuretics': '<path d="M5.116 4.104A1 1 0 0 1 6.11 3h11.78a1 1 0 0 1 .994 1.105L17.19 20.21A2 2 0 0 1 15.2 22H8.8a2 2 0 0 1-2-1.79z"/><path d="M6 12a5 5 0 0 1 6 0 5 5 0 0 0 6 0"/>',
   'anti-arrhythmics': '<path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"/>',
-  'bronchodilator': '<path d="m12 19 8-3"/><path d="M14 6h-2"/><path d="M18 8.172V5a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v3.172"/><path d="m20 11-8 3"/><path d="M20 20a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-9a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3z"/><path d="M4 10h.01"/><path d="M4 2h.01"/><path d="M4 6h.01"/><path d="M8 4h.01"/><path d="M8 8h.01"/>',
+  'bronchodilator': '<path d="M4.8 8 3.8 4.6a1 1 0 0 1 .7-1.2l2.6-.8a1 1 0 0 1 1.2.7l1 3.4"/><path d="m2.8 8.6 8.2-2.4 2.6 8.8H20a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H8.4a2 2 0 0 1-1.9-1.4z"/><path d="M17 15v6"/>',
   'rr-counter': '<line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/>',
   'o2-venturi-magic-box': '<path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/>',
   'icd-simulator': '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/>',
