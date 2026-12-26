@@ -14,7 +14,7 @@
     en: {
       other: 'ไทย', otherHint: 'เปลี่ยนเป็นภาษาไทย', home: 'Home', search: 'Search apps, drugs, poisons', has: 'Includes <b>{0}</b>', menu: 'Menu', all: 'All', full: 'Full page', swap: 'Switch app', noSwap: 'Apps you star or open are listed here.',
       dark: 'Dark mode', light: 'Light mode', lead: 'Bedside medical apps in one place.', care: 'Decision support for healthcare professionals',
-      log: 'Update log', checked: 'Sources checked: {0}', fresh: 'Updated', newer: 'New version ready', renew: 'Update', more: 'More', form: 'Feedback', formTitle: 'Send feedback (opens a form in a new tab)', solo: 'Install', soloHint: 'Install only this app', soloMenu: 'Open the browser menu and choose <b>Install</b> or <b>Add to Home screen</b>.', soloChat: 'Already installed? Open it from its icon. If you came from LINE or Facebook, open this page in Chrome first.', install: 'Install app', save: 'Save for offline (25 MB)', none: 'No app matches.', clear: 'Show all apps', showing: '<b>{0}</b> of <b>{1}</b> apps',
+      privacy: 'Privacy', dated: 'Last updated {0}', log: 'Update log', checked: 'Sources checked: {0}', fresh: 'Updated', newer: 'New version ready', renew: 'Update', more: 'More', form: 'Feedback', formTitle: 'Send feedback (opens a form in a new tab)', solo: 'Install', soloHint: 'Install only this app', soloMenu: 'Open the browser menu and choose <b>Install</b> or <b>Add to Home screen</b>.', soloChat: 'Already installed? Open it from its icon. If you came from LINE or Facebook, open this page in Chrome first.', install: 'Install app', save: 'Save for offline (25 MB)', none: 'No app matches.', clear: 'Show all apps', showing: '<b>{0}</b> of <b>{1}</b> apps',
       soon: 'In construction', noApps: 'Pending apps', pending: 'Pending', fav: 'Favourites', list: 'List', grid: 'Icons', sort: 'Sort apps', filter: 'Filter', show: 'Show', live: 'Current', making: '<b>{0}</b> in construction', unfilter: 'Clear filter', kind: 'Kind of app', guide: 'Guides', tool: 'Calculators and tools', sim: 'Simulators', medicine: 'Internal Medicine', acute: 'Acute care', special: 'Other specialties', wipeAll: 'Clear', see: 'Show {0} apps', seeOne: 'Show 1 app', seeNone: 'Show', topic: 'By topic', most: 'Most apps', tries: 'Try', past: 'Recent searches', forget: 'Clear recent searches', apps: '{0} apps', one: '1 app', az: 'Name A–Z', big: 'Largest first', small: 'Smallest first', wipe: 'Clear search', similar: 'No exact match for <b>{0}</b>. Closest:', recent: 'Recent', pin: 'Add {0} to favourites', open: 'Show {0} apps',
       ios: 'To install on iPhone or iPad: tap Share, then Add to Home Screen.', saving: 'Saving {0} of {1}…',
       saved: 'All apps are saved and open without internet. Pathogen Map pictures are saved as you view them.',
@@ -26,7 +26,7 @@
     th: {
       other: 'EN', otherHint: 'Switch to English', home: 'หน้าแรก', search: 'ค้นหาแอป ยา หรือสารพิษ', has: 'มี <b>{0}</b>', menu: 'เมนู', all: 'ทั้งหมด', full: 'เต็มหน้า', swap: 'สลับแอป', noSwap: 'แอปที่ติดดาวหรือเพิ่งเปิดจะแสดงที่นี่',
       dark: 'โหมดมืด', light: 'โหมดสว่าง', lead: 'รวมแอปทางการแพทย์สำหรับใช้ข้างเตียง', care: 'เครื่องมือช่วยตัดสินใจสำหรับบุคลากรทางการแพทย์',
-      log: 'ประวัติการอัปเดต', checked: 'ตรวจสอบแหล่งอ้างอิงล่าสุด: {0}', fresh: 'เพิ่งอัปเดต', newer: 'มีเวอร์ชันใหม่', renew: 'อัปเดต', more: 'เพิ่มเติม', form: 'ข้อเสนอแนะ', formTitle: 'ส่งข้อเสนอแนะ (เปิดแบบฟอร์มในแท็บใหม่)', solo: 'ติดตั้ง', soloHint: 'ติดตั้งเฉพาะแอปนี้', soloMenu: 'เปิดเมนูของเบราว์เซอร์ แล้วเลือก<b>ติดตั้ง</b>หรือ<b>เพิ่มลงในหน้าจอหลัก</b>', soloChat: 'หากติดตั้งแล้ว ให้เปิดจากไอคอน หากเปิดจาก LINE หรือ Facebook ให้เปิดหน้านี้ใน Chrome ก่อน', install: 'ติดตั้งแอป', save: 'บันทึกไว้ใช้ออฟไลน์ (25 MB)', none: 'ไม่พบแอปที่ค้นหา', clear: 'แสดงแอปทั้งหมด', showing: 'แสดง <b>{0}</b> จาก <b>{1}</b> แอป',
+      privacy: 'ความเป็นส่วนตัว', dated: 'ปรับปรุงล่าสุด {0}', log: 'ประวัติการอัปเดต', checked: 'ตรวจสอบแหล่งอ้างอิงล่าสุด: {0}', fresh: 'เพิ่งอัปเดต', newer: 'มีเวอร์ชันใหม่', renew: 'อัปเดต', more: 'เพิ่มเติม', form: 'ข้อเสนอแนะ', formTitle: 'ส่งข้อเสนอแนะ (เปิดแบบฟอร์มในแท็บใหม่)', solo: 'ติดตั้ง', soloHint: 'ติดตั้งเฉพาะแอปนี้', soloMenu: 'เปิดเมนูของเบราว์เซอร์ แล้วเลือก<b>ติดตั้ง</b>หรือ<b>เพิ่มลงในหน้าจอหลัก</b>', soloChat: 'หากติดตั้งแล้ว ให้เปิดจากไอคอน หากเปิดจาก LINE หรือ Facebook ให้เปิดหน้านี้ใน Chrome ก่อน', install: 'ติดตั้งแอป', save: 'บันทึกไว้ใช้ออฟไลน์ (25 MB)', none: 'ไม่พบแอปที่ค้นหา', clear: 'แสดงแอปทั้งหมด', showing: 'แสดง <b>{0}</b> จาก <b>{1}</b> แอป',
       soon: 'กำลังพัฒนา', noApps: 'รอเพิ่มแอป', pending: 'รอเพิ่ม', fav: 'รายการโปรด', list: 'รายการ', grid: 'ไอคอน', sort: 'เรียงลำดับแอป', filter: 'ตัวกรอง', show: 'แสดง', live: 'ใช้งานได้แล้ว', making: 'กำลังพัฒนา <b>{0}</b> แอป', unfilter: 'ล้างตัวกรอง', kind: 'ประเภทแอป', guide: 'คู่มือ', tool: 'เครื่องคำนวณและเครื่องมือ', sim: 'แบบจำลอง', medicine: 'อายุรศาสตร์', acute: 'ภาวะฉุกเฉินและวิกฤต', special: 'สาขาอื่น', wipeAll: 'ล้าง', see: 'แสดง {0} แอป', seeOne: 'แสดง 1 แอป', seeNone: 'แสดง', topic: 'ตามหมวด', most: 'แอปมากสุดก่อน', tries: 'ลองค้นหา', past: 'ค้นหาล่าสุด', forget: 'ล้างประวัติการค้นหา', apps: '{0} แอป', one: '1 แอป', az: 'ชื่อ A–Z', big: 'ใหญ่สุดก่อน', small: 'เล็กสุดก่อน', wipe: 'ล้างคำค้นหา', similar: 'ไม่พบ <b>{0}</b> ตรงตัว รายการที่ใกล้เคียง:', recent: 'เปิดล่าสุด', pin: 'เพิ่ม {0} ในรายการโปรด', open: 'แสดงแอปในหมวด {0}',
       ios: 'ติดตั้งบน iPhone หรือ iPad: แตะแชร์ แล้วเลือกเพิ่มไปยังหน้าจอโฮม', saving: 'กำลังบันทึก {0} จาก {1}…',
       saved: 'บันทึกครบทุกแอปแล้ว เปิดใช้ได้โดยไม่ต้องต่ออินเทอร์เน็ต ภาพใน Pathogen Map จะบันทึกเมื่อเปิดดู',
@@ -80,7 +80,8 @@
   tree.innerHTML = '<li><div class="row"><a id="homelink" href="#/"></a></div></li>' +
     top.map(function (a) { return '<li data-app><div class="row">' + link(a) + '</div></li>'; }).join('') +
     Object.keys(MED.filters).map(function (s) { return '<li class="part" data-part="' + s + '"></li>' + MED.filters[s].map(function (p) { return branch(find(groups, p)); }).join(''); }).join('') +
-    groups.filter(function (g) { return !Object.keys(MED.filters).some(function (s) { return MED.filters[s].indexOf(g.path) >= 0; }); }).map(branch).join('');
+    groups.filter(function (g) { return !Object.keys(MED.filters).some(function (s) { return MED.filters[s].indexOf(g.path) >= 0; }); }).map(branch).join('') +
+    '<li class="last"><div class="row"><a id="privacylink" href="#/privacy"></a></div></li>';
   function branch(g) {
     return '<li class="t-' + g.tint + '" data-group="' + g.path + '"><div class="row' + (g.apps.length ? '' : ' soon') + '">' + (g.apps.length ? link(g) : link(g).replace('</a>', '<small></small></a>')) +
       (g.apps.length ? '<button aria-expanded="false">' + chevron + '</button>' : '') + '</div>' +
@@ -297,7 +298,13 @@
         video('PL5-xyqO_aK0RucG9ABVvODi0qYF_zI-_Q', 'Random pearls', 'uNZ7ocThMyk')]) + '</div>' +
       '<footer class="about"><img src="/assets/photo.jpg" alt="Mark_Antonee" width="104" height="104" loading="lazy"><div><h2>Mark_Antonee</h2><p>Warodom Phaenthong, M.D.</p><div class="tools">' +
       ext('https://www.facebook.com/profile.php?id=61595802609997', 'Facebook', 'pill') + ext('https://www.youtube.com/@mark_antonee9592', 'YouTube', 'pill') + '</div></div></footer>' +
-      '<p id="release"><button id="version" class="pill" aria-haspopup="dialog" title="' + w('log') + '">v' + MED.log[0].v + '</button><button id="renew" class="pill main" hidden>' + w('renew') + '</button></p></div>';
+      '<p id="release"><button id="version" class="pill" aria-haspopup="dialog" title="' + w('log') + '">v' + MED.log[0].v + '</button><a id="privacy" class="pill" href="#/privacy">' + w('privacy') + '</a><button id="renew" class="pill main" hidden>' + w('renew') + '</button></p></div>';
+  }
+  function privacy() { // the words are in privacy.js
+    var p = MED.privacy[lang];
+    return '<div class="wrap legal"><h1>' + p.title + '</h1><p class="lead count">' + w('dated', new Date(MED.privacy.date + 'T00:00').toLocaleDateString(lang === 'th' ? 'th-TH' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' })) + '</p>' +
+      '<ul class="card">' + p.short.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' +
+      p.parts.map(function (x) { return '<details class="card"><summary><h2>' + x[0] + '</h2>' + chevron + '</summary>' + x[1].join('') + '</details>'; }).join('') + '</div>';
   }
   function plain() { only = kind = null; live = true; wip = false; } // no filter: every published app
   function fit() { $('topics').style.maxHeight = Math.max(220, innerHeight - $('filter').getBoundingClientRect().bottom - 18) + 'px'; } // keeps its buttons on the screen
@@ -520,8 +527,8 @@
   }
   var ASK = 'https://docs.google.com/forms/d/e/1FAIpQLScbY6YkArLj3KFmyzyeBIFd8iZJ_na9OmV8xD9SywNsKYbRHQ/viewform'; // the feedback form, as in support.js
   function show() {
-    var path = route() === 'home' ? '' : route(), app = find(apps, path), group = find(groups, path);
-    if (path && !app && !group) {
+    var path = route() === 'home' ? '' : route(), app = find(apps, path), group = find(groups, path), about = path === 'privacy';
+    if (path && !app && !group && !about) {
       var moved = locate(path);
       location.replace('#/' + (moved ? moved.path : '')); return;
     }
@@ -530,7 +537,7 @@
     $('full').hidden = !app;
     offer(start || (app && MED.installable.indexOf(app.path) >= 0 ? app : null));
     var here = app || group;
-    $('home').hidden = !here;
+    $('home').hidden = !here && !about;
     $('swap').hidden = !app; $('where').hidden = !!app;
     $('feedback').href = ASK + (app ? '?usp=pp_url&entry.1402707539=' + encodeURIComponent(app.name) : ''); // fills in the form's question "Which Applications?"
     $('pin').hidden = $('more').hidden = !app;
@@ -538,11 +545,11 @@
     if (app) opened(app); else if (first && $('splash')) setTimeout(closer($('splash')), 1000); else splash();
     var counted = !first;
     first = false;
-    $(app ? 'swap' : 'where').innerHTML = here ? '<span class="t-' + here.tint + '" aria-hidden="true">' + here.icon + '</span><b>' + esc(here.name) + '</b>' + (app ? chevron : '') : '<span class="plate"><img src="/assets/logo.png" alt="MED Library" width="62" height="20"></span>';
-    document.title = here ? here.name + ' · MED Library' : 'MED Library';
+    $(app ? 'swap' : 'where').innerHTML = here ? '<span class="t-' + here.tint + '" aria-hidden="true">' + here.icon + '</span><b>' + esc(here.name) + '</b>' + (app ? chevron : '') : about ? '<b>' + w('privacy') + '</b>' : '<span class="plate"><img src="/assets/logo.png" alt="MED Library" width="62" height="20"></span>';
+    document.title = here ? here.name + ' · MED Library' : about ? w('privacy') + ' · MED Library' : 'MED Library';
     // Google: one name and address for everything it records on an app, also by itself (the first view, scrolling, time).
     // The first address keeps its ?utm part, which says where the visitor came from
-    if (window.gtag) gtag('set', { page_title: app ? app.name : document.title, page_location: location.origin + '/' + (app ? app.path : '') + (counted ? '' : location.search) });
+    if (window.gtag) gtag('set', { page_title: app ? app.name : about ? 'MED Library' : document.title, page_location: location.origin + '/' + (app ? app.path : '') + (counted ? '' : location.search) });
     if (app) {
       // A new frame each time: changing the address of an existing one would add an extra Back step
       carry(app);
@@ -559,7 +566,8 @@
     } else if (group) {
       page.innerHTML = '<div class="wrap"><h1>' + group.icon + ' ' + esc(group.name) + '</h1><p class="lead count">' + (group.apps.length ? '' : w('noApps')) + '</p>' +
         (group.apps.length || group.building.length ? '<div class="cards">' + card({ tint: group.tint }, group.apps.concat(wip || pending(group) ? group.building : [])) + '</div>' : '') + '</div>';
-    } else {
+    } else if (about) page.innerHTML = privacy();
+    else {
       page.innerHTML = home(); wireHome(); homeTools();
       $('version').onclick = function () { $('log').showModal(); };
       $('renew').onclick = renew;
@@ -567,7 +575,7 @@
     if (newer && !app) renew(true); else ready();
     adopt(); more(false); swap(false);
     mark();
-    if (here) scrollTo(0, 0); else back();
+    if (here || about) scrollTo(0, 0); else back();
   }
 
   // ---- Install, offline ----
@@ -711,7 +719,7 @@
     $('menu').setAttribute('aria-label', w('menu')); $('more').title = w('more'); $('more').setAttribute('aria-label', w('more'));
     [].forEach.call(tree.querySelectorAll('.part'), function (h) { h.textContent = w(h.dataset.part); });
     [].forEach.call(tree.querySelectorAll('.soon small'), function (t) { t.textContent = w('pending'); });
-    $('homelink').textContent = w('home'); $('home').title = w('home'); $('home').setAttribute('aria-label', w('home'));
+    $('homelink').textContent = w('home'); $('privacylink').textContent = w('privacy'); $('home').title = w('home'); $('home').setAttribute('aria-label', w('home'));
     $('find').placeholder = w('search'); $('find').setAttribute('aria-label', w('search'));
     $('none').textContent = w('none');
     homeTools();

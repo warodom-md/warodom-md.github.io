@@ -26,6 +26,8 @@ root address, because a service worker covers only the addresses below its own.
   `app_install_iphone` (the first opening from a Home Screen icon, as iPhone and iPad report no install). Nothing typed in an app is sent.
 - `drugs.js`: which apps include each drug, for the search. `node tools/collect.js` writes it too; the drug names it looks for are in
   `tools/drug-index.js`.
+- `privacy.js`: the words of the Privacy page (`#/privacy`), English and Thai. Update it and its date when the site or an app starts to collect,
+  store or send something else, or when the retention period in Google Analytics changes.
 - `icons.js`: one line icon per app. An app without one shows its emoji from `apps.js`.
 - `hub.css`, `hub.js`: the page itself, in the Bedside UI style of the Adult Bronchodilator Device Guide (English and Thai, light and dark).
 - `apps/`: four apps that existed only as code pasted into the Google Site.
