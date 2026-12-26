@@ -170,6 +170,9 @@ MED.prefs = {
 // Each app keeps its own. Raise the version with each change people can see; one entry a day.
 // The library finds out by itself that a newer version is online (hub.js), so this is only for reading.
 MED.log = [
+  { v: '1.1.3', date: '2026-12-27',
+    en: ['New share button in the top bar of every app: it copies the link to that app, ready to send.'],
+    th: ['ปุ่มแชร์ใหม่ที่แถบด้านบนของทุกแอป: คัดลอกลิงก์ของแอปนั้น พร้อมส่งต่อ'] },
   { v: '1.1.2', date: '2026-12-26',
     en: ['Search finds poisons: type a name, such as paraquat, cobra or ยาบ้า, and tap Toxicology Guide. It opens at that poisoning.',
       'Toxicology Guide: 84 more poisonings, 101 in all, from Ramathibodi Poison Center, and 3 from other sources. 54 pages compare Rama with ATSDR, UKHSA, Micromedex and other sources. Structure, CAS No., UN No., uses, organ effects and prevention on 103 pages. Filter, sort and an icon on every card.',
