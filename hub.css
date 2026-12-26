@@ -144,7 +144,7 @@ a.app:hover{background:var(--inset)}
 .app .txt{flex:1;min-width:0;line-height:1.35}
 .app strong{color:var(--ink);font-size:15px;font-weight:700}
 .app small{display:block;color:var(--soft);font-size:13px}
-.ico svg,#where span>svg,#swap span>svg,#side .row a span>svg{display:block;color:var(--tt)}
+.ico svg,#where span>svg,#swap span>svg,#side .row a span>svg{display:block;overflow:visible;color:var(--tt)}
 #side .row a span>svg{width:20px;height:20px}
 .emo,#side .row a span>.emo{display:inline-block;width:1.25em;height:1.25em;vertical-align:-.25em}
 #side a[aria-current] span>svg{color:#fff}
