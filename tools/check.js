@@ -33,6 +33,7 @@ function lists() {
   }
   for (const list of ['prefs', 'updated', 'checked', 'words', 'sizes']) known('MED.' + list, Object.keys(MED[list]));
   known('MED.finds', MED.finds);
+  test('Lists', 'MED.poisons', !MED.poisons.some((p) => MED.drugs[p] && !/toxicology-guide/.test(MED.drugs[p])), 'has a name that drugs.js lists without the Toxicology Guide');
   known('MED.kinds', Object.values(MED.kinds).flat(), making);
   known('drugs.js', [...new Set(Object.values(MED.drugs).join(' ').split(' '))]);
   MED.installable.forEach((p) => test('Lists', 'MED.installable', apps.some((a) => a.path === p), `"${p}" is not the address of an app`));
