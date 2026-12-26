@@ -22,6 +22,8 @@ root address, because a service worker covers only the addresses below its own.
   `<meta name="medlib" content="updated=2026-12-24; checked=2026-12">`. Change `checked` only after a real check. A new app needs this line too.
 - `.github/workflows/collect.yml` runs the tool every morning and opens a pull request when something changed.
 - `MED.tries` in `apps.js` are the examples under the empty search box. Recent searches are kept on the device only.
+- Google Analytics is loaded by `hub.js` only after the visitor taps Allow in the bar at the bottom (`#ask`); the answer is `medlib-count` on the device,
+  and the Privacy page has the button to change it.
 - Google Analytics gets one name per app (`hub.js`): views, and the events `favorite_add`, `favorite_remove`, `app_install` and
   `app_install_iphone` (the first opening from a Home Screen icon, as iPhone and iPad report no install). Nothing typed in an app is sent.
 - `drugs.js`: which apps include each drug, for the search. `node tools/collect.js` writes it too; the drug names it looks for are in

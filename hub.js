@@ -12,6 +12,7 @@
   // ---- Words ----
   var WORDS = {
     en: {
+      ask: 'Allow visit counting?', askText: 'Google Analytics uses cookies to show which apps are used. It does not record what you type.', yes: 'Allow', no: 'No thanks', tallyOn: 'Visit counting is on', tallyOff: 'Visit counting is off', turnOn: 'Turn on', turnOff: 'Turn off',
       other: 'ไทย', otherHint: 'เปลี่ยนเป็นภาษาไทย', home: 'Home', search: 'Search apps, drugs, poisons', has: 'Includes <b>{0}</b>', menu: 'Menu', all: 'All', full: 'Full page', swap: 'Switch app', noSwap: 'Apps you star or open are listed here.',
       dark: 'Dark mode', light: 'Light mode', lead: 'Bedside medical apps in one place.', care: 'Decision support for healthcare professionals',
       privacy: 'Privacy', dated: 'Last updated {0}', log: 'Update log', checked: 'Sources checked: {0}', fresh: 'Updated', newer: 'New version ready', renew: 'Update', more: 'More', form: 'Feedback', formTitle: 'Send feedback (opens a form in a new tab)', solo: 'Install', soloHint: 'Install only this app', soloMenu: 'Open the browser menu and choose <b>Install</b> or <b>Add to Home screen</b>.', soloChat: 'Already installed? Open it from its icon. If you came from LINE or Facebook, open this page in Chrome first.', install: 'Install app', save: 'Save for offline (25 MB)', none: 'No app matches.', clear: 'Show all apps', showing: '<b>{0}</b> of <b>{1}</b> apps',
@@ -24,6 +25,7 @@
       scan: 'Scan with a Thai banking app (PromptPay / Thai QR Payment).', free: 'Donations are voluntary and do not change the content of the apps.'
     },
     th: {
+      ask: 'อนุญาตให้นับการเข้าชมหรือไม่', askText: 'Google Analytics ใช้คุกกี้เพื่อดูว่ามีการใช้แอปใดบ้าง โดยไม่บันทึกสิ่งที่คุณพิมพ์', yes: 'อนุญาต', no: 'ไม่อนุญาต', tallyOn: 'เปิดการนับการเข้าชมอยู่', tallyOff: 'ปิดการนับการเข้าชมอยู่', turnOn: 'เปิด', turnOff: 'ปิด',
       other: 'EN', otherHint: 'Switch to English', home: 'หน้าแรก', search: 'ค้นหาแอป ยา หรือสารพิษ', has: 'มี <b>{0}</b>', menu: 'เมนู', all: 'ทั้งหมด', full: 'เต็มหน้า', swap: 'สลับแอป', noSwap: 'แอปที่ติดดาวหรือเพิ่งเปิดจะแสดงที่นี่',
       dark: 'โหมดมืด', light: 'โหมดสว่าง', lead: 'รวมแอปทางการแพทย์สำหรับใช้ข้างเตียง', care: 'เครื่องมือช่วยตัดสินใจสำหรับบุคลากรทางการแพทย์',
       privacy: 'ความเป็นส่วนตัว', dated: 'ปรับปรุงล่าสุด {0}', log: 'ประวัติการอัปเดต', checked: 'ตรวจสอบแหล่งอ้างอิงล่าสุด: {0}', fresh: 'เพิ่งอัปเดต', newer: 'มีเวอร์ชันใหม่', renew: 'อัปเดต', more: 'เพิ่มเติม', form: 'ข้อเสนอแนะ', formTitle: 'ส่งข้อเสนอแนะ (เปิดแบบฟอร์มในแท็บใหม่)', solo: 'ติดตั้ง', soloHint: 'ติดตั้งเฉพาะแอปนี้', soloMenu: 'เปิดเมนูของเบราว์เซอร์ แล้วเลือก<b>ติดตั้ง</b>หรือ<b>เพิ่มลงในหน้าจอหลัก</b>', soloChat: 'หากติดตั้งแล้ว ให้เปิดจากไอคอน หากเปิดจาก LINE หรือ Facebook ให้เปิดหน้านี้ใน Chrome ก่อน', install: 'ติดตั้งแอป', save: 'บันทึกไว้ใช้ออฟไลน์ (25 MB)', none: 'ไม่พบแอปที่ค้นหา', clear: 'แสดงแอปทั้งหมด', showing: 'แสดง <b>{0}</b> จาก <b>{1}</b> แอป',
@@ -38,6 +40,35 @@
   };
   var lang = recall('medlib-lang') === 'th' ? 'th' : 'en';
   function w(k) { var a = arguments; return WORDS[lang][k].replace(/\{(\d)\}/g, function (_, i) { return a[+i + 1]; }); }
+
+  // ---- Visit counting: Google Analytics, only after a yes ----
+  // The answer to the bar (#ask) is kept on this device and can be changed on the Privacy page. Until a yes nothing is loaded from Tag Manager
+  var tally = recall('medlib-count'), loaded = false;
+  function counting() { return tally === 'yes' && !!window.gtag; }
+  function load() { // called after show() has named the page: a link straight to an app then counts once, as that app
+    if (!counting() || loaded) return;
+    loaded = true;
+    gtag('js', new Date());
+    var s = document.createElement('script');
+    s.async = true; s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-5WBSD49R';
+    document.head.appendChild(s);
+  }
+  function answer(v) {
+    tally = v; keep('medlib-count', v); asking();
+    if (v === 'yes') { load(); return; }
+    window['ga-disable-G-CQC2E2FCGH'] = true;
+    document.cookie.split('; ').forEach(function (c) {
+      var name = c.split('=')[0];
+      if (/^_ga/.test(name)) ['', '; domain=' + location.hostname].forEach(function (d) { document.cookie = name + '=; path=/; max-age=0' + d; });
+    });
+  }
+  function asking() { // the open app and the end of the page stay clear of the bar
+    $('ask').hidden = tally === 'yes' || tally === 'no';
+    document.documentElement.style.setProperty('--ask', $('ask').offsetHeight + 'px');
+  }
+  $('ask-yes').addEventListener('click', function () { answer('yes'); if ($('tally')) show(); });
+  $('ask-no').addEventListener('click', function () { answer('no'); if ($('tally')) show(); });
+  if (window.ResizeObserver) new ResizeObserver(asking).observe($('ask')); // its height changes with the screen, language and fonts
 
   // ---- Site map ----
   var ICONS = MED.icons || {};
@@ -303,6 +334,7 @@
   function privacy() { // the words are in privacy.js
     var p = MED.privacy[lang];
     return '<div class="wrap legal"><h1>' + p.title + '</h1><p class="lead count">' + w('dated', new Date(MED.privacy.date + 'T00:00').toLocaleDateString(lang === 'th' ? 'th-TH' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' })) + '</p>' +
+      '<div id="tally" class="card"><b role="status">' + w(counting() ? 'tallyOn' : 'tallyOff') + '</b><button class="pill">' + w(counting() ? 'turnOff' : 'turnOn') + '</button></div>' +
       '<ul class="card">' + p.short.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' +
       p.parts.map(function (x) { return '<details class="card"><summary><h2>' + x[0] + '</h2>' + chevron + '</summary>' + x[1].join('') + '</details>'; }).join('') + '</div>';
   }
@@ -562,12 +594,14 @@
       $('full').href = at;
       // Google does not count a change of the #/ part by itself, so tell it which app was opened (its name and address only)
       // (not for the first view: Google counts that by itself when it loads, after this)
-      if (window.gtag && counted) gtag('event', 'page_view');
+      if (counting() && counted) gtag('event', 'page_view');
     } else if (group) {
       page.innerHTML = '<div class="wrap"><h1>' + group.icon + ' ' + esc(group.name) + '</h1><p class="lead count">' + (group.apps.length ? '' : w('noApps')) + '</p>' +
         (group.apps.length || group.building.length ? '<div class="cards">' + card({ tint: group.tint }, group.apps.concat(wip || pending(group) ? group.building : [])) + '</div>' : '') + '</div>';
-    } else if (about) page.innerHTML = privacy();
-    else {
+    } else if (about) {
+      page.innerHTML = privacy();
+      $('tally').lastChild.onclick = function () { var off = counting(); answer(off ? 'no' : 'yes'); if (off) location.reload(); else show(); }; // a reload also drops Google's script
+    } else {
       page.innerHTML = home(); wireHome(); homeTools();
       $('version').onclick = function () { $('log').showModal(); };
       $('renew').onclick = renew;
@@ -586,12 +620,12 @@
   // Tell Google which app was starred or installed: the action and the app's name and address, nothing else.
   // As the name goes in the page title, the Pages report shows these per app without any setting there
   function count(event, app) {
-    if (window.gtag) gtag('event', event, { page_title: app ? app.name : 'MED Library', page_location: location.origin + '/' + (app ? app.path : '') });
+    if (counting()) gtag('event', event, { page_title: app ? app.name : 'MED Library', page_location: location.origin + '/' + (app ? app.path : '') });
   }
   // An install counts once for each app on a device (no app: the library)
   function once(event, app) {
     var k = 'medlib-counted:' + (app ? app.path : '');
-    if (recall(k)) return;
+    if (!counting() || recall(k)) return;
     keep(k, '1');
     if (recall(k)) count(event, app);
   }
@@ -719,7 +753,8 @@
     $('menu').setAttribute('aria-label', w('menu')); $('more').title = w('more'); $('more').setAttribute('aria-label', w('more'));
     [].forEach.call(tree.querySelectorAll('.part'), function (h) { h.textContent = w(h.dataset.part); });
     [].forEach.call(tree.querySelectorAll('.soon small'), function (t) { t.textContent = w('pending'); });
-    $('homelink').textContent = w('home'); $('privacylink').textContent = w('privacy'); $('home').title = w('home'); $('home').setAttribute('aria-label', w('home'));
+    $('homelink').textContent = w('home'); $('privacylink').textContent = $('ask').querySelector('a').textContent = w('privacy');
+    $('ask-title').textContent = w('ask'); $('ask-text').textContent = w('askText'); $('ask-yes').textContent = w('yes'); $('ask-no').textContent = w('no'); asking(); $('home').title = w('home'); $('home').setAttribute('aria-label', w('home'));
     $('find').placeholder = w('search'); $('find').setAttribute('aria-label', w('search'));
     $('none').textContent = w('none');
     homeTools();
@@ -776,6 +811,7 @@
   addEventListener('hashchange', function () { drawer(false); if ($('gift').open) $('gift').close(); if ($('how').open) $('how').close(); if ($('log').open) $('log').close(); show(); });
   words();
   show();
+  load();
   // The cards rise in once, when the page is first opened and its opening screen (if any) has gone
   (function begin() {
     var s = $('splash');
