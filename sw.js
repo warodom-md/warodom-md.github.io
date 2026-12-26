@@ -3,7 +3,7 @@
 // the network fails or takes longer than WAIT.
 const CACHE = 'med-library-v1'; // same name as in hub.js
 const WAIT = 5000;
-const SHELL = ['./', 'index.html', 'hub.css', 'hub.js', 'install.js', 'motion.js', 'apps.js', 'details.js', 'drugs.js', 'icons.js', 'manifest.webmanifest', 'assets/logo.png', 'assets/photo.jpg', 'assets/support-qr.jpg', 'assets/yt-mark-antonee.jpg', 'assets/yt-medifluous.jpg', 'icons/icon-192.png', 'icons/favicon-48.png'];
+const SHELL = ['./', 'index.html', 'hub.css', 'hub.js', 'install.js', 'motion.js', 'apps.js', 'details.js', 'drugs.js', 'icons.js', 'privacy.js', 'manifest.webmanifest', 'assets/logo.png', 'assets/photo.jpg', 'assets/support-qr.jpg', 'assets/yt-mark-antonee.jpg', 'assets/yt-medifluous.jpg', 'icons/icon-192.png', 'icons/favicon-48.png'];
 const LIBS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'unpkg.com', 'cdnjs.cloudflare.com', 'cdn.tailwindcss.com']; // fonts and libraries the apps load
 
 self.addEventListener('install', (e) => {
