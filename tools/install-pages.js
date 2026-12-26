@@ -59,7 +59,7 @@ const manifest = (p, a) => JSON.stringify({
     for (const [file, size, round, glyph] of [['icon-192', 192, 22, 58], ['icon-512', 512, 22, 58], ['icon-maskable-512', 512, 0, 46], ['apple-touch-icon', 180, 0, 56]]) {
       await tab.setViewportSize({ width: size, height: size });
       await tab.setContent(`<style>${css}html,body{background:none}</style><div class="t-${MED.tints[group[0]]}" style="width:100vw;height:100vh;display:grid;place-items:center;border-radius:${round}%;background:var(--tb)">` +
-        `<svg style="width:${glyph}%;overflow:visible;color:var(--tt)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${MED.icons[slug]}</svg></div>`);
+        `<svg style="width:${glyph}%;color:var(--tt)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${MED.icons[slug]}</svg></div>`);
       await tab.screenshot({ path: path.join(dir, file + '.png'), omitBackground: true });
     }
     console.log(p);
