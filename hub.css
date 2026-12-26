@@ -291,7 +291,7 @@ dialog::backdrop{background:rgba(15,23,42,.7);backdrop-filter:blur(4px)}
 #extra{display:contents}
 #more{display:none}
 @media (max-width:920px){.inapp #extra>*{width:36px;padding:0;flex:none}.inapp #extra span{display:none}} /* only the icons */
-@media (max-width:640px){ /* in an app, on a phone: donate, feedback, install and full page wait behind the three dots */
+@media (max-width:640px){ /* in an app, on a phone: donate, feedback and install wait behind the three dots */
   .inapp #menu{display:none}
   .inapp #home{margin-left:2px}
   .inapp #bar{gap:6px}

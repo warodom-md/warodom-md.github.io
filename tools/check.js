@@ -88,6 +88,8 @@ async function links(MED, apps, outside) {
   await Promise.all(files.map(async ([where, u]) => { const r = await answer(u); test('Links', where, r.status === 200, `${u} answers ${r.status}`); }));
   // The home page takes the app's dates from this line, and a rebuild from a source without it drops it (tools/collect.js)
   if (repo) for (const a of apps) if (a.url.startsWith(`/${repo}/`) && !/<meta name="medlib"/.test((await answer(a.url)).body)) warned.push(['Links', a.name, 'the page has no <meta name="medlib"> line, so the home page does not see its new dates']);
+  // Without this script the app's own address opens it without the library's top bar (library-install.js)
+  for (const a of apps) if (!repo || a.url.startsWith(`/${repo}/`)) if (!(await answer(a.url.replace(/^(?!\/)/, '/').split('#')[0])).body.includes(`id="bedside-library" data-path="${a.path}"`)) warned.push(['Links', a.name, 'opens without the top bar at its own address: run library-install.js']);
   // Other sites may refuse robots or be down for an hour, and that should not hold back an update
   await Promise.all(outside.map(async (u) => { const r = await get(u, 2); if (r.status === 404 || r.status === 410) warned.push(['Links', 'Home page', `${u} answers ${r.status}`]); }));
 }
