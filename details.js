@@ -14,7 +14,7 @@ MED.updated = {
   'kidney-dose-helper': '2026-12-26',
   'pathogen-map': '2026-12-11',
   'procedures': '2026-12-23',
-  'rheuma-guide': '2026-12-25',
+  'rheuma-guide': '2026-12-26',
   'rr-counter': '2026-12-16',
   'tb-guide': '2026-12-13',
   'toxicology-guide': '2026-12-26',
@@ -88,7 +88,7 @@ MED.sizes = {
   'tb-guide': 880,
   'thyroid-guide': 270,
   'time-of-death': 240,
-  'toxicology-guide': 810,
+  'toxicology-guide': 1040,
   'travel-med-guide': 660,
   'warfarin': 590
 };
