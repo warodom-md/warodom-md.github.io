@@ -30,6 +30,8 @@ root address, because a service worker covers only the addresses below its own.
 - `hub.css`, `hub.js`: the page itself, in the Bedside UI style of the Adult Bronchodilator Device Guide (English and Thai, light and dark).
 - `apps/`: four apps that existed only as code pasted into the Google Site.
 - `assets/support-qr.jpg`: the PromptPay QR code, the same image as the Donate button in the other apps.
+- `sitemap.xml`: the pages Google is told about, the home page and each app that is not marked beta. `node tools/install-pages.js` writes it from `apps.js`.
+- `google2f7f4fa18b610c17.html`: Google's proof of who owns the site. Keep it, or Search Console loses access.
 - `tools/check.js`: the checks GitHub runs on each pull request (`.github/workflows/checks.yml`): the lists in `apps.js`, links, every app opened
   on a phone and a computer without errors or sideways scrolling, and again offline. The pull request shows pass or fail; its Details page lists
   what to fix. By hand: `node tools/check.js`. It does not read the medical content.

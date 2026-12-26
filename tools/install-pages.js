@@ -1,4 +1,5 @@
 // Writes the install page, manifest and icons of each app in MED.installable (apps.js), so it can be installed by itself.
+// Also writes sitemap.xml, the list of pages for Google.
 // Run after changing the name, icon, colour or address of one of these apps: node tools/install-pages.js   (needs Playwright)
 const fs = require('fs'), path = require('path'), { chromium } = require('playwright');
 const root = path.join(__dirname, '..'), read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
@@ -42,6 +43,12 @@ const manifest = (p, a) => JSON.stringify({
     { src: 'icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
   ]
 }, null, 2) + '\n';
+
+// The home page and each app at its own address: the install pages are kept out of Google (noindex). Apps marked beta join when the mark goes.
+const site = 'https://warodom-md.github.io/';
+const urls = [site].concat(MED.groups.flatMap((g) => g[3]).filter((a) => !a[4].beta).map((a) => new URL(a[3].split('#')[0], site).href));
+fs.writeFileSync(path.join(root, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+  [...new Set(urls)].map((u) => `<url><loc>${esc(u)}</loc></url>\n`).join('') + '</urlset>\n');
 
 (async () => {
   const browser = await chromium.launch(), tab = await browser.newPage();
