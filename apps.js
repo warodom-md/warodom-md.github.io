@@ -171,9 +171,11 @@ MED.prefs = {
 // The library finds out by itself that a newer version is online (hub.js), so this is only for reading.
 MED.log = [
   { v: '1.1.2', date: '2026-12-26',
-    en: ['Toxicology Guide: 36 more poisonings, 53 in all, from Ramathibodi Poison Center. 7 more from other sources, radiation and alcohol among them. Filter, sort and an icon on every card.',
+    en: ['Search finds poisons: type a name, such as paraquat, cobra or ยาบ้า, and tap Toxicology Guide. It opens at that poisoning.',
+      'Toxicology Guide: 36 more poisonings, 53 in all, from Ramathibodi Poison Center. 7 more from other sources, radiation and alcohol among them. Filter, sort and an icon on every card.',
       'Kidney Dose Helper: 34 common ward drugs, 293 in all: amlodipine, aspirin, omeprazole, phenytoin, diuretics, blood pressure drugs, statins, heparin, warfarin, paracetamol and others.'],
-    th: ['Toxicology Guide: เพิ่มภาวะพิษ 36 หัวข้อ รวมเป็น 53 หัวข้อ จากศูนย์พิษวิทยารามาธิบดี และอีก 7 หัวข้อจากแหล่งอื่น เช่น รังสีและสุรา มีตัวกรอง การเรียงลำดับ และไอคอนบนทุกการ์ด',
+    th: ['ค้นหาชื่อสารพิษได้ เช่น พิมพ์ paraquat, cobra หรือ ยาบ้า แล้วแตะ Toxicology Guide แอปจะเปิดที่ภาวะพิษนั้นทันที',
+      'Toxicology Guide: เพิ่มภาวะพิษ 36 หัวข้อ รวมเป็น 53 หัวข้อ จากศูนย์พิษวิทยารามาธิบดี และอีก 7 หัวข้อจากแหล่งอื่น เช่น รังสีและสุรา มีตัวกรอง การเรียงลำดับ และไอคอนบนทุกการ์ด',
       'Kidney Dose Helper: เพิ่มยาที่ใช้บ่อยในหอผู้ป่วย 34 ชนิด รวมเป็น 293 ชนิด: amlodipine, aspirin, omeprazole, phenytoin, ยาขับปัสสาวะ ยาลดความดันโลหิต statin, heparin, warfarin, paracetamol และอื่น ๆ'] },
   { v: '1.1.1', date: '2026-12-25',
     en: ['Under its version number, each app shows the month its sources were last checked. N/A means no check is on record.',
@@ -231,10 +233,19 @@ MED.updated = {}; MED.checked = {}; MED.sizes = {};
 
 // Apps that can open at a drug: the home search adds #find=meropenem to their address, and the app shows that drug.
 // An app belongs here when its own code reads #find=.
-MED.finds = ['kidney-dose-helper', 'bronchodilator', 'dm-guide', 'dld-guide', 'anti-arrhythmics'];
+MED.finds = ['kidney-dose-helper', 'bronchodilator', 'dm-guide', 'dld-guide', 'anti-arrhythmics', 'toxicology-guide'];
+
+// Poisons the search finds by their first letters or a close spelling, like the drugs in drugs.js. Other words for them are in MED.words.
+// Each name here must open something in the Toxicology Guide
+MED.poisons = ['paraquat', 'gramoxone', 'organophosphate', 'carbamate', 'chlorpyrifos', 'glyphosate', 'roundup', 'glufosinate', '2,4-d', 'propanil', 'pyrethroid', 'cypermethrin',
+  'abamectin', 'ethephon', 'strychnine', 'phosphide', 'zinc phosphide', 'aluminium phosphide', 'superwarfarin', 'rat poison', 'methanol', 'ethylene glycol', 'diethylene glycol',
+  'cyanide', 'carbon monoxide', 'hydrogen sulfide', 'hydrofluoric acid', 'corrosive', 'bleach', 'detergent', 'petrol', 'gasoline', 'kerosene', 'toluene', 'thinner', 'butanol',
+  'white phosphorus', 'lead', 'arsenic', 'mercury', 'iron', 'methemoglobinemia', 'radiation', 'amphetamine', 'methamphetamine', 'cocaine', 'salicylate', 'tricyclic antidepressant',
+  'ergotism', 'serotonin syndrome', 'neuroleptic malignant syndrome', 'malignant hyperthermia', 'cannabinoid hyperemesis', 'opioid withdrawal', 'snakebite', 'cobra', 'krait',
+  'russell viper', 'malayan pit viper', 'green pit viper', 'antivenom', 'mushroom', 'box jellyfish', 'jellyfish', 'puffer fish', 'tetrodotoxin', 'botulism', 'djenkol'];
 
 // Examples shown under the empty search box. Most are drugs, so people see that the search finds those too
-MED.tries = ['amiodarone', 'meropenem', 'metformin', 'gout', 'chest tube'];
+MED.tries = ['amiodarone', 'meropenem', 'metformin', 'paraquat', 'gout', 'chest tube'];
 
 // Extra words the search finds an app by, besides its name, its group and its one-line descriptions
 MED.words = {
@@ -256,7 +267,7 @@ MED.words = {
   'thyroid-guide': 'tsh levothyroxine methimazole hyperthyroid hypothyroid graves',
   'dili-timeline': 'hepatitis alt rucam jaundice ตับอักเสบ',
   'bac-calculator': 'ethanol blood alcohol standard drink beer driving เหล้า เบียร์ สุรา เมา',
-  'toxicology-guide': 'poison poisoning benzodiazepine flumazenil aspirin salicylate carbon monoxide puffer fish tetrodotoxin acid alkali corrosive toilet cleaner bleach detergent shampoo ผงซักฟอก thinner toluene ปลาปักเป้า น้ำยาล้างห้องน้ำ ไฮเตอร์ ทินเนอร์ iron lithium cannabis hyperemesis opioid withdrawal cows glufosinate strychnine phosphorus diethylene glycol butanol djenkol ลูกเนียง กัญชา overdose antidote hydroxocobalamin antivenom snake bite mushroom organophosphate paraquat methanol cyanide tca paracetamol nac colchicine phosphide opioid digoxin rodenticide superwarfarin ergotism serotonin syndrome nms malignant hyperthermia glyphosate 2,4-d propanil pyrethroid ethylene glycol hydrofluoric acid hydrogen sulfide methemoglobinemia lead arsenic mercury jellyfish botulism 1367 งูกัด เห็ดพิษ ยาฆ่าแมลง พาราควอต กินยาเกินขนาด ยาต้านพิษ เซรุ่ม สารพิษ',
+  'toxicology-guide': 'poison poisoning benzodiazepine flumazenil aspirin salicylate carbon monoxide puffer fish tetrodotoxin acid alkali corrosive toilet cleaner bleach detergent shampoo ผงซักฟอก thinner toluene ปลาปักเป้า น้ำยาล้างห้องน้ำ ไฮเตอร์ ทินเนอร์ iron lithium cannabis hyperemesis opioid withdrawal cows glufosinate strychnine phosphorus diethylene glycol butanol djenkol ลูกเนียง กัญชา overdose antidote hydroxocobalamin antivenom snake bite mushroom organophosphate paraquat methanol cyanide tca paracetamol nac colchicine phosphide opioid digoxin rodenticide superwarfarin ergotism serotonin syndrome nms malignant hyperthermia glyphosate 2,4-d propanil pyrethroid ethylene glycol hydrofluoric acid hydrogen sulfide methemoglobinemia lead arsenic mercury jellyfish botulism 1367 beta blocker calcium channel sulfonylurea alcohol withdrawal intoxication yaba cocaine amphetamine cobra krait viper petrol gasoline kerosene radiation xylene phosphine cannabinoid ยาบ้า ยาไอซ์ โคเคน ยาฆ่าหญ้า ยาเบื่อหนู ยานอนหลับ ไซยาไนด์ เมทานอล เหล้าเถื่อน ไกลโฟเซต ตะกั่ว สารหนู ปรอท คาร์บอนมอนอกไซด์ โซดาไฟ น้ำมันก๊าด เบนซิน กาว รังสี งูเห่า งูจงอาง งูสามเหลี่ยม งูทับสมิงคลา งูแมวเซา งูกะปะ งูเขียวหางไหม้ แมงกะพรุน หน่อไม้ปี๊บ มันสำปะหลัง ลงแดง งูกัด เห็ดพิษ ยาฆ่าแมลง พาราควอต กินยาเกินขนาด ยาต้านพิษ เซรุ่ม สารพิษ',
   'iv-fluids': 'saline nss ringer acetar dextrose sodium resuscitation น้ำเกลือ',
   'procedures': 'ecmo intubation central line central venous arterial line lumbar puncture thoracentesis paracentesis colonoscopy gastroscopy bronchoscopy cpr defibrillation pci angiography nasogastric arthrocentesis pleural biopsy ใส่ท่อ เจาะ ส่องกล้อง',
   'gait-simulator': 'walking parkinson ataxia stroke trendelenburg neuropathic เดิน โรคหลอดเลือดสมอง',
