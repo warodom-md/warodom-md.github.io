@@ -618,7 +618,7 @@
     $('how').showModal();
   }
   $('solo').addEventListener('click', function () {
-    if (ios) { location.href = '/' + solo.path; return; } // Safari installs the page it is on: install.js
+    if (ios) { location.href = '/' + solo.path + '?install'; return; } // Safari installs the page it is on: install.js
     if (!installer) { how(solo.name); return; }
     ask();
     if (window.caches) caches.open(CACHE).then(function (c) { return c.addAll(['/' + solo.path, '/install.js', solo.url.split('#')[0]]); }).catch(function () {});
@@ -771,6 +771,8 @@
   $('gift-x').addEventListener('click', function () { $('gift').close(); });
   $('gift').addEventListener('click', function (e) { if (e.target === this) this.close(); });
 
+  // Opened in a browser at an app's own address, as from Google: anything else opens at the library's address
+  addEventListener('hashchange', function (e) { if (start && location.hash && !standalone()) { e.stopImmediatePropagation(); location.replace('/' + location.hash); } });
   addEventListener('hashchange', function () { drawer(false); if ($('gift').open) $('gift').close(); if ($('how').open) $('how').close(); if ($('log').open) $('log').close(); show(); });
   words();
   show();
