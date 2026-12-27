@@ -617,7 +617,7 @@ var T={
 en:{title:'Blood Gas Interpreter',madeBy:'Made by',disc:'Decision support: check against the patient.',inputs:'Blood gas',
   vbgResult:'estimated from venous',vbgSome:'Also possible, depending on the conversion. Check an ABG:',
   vbgWarn:'Peripheral VBG: an estimate only. Check an ABG in shock or severe hemodynamic compromise, or if PaCO₂ matters (hypercapnia).',
-  vbgStep:'Venous to estimated arterial',phEdge:'pH borderline',unsure:'No disorder is certain.',example:'Example: metabolic acidosis',example2:'Example: chronic hypercapnia',clear:'Clear',
+  vbgStep:'Venous to estimated arterial',phEdge:'pH borderline',estAbg:'Estimated ABG range (average differences; one patient can fall outside)',unsure:'No disorder is certain.',example:'Example: metabolic acidosis',example2:'Example: chronic hypercapnia',clear:'Clear',
   working:'Working',causes:'Causes to think about',sources:'Sources',agNormal:'Your lab’s normal anion gap (upper)',logTitle:'Update log',
   log:['First version: acid-base disorder, compensation, anion gap, albumin correction and delta gap.','ABG / VBG switch: a peripheral venous gas is converted to estimated arterial values.'],
   need:'Enter pH, PaCO₂ and HCO₃⁻.',range:'Check this value: {0} is outside the range that can be read.',
@@ -631,7 +631,7 @@ en:{title:'Blood Gas Interpreter',madeBy:'Made by',disc:'Decision support: check
 th:{title:'Blood Gas Interpreter',madeBy:'จัดทำโดย',disc:'เป็นตัวช่วยตัดสินใจ ต้องพิจารณาร่วมกับผู้ป่วย',inputs:'ผลก๊าซในเลือด',
   vbgResult:'ประมาณจากเลือดดำ',vbgSome:'อาจมีได้ ขึ้นกับค่าที่ใช้แปลง ควรตรวจ ABG:',
   vbgWarn:'Peripheral VBG: เป็นค่าประมาณ ควรตรวจ ABG เมื่อมีภาวะช็อกหรือระบบไหลเวียนผิดปกติรุนแรง หรือเมื่อต้องรู้ค่า PaCO₂ (hypercapnia)',
-  vbgStep:'แปลงค่าเลือดดำเป็นค่าประมาณเลือดแดง',phEdge:'pH อยู่ที่ขอบเกณฑ์',unsure:'ยังไม่มีความผิดปกติที่แน่ชัด',example:'ตัวอย่าง: metabolic acidosis',example2:'ตัวอย่าง: chronic hypercapnia',clear:'ล้างค่า',
+  vbgStep:'แปลงค่าเลือดดำเป็นค่าประมาณเลือดแดง',phEdge:'pH อยู่ที่ขอบเกณฑ์',estAbg:'ช่วงค่า ABG โดยประมาณ (จากค่าต่างเฉลี่ย ผู้ป่วยบางรายอาจอยู่นอกช่วง)',unsure:'ยังไม่มีความผิดปกติที่แน่ชัด',example:'ตัวอย่าง: metabolic acidosis',example2:'ตัวอย่าง: chronic hypercapnia',clear:'ล้างค่า',
   working:'วิธีคิด',causes:'สาเหตุที่ควรนึกถึง',sources:'แหล่งอ้างอิง',agNormal:'ค่าปกติ anion gap ของห้องแล็บ (ค่าบน)',logTitle:'ประวัติการอัปเดต',
   log:['เวอร์ชันแรก: ความผิดปกติของกรด-ด่าง การชดเชย anion gap การปรับตาม albumin และ delta gap','ปุ่มสลับ ABG / VBG: แปลงค่าเลือดดำส่วนปลายเป็นค่าประมาณเลือดแดง'],
   need:'กรอก pH, PaCO₂ และ HCO₃⁻',range:'ตรวจสอบค่านี้: {0} อยู่นอกช่วงที่แปลผลได้',
@@ -779,6 +779,11 @@ var vein=false;
 var KIND={acute:{en:'Fits acute compensation',th:'เข้าได้กับการชดเชยแบบเฉียบพลัน'},chronic:{en:'Fits chronic compensation',th:'เข้าได้กับการชดเชยแบบเรื้อรัง'},
   between:{en:'Between acute and chronic: acute on chronic, or a second disorder',th:'อยู่ระหว่างเฉียบพลันกับเรื้อรัง: เฉียบพลันซ้อนเรื้อรัง หรือมีความผิดปกติที่สอง'}};
 
+/* estimated arterial range for a venous gas */
+function abgRange(v){
+  return ['pH '+(v.ph+0.03).toFixed(2)+'–'+(v.ph+0.04).toFixed(2),'PaCO₂ '+n1(v.pco2-8.6)+'–'+n1(v.pco2-4.4),'HCO₃⁻ '+n1(v.hco3-1.5)+'–'+n1(v.hco3-0.52)];
+}
+
 function step(title,lines){ return '<div class="step"><b>'+esc(title)+'</b>'+lines.map(function(l){return '<span>'+esc(l)+'</span>';}).join('')+'</div>'; }
 
 function render(){
@@ -801,6 +806,7 @@ function render(){
     html+='<li><b>'+D[k][0]+'</b>'+(lang==='th'?'<span>'+D[k][1]+'</span>':'')+'</li>';
   });
   html+='</ul>';
+  if(vein) html+='<p class="ph">'+esc(w('estAbg'))+'</p><p class="nums">'+abgRange(v).map(function(x){return '<span>'+esc(x)+'</span>';}).join('')+'</p>';
   if(r.some&&r.some.length) html+='<p class="warn">'+esc(w('vbgSome'))+' '+r.some.map(function(k){return D[k][0];}).join(', ')+'</p>';
   if(vein) html+='<p class="warn">'+esc(w('vbgWarn'))+'</p>';
   if(r.kind) html+='<p class="nums">'+esc(KIND[r.kind][lang])+'</p>';
@@ -815,7 +821,7 @@ function render(){
 
   /* the values that were read: estimated arterial ones for a venous gas */
   var a_=vein?{ph:(v.ph+0.035).toFixed(2),pco2:n1(v.pco2-6.5),hco3:n1(v.hco3-1)}:v;
-  var s=vein?step(w('vbgStep'),['pH '+(v.ph+0.03).toFixed(2)+'–'+(v.ph+0.04).toFixed(2),'PaCO₂ '+n1(v.pco2-8.6)+'–'+n1(v.pco2-4.4),'HCO₃⁻ '+n1(v.hco3-1.5)+'–'+n1(v.hco3-0.52)]):'';
+  var s=vein?step(w('vbgStep'),abgRange(v)):'';
   s+=step(w('primary'),['pH '+a_.ph+' · PaCO₂ '+a_.pco2+' · HCO₃⁻ '+a_.hco3+' → '+head,w('calcPh')+' '+r.calcPh.toFixed(2)+' ('+w('entered')+' '+v.ph+')']);
   var comp=r.comp.length?r.comp.map(function(c){return c[0]+': '+w('expect')+' '+c[1];}):[w('notUsed')];
   if(r.comp.length) comp.push(w('measured')+': PaCO₂ '+a_.pco2+', HCO₃⁻ '+a_.hco3);
