@@ -499,6 +499,10 @@ h1{font-size:28px;line-height:1.25;font-weight:800;text-wrap:balance}
 input{width:100%;min-width:0;min-height:48px;border:1px solid var(--rule-2);border-radius:8px;background:var(--surface);color:var(--ink);font:700 20px/1 inherit;font-family:inherit;text-align:center;font-variant-numeric:tabular-nums}
 input[aria-invalid=true]{border-color:var(--bad);background:var(--bad-wash)}
 .row{display:flex;gap:8px;flex-wrap:wrap}
+.seg{display:flex;border:1px solid var(--rule-2);border-radius:8px;overflow:hidden}
+.seg button{flex:1;min-height:44px;border:0;background:var(--surface);color:var(--ink-2);font:700 15px/1 inherit;font-family:inherit;cursor:pointer}
+.seg button+button{border-left:1px solid var(--rule-2)}
+.seg button[aria-pressed=true]{background:#4f46e5;color:#fff}
 
 #answer{border:2px solid var(--rule);border-radius:12px;background:var(--surface);padding:14px;display:flex;flex-direction:column;gap:8px}
 #answer[data-s=bad]{border-color:var(--bad-line);background:var(--bad-wash)}
@@ -551,9 +555,13 @@ input[aria-invalid=true]{border-color:var(--bad);background:var(--bad-wash)}
   <section class="panel" data-zk="indigo">
     <h2 data-t="inputs"></h2>
     <div class="body">
+      <div class="seg" role="group" aria-label="ABG / VBG">
+        <button type="button" id="abg" aria-pressed="true">ABG</button>
+        <button type="button" id="vbg" aria-pressed="false">VBG</button>
+      </div>
       <form class="grid" id="form" autocomplete="off" onsubmit="return false">
         <div class="f"><label for="ph">pH</label><input id="ph" inputmode="decimal"></div>
-        <div class="f"><label for="pco2">PaCO₂</label><input id="pco2" inputmode="decimal"><small>mmHg</small></div>
+        <div class="f"><label for="pco2" id="pco2Label">PaCO₂</label><input id="pco2" inputmode="decimal"><small>mmHg</small></div>
         <div class="f"><label for="hco3">HCO₃⁻</label><input id="hco3" inputmode="decimal"><small>mmol/L</small></div>
         <div class="f"><label for="na">Na⁺</label><input id="na" inputmode="decimal"><small>mmol/L</small></div>
         <div class="f"><label for="cl">Cl⁻</label><input id="cl" inputmode="decimal"><small>mmol/L</small></div>
@@ -606,9 +614,12 @@ input[aria-invalid=true]{border-color:var(--bad);background:var(--bad-wash)}
 (function(){
 'use strict';
 var T={
-en:{title:'Blood Gas Interpreter',madeBy:'Made by',disc:'Arterial blood only. Decision support: check against the patient.',inputs:'Arterial blood gas',example:'Example: metabolic acidosis',example2:'Example: chronic hypercapnia',clear:'Clear',
+en:{title:'Blood Gas Interpreter',madeBy:'Made by',disc:'Decision support: check against the patient.',inputs:'Blood gas',
+  vbgResult:'estimated from venous',vbgSome:'Also possible, depending on the conversion. Check an ABG:',
+  vbgWarn:'Peripheral VBG: an estimate only. Check an ABG in shock or severe hemodynamic compromise, or if PaCO₂ matters (hypercapnia).',
+  vbgStep:'Venous to estimated arterial',phEdge:'pH borderline',estAbg:'Estimated ABG range (average differences; one patient can fall outside)',unsure:'No disorder is certain.',example:'Example: metabolic acidosis',example2:'Example: chronic hypercapnia',clear:'Clear',
   working:'Working',causes:'Causes to think about',sources:'Sources',agNormal:'Your lab’s normal anion gap (upper)',logTitle:'Update log',
-  log:['First version: acid-base disorder, compensation, anion gap, albumin correction and delta gap.'],
+  log:['First version: acid-base disorder, compensation, anion gap, albumin correction and delta gap.','ABG / VBG switch: a peripheral venous gas is converted to estimated arterial values.'],
   need:'Enter pH, PaCO₂ and HCO₃⁻.',range:'Check this value: {0} is outside the range that can be read.',
   result:'Result',none:'No acid-base disorder found by these cut-offs.',misfit:'These values do not fit together. Check the sample and the numbers.',
   noAg:'Add Na⁺ and Cl⁻ for the anion gap.',noAlb:'No albumin entered: the anion gap is not corrected.',
@@ -617,9 +628,12 @@ en:{title:'Blood Gas Interpreter',madeBy:'Made by',disc:'Arterial blood only. De
   differ:'The two sources disagree here.',corrected:'corrected',agHigh:'high',agNot:'not high',corrHco3:'HCO₃⁻ + delta gap',
   deltaNa:'Used only when the anion gap is high.',agTake:'Anion gap',agNa:'N/A',
   srcNote:'Cut-offs used: pH 7.35–7.45; HCO₃⁻ below 24 or above 28; PaCO₂ above 40 or below 38 (MSD). When the pH is normal, two disorders are named only if HCO₃⁻ is below 22 (UCSF) or above 28 and PaCO₂ is below 35 or above 45 (Yee). Other references use slightly different limits. No Thai acid-base guideline was found.'},
-th:{title:'Blood Gas Interpreter',madeBy:'จัดทำโดย',disc:'ใช้กับเลือดแดงเท่านั้น เป็นตัวช่วยตัดสินใจ ต้องพิจารณาร่วมกับผู้ป่วย',inputs:'ผลก๊าซในเลือดแดง',example:'ตัวอย่าง: metabolic acidosis',example2:'ตัวอย่าง: chronic hypercapnia',clear:'ล้างค่า',
+th:{title:'Blood Gas Interpreter',madeBy:'จัดทำโดย',disc:'เป็นตัวช่วยตัดสินใจ ต้องพิจารณาร่วมกับผู้ป่วย',inputs:'ผลก๊าซในเลือด',
+  vbgResult:'ประมาณจากเลือดดำ',vbgSome:'อาจมีได้ ขึ้นกับค่าที่ใช้แปลง ควรตรวจ ABG:',
+  vbgWarn:'Peripheral VBG: เป็นค่าประมาณ ควรตรวจ ABG เมื่อมีภาวะช็อกหรือระบบไหลเวียนผิดปกติรุนแรง หรือเมื่อต้องรู้ค่า PaCO₂ (hypercapnia)',
+  vbgStep:'แปลงค่าเลือดดำเป็นค่าประมาณเลือดแดง',phEdge:'pH อยู่ที่ขอบเกณฑ์',estAbg:'ช่วงค่า ABG โดยประมาณ (จากค่าต่างเฉลี่ย ผู้ป่วยบางรายอาจอยู่นอกช่วง)',unsure:'ยังไม่มีความผิดปกติที่แน่ชัด',example:'ตัวอย่าง: metabolic acidosis',example2:'ตัวอย่าง: chronic hypercapnia',clear:'ล้างค่า',
   working:'วิธีคิด',causes:'สาเหตุที่ควรนึกถึง',sources:'แหล่งอ้างอิง',agNormal:'ค่าปกติ anion gap ของห้องแล็บ (ค่าบน)',logTitle:'ประวัติการอัปเดต',
-  log:['เวอร์ชันแรก: ความผิดปกติของกรด-ด่าง การชดเชย anion gap การปรับตาม albumin และ delta gap'],
+  log:['เวอร์ชันแรก: ความผิดปกติของกรด-ด่าง การชดเชย anion gap การปรับตาม albumin และ delta gap','ปุ่มสลับ ABG / VBG: แปลงค่าเลือดดำส่วนปลายเป็นค่าประมาณเลือดแดง'],
   need:'กรอก pH, PaCO₂ และ HCO₃⁻',range:'ตรวจสอบค่านี้: {0} อยู่นอกช่วงที่แปลผลได้',
   result:'ผลการแปล',none:'ไม่พบความผิดปกติของกรด-ด่างตามเกณฑ์นี้',misfit:'ค่าที่กรอกไม่สอดคล้องกัน ตรวจสอบตัวอย่างเลือดและตัวเลข',
   noAg:'กรอก Na⁺ และ Cl⁻ เพื่อคำนวณ anion gap',noAlb:'ไม่ได้กรอก albumin: ยังไม่ได้ปรับค่า anion gap',
@@ -722,12 +736,13 @@ function interpret(v){
   }
 
   if(v.na!=null&&v.cl!=null){
-    var raw=v.na-v.cl-h, used=v.alb!=null?raw+2.5*(4-v.alb):raw, high_=used>v.agn+1e-9;
+    var bic=v.agHco3!=null?v.agHco3:h;
+    var raw=v.na-v.cl-bic, used=v.alb!=null?raw+2.5*(4-v.alb):raw, high_=used>v.agn+1e-9;
     out.ag={raw:raw,used:used,high:high_,corrected:v.alb!=null};
     var at=out.list.indexOf('metAc');
     if(high_){
       if(at>=0) out.list[at]='hagma'; else add('hagma');
-      var sum=h+(used-v.agn);
+      var sum=bic+(used-v.agn);
       out.ag.delta=used-v.agn; out.ag.sum=sum;
       if(sum>28) add('metAlk');
       else if(sum<22) add('nagma');
@@ -740,8 +755,34 @@ function interpret(v){
 }
 window.bloodGas=interpret; /* for the test */
 
+/* Peripheral venous to arterial (Yee 2022): pH 0.03–0.04 higher, PCO2 4.4–8.6 lower, HCO3 0.52–1.5 lower.
+   The difference is a range, so both ends of each are read. A disorder found every time is named; the rest are "possible".
+   The anion gap keeps the measured (venous) HCO3, as serum chemistry does. */
+function venous(v){
+  var all=[];
+  [0.03,0.04].forEach(function(a){[4.4,8.6].forEach(function(b){[0.52,1.5].forEach(function(c){
+    all.push(interpret({ph:v.ph+a,pco2:v.pco2-b,hco3:v.hco3-c,agHco3:v.hco3,na:v.na,cl:v.cl,alb:v.alb,agn:v.agn}));
+  });});});
+  var every=function(f){return all.every(function(r){return f(r)===f(all[0]);});};
+  var sure=all[0].list.filter(function(k){return all.every(function(r){return r.list.indexOf(k)>=0;});}), some=[];
+  all.forEach(function(r){r.list.forEach(function(k){if(sure.indexOf(k)<0&&some.indexOf(k)<0) some.push(k);});});
+  var mid=interpret({ph:v.ph+0.035,pco2:v.pco2-6.5,hco3:v.hco3-1.01,agHco3:v.hco3,na:v.na,cl:v.cl,alb:v.alb,agn:v.agn});
+  mid.list=sure; mid.some=some;
+  if(!every(function(r){return r.state;})) mid.state=null;
+  if(!every(function(r){return r.kind||'';})) mid.kind=null;
+  if(!every(function(r){return r.note||'';})) mid.note=null;
+  return mid;
+}
+window.bloodGasVenous=venous;
+var vein=false;
+
 var KIND={acute:{en:'Fits acute compensation',th:'เข้าได้กับการชดเชยแบบเฉียบพลัน'},chronic:{en:'Fits chronic compensation',th:'เข้าได้กับการชดเชยแบบเรื้อรัง'},
   between:{en:'Between acute and chronic: acute on chronic, or a second disorder',th:'อยู่ระหว่างเฉียบพลันกับเรื้อรัง: เฉียบพลันซ้อนเรื้อรัง หรือมีความผิดปกติที่สอง'}};
+
+/* estimated arterial range for a venous gas */
+function abgRange(v){
+  return ['pH '+(v.ph+0.03).toFixed(2)+'–'+(v.ph+0.04).toFixed(2),'PaCO₂ '+n1(v.pco2-8.6)+'–'+n1(v.pco2-4.4),'HCO₃⁻ '+n1(v.hco3-1.5)+'–'+n1(v.hco3-0.52)];
+}
 
 function step(title,lines){ return '<div class="step"><b>'+esc(title)+'</b>'+lines.map(function(l){return '<span>'+esc(l)+'</span>';}).join('')+'</div>'; }
 
@@ -756,14 +797,18 @@ function render(){
     steps.innerHTML=''; causes.innerHTML='<p>'+esc(w('need'))+'</p>';
     return;
   }
-  var r=interpret(v), head=r.state==='normal'?w('normalPh'):w(r.state);
-  var html='<p class="ph">'+esc(w('result'))+' · '+esc(head)+'</p><ul>';
+  var r=vein?venous(v):interpret(v), head=r.state==null?w('phEdge'):r.state==='normal'?w('normalPh'):w(r.state);
+  var html='<p class="ph">'+esc(w('result'))+' · '+esc(head)+(vein?' · '+esc(w('vbgResult')):'')+'</p><ul>';
   if(r.note) html+='<li><b>'+esc(w(r.note))+'</b></li>';
-  else if(!r.list.length) html+='<li><b>'+esc(w('none'))+'</b></li>';
+  else if(!r.list.length&&!(r.some&&r.some.length)) html+='<li><b>'+esc(w('none'))+'</b></li>';
+  else if(!r.list.length) html+='<li><b>'+esc(w('unsure'))+'</b></li>';
   r.list.forEach(function(k){
     html+='<li><b>'+D[k][0]+'</b>'+(lang==='th'?'<span>'+D[k][1]+'</span>':'')+'</li>';
   });
   html+='</ul>';
+  if(vein) html+='<p class="ph">'+esc(w('estAbg'))+'</p><p class="nums">'+abgRange(v).map(function(x){return '<span>'+esc(x)+'</span>';}).join('')+'</p>';
+  if(r.some&&r.some.length) html+='<p class="warn">'+esc(w('vbgSome'))+' '+r.some.map(function(k){return D[k][0];}).join(', ')+'</p>';
+  if(vein) html+='<p class="warn">'+esc(w('vbgWarn'))+'</p>';
   if(r.kind) html+='<p class="nums">'+esc(KIND[r.kind][lang])+'</p>';
   if(r.differ) html+='<p class="warn">'+esc(w('differ'))+' ('+esc(w('working'))+')</p>';
   if(r.ag){
@@ -772,11 +817,14 @@ function render(){
     if(!r.ag.corrected) html+='<p class="warn">'+esc(w('noAlb'))+'</p>';
   } else html+='<p class="warn">'+esc(w('noAg'))+'</p>';
   box.innerHTML=html;
-  box.setAttribute('data-s',r.list.length||r.note?'bad':'ok');
+  if(r.list.length||r.note) box.setAttribute('data-s','bad'); else if(vein&&r.some.length) box.removeAttribute('data-s'); else box.setAttribute('data-s','ok');
 
-  var s=step(w('primary'),['pH '+v.ph+' · PaCO₂ '+v.pco2+' · HCO₃⁻ '+v.hco3+' → '+head,w('calcPh')+' '+r.calcPh.toFixed(2)+' ('+w('entered')+' '+v.ph+')']);
+  /* the values that were read: estimated arterial ones for a venous gas */
+  var a_=vein?{ph:(v.ph+0.035).toFixed(2),pco2:n1(v.pco2-6.5),hco3:n1(v.hco3-1)}:v;
+  var s=vein?step(w('vbgStep'),abgRange(v)):'';
+  s+=step(w('primary'),['pH '+a_.ph+' · PaCO₂ '+a_.pco2+' · HCO₃⁻ '+a_.hco3+' → '+head,w('calcPh')+' '+r.calcPh.toFixed(2)+' ('+w('entered')+' '+v.ph+')']);
   var comp=r.comp.length?r.comp.map(function(c){return c[0]+': '+w('expect')+' '+c[1];}):[w('notUsed')];
-  if(r.comp.length) comp.push(w('measured')+': PaCO₂ '+v.pco2+', HCO₃⁻ '+v.hco3);
+  if(r.comp.length) comp.push(w('measured')+': PaCO₂ '+a_.pco2+', HCO₃⁻ '+a_.hco3);
   if(r.differ) comp.push(w('differ'));
   s+=step(w('comp'),comp);
   if(r.ag){
@@ -788,7 +836,8 @@ function render(){
   } else s+=step(w('ag'),[w('agNa')+'. '+w('noAg')]);
   steps.innerHTML=s;
 
-  causes.innerHTML=r.list.length?r.list.map(function(k){
+  var named=r.list.concat(r.some||[]);
+  causes.innerHTML=named.length?named.map(function(k){
     return '<div><h3>'+D[k][0]+'</h3><ul>'+CAUSES[k].map(function(c){return '<li>'+esc(c)+'</li>';}).join('')+'</ul></div>';
   }).join(''):'<p>'+esc(w('none'))+'</p>';
 }
@@ -798,6 +847,8 @@ function paint(){
   [].forEach.call(document.querySelectorAll('[data-t]'),function(el){el.textContent=w(el.dataset.t);});
   $('langBtn').textContent=lang==='th'?'EN':'ไทย';
   $('logList').innerHTML=w('log').map(function(l){return '<li>'+esc(l)+'</li>';}).join('');
+  $('pco2Label').textContent=vein?'PvCO₂':'PaCO₂';
+  $('abg').setAttribute('aria-pressed',String(!vein)); $('vbg').setAttribute('aria-pressed',String(vein));
   $('themeBtn').textContent=document.documentElement.getAttribute('data-theme')==='dark'?'☀':'☾';
   render();
 }
@@ -808,11 +859,15 @@ $('themeBtn').addEventListener('click',function(){
   document.documentElement.setAttribute('data-theme',t);keep('abg-theme',t);paint();
 });
 $('form').addEventListener('input',render);
+/* not remembered: the app always opens on ABG */
+$('abg').addEventListener('click',function(){vein=false;paint();});
+$('vbg').addEventListener('click',function(){vein=true;paint();});
 $('agn').addEventListener('input',render);
 $('clear').addEventListener('click',function(){$('form').reset();render();$('ph').focus();});
 function fill(ex){
+  vein=false; /* the examples are arterial */
   Object.keys(ex).forEach(function(k){$(k).value=ex[k];});
-  render();
+  paint();
 }
 $('example').addEventListener('click',function(){fill({ph:'7.27',pco2:'25',hco3:'11',na:'136',cl:'100',alb:'4'});});
 /* compensated CO2 retention, as in COPD */
