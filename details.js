@@ -2,6 +2,7 @@
 // The day each app's content last changed
 MED.updated = {
   'bac-calculator': '2026-12-23',
+  'blood-gas': '2026-12-27',
   'bronchodilator': '2026-12-24',
   'cardio-helper': '2026-12-24',
   'dld-guide': '2026-12-23',
@@ -27,6 +28,7 @@ MED.checked = {
   'adult-vaccine': '2026-11',
   'anti-arrhythmics': '2026-11',
   'bac-calculator': '2026-12',
+  'blood-gas': '2026-12',
   'bronchodilator': '2026-12',
   'cardio-helper': '2026-12',
   'cvs-exam': '2026-10',
@@ -60,6 +62,7 @@ MED.sizes = {
   'adult-vaccine': 4070,
   'anti-arrhythmics': 1060,
   'bac-calculator': 160,
+  'blood-gas': 90,
   'blood-products': 350,
   'bronchodilator': 1250,
   'cardio-helper': 1250,

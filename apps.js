@@ -41,6 +41,7 @@ window.MED = {
       ['dili-timeline', '💊', 'DILI Timeline', '/DILI_Timeline/dili-timeline.html', { en: 'Drug-induced liver injury work-up', th: 'ประเมินภาวะตับบาดเจ็บจากยา' }]
     ]],
     ['icu', '📈', 'ICU', [
+      ['blood-gas', '🩸', 'Blood Gas', 'apps/blood-gas.html', { en: 'Acid-base disorder and anion gap', th: 'แปลผลกรด-ด่างและ anion gap', beta: true }],
       ['iv-fluids', '💧', 'IV Fluids', '/Adult-IV-Guide-App/iv-fluid-guide.html', { en: 'Crystalloid IV fluids compared', th: 'เปรียบเทียบสารน้ำ crystalloid' }],
       ['procedures', '💉', 'Procedures', 'apps/bedside-consent-advisor.html', { en: 'Indications, risks and consent', th: 'ข้อบ่งชี้ ความเสี่ยง และความยินยอม', home: 'Procedures Advice' }]
     ]],
@@ -113,7 +114,7 @@ MED.installable = [
   'ncd/adult-dz-screening', 'ncd/osa-guide', 'ncd/ht-guide',
   'endocrine/dm-guide', 'endocrine/dld-guide', 'endocrine/thyroid-guide',
   'gi/dili-timeline', 'gi/bac-calculator',
-  'icu/iv-fluids', 'icu/procedures',
+  'icu/blood-gas', 'icu/iv-fluids', 'icu/procedures',
   'neuro/gait-simulator',
   'id/adult-vaccine', 'id/pathogen-map', 'id/tb-guide', 'id/hiv-guide', 'id/travel-med-guide',
   'nephro/kidney-dose-helper',
@@ -147,6 +148,7 @@ MED.prefs = {
   'thyroid-guide': ['endo-theme'],
   'dili-timeline': ['dili-theme'],
   'bac-calculator': ['bac.theme', 'bac.lang'],
+  'blood-gas': ['abg-theme', 'abg-lang'],
   'toxicology-guide': ['tox-theme', 'tox-lang'],
   'iv-fluids': ['ivf-theme', 'ivf-lang'],
   'procedures': ['bca.theme', 'bca.lang'],
@@ -172,9 +174,11 @@ MED.prefs = {
 MED.log = [
   { v: '1.1.3', date: '2026-12-27',
     en: ['New share button in the top bar of every app: it copies the link to that app, ready to send.',
-      'Toxicology Guide opened from its own address now shows the top bar too.'],
+      'Toxicology Guide opened from its own address now shows the top bar too.',
+      'New app in ICU: Blood Gas, which reads an arterial blood gas into the acid-base disorder and anion gap (beta).'],
     th: ['ปุ่มแชร์ใหม่ที่แถบด้านบนของทุกแอป: คัดลอกลิงก์ของแอปนั้น พร้อมส่งต่อ',
-      'Toxicology Guide ที่เปิดจากที่อยู่ของแอปโดยตรง แสดงแถบด้านบนแล้ว'] },
+      'Toxicology Guide ที่เปิดจากที่อยู่ของแอปโดยตรง แสดงแถบด้านบนแล้ว',
+      'แอปใหม่ในหมวด ICU: Blood Gas แปลผลก๊าซในเลือดแดงเป็นความผิดปกติของกรด-ด่างและ anion gap (เบต้า)'] },
   { v: '1.1.2', date: '2026-12-26',
     en: ['Search finds poisons: type a name, such as paraquat, cobra or ยาบ้า, and tap Toxicology Guide. It opens at that poisoning.',
       'Toxicology Guide: 84 more poisonings, 101 in all, from Ramathibodi Poison Center, and 3 from other sources. 54 pages compare Rama with ATSDR, UKHSA, Micromedex and other sources. Structure, CAS No., UN No., uses, organ effects and prevention on 103 pages. Filter, sort and an icon on every card.',
@@ -282,6 +286,7 @@ MED.words = {
   'dld-guide': 'dyslipidemia statin cholesterol ldl triglyceride atorvastatin stroke คอเลสเตอรอล โรคหลอดเลือดสมอง',
   'thyroid-guide': 'tsh levothyroxine methimazole hyperthyroid hypothyroid graves',
   'dili-timeline': 'hepatitis alt rucam jaundice ตับอักเสบ',
+  'blood-gas': 'abg arterial blood gas acid base acidosis alkalosis winter delta ph pco2 bicarbonate กรดด่าง ก๊าซในเลือด',
   'bac-calculator': 'ethanol blood alcohol standard drink beer driving เหล้า เบียร์ สุรา เมา',
   'toxicology-guide': 'poison poisoning benzodiazepine flumazenil aspirin salicylate carbon monoxide puffer fish tetrodotoxin acid alkali corrosive toilet cleaner bleach detergent shampoo ผงซักฟอก thinner toluene ปลาปักเป้า น้ำยาล้างห้องน้ำ ไฮเตอร์ ทินเนอร์ iron lithium cannabis hyperemesis opioid withdrawal cows glufosinate strychnine phosphorus diethylene glycol butanol djenkol ลูกเนียง กัญชา overdose antidote hydroxocobalamin antivenom snake bite mushroom organophosphate paraquat methanol cyanide tca paracetamol nac colchicine phosphide opioid digoxin rodenticide superwarfarin ergotism serotonin syndrome nms malignant hyperthermia glyphosate 2,4-d propanil pyrethroid ethylene glycol hydrofluoric acid hydrogen sulfide methemoglobinemia lead arsenic mercury jellyfish botulism 1367 beta blocker calcium channel sulfonylurea alcohol withdrawal intoxication yaba cocaine amphetamine cobra krait viper petrol gasoline kerosene radiation xylene phosphine cannabinoid ยาบ้า ยาไอซ์ โคเคน ยาฆ่าหญ้า ยาเบื่อหนู ยานอนหลับ ไซยาไนด์ เมทานอล เหล้าเถื่อน ไกลโฟเซต ตะกั่ว สารหนู ปรอท คาร์บอนมอนอกไซด์ โซดาไฟ น้ำมันก๊าด เบนซิน กาว รังสี งูเห่า งูจงอาง งูสามเหลี่ยม งูทับสมิงคลา งูแมวเซา งูกะปะ งูเขียวหางไหม้ แมงกะพรุน หน่อไม้ปี๊บ มันสำปะหลัง ลงแดง งูกัด เห็ดพิษ ยาฆ่าแมลง พาราควอต กินยาเกินขนาด ยาต้านพิษ เซรุ่ม สารพิษ valproate valproic acid carbamazepine phenytoin barbiturate phenobarbital tramadol dextromethorphan methotrexate leucovorin quinine chloroquine hydroxychloroquine disulfiram clozapine clonidine orphenadrine heparin protamine isoniazid pyridoxine bee wasp hornet sting scorpion centipede spider stingray sea snake ยากันชัก ยาแก้ไอ ยาเลิกเหล้า ลำโพง สบู่ดำ สลัดได มะกล่ำตาหนู ผึ้ง ต่อ แตน แมงป่อง ตะขาบ แมงมุม กระเบน งูทะเล เม่นทะเล แก๊สน้ำตา แก๊สหุงต้ม แอมโมเนีย คลอรีน ฟอร์มาลิน น้ำมันสน แคดเมียม',
   'iv-fluids': 'saline nss ringer acetar dextrose sodium resuscitation น้ำเกลือ',
@@ -312,6 +317,6 @@ MED.filters = {
 };
 MED.homeOrder = MED.filters.acute.concat(MED.filters.medicine, MED.filters.special); // order of the topic cards on the home page
 MED.kinds = {
-  tool: ['cardio-helper', 'warfarin', 'rr-counter', 'o2-venturi-magic-box', 'dili-timeline', 'bac-calculator', 'genogram-maker', 'opiod-dose', 'kidney-dose-helper', 'time-of-death', 'neuro-localizer'],
+  tool: ['cardio-helper', 'warfarin', 'rr-counter', 'o2-venturi-magic-box', 'dili-timeline', 'bac-calculator', 'genogram-maker', 'opiod-dose', 'kidney-dose-helper', 'time-of-death', 'neuro-localizer', 'blood-gas'],
   sim: ['ekg-simulator', 'icd-simulator', 'gait-simulator', 'pacemaker-simulator', 'ventilator-simulator']
 };
