@@ -522,6 +522,16 @@ input[aria-invalid=true]{border-color:var(--bad);background:var(--bad-wash)}
 .ag{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2)}
 .ag input{width:72px;min-height:40px;font-size:16px}
 
+#chart{display:flex;flex-direction:column;gap:4px;text-align:center;font-size:13px;line-height:1.35}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;align-items:start}
+.col{display:flex;flex-direction:column;gap:4px;min-width:0}
+.n{border:2px solid var(--rule-2);border-radius:8px;padding:6px 4px;background:var(--surface);overflow-wrap:anywhere}
+.n b{display:block}
+.n.q{background:var(--surface-2);border-style:dashed}
+.n.on{border-color:var(--acc);border-style:solid;background:#4f46e5;color:#fff}
+.n.off{opacity:.38}
+.arr{color:var(--ink-3);line-height:1}
+
 .zcl-modal{position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.7);display:flex;align-items:center;justify-content:center;padding:12px}
 .zcl-modal[hidden]{display:none}
 .zcl-sheet{width:100%;max-width:420px;max-height:100%;overflow:auto;background:var(--surface);border:1px solid var(--rule);border-radius:14px}
@@ -577,6 +587,32 @@ input[aria-invalid=true]{border-color:var(--bad);background:var(--bad-wash)}
 
   <div id="answer" role="status" aria-live="polite"></div>
 
+  <details class="panel" data-zk="indigo" id="oxy">
+    <summary data-t="oxy"></summary>
+    <div class="body">
+      <div class="grid">
+        <div class="f"><label for="sao2">SaO₂</label><input id="sao2" inputmode="decimal"><small>%</small></div>
+        <div class="f"><label for="scvo2">ScvO₂</label><input id="scvo2" inputmode="decimal"><small>%</small></div>
+        <div class="f"><label for="pcvco2">PcvCO₂</label><input id="pcvco2" inputmode="decimal"><small>mmHg</small></div>
+        <div class="f"><label for="hb">Hb</label><input id="hb" inputmode="decimal"><small>g/dL</small></div>
+        <div class="f"><label for="map">MAP</label><input id="map" inputmode="decimal"><small>mmHg</small></div>
+        <div class="f"><label for="lac">Lactate</label><input id="lac" inputmode="decimal"><small>mmol/L</small></div>
+        <div class="f"><label for="ci">CI</label><input id="ci" inputmode="decimal"><small>L/min/m²</small></div>
+      </div>
+      <div class="f"><label id="frLab" data-t="fr"></label>
+        <div class="seg" role="group" aria-labelledby="frLab">
+          <button type="button" data-fr="" aria-pressed="true" data-t="frNone"></button>
+          <button type="button" data-fr="yes" aria-pressed="false" data-t="yes"></button>
+          <button type="button" data-fr="no" aria-pressed="false" data-t="no"></button>
+        </div>
+      </div>
+      <div class="row"><button type="button" class="pill-btn" id="example3" data-t="example3"></button></div>
+      <p id="oxyWarn" class="warn"></p>
+      <div id="chart" role="status" aria-live="polite"></div>
+      <div id="oxyOut" class="body" style="padding:0"></div>
+    </div>
+  </details>
+
   <details class="panel" data-zk="sky" id="work">
     <summary data-t="working"></summary>
     <div class="body">
@@ -597,6 +633,10 @@ input[aria-invalid=true]{border-color:var(--bad);background:var(--bad-wash)}
         <li>MSD Manual Professional: <a href="https://www.msdmanuals.com/professional/nephrology/acid-base-regulation-and-disorders/acid-base-disorders" target="_blank" rel="noopener">Acid-Base Disorders</a>, <a href="https://www.msdmanuals.com/en-gb/professional/multimedia/table/causes-of-metabolic-acidosis" target="_blank" rel="noopener">causes of metabolic acidosis</a>, <a href="https://msdmanuals.com/en-gb/professional/endocrine-and-metabolic-disorders/acid-base-regulation-and-disorders/metabolic-alkalosis" target="_blank" rel="noopener">metabolic alkalosis</a>, <a href="https://www.msdmanuals.com/professional/nephrology/acid-base-regulation-and-disorders/respiratory-acidosis" target="_blank" rel="noopener">respiratory acidosis</a>, <a href="https://www.msdmanuals.com/professional/nephrology/acid-base-regulation-and-disorders/respiratory-alkalosis" target="_blank" rel="noopener">respiratory alkalosis</a></li>
         <li>Yee J, et al. Fundamentals of arterial blood gas interpretation. <a href="https://doi.org/10.34067/KID.0008102021" target="_blank" rel="noopener">Kidney360 2022;3:1458</a></li>
         <li>UCSF Hospitalist Handbook: <a href="https://hospitalhandbook.ucsf.edu/node/1256" target="_blank" rel="noopener">acid-base algorithm</a></li>
+        <li>Oxygen targets: <a href="https://www.nice.org.uk/guidance/ng253/chapter/antibiotic-therapy-intravenous-fluid-and-oxygen" target="_blank" rel="noopener">NICE NG253</a>; TSANZ, as listed by <a href="https://litfl.com/oxygen-saturation-targets-in-critical-care/" target="_blank" rel="noopener">LITFL</a></li>
+        <li>Shock flowchart: Vallet B, Pinsky MR, Cecconi M. <a href="https://doi.org/10.1007/s00134-013-2998-5" target="_blank" rel="noopener">Intensive Care Med 2013;39:1653</a></li>
+        <li><a href="https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026" target="_blank" rel="noopener">Surviving Sepsis Campaign 2026</a>; Holst LB, et al. (TRISS) <a href="https://doi.org/10.1056/NEJMoa1406617" target="_blank" rel="noopener">N Engl J Med 2014</a></li>
+        <li>ScvO₂: Gutierrez G. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7001812" target="_blank" rel="noopener">Turk J Anaesthesiol Reanim 2019</a>; van Beest P, et al. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3334733" target="_blank" rel="noopener">Crit Care 2011;15:232</a></li>
       </ul>
       <p data-t="srcNote"></p>
     </div>
@@ -617,9 +657,21 @@ var T={
 en:{title:'Blood Gas Interpreter',madeBy:'Made by',disc:'Decision support: check against the patient.',inputs:'Blood gas',
   vbgResult:'estimated from venous',vbgSome:'Also possible, depending on the conversion. Check an ABG:',
   vbgWarn:'Peripheral VBG: an estimate only. Check an ABG in shock or severe hemodynamic compromise, or if PaCO₂ matters (hypercapnia).',
-  vbgStep:'Venous to estimated arterial',phEdge:'pH borderline',estAbg:'Estimated ABG range (average differences; one patient can fall outside)',unsure:'No disorder is certain.',example:'Example: metabolic acidosis',example2:'Example: chronic hypercapnia',clear:'Clear',
+  vbgStep:'Venous to estimated arterial',phEdge:'pH borderline',oxy:'Shock flowchart: ScvO₂, CO₂ gap',
+  fr:'Fluid responsive (after a fluid challenge)?',frNone:'Not tested',yes:'Yes',no:'No',example3:'Example: shock',
+  goals:'Keep MAP above 60 mmHg and lactate below 2 mmol/L',met:'met',notMet:'not met',needArt:'The CO₂ gap needs PaCO₂ from an arterial gas: switch to ABG and enter it above.',badGap:'Central venous PCO₂ is below PaCO₂: check both samples.',
+  gap:'cv-a CO₂ gap = PcvCO₂ − PaCO₂',transfuse:'Transfuse',o2:'Oxygen, raise PEEP',highEr:'High O₂ extraction',giveFluid:'Give fluid',
+  after:'Then: try lowering vasopressors if MAP is above 60, and/or low dose dobutamine, and/or more fluid.',again:'↻ Reassess perfusion after each intervention.',
+  challenge:'Fluid challenge: if fully ventilated, in sinus rhythm, tidal volume above 8 mL/kg: SVV above 10% or PPV above 13%. Others: positive passive leg raise, or response to 250 mL in 5 minutes.',
+  chartSrc:'Redrawn from Vallet, Pinsky and Cecconi, 2013. An editorial proposal, not a guideline.',
+  ssc:'Where newer guidance differs: Surviving Sepsis 2026 starts at MAP 65 (60–65 from age 65) and advises restrictive transfusion (the TRISS trial used 7 g/dL).',
+  below:'below',within:'within',above:'above',tNice:'Usual adult target 94–98% (NICE, suspected sepsis)',tTsanz:'Acute medical patients 92–96% (TSANZ, on oxygen)',tCo2:'At risk of hypercapnia 88–92% (NICE, TSANZ)',
+  low70:'Low: below 70%',lowWhy:'Think of low oxygen delivery (low cardiac output, low Hb, low SaO₂) or high oxygen demand.',
+  mid:'70–89%: does not rule out tissue hypoxia.',hi:'High: above 89%',hiWhy:'Tissues may not be extracting oxygen (shunting, cell damage, sepsis). Linked to higher mortality in sepsis. Sedation and paralysis also raise it.',
+  cvc:'ScvO₂ is from a central line (superior vena cava). It is not the same as mixed venous SvO₂.',
+  o2er:'Estimated extraction (SaO₂ − ScvO₂) / SaO₂',o2erNote:'Rough guide only: one perioperative trial aimed below 27%, and another review says ScvO₂ cannot give whole-body extraction.',estAbg:'Estimated ABG range (average differences; one patient can fall outside)',unsure:'No disorder is certain.',example:'Example: metabolic acidosis',example2:'Example: chronic hypercapnia',clear:'Clear',
   working:'Working',causes:'Causes to think about',sources:'Sources',agNormal:'Your lab’s normal anion gap (upper)',logTitle:'Update log',
-  log:['First version: acid-base disorder, compensation, anion gap, albumin correction and delta gap.','ABG / VBG switch: a peripheral venous gas is converted to estimated arterial values.'],
+  log:['First version: acid-base disorder, compensation, anion gap, albumin correction and delta gap.','ABG / VBG switch: a peripheral venous gas is converted to estimated arterial values.','Shock section: SaO₂, ScvO₂ and CO₂ gap, with a flowchart that lights up the patient’s path.'],
   need:'Enter pH, PaCO₂ and HCO₃⁻.',range:'Check this value: {0} is outside the range that can be read.',
   result:'Result',none:'No acid-base disorder found by these cut-offs.',misfit:'These values do not fit together. Check the sample and the numbers.',
   noAg:'Add Na⁺ and Cl⁻ for the anion gap.',noAlb:'No albumin entered: the anion gap is not corrected.',
@@ -631,9 +683,21 @@ en:{title:'Blood Gas Interpreter',madeBy:'Made by',disc:'Decision support: check
 th:{title:'Blood Gas Interpreter',madeBy:'จัดทำโดย',disc:'เป็นตัวช่วยตัดสินใจ ต้องพิจารณาร่วมกับผู้ป่วย',inputs:'ผลก๊าซในเลือด',
   vbgResult:'ประมาณจากเลือดดำ',vbgSome:'อาจมีได้ ขึ้นกับค่าที่ใช้แปลง ควรตรวจ ABG:',
   vbgWarn:'Peripheral VBG: เป็นค่าประมาณ ควรตรวจ ABG เมื่อมีภาวะช็อกหรือระบบไหลเวียนผิดปกติรุนแรง หรือเมื่อต้องรู้ค่า PaCO₂ (hypercapnia)',
-  vbgStep:'แปลงค่าเลือดดำเป็นค่าประมาณเลือดแดง',phEdge:'pH อยู่ที่ขอบเกณฑ์',estAbg:'ช่วงค่า ABG โดยประมาณ (จากค่าต่างเฉลี่ย ผู้ป่วยบางรายอาจอยู่นอกช่วง)',unsure:'ยังไม่มีความผิดปกติที่แน่ชัด',example:'ตัวอย่าง: metabolic acidosis',example2:'ตัวอย่าง: chronic hypercapnia',clear:'ล้างค่า',
+  vbgStep:'แปลงค่าเลือดดำเป็นค่าประมาณเลือดแดง',phEdge:'pH อยู่ที่ขอบเกณฑ์',oxy:'แผนผังภาวะช็อก: ScvO₂, CO₂ gap',
+  fr:'ตอบสนองต่อสารน้ำ (หลังทำ fluid challenge)?',frNone:'ยังไม่ได้ทดสอบ',yes:'ใช่',no:'ไม่',example3:'ตัวอย่าง: ช็อก',
+  goals:'รักษา MAP มากกว่า 60 mmHg และ lactate น้อยกว่า 2 mmol/L',met:'ถึงเป้า',notMet:'ไม่ถึงเป้า',needArt:'CO₂ gap ต้องใช้ PaCO₂ จากเลือดแดง: เลือก ABG แล้วกรอกด้านบน',badGap:'PCO₂ เลือดดำส่วนกลางต่ำกว่า PaCO₂: ตรวจสอบตัวอย่างทั้งสอง',
+  gap:'cv-a CO₂ gap = PcvCO₂ − PaCO₂',transfuse:'ให้เลือด',o2:'ให้ออกซิเจน เพิ่ม PEEP',highEr:'การสกัดออกซิเจนสูง',giveFluid:'ให้สารน้ำ',
+  after:'จากนั้น: ลองลดยาเพิ่มความดันถ้า MAP มากกว่า 60 และ/หรือให้ dobutamine ขนาดต่ำ และ/หรือให้สารน้ำเพิ่ม',again:'↻ ประเมิน perfusion ซ้ำหลังการรักษาทุกครั้ง',
+  challenge:'Fluid challenge: ผู้ป่วยที่ใช้เครื่องช่วยหายใจเต็มที่ จังหวะ sinus และ tidal volume มากกว่า 8 mL/kg: SVV มากกว่า 10% หรือ PPV มากกว่า 13% ผู้ป่วยอื่น: passive leg raise ให้ผลบวก หรือตอบสนองต่อสารน้ำ 250 mL ใน 5 นาที',
+  chartSrc:'วาดใหม่จาก Vallet, Pinsky และ Cecconi ปี 2013 เป็นข้อเสนอในบทบรรณาธิการ ไม่ใช่แนวทางเวชปฏิบัติ',
+  ssc:'ข้อแตกต่างจากคำแนะนำใหม่กว่า: Surviving Sepsis 2026 เริ่มที่ MAP 65 (60–65 ในอายุ 65 ปีขึ้นไป) และแนะนำการให้เลือดแบบจำกัด (การศึกษา TRISS ใช้เกณฑ์ 7 g/dL)',
+  below:'ต่ำกว่าเป้า',within:'อยู่ในเป้า',above:'สูงกว่าเป้า',tNice:'เป้าทั่วไปในผู้ใหญ่ 94–98% (NICE, สงสัย sepsis)',tTsanz:'ผู้ป่วยอายุรกรรมเฉียบพลัน 92–96% (TSANZ, ขณะให้ออกซิเจน)',tCo2:'เสี่ยง hypercapnia 88–92% (NICE, TSANZ)',
+  low70:'ต่ำ: น้อยกว่า 70%',lowWhy:'นึกถึงการส่งออกซิเจนลดลง (cardiac output ต่ำ, Hb ต่ำ, SaO₂ ต่ำ) หรือการใช้ออกซิเจนเพิ่มขึ้น',
+  mid:'70–89%: ยังไม่สามารถตัดภาวะเนื้อเยื่อขาดออกซิเจนได้',hi:'สูง: มากกว่า 89%',hiWhy:'เนื้อเยื่ออาจใช้ออกซิเจนไม่ได้ (shunt, เซลล์เสียหาย, sepsis) สัมพันธ์กับอัตราตายที่สูงขึ้นใน sepsis การให้ยาสงบประสาทและยาคลายกล้ามเนื้อก็ทำให้ค่าสูงขึ้น',
+  cvc:'ScvO₂ ได้จากสายสวนหลอดเลือดดำส่วนกลาง (superior vena cava) ไม่เท่ากับ mixed venous SvO₂',
+  o2er:'ค่าการสกัดออกซิเจนโดยประมาณ (SaO₂ − ScvO₂) / SaO₂',o2erNote:'ใช้เป็นแนวทางคร่าว ๆ: การศึกษาช่วงผ่าตัดหนึ่งตั้งเป้าต่ำกว่า 27% แต่บทความอีกฉบับระบุว่า ScvO₂ ใช้คำนวณการสกัดออกซิเจนทั้งร่างกายไม่ได้',estAbg:'ช่วงค่า ABG โดยประมาณ (จากค่าต่างเฉลี่ย ผู้ป่วยบางรายอาจอยู่นอกช่วง)',unsure:'ยังไม่มีความผิดปกติที่แน่ชัด',example:'ตัวอย่าง: metabolic acidosis',example2:'ตัวอย่าง: chronic hypercapnia',clear:'ล้างค่า',
   working:'วิธีคิด',causes:'สาเหตุที่ควรนึกถึง',sources:'แหล่งอ้างอิง',agNormal:'ค่าปกติ anion gap ของห้องแล็บ (ค่าบน)',logTitle:'ประวัติการอัปเดต',
-  log:['เวอร์ชันแรก: ความผิดปกติของกรด-ด่าง การชดเชย anion gap การปรับตาม albumin และ delta gap','ปุ่มสลับ ABG / VBG: แปลงค่าเลือดดำส่วนปลายเป็นค่าประมาณเลือดแดง'],
+  log:['เวอร์ชันแรก: ความผิดปกติของกรด-ด่าง การชดเชย anion gap การปรับตาม albumin และ delta gap','ปุ่มสลับ ABG / VBG: แปลงค่าเลือดดำส่วนปลายเป็นค่าประมาณเลือดแดง','ส่วนภาวะช็อก: SaO₂, ScvO₂ และ CO₂ gap พร้อมแผนผังที่แสดงเส้นทางของผู้ป่วย'],
   need:'กรอก pH, PaCO₂ และ HCO₃⁻',range:'ตรวจสอบค่านี้: {0} อยู่นอกช่วงที่แปลผลได้',
   result:'ผลการแปล',none:'ไม่พบความผิดปกติของกรด-ด่างตามเกณฑ์นี้',misfit:'ค่าที่กรอกไม่สอดคล้องกัน ตรวจสอบตัวอย่างเลือดและตัวเลข',
   noAg:'กรอก Na⁺ และ Cl⁻ เพื่อคำนวณ anion gap',noAlb:'ไม่ได้กรอก albumin: ยังไม่ได้ปรับค่า anion gap',
@@ -668,8 +732,8 @@ function w(k){return T[lang][k];}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
 function n1(x){return String(Math.round(x*10)/10);}
 /* input limits: only to catch typing mistakes */
-var LIMITS={ph:[6.5,8],pco2:[5,200],hco3:[1,80],na:[80,200],cl:[40,180],alb:[0.5,7],agn:[0,30]};
-var LABEL={ph:'pH',pco2:'PaCO₂',hco3:'HCO₃⁻',na:'Na⁺',cl:'Cl⁻',alb:'Albumin',agn:'Anion gap'};
+var LIMITS={ph:[6.5,8],pco2:[5,200],hco3:[1,80],na:[80,200],cl:[40,180],alb:[0.5,7],agn:[0,30],sao2:[30,100],scvo2:[10,100],pcvco2:[10,250],hb:[2,25],map:[20,200],lac:[0,30],ci:[0.3,12]};
+var LABEL={ph:'pH',pco2:'PaCO₂',hco3:'HCO₃⁻',na:'Na⁺',cl:'Cl⁻',alb:'Albumin',agn:'Anion gap',sao2:'SaO₂',scvo2:'ScvO₂',pcvco2:'PcvCO₂',hb:'Hb',map:'MAP',lac:'Lactate',ci:'CI'};
 function read(id,bad){
   var el=$(id), s=el.value.trim().replace(',','.');
   el.removeAttribute('aria-invalid');
@@ -842,6 +906,77 @@ function render(){
   }).join(''):'<p>'+esc(w('none'))+'</p>';
 }
 
+var fr='';
+/* which boxes of the flowchart the patient passes (Vallet 2013). null = that step has no value yet */
+function shock(v){
+  var low=v.scvo2==null?null:v.scvo2<70, o={low:low,anaemic:null,hypox:null,cyto:null,challenge:null};
+  if(low===true){
+    if(v.hb!=null) o.anaemic=v.hb<=8;
+    if(v.sao2!=null){ o.hypox=v.sao2<95; o.challenge=!o.hypox; }
+  } else if(low===false&&v.gap!=null){ o.cyto=v.gap<=6; o.challenge=!o.cyto; }
+  o.fr=o.challenge&&v.fr?v.fr==='yes':null;
+  o.ciLow=o.fr===false&&v.ci!=null?v.ci<2:null;
+  return o;
+}
+window.shockPath=shock; /* for the test */
+
+/* one box: on = the patient is here, off = ruled out */
+function box(state,title,text,q){
+  return '<div class="n'+(q?' q':'')+(state===true?' on':state===false?' off':'')+'"><b>'+esc(title)+'</b>'+(text?esc(text):'')+'</div>';
+}
+/* a yes/no pair: unknown stays plain; off when the branch above was not taken */
+function is(parent,value,want){ return parent===false?false:parent===true&&value!=null?value===want:null; }
+function chart(v){
+  var o=shock(v), L=o.low===null?null:o.low, H=o.low===null?null:!o.low, F=o.challenge, Y=is(F,o.fr,true), N=is(F,o.fr,false);
+  var mapT=v.map==null?'':'MAP '+v.map+': '+w(v.map>60?'met':'notMet'), lacT=v.lac==null?'':'Lactate '+v.lac+': '+w(v.lac<2?'met':'notMet');
+  var down='<div class="arr" aria-hidden="true">▼</div>';
+  return box(null,w('goals'),[mapT,lacT].filter(Boolean).join(' · '))+down+
+    box(v.scvo2!=null?true:null,'ScvO₂'+(v.scvo2!=null?' '+v.scvo2+'%':''),'',true)+
+    '<div class="two"><div class="col">'+
+      box(L,'Low <70%')+
+      box(null,'Hb'+(v.hb!=null?' '+v.hb:''),'',true)+
+      '<div class="col">'+box(is(L,o.anaemic,true),'≤8','ANAEMIC: '+w('transfuse'))+box(is(L,o.anaemic,false),'>8 g/dL')+'</div>'+
+      box(null,'SaO₂'+(v.sao2!=null?' '+v.sao2+'%':''),'',true)+
+      '<div class="col">'+box(is(L,o.hypox,true),'<95%','HYPOXEMIC: '+w('o2'))+box(is(L,o.hypox,false),'≥95%',w('highEr'))+'</div>'+
+    '</div><div class="col">'+
+      box(H,'High ≥70%')+
+      box(null,'cv-a CO₂ gap'+(v.gap!=null?' '+n1(v.gap):''),'',true)+
+      '<div class="col">'+box(is(H,o.cyto,true),'≤6','CYTOPATHIC')+box(is(H,o.cyto,false),'>6 mmHg')+'</div>'+
+    '</div></div>'+down+
+    box(F,'Fluid responsive?','',true)+
+    '<div class="two"><div class="col">'+box(Y,'YES','HYPOVOLEMIC: '+w('giveFluid'))+'</div><div class="col">'+box(N,'NO')+
+      box(null,'CI'+(v.ci!=null?' '+v.ci:''),'',true)+
+      '<div class="col">'+box(is(N,o.ciLow,false),'≥2.0','DISTRIBUTIVE')+box(is(N,o.ciLow,true),'<2.0','CARDIOGENIC')+'</div>'+
+      box(N===true&&o.ciLow!==null?true:N===false?false:null,w('after'))+
+    '</div></div>'+
+    '<p class="nums" style="justify-content:center">'+esc(w('again'))+'</p>'+
+    '<p>'+esc(w('challenge'))+'</p><p class="warn">'+esc(w('ssc'))+'</p><p>'+esc(w('chartSrc'))+'</p>';
+}
+
+/* saturations and shock. Only the CO₂ gap uses the gas above (its PaCO₂) */
+function oxygen(){
+  var bad=[], v={fr:fr}, warn=[];
+  ['sao2','scvo2','pcvco2','hb','map','lac','ci'].forEach(function(id){v[id]=read(id,bad);});
+  if(bad.length) warn.push(w('range').replace('{0}',bad.join(', ')));
+  v.gap=null;
+  if(v.pcvco2!=null){
+    var art=vein?null:read('pco2',[]);
+    if(art==null) warn.push(w('needArt'));
+    else if(v.pcvco2<art) warn.push(w('badGap'));
+    else v.gap=Math.round((v.pcvco2-art)*10)/10;
+  }
+  var a=v.sao2, c=v.scvo2, out=v.gap!=null?step(w('gap'),[v.pcvco2+' − '+read('pco2',[])+' = '+n1(v.gap)+' mmHg']):'';
+  $('oxyWarn').textContent=warn.join(' ');
+  $('chart').innerHTML=chart(v);
+  if(a!=null){
+    var at=function(lo,hi){return a<lo?w('below'):a>hi?w('above'):w('within');};
+    out+=step('SaO₂ '+a+'%',[w('tNice')+': '+at(94,98),w('tTsanz')+': '+at(92,96),w('tCo2')+': '+at(88,92)]);
+  }
+  if(c!=null) out+=step('ScvO₂ '+c+'%',c<70?[w('low70'),w('lowWhy'),w('cvc')]:c>89?[w('hi'),w('hiWhy'),w('cvc')]:[w('mid'),w('cvc')]);
+  if(a!=null&&c!=null&&a>c) out+=step(w('o2er'),['≈ '+Math.round((a-c)/a*100)+'%',w('o2erNote')]);
+  $('oxyOut').innerHTML=out;
+}
+
 function paint(){
   document.documentElement.lang=lang;
   [].forEach.call(document.querySelectorAll('[data-t]'),function(el){el.textContent=w(el.dataset.t);});
@@ -851,6 +986,7 @@ function paint(){
   $('abg').setAttribute('aria-pressed',String(!vein)); $('vbg').setAttribute('aria-pressed',String(vein));
   $('themeBtn').textContent=document.documentElement.getAttribute('data-theme')==='dark'?'☀':'☾';
   render();
+  oxygen();
 }
 function keep(k,v){try{localStorage.setItem(k,v);}catch(e){}}
 $('langBtn').addEventListener('click',function(){lang=lang==='th'?'en':'th';keep('abg-lang',lang);paint();});
@@ -858,12 +994,24 @@ $('themeBtn').addEventListener('click',function(){
   var t=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
   document.documentElement.setAttribute('data-theme',t);keep('abg-theme',t);paint();
 });
-$('form').addEventListener('input',render);
+$('form').addEventListener('input',function(){render();oxygen();});
 /* not remembered: the app always opens on ABG */
 $('abg').addEventListener('click',function(){vein=false;paint();});
 $('vbg').addEventListener('click',function(){vein=true;paint();});
 $('agn').addEventListener('input',render);
-$('clear').addEventListener('click',function(){$('form').reset();render();$('ph').focus();});
+['sao2','scvo2','pcvco2','hb','map','lac','ci'].forEach(function(id){$(id).addEventListener('input',oxygen);});
+function setFr(x){
+  fr=x;
+  [].forEach.call(document.querySelectorAll('[data-fr]'),function(b){b.setAttribute('aria-pressed',String(b.dataset.fr===x));});
+  oxygen();
+}
+[].forEach.call(document.querySelectorAll('[data-fr]'),function(b){b.addEventListener('click',function(){setFr(b.dataset.fr);});});
+$('example3').addEventListener('click',function(){
+  var ex={sao2:'97',scvo2:'58',pcvco2:'',hb:'10',map:'55',lac:'4.2',ci:'1.8'};
+  Object.keys(ex).forEach(function(k){$(k).value=ex[k];});
+  setFr('no');
+});
+$('clear').addEventListener('click',function(){$('form').reset();['sao2','scvo2','pcvco2','hb','map','lac','ci'].forEach(function(id){$(id).value='';});setFr('');render();$('ph').focus();});
 function fill(ex){
   vein=false; /* the examples are arterial */
   Object.keys(ex).forEach(function(k){$(k).value=ex[k];});
