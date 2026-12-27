@@ -507,6 +507,21 @@
     var on = MED.checked[slugOf(app)], t = w('checked', on ? new Date(on + '-01T00:00').toLocaleDateString(lang === 'th' ? 'th-TH' : 'en-GB', { month: 'short', year: 'numeric' }) : 'N/A');
     if (note.textContent !== t) note.textContent = t;
   }
+  // Many apps keep an empty strip at the top, on a phone, for their own buttons. Inside the library those are in the
+  // bar, so the strip is taken away: only where nothing is drawn in it.
+  function snug(d) {
+    var h = d.querySelector('h1'), e = h && h.parentElement;
+    for (; e && e !== d.body; e = e.parentElement) {
+      var pad = parseFloat(d.defaultView.getComputedStyle(e).paddingTop), r = e.getBoundingClientRect();
+      if (pad < 28 || r.top < 0 || !r.width) continue;
+      var empty = true;
+      for (var x = r.left + 8; x < r.right && empty; x += 24) for (var y = r.top + 4; y < r.top + pad && empty; y += 8) {
+        var hit = d.elementFromPoint(x, y);
+        if (hit && !hit.contains(e)) empty = false;
+      }
+      if (empty) e.style.paddingTop = Math.max(4, 12 - r.top) + 'px';
+    }
+  }
   function adopt() {
     var tongue = false;
     each(function (d) {
@@ -517,6 +532,7 @@
         d.head.appendChild(css);
       }
       sourced(d);
+      snug(d);
       var o = own(d);
       if (o && o.lang) tongue = true;
     });

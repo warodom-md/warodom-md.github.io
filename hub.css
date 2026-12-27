@@ -296,6 +296,10 @@ dialog::backdrop{background:rgba(15,23,42,.7);backdrop-filter:blur(4px)}
 #more{order:2}
 #theme span{display:none}
 #more{display:none}
+/* an app is open: a slimmer bar, so the app gets more of the screen */
+.inapp{--bar:42px}
+.inapp #menu,.inapp #home,.inapp #pin,.inapp #share{width:40px;height:40px}
+.inapp #swap{min-height:40px;font-size:15px}
 @media (max-width:920px){.inapp #extra>*{width:36px;padding:0;flex:none}.inapp #extra span{display:none}} /* only the icons */
 @media (max-width:640px){ /* in an app, on a phone: donate, feedback, install and dark mode wait behind the three dots */
   .inapp #menu{display:none}
