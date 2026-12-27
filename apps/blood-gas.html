@@ -967,9 +967,8 @@ function oxygen(){
   ['sao2','scvo2','pcvco2','paco2s','hb','map','lac','ci'].forEach(function(id){v[id]=read(id,bad);});
   if(bad.length) warn.push(w('range').replace('{0}',bad.join(', ')));
   v.gap=null;
-  /* the gap needs an arterial PaCO₂: the one typed here, else the one on the ABG */
-  var gasArt=vein?null:read('pco2',[]), art=v.paco2s!=null?v.paco2s:gasArt;
-  $('paco2s').placeholder=gasArt==null?'':gasArt;
+  /* the gap needs an arterial PaCO₂. On ABG this box and the gas box hold one value */
+  var art=v.paco2s;
   if(v.pcvco2!=null){
     if(art==null) warn.push(w('needArt'));
     else if(v.pcvco2<art) warn.push(w('badGap'));
@@ -1006,8 +1005,18 @@ $('themeBtn').addEventListener('click',function(){
 });
 $('form').addEventListener('input',function(){render();oxygen();});
 /* not remembered: the app always opens on ABG */
-$('abg').addEventListener('click',function(){vein=false;paint();});
-$('vbg').addEventListener('click',function(){vein=true;paint();});
+/* one PaCO₂ for both guides. Never on VBG: that box then holds a venous value */
+$('pco2').addEventListener('input',function(){if(!vein)$('paco2s').value=this.value;});
+$('paco2s').addEventListener('input',function(){if(!vein){$('pco2').value=this.value;render();}});
+function toABG(){
+  vein=false;
+  if($('pco2').value) $('paco2s').value=$('pco2').value; else $('pco2').value=$('paco2s').value;
+}
+$('abg').addEventListener('click',function(){toABG();paint();});
+$('vbg').addEventListener('click',function(){
+  if(!vein&&$('paco2s').value===$('pco2').value) $('paco2s').value=''; /* what was copied is now read as venous */
+  vein=true;paint();
+});
 $('agn').addEventListener('input',render);
 var SHOCK=['sao2','scvo2','pcvco2','paco2s','hb','map','lac','ci'];
 SHOCK.forEach(function(id){$(id).addEventListener('input',oxygen);});
@@ -1024,7 +1033,7 @@ function setFr(x){
 }
 [].forEach.call(document.querySelectorAll('[data-fr]'),function(b){b.addEventListener('click',function(){setFr(b.dataset.fr);});});
 $('example3').addEventListener('click',function(){
-  var ex={sao2:'97',scvo2:'58',pcvco2:'',paco2s:'',hb:'10',map:'55',lac:'4.2',ci:'1.8'};
+  var ex={sao2:'97',scvo2:'58',pcvco2:'',hb:'10',map:'55',lac:'4.2',ci:'1.8'};
   Object.keys(ex).forEach(function(k){$(k).value=ex[k];});
   setFr('no');
 });
@@ -1035,6 +1044,7 @@ $('clear2').addEventListener('click',function(){clearAll();$('sao2').focus();});
 function fill(ex){
   vein=false; /* the examples are arterial */
   Object.keys(ex).forEach(function(k){$(k).value=ex[k];});
+  toABG();
   paint();
 }
 $('example').addEventListener('click',function(){fill({ph:'7.27',pco2:'25',hco3:'11',na:'136',cl:'100',alb:'4'});});
