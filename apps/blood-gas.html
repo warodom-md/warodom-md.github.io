@@ -577,6 +577,17 @@ input[aria-invalid=true]{border-color:var(--bad);background:var(--bad-wash)}
 
   <div id="answer" role="status" aria-live="polite"></div>
 
+  <details class="panel" data-zk="indigo" id="oxy">
+    <summary data-t="oxy"></summary>
+    <div class="body">
+      <div class="grid">
+        <div class="f"><label for="sao2">SaO₂</label><input id="sao2" inputmode="decimal"><small>%</small></div>
+        <div class="f"><label for="scvo2">ScvO₂</label><input id="scvo2" inputmode="decimal"><small>%</small></div>
+      </div>
+      <div id="oxyOut" class="body" style="padding:0" role="status" aria-live="polite"></div>
+    </div>
+  </details>
+
   <details class="panel" data-zk="sky" id="work">
     <summary data-t="working"></summary>
     <div class="body">
@@ -597,6 +608,8 @@ input[aria-invalid=true]{border-color:var(--bad);background:var(--bad-wash)}
         <li>MSD Manual Professional: <a href="https://www.msdmanuals.com/professional/nephrology/acid-base-regulation-and-disorders/acid-base-disorders" target="_blank" rel="noopener">Acid-Base Disorders</a>, <a href="https://www.msdmanuals.com/en-gb/professional/multimedia/table/causes-of-metabolic-acidosis" target="_blank" rel="noopener">causes of metabolic acidosis</a>, <a href="https://msdmanuals.com/en-gb/professional/endocrine-and-metabolic-disorders/acid-base-regulation-and-disorders/metabolic-alkalosis" target="_blank" rel="noopener">metabolic alkalosis</a>, <a href="https://www.msdmanuals.com/professional/nephrology/acid-base-regulation-and-disorders/respiratory-acidosis" target="_blank" rel="noopener">respiratory acidosis</a>, <a href="https://www.msdmanuals.com/professional/nephrology/acid-base-regulation-and-disorders/respiratory-alkalosis" target="_blank" rel="noopener">respiratory alkalosis</a></li>
         <li>Yee J, et al. Fundamentals of arterial blood gas interpretation. <a href="https://doi.org/10.34067/KID.0008102021" target="_blank" rel="noopener">Kidney360 2022;3:1458</a></li>
         <li>UCSF Hospitalist Handbook: <a href="https://hospitalhandbook.ucsf.edu/node/1256" target="_blank" rel="noopener">acid-base algorithm</a></li>
+        <li>Oxygen targets: <a href="https://www.nice.org.uk/guidance/ng253/chapter/antibiotic-therapy-intravenous-fluid-and-oxygen" target="_blank" rel="noopener">NICE NG253</a>; TSANZ, as listed by <a href="https://litfl.com/oxygen-saturation-targets-in-critical-care/" target="_blank" rel="noopener">LITFL</a></li>
+        <li>ScvO₂: Gutierrez G. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7001812" target="_blank" rel="noopener">Turk J Anaesthesiol Reanim 2019</a>; van Beest P, et al. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3334733" target="_blank" rel="noopener">Crit Care 2011;15:232</a></li>
       </ul>
       <p data-t="srcNote"></p>
     </div>
@@ -617,9 +630,14 @@ var T={
 en:{title:'Blood Gas Interpreter',madeBy:'Made by',disc:'Decision support: check against the patient.',inputs:'Blood gas',
   vbgResult:'estimated from venous',vbgSome:'Also possible, depending on the conversion. Check an ABG:',
   vbgWarn:'Peripheral VBG: an estimate only. Check an ABG in shock or severe hemodynamic compromise, or if PaCO₂ matters (hypercapnia).',
-  vbgStep:'Venous to estimated arterial',phEdge:'pH borderline',estAbg:'Estimated ABG range (average differences; one patient can fall outside)',unsure:'No disorder is certain.',example:'Example: metabolic acidosis',example2:'Example: chronic hypercapnia',clear:'Clear',
+  vbgStep:'Venous to estimated arterial',phEdge:'pH borderline',oxy:'SaO₂ and ScvO₂',oxyNeed:'Enter SaO₂, ScvO₂ or both.',
+  below:'below',within:'within',above:'above',tNice:'Usual adult target 94–98% (NICE, suspected sepsis)',tTsanz:'Acute medical patients 92–96% (TSANZ, on oxygen)',tCo2:'At risk of hypercapnia 88–92% (NICE, TSANZ)',
+  low70:'Low: below 70%',lowWhy:'Think of low oxygen delivery (low cardiac output, low Hb, low SaO₂) or high oxygen demand.',
+  mid:'70–89%: does not rule out tissue hypoxia.',hi:'High: above 89%',hiWhy:'Tissues may not be extracting oxygen (shunting, cell damage, sepsis). Linked to higher mortality in sepsis. Sedation and paralysis also raise it.',
+  cvc:'ScvO₂ is from a central line (superior vena cava). It is not the same as mixed venous SvO₂.',
+  o2er:'Estimated extraction (SaO₂ − ScvO₂) / SaO₂',o2erNote:'Rough guide only: one perioperative trial aimed below 27%, and another review says ScvO₂ cannot give whole-body extraction.',estAbg:'Estimated ABG range (average differences; one patient can fall outside)',unsure:'No disorder is certain.',example:'Example: metabolic acidosis',example2:'Example: chronic hypercapnia',clear:'Clear',
   working:'Working',causes:'Causes to think about',sources:'Sources',agNormal:'Your lab’s normal anion gap (upper)',logTitle:'Update log',
-  log:['First version: acid-base disorder, compensation, anion gap, albumin correction and delta gap.','ABG / VBG switch: a peripheral venous gas is converted to estimated arterial values.'],
+  log:['First version: acid-base disorder, compensation, anion gap, albumin correction and delta gap.','ABG / VBG switch: a peripheral venous gas is converted to estimated arterial values.','SaO₂ and ScvO₂ reading, in its own section.'],
   need:'Enter pH, PaCO₂ and HCO₃⁻.',range:'Check this value: {0} is outside the range that can be read.',
   result:'Result',none:'No acid-base disorder found by these cut-offs.',misfit:'These values do not fit together. Check the sample and the numbers.',
   noAg:'Add Na⁺ and Cl⁻ for the anion gap.',noAlb:'No albumin entered: the anion gap is not corrected.',
@@ -631,9 +649,14 @@ en:{title:'Blood Gas Interpreter',madeBy:'Made by',disc:'Decision support: check
 th:{title:'Blood Gas Interpreter',madeBy:'จัดทำโดย',disc:'เป็นตัวช่วยตัดสินใจ ต้องพิจารณาร่วมกับผู้ป่วย',inputs:'ผลก๊าซในเลือด',
   vbgResult:'ประมาณจากเลือดดำ',vbgSome:'อาจมีได้ ขึ้นกับค่าที่ใช้แปลง ควรตรวจ ABG:',
   vbgWarn:'Peripheral VBG: เป็นค่าประมาณ ควรตรวจ ABG เมื่อมีภาวะช็อกหรือระบบไหลเวียนผิดปกติรุนแรง หรือเมื่อต้องรู้ค่า PaCO₂ (hypercapnia)',
-  vbgStep:'แปลงค่าเลือดดำเป็นค่าประมาณเลือดแดง',phEdge:'pH อยู่ที่ขอบเกณฑ์',estAbg:'ช่วงค่า ABG โดยประมาณ (จากค่าต่างเฉลี่ย ผู้ป่วยบางรายอาจอยู่นอกช่วง)',unsure:'ยังไม่มีความผิดปกติที่แน่ชัด',example:'ตัวอย่าง: metabolic acidosis',example2:'ตัวอย่าง: chronic hypercapnia',clear:'ล้างค่า',
+  vbgStep:'แปลงค่าเลือดดำเป็นค่าประมาณเลือดแดง',phEdge:'pH อยู่ที่ขอบเกณฑ์',oxy:'SaO₂ และ ScvO₂',oxyNeed:'กรอก SaO₂ หรือ ScvO₂ หรือทั้งสองค่า',
+  below:'ต่ำกว่าเป้า',within:'อยู่ในเป้า',above:'สูงกว่าเป้า',tNice:'เป้าทั่วไปในผู้ใหญ่ 94–98% (NICE, สงสัย sepsis)',tTsanz:'ผู้ป่วยอายุรกรรมเฉียบพลัน 92–96% (TSANZ, ขณะให้ออกซิเจน)',tCo2:'เสี่ยง hypercapnia 88–92% (NICE, TSANZ)',
+  low70:'ต่ำ: น้อยกว่า 70%',lowWhy:'นึกถึงการส่งออกซิเจนลดลง (cardiac output ต่ำ, Hb ต่ำ, SaO₂ ต่ำ) หรือการใช้ออกซิเจนเพิ่มขึ้น',
+  mid:'70–89%: ยังไม่สามารถตัดภาวะเนื้อเยื่อขาดออกซิเจนได้',hi:'สูง: มากกว่า 89%',hiWhy:'เนื้อเยื่ออาจใช้ออกซิเจนไม่ได้ (shunt, เซลล์เสียหาย, sepsis) สัมพันธ์กับอัตราตายที่สูงขึ้นใน sepsis การให้ยาสงบประสาทและยาคลายกล้ามเนื้อก็ทำให้ค่าสูงขึ้น',
+  cvc:'ScvO₂ ได้จากสายสวนหลอดเลือดดำส่วนกลาง (superior vena cava) ไม่เท่ากับ mixed venous SvO₂',
+  o2er:'ค่าการสกัดออกซิเจนโดยประมาณ (SaO₂ − ScvO₂) / SaO₂',o2erNote:'ใช้เป็นแนวทางคร่าว ๆ: การศึกษาช่วงผ่าตัดหนึ่งตั้งเป้าต่ำกว่า 27% แต่บทความอีกฉบับระบุว่า ScvO₂ ใช้คำนวณการสกัดออกซิเจนทั้งร่างกายไม่ได้',estAbg:'ช่วงค่า ABG โดยประมาณ (จากค่าต่างเฉลี่ย ผู้ป่วยบางรายอาจอยู่นอกช่วง)',unsure:'ยังไม่มีความผิดปกติที่แน่ชัด',example:'ตัวอย่าง: metabolic acidosis',example2:'ตัวอย่าง: chronic hypercapnia',clear:'ล้างค่า',
   working:'วิธีคิด',causes:'สาเหตุที่ควรนึกถึง',sources:'แหล่งอ้างอิง',agNormal:'ค่าปกติ anion gap ของห้องแล็บ (ค่าบน)',logTitle:'ประวัติการอัปเดต',
-  log:['เวอร์ชันแรก: ความผิดปกติของกรด-ด่าง การชดเชย anion gap การปรับตาม albumin และ delta gap','ปุ่มสลับ ABG / VBG: แปลงค่าเลือดดำส่วนปลายเป็นค่าประมาณเลือดแดง'],
+  log:['เวอร์ชันแรก: ความผิดปกติของกรด-ด่าง การชดเชย anion gap การปรับตาม albumin และ delta gap','ปุ่มสลับ ABG / VBG: แปลงค่าเลือดดำส่วนปลายเป็นค่าประมาณเลือดแดง','ส่วนแปลผล SaO₂ และ ScvO₂'],
   need:'กรอก pH, PaCO₂ และ HCO₃⁻',range:'ตรวจสอบค่านี้: {0} อยู่นอกช่วงที่แปลผลได้',
   result:'ผลการแปล',none:'ไม่พบความผิดปกติของกรด-ด่างตามเกณฑ์นี้',misfit:'ค่าที่กรอกไม่สอดคล้องกัน ตรวจสอบตัวอย่างเลือดและตัวเลข',
   noAg:'กรอก Na⁺ และ Cl⁻ เพื่อคำนวณ anion gap',noAlb:'ไม่ได้กรอก albumin: ยังไม่ได้ปรับค่า anion gap',
@@ -668,8 +691,8 @@ function w(k){return T[lang][k];}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
 function n1(x){return String(Math.round(x*10)/10);}
 /* input limits: only to catch typing mistakes */
-var LIMITS={ph:[6.5,8],pco2:[5,200],hco3:[1,80],na:[80,200],cl:[40,180],alb:[0.5,7],agn:[0,30]};
-var LABEL={ph:'pH',pco2:'PaCO₂',hco3:'HCO₃⁻',na:'Na⁺',cl:'Cl⁻',alb:'Albumin',agn:'Anion gap'};
+var LIMITS={ph:[6.5,8],pco2:[5,200],hco3:[1,80],na:[80,200],cl:[40,180],alb:[0.5,7],agn:[0,30],sao2:[30,100],scvo2:[10,100]};
+var LABEL={ph:'pH',pco2:'PaCO₂',hco3:'HCO₃⁻',na:'Na⁺',cl:'Cl⁻',alb:'Albumin',agn:'Anion gap',sao2:'SaO₂',scvo2:'ScvO₂'};
 function read(id,bad){
   var el=$(id), s=el.value.trim().replace(',','.');
   el.removeAttribute('aria-invalid');
@@ -842,6 +865,19 @@ function render(){
   }).join(''):'<p>'+esc(w('none'))+'</p>';
 }
 
+/* oxygen saturations: independent of the gas above */
+function oxygen(){
+  var bad=[], a=read('sao2',bad), c=read('scvo2',bad), out='';
+  if(bad.length) out='<p class="warn">'+esc(w('range').replace('{0}',bad.join(', ')))+'</p>';
+  if(a!=null){
+    var at=function(lo,hi){return a<lo?w('below'):a>hi?w('above'):w('within');};
+    out+=step('SaO₂ '+a+'%',[w('tNice')+': '+at(94,98),w('tTsanz')+': '+at(92,96),w('tCo2')+': '+at(88,92)]);
+  }
+  if(c!=null) out+=step('ScvO₂ '+c+'%',c<70?[w('low70'),w('lowWhy'),w('cvc')]:c>89?[w('hi'),w('hiWhy'),w('cvc')]:[w('mid'),w('cvc')]);
+  if(a!=null&&c!=null&&a>c) out+=step(w('o2er'),['≈ '+Math.round((a-c)/a*100)+'%',w('o2erNote')]);
+  $('oxyOut').innerHTML=out||'<p>'+esc(w('oxyNeed'))+'</p>';
+}
+
 function paint(){
   document.documentElement.lang=lang;
   [].forEach.call(document.querySelectorAll('[data-t]'),function(el){el.textContent=w(el.dataset.t);});
@@ -851,6 +887,7 @@ function paint(){
   $('abg').setAttribute('aria-pressed',String(!vein)); $('vbg').setAttribute('aria-pressed',String(vein));
   $('themeBtn').textContent=document.documentElement.getAttribute('data-theme')==='dark'?'☀':'☾';
   render();
+  oxygen();
 }
 function keep(k,v){try{localStorage.setItem(k,v);}catch(e){}}
 $('langBtn').addEventListener('click',function(){lang=lang==='th'?'en':'th';keep('abg-lang',lang);paint();});
@@ -863,7 +900,9 @@ $('form').addEventListener('input',render);
 $('abg').addEventListener('click',function(){vein=false;paint();});
 $('vbg').addEventListener('click',function(){vein=true;paint();});
 $('agn').addEventListener('input',render);
-$('clear').addEventListener('click',function(){$('form').reset();render();$('ph').focus();});
+$('sao2').addEventListener('input',oxygen);
+$('scvo2').addEventListener('input',oxygen);
+$('clear').addEventListener('click',function(){$('form').reset();$('sao2').value=$('scvo2').value='';oxygen();render();$('ph').focus();});
 function fill(ex){
   vein=false; /* the examples are arterial */
   Object.keys(ex).forEach(function(k){$(k).value=ex[k];});
