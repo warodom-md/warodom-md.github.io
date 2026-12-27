@@ -15,7 +15,7 @@
       ask: 'Allow visit counting?', askText: 'Google Analytics uses cookies to show which apps are used. It does not record what you type.', yes: 'Allow', no: 'No thanks', tallyOn: 'Visit counting is on', tallyOff: 'Visit counting is off', turnOn: 'Turn on', turnOff: 'Turn off',
       other: 'ไทย', otherHint: 'เปลี่ยนเป็นภาษาไทย', home: 'Home', search: 'Search apps, drugs, poisons', has: 'Includes <b>{0}</b>', menu: 'Menu', all: 'All', swap: 'Switch app', noSwap: 'Apps you star or open are listed here.',
       dark: 'Dark mode', light: 'Light mode', lead: 'Bedside medical apps in one place.', care: 'Decision support for healthcare professionals',
-      privacy: 'Privacy', dated: 'Last updated {0}', log: 'Update log', checked: 'Sources checked: {0}', fresh: 'Updated', newer: 'New version ready', renew: 'Update', more: 'More', form: 'Feedback', formTitle: 'Send feedback (opens a form in a new tab)', solo: 'Install', soloHint: 'Install only this app', soloMenu: 'Open the browser menu and choose <b>Install</b> or <b>Add to Home screen</b>.', soloChat: 'Already installed? Open it from its icon. If you came from LINE or Facebook, open this page in Chrome first.', install: 'Install app', save: 'Save for offline (25 MB)', none: 'No app matches.', clear: 'Show all apps', showing: '<b>{0}</b> of <b>{1}</b> apps',
+      share: 'Copy the link to {0}', copied: 'Link copied', byHand: 'Copy this link and send it.', privacy: 'Privacy', dated: 'Last updated {0}', log: 'Update log', checked: 'Sources checked: {0}', fresh: 'Updated', newer: 'New version ready', renew: 'Update', more: 'More', form: 'Feedback', formTitle: 'Send feedback (opens a form in a new tab)', solo: 'Install', soloHint: 'Install only this app', soloMenu: 'Open the browser menu and choose <b>Install</b> or <b>Add to Home screen</b>.', soloChat: 'Already installed? Open it from its icon. If you came from LINE or Facebook, open this page in Chrome first.', install: 'Install app', save: 'Save for offline (25 MB)', none: 'No app matches.', clear: 'Show all apps', showing: '<b>{0}</b> of <b>{1}</b> apps',
       soon: 'In construction', noApps: 'Pending apps', pending: 'Pending', fav: 'Favourites', list: 'List', grid: 'Icons', sort: 'Sort apps', filter: 'Filter', show: 'Show', live: 'Current', making: '<b>{0}</b> in construction', unfilter: 'Clear filter', kind: 'Kind of app', guide: 'Guides', tool: 'Calculators and tools', sim: 'Simulators', medicine: 'Internal Medicine', acute: 'Acute care', special: 'Other specialties', wipeAll: 'Clear', see: 'Show {0} apps', seeOne: 'Show 1 app', seeNone: 'Show', topic: 'By topic', most: 'Most apps', tries: 'Try', past: 'Recent searches', forget: 'Clear recent searches', apps: '{0} apps', one: '1 app', az: 'Name A–Z', big: 'Largest first', small: 'Smallest first', wipe: 'Clear search', similar: 'No exact match for <b>{0}</b>. Closest:', recent: 'Recent', pin: 'Add {0} to favourites', open: 'Show {0} apps',
       ios: 'To install on iPhone or iPad: tap Share, then Add to Home Screen.', saving: 'Saving {0} of {1}…',
       saved: 'All apps are saved and open without internet. Pathogen Map pictures are saved as you view them.',
@@ -28,7 +28,7 @@
       ask: 'อนุญาตให้นับการเข้าชมหรือไม่', askText: 'Google Analytics ใช้คุกกี้เพื่อดูว่ามีการใช้แอปใดบ้าง โดยไม่บันทึกสิ่งที่คุณพิมพ์', yes: 'อนุญาต', no: 'ไม่อนุญาต', tallyOn: 'เปิดการนับการเข้าชมอยู่', tallyOff: 'ปิดการนับการเข้าชมอยู่', turnOn: 'เปิด', turnOff: 'ปิด',
       other: 'EN', otherHint: 'Switch to English', home: 'หน้าแรก', search: 'ค้นหาแอป ยา หรือสารพิษ', has: 'มี <b>{0}</b>', menu: 'เมนู', all: 'ทั้งหมด', swap: 'สลับแอป', noSwap: 'แอปที่ติดดาวหรือเพิ่งเปิดจะแสดงที่นี่',
       dark: 'โหมดมืด', light: 'โหมดสว่าง', lead: 'รวมแอปทางการแพทย์สำหรับใช้ข้างเตียง', care: 'เครื่องมือช่วยตัดสินใจสำหรับบุคลากรทางการแพทย์',
-      privacy: 'ความเป็นส่วนตัว', dated: 'ปรับปรุงล่าสุด {0}', log: 'ประวัติการอัปเดต', checked: 'ตรวจสอบแหล่งอ้างอิงล่าสุด: {0}', fresh: 'เพิ่งอัปเดต', newer: 'มีเวอร์ชันใหม่', renew: 'อัปเดต', more: 'เพิ่มเติม', form: 'ข้อเสนอแนะ', formTitle: 'ส่งข้อเสนอแนะ (เปิดแบบฟอร์มในแท็บใหม่)', solo: 'ติดตั้ง', soloHint: 'ติดตั้งเฉพาะแอปนี้', soloMenu: 'เปิดเมนูของเบราว์เซอร์ แล้วเลือก<b>ติดตั้ง</b>หรือ<b>เพิ่มลงในหน้าจอหลัก</b>', soloChat: 'หากติดตั้งแล้ว ให้เปิดจากไอคอน หากเปิดจาก LINE หรือ Facebook ให้เปิดหน้านี้ใน Chrome ก่อน', install: 'ติดตั้งแอป', save: 'บันทึกไว้ใช้ออฟไลน์ (25 MB)', none: 'ไม่พบแอปที่ค้นหา', clear: 'แสดงแอปทั้งหมด', showing: 'แสดง <b>{0}</b> จาก <b>{1}</b> แอป',
+      share: 'คัดลอกลิงก์ {0}', copied: 'คัดลอกลิงก์แล้ว', byHand: 'คัดลอกลิงก์นี้เพื่อส่งต่อ', privacy: 'ความเป็นส่วนตัว', dated: 'ปรับปรุงล่าสุด {0}', log: 'ประวัติการอัปเดต', checked: 'ตรวจสอบแหล่งอ้างอิงล่าสุด: {0}', fresh: 'เพิ่งอัปเดต', newer: 'มีเวอร์ชันใหม่', renew: 'อัปเดต', more: 'เพิ่มเติม', form: 'ข้อเสนอแนะ', formTitle: 'ส่งข้อเสนอแนะ (เปิดแบบฟอร์มในแท็บใหม่)', solo: 'ติดตั้ง', soloHint: 'ติดตั้งเฉพาะแอปนี้', soloMenu: 'เปิดเมนูของเบราว์เซอร์ แล้วเลือก<b>ติดตั้ง</b>หรือ<b>เพิ่มลงในหน้าจอหลัก</b>', soloChat: 'หากติดตั้งแล้ว ให้เปิดจากไอคอน หากเปิดจาก LINE หรือ Facebook ให้เปิดหน้านี้ใน Chrome ก่อน', install: 'ติดตั้งแอป', save: 'บันทึกไว้ใช้ออฟไลน์ (25 MB)', none: 'ไม่พบแอปที่ค้นหา', clear: 'แสดงแอปทั้งหมด', showing: 'แสดง <b>{0}</b> จาก <b>{1}</b> แอป',
       soon: 'กำลังพัฒนา', noApps: 'รอเพิ่มแอป', pending: 'รอเพิ่ม', fav: 'รายการโปรด', list: 'รายการ', grid: 'ไอคอน', sort: 'เรียงลำดับแอป', filter: 'ตัวกรอง', show: 'แสดง', live: 'ใช้งานได้แล้ว', making: 'กำลังพัฒนา <b>{0}</b> แอป', unfilter: 'ล้างตัวกรอง', kind: 'ประเภทแอป', guide: 'คู่มือ', tool: 'เครื่องคำนวณและเครื่องมือ', sim: 'แบบจำลอง', medicine: 'อายุรศาสตร์', acute: 'ภาวะฉุกเฉินและวิกฤต', special: 'สาขาอื่น', wipeAll: 'ล้าง', see: 'แสดง {0} แอป', seeOne: 'แสดง 1 แอป', seeNone: 'แสดง', topic: 'ตามหมวด', most: 'แอปมากสุดก่อน', tries: 'ลองค้นหา', past: 'ค้นหาล่าสุด', forget: 'ล้างประวัติการค้นหา', apps: '{0} แอป', one: '1 แอป', az: 'ชื่อ A–Z', big: 'ใหญ่สุดก่อน', small: 'เล็กสุดก่อน', wipe: 'ล้างคำค้นหา', similar: 'ไม่พบ <b>{0}</b> ตรงตัว รายการที่ใกล้เคียง:', recent: 'เปิดล่าสุด', pin: 'เพิ่ม {0} ในรายการโปรด', open: 'แสดงแอปในหมวด {0}',
       ios: 'ติดตั้งบน iPhone หรือ iPad: แตะแชร์ แล้วเลือกเพิ่มไปยังหน้าจอโฮม', saving: 'กำลังบันทึก {0} จาก {1}…',
       saved: 'บันทึกครบทุกแอปแล้ว เปิดใช้ได้โดยไม่ต้องต่ออินเทอร์เน็ต ภาพใน Pathogen Map จะบันทึกเมื่อเปิดดู',
@@ -571,8 +571,10 @@
     $('home').hidden = !here && !about;
     $('swap').hidden = !app; $('where').hidden = !!app;
     $('feedback').href = ASK + (app ? '?usp=pp_url&entry.1402707539=' + encodeURIComponent(app.name) : ''); // fills in the form's question "Which Applications?"
-    $('pin').hidden = $('more').hidden = !app;
+    $('pin').hidden = $('share').hidden = $('more').hidden = !app;
+    said('');
     if (app) { $('pin').dataset.p = app.path; $('pin').setAttribute('aria-pressed', listOf('medlib-fav').indexOf(app) >= 0); $('pin').setAttribute('aria-label', w('pin', app.name)); }
+    if (app) shareName(app);
     if (app) opened(app); else if (first && $('splash')) setTimeout(closer($('splash')), 1000); else splash();
     var counted = !first;
     first = false;
@@ -647,7 +649,7 @@
   // The browser gives no install box (or the app is installed already): say how to do it by hand
   function how(name) {
     $('how-title').textContent = w('solo') + ' ' + name;
-    $('how-menu').innerHTML = w(ios ? 'ios' : 'soloMenu'); $('how-chat').textContent = ios ? '' : w('soloChat');
+    $('how-menu').className = ''; $('how-menu').innerHTML = w(ios ? 'ios' : 'soloMenu'); $('how-chat').textContent = ios ? '' : w('soloChat');
     $('how').showModal();
   }
   $('solo').addEventListener('click', function () {
@@ -769,11 +771,12 @@
   }
   function paint() {
     var dark = document.documentElement.classList.contains('dark'), t = w(dark ? 'light' : 'dark');
-    $('theme').innerHTML = dark ? SUN : MOON; $('theme').title = t; $('theme').setAttribute('aria-label', t);
+    $('theme').innerHTML = (dark ? SUN : MOON) + '<span>' + t + '</span>'; $('theme').title = t; $('theme').setAttribute('aria-label', t);
     document.querySelector('meta[name="theme-color"]').content = dark ? '#151f32' : '#ffffff';
   }
   $('lang').addEventListener('click', function () {
-    lang = lang === 'th' ? 'en' : 'th'; keep('medlib-lang', lang); words();
+    lang = lang === 'th' ? 'en' : 'th'; keep('medlib-lang', lang); words(); said('');
+    var open = find(apps, route()); if (open) shareName(open);
     if (!body.classList.contains('inapp')) { var y = scrollY; show(); scrollTo(0, y); }
     else each(function (d) { if (d.medlib) agree(d); });
   });
@@ -798,6 +801,19 @@
   document.addEventListener('click', function (e) { if (!e.target.closest('#swaps')) swap(false); });
   addEventListener('blur', function () { swap(false); }); // a tap in the app
   addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('swaps').hidden) { swap(false); $('swap').focus(); } });
+
+  // ---- Share: copy the open app's address in the library, so whoever gets it has the top bar too ----
+  var hush;
+  function shareName(app) { $('share').title = w('share', app.name); $('share').setAttribute('aria-label', w('share', app.name)); }
+  function said(text) { clearTimeout(hush); $('copied').textContent = text; if (text) hush = setTimeout(said, 2000, ''); }
+  $('share').addEventListener('click', function () {
+    var app = find(apps, route()), link = location.origin + '/#/' + app.path;
+    function byHand() { // the browser would not copy: show the link to copy by hand
+      $('how-title').textContent = app.name; $('how-menu').textContent = link; $('how-menu').className = 'link'; $('how-chat').textContent = w('byHand');
+      $('how').showModal();
+    }
+    if (navigator.clipboard) navigator.clipboard.writeText(link).then(function () { said(w('copied')); }, byHand); else byHand();
+  });
 
   // ---- Donate pop-up (Escape closes it by itself) ----
   $('donate').addEventListener('click', function () { $('gift').showModal(); });

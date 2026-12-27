@@ -148,8 +148,8 @@ a.app:hover{background:var(--inset)}
 #side .row a span>svg{width:20px;height:20px}
 .emo,#side .row a span>.emo{display:inline-block;width:1.25em;height:1.25em;vertical-align:-.25em}
 #side a[aria-current] span>svg{color:#fff}
-.star{flex:none;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:10px;background:none;color:var(--soft)}
-.star:hover{background:var(--inset)}
+.star,#share{flex:none;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:10px;background:none;color:var(--soft)}
+.star:hover,#share:hover{background:var(--inset)}
 .star[aria-pressed=true]{color:#f59e0b}
 .star[aria-pressed=true] svg{fill:currentColor}
 #quick{display:flex;flex-wrap:wrap;gap:0 28px}
@@ -246,6 +246,9 @@ body:not(.inapp){padding-bottom:var(--ask,0px)}
 #tally b{color:var(--ink)}
 #tally .pill{min-height:44px}
 #newer[hidden]{display:none}
+#copied{position:fixed;z-index:21;top:calc(var(--bar) + env(safe-area-inset-top) + 10px);left:50%;transform:translateX(-50%);padding:10px 18px;border:1px solid var(--line);border-radius:99px;background:var(--card);box-shadow:0 12px 32px rgba(15,23,42,.3);color:var(--ink);font-size:14px;font-weight:600;white-space:nowrap}
+#copied:empty{display:none}
+#how .link{-webkit-user-select:all;user-select:all;word-break:break-all;font-weight:700}
 #newer .pill{min-height:40px}
 #newer-x{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:none;color:var(--soft)}
 dialog{width:min(384px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--body);box-shadow:0 20px 50px rgba(0,0,0,.3)}
@@ -289,13 +292,16 @@ dialog::backdrop{background:rgba(15,23,42,.7);backdrop-filter:blur(4px)}
 @keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(230%)}}
 
 #extra{display:contents}
+#theme{order:1}
+#more{order:2}
+#theme span{display:none}
 #more{display:none}
 @media (max-width:920px){.inapp #extra>*{width:36px;padding:0;flex:none}.inapp #extra span{display:none}} /* only the icons */
-@media (max-width:640px){ /* in an app, on a phone: donate, feedback and install wait behind the three dots */
+@media (max-width:640px){ /* in an app, on a phone: donate, feedback, install and dark mode wait behind the three dots */
   .inapp #menu{display:none}
   .inapp #home{margin-left:2px}
   .inapp #bar{gap:6px}
-  .inapp #pin{width:38px}
+  .inapp #pin,.inapp #share{width:38px}
   #swap{gap:5px;padding:0}
   #swap>svg{width:12px;height:12px}
   .inapp #more{display:inline-flex}
