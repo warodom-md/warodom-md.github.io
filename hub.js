@@ -15,7 +15,7 @@
       ask: 'Allow visit counting?', askText: 'Google Analytics uses cookies to show which apps are used. It does not record what you type.', yes: 'Allow', no: 'No thanks', tallyOn: 'Visit counting is on', tallyOff: 'Visit counting is off', turnOn: 'Turn on', turnOff: 'Turn off',
       other: 'ไทย', otherHint: 'เปลี่ยนเป็นภาษาไทย', home: 'Home', search: 'Search apps, drugs, poisons', has: 'Includes <b>{0}</b>', menu: 'Menu', all: 'All', swap: 'Switch app', noSwap: 'Apps you star or open are listed here.',
       dark: 'Dark mode', light: 'Light mode', lead: 'Bedside medical apps in one place.', care: 'Decision support for healthcare professionals',
-      share: 'Copy the link to {0}', copied: 'Link copied', byHand: 'Copy this link and send it.', privacy: 'Privacy', dated: 'Last updated {0}', log: 'Update log', checked: 'Sources checked: {0}', fresh: 'Updated', newer: 'New version ready', renew: 'Update', more: 'More', form: 'Feedback', formTitle: 'Send feedback (opens a form in a new tab)', solo: 'Install', soloHint: 'Install only this app', soloMenu: 'Open the browser menu and choose <b>Install</b> or <b>Add to Home screen</b>.', soloChat: 'Already installed? Open it from its icon. If you came from LINE or Facebook, open this page in Chrome first.', install: 'Install app', save: 'Save for offline (25 MB)', none: 'No app matches.', clear: 'Show all apps', showing: '<b>{0}</b> of <b>{1}</b> apps',
+      share: 'Copy the link to {0}', copied: 'Link copied', byHand: 'Copy this link and send it.', privacy: 'Privacy', dated: 'Last updated {0}', log: 'Update log', checked: 'Sources checked: {0}', fresh: 'Updated', newer: 'New version ready', renew: 'Update', more: 'More', form: 'Feedback', formTitle: 'Send feedback (opens a form in a new tab)', solo: 'Install separate app', get: 'Install', soloHint: 'Install only this app', away: 'To install only this app, open it in your browser, tap <b>⋯</b>, then <b>Install separate app</b>.', browser: 'Open in browser', soloMenu: 'Open the browser menu and choose <b>Install</b> or <b>Add to Home screen</b>.', soloChat: 'Already installed? Open it from its icon. If you came from LINE or Facebook, open this page in Chrome first.', install: 'Install app', save: 'Save for offline (25 MB)', none: 'No app matches.', clear: 'Show all apps', showing: '<b>{0}</b> of <b>{1}</b> apps',
       soon: 'In construction', noApps: 'Pending apps', pending: 'Pending', fav: 'Favourites', list: 'List', grid: 'Icons', sort: 'Sort apps', filter: 'Filter', show: 'Show', live: 'Current', making: '<b>{0}</b> in construction', unfilter: 'Clear filter', kind: 'Kind of app', guide: 'Guides', tool: 'Calculators and tools', sim: 'Simulators', medicine: 'Internal Medicine', acute: 'Acute care', special: 'Other specialties', wipeAll: 'Clear', see: 'Show {0} apps', seeOne: 'Show 1 app', seeNone: 'Show', topic: 'By topic', most: 'Most apps', tries: 'Try', past: 'Recent searches', forget: 'Clear recent searches', apps: '{0} apps', one: '1 app', az: 'Name A–Z', big: 'Largest first', small: 'Smallest first', wipe: 'Clear search', similar: 'No exact match for <b>{0}</b>. Closest:', recent: 'Recent', pin: 'Add {0} to favourites', open: 'Show {0} apps',
       ios: 'To install on iPhone or iPad: tap Share, then Add to Home Screen.', saving: 'Saving {0} of {1}…',
       saved: 'All apps are saved and open without internet. Pathogen Map pictures are saved as you view them.',
@@ -28,7 +28,7 @@
       ask: 'อนุญาตให้นับการเข้าชมหรือไม่', askText: 'Google Analytics ใช้คุกกี้เพื่อดูว่ามีการใช้แอปใดบ้าง โดยไม่บันทึกสิ่งที่คุณพิมพ์', yes: 'อนุญาต', no: 'ไม่อนุญาต', tallyOn: 'เปิดการนับการเข้าชมอยู่', tallyOff: 'ปิดการนับการเข้าชมอยู่', turnOn: 'เปิด', turnOff: 'ปิด',
       other: 'EN', otherHint: 'Switch to English', home: 'หน้าแรก', search: 'ค้นหาแอป ยา หรือสารพิษ', has: 'มี <b>{0}</b>', menu: 'เมนู', all: 'ทั้งหมด', swap: 'สลับแอป', noSwap: 'แอปที่ติดดาวหรือเพิ่งเปิดจะแสดงที่นี่',
       dark: 'โหมดมืด', light: 'โหมดสว่าง', lead: 'รวมแอปทางการแพทย์สำหรับใช้ข้างเตียง', care: 'เครื่องมือช่วยตัดสินใจสำหรับบุคลากรทางการแพทย์',
-      share: 'คัดลอกลิงก์ {0}', copied: 'คัดลอกลิงก์แล้ว', byHand: 'คัดลอกลิงก์นี้เพื่อส่งต่อ', privacy: 'ความเป็นส่วนตัว', dated: 'ปรับปรุงล่าสุด {0}', log: 'ประวัติการอัปเดต', checked: 'ตรวจสอบแหล่งอ้างอิงล่าสุด: {0}', fresh: 'เพิ่งอัปเดต', newer: 'มีเวอร์ชันใหม่', renew: 'อัปเดต', more: 'เพิ่มเติม', form: 'ข้อเสนอแนะ', formTitle: 'ส่งข้อเสนอแนะ (เปิดแบบฟอร์มในแท็บใหม่)', solo: 'ติดตั้ง', soloHint: 'ติดตั้งเฉพาะแอปนี้', soloMenu: 'เปิดเมนูของเบราว์เซอร์ แล้วเลือก<b>ติดตั้ง</b>หรือ<b>เพิ่มลงในหน้าจอหลัก</b>', soloChat: 'หากติดตั้งแล้ว ให้เปิดจากไอคอน หากเปิดจาก LINE หรือ Facebook ให้เปิดหน้านี้ใน Chrome ก่อน', install: 'ติดตั้งแอป', save: 'บันทึกไว้ใช้ออฟไลน์ (25 MB)', none: 'ไม่พบแอปที่ค้นหา', clear: 'แสดงแอปทั้งหมด', showing: 'แสดง <b>{0}</b> จาก <b>{1}</b> แอป',
+      share: 'คัดลอกลิงก์ {0}', copied: 'คัดลอกลิงก์แล้ว', byHand: 'คัดลอกลิงก์นี้เพื่อส่งต่อ', privacy: 'ความเป็นส่วนตัว', dated: 'ปรับปรุงล่าสุด {0}', log: 'ประวัติการอัปเดต', checked: 'ตรวจสอบแหล่งอ้างอิงล่าสุด: {0}', fresh: 'เพิ่งอัปเดต', newer: 'มีเวอร์ชันใหม่', renew: 'อัปเดต', more: 'เพิ่มเติม', form: 'ข้อเสนอแนะ', formTitle: 'ส่งข้อเสนอแนะ (เปิดแบบฟอร์มในแท็บใหม่)', solo: 'ติดตั้งเป็นแอปแยก', get: 'ติดตั้ง', away: 'หากต้องการติดตั้งเฉพาะแอปนี้ ให้เปิดในเบราว์เซอร์ แตะ <b>⋯</b> แล้วเลือก<b>ติดตั้งเป็นแอปแยก</b>', browser: 'เปิดในเบราว์เซอร์', soloHint: 'ติดตั้งเฉพาะแอปนี้', soloMenu: 'เปิดเมนูของเบราว์เซอร์ แล้วเลือก<b>ติดตั้ง</b>หรือ<b>เพิ่มลงในหน้าจอหลัก</b>', soloChat: 'หากติดตั้งแล้ว ให้เปิดจากไอคอน หากเปิดจาก LINE หรือ Facebook ให้เปิดหน้านี้ใน Chrome ก่อน', install: 'ติดตั้งแอป', save: 'บันทึกไว้ใช้ออฟไลน์ (25 MB)', none: 'ไม่พบแอปที่ค้นหา', clear: 'แสดงแอปทั้งหมด', showing: 'แสดง <b>{0}</b> จาก <b>{1}</b> แอป',
       soon: 'กำลังพัฒนา', noApps: 'รอเพิ่มแอป', pending: 'รอเพิ่ม', fav: 'รายการโปรด', list: 'รายการ', grid: 'ไอคอน', sort: 'เรียงลำดับแอป', filter: 'ตัวกรอง', show: 'แสดง', live: 'ใช้งานได้แล้ว', making: 'กำลังพัฒนา <b>{0}</b> แอป', unfilter: 'ล้างตัวกรอง', kind: 'ประเภทแอป', guide: 'คู่มือ', tool: 'เครื่องคำนวณและเครื่องมือ', sim: 'แบบจำลอง', medicine: 'อายุรศาสตร์', acute: 'ภาวะฉุกเฉินและวิกฤต', special: 'สาขาอื่น', wipeAll: 'ล้าง', see: 'แสดง {0} แอป', seeOne: 'แสดง 1 แอป', seeNone: 'แสดง', topic: 'ตามหมวด', most: 'แอปมากสุดก่อน', tries: 'ลองค้นหา', past: 'ค้นหาล่าสุด', forget: 'ล้างประวัติการค้นหา', apps: '{0} แอป', one: '1 แอป', az: 'ชื่อ A–Z', big: 'ใหญ่สุดก่อน', small: 'เล็กสุดก่อน', wipe: 'ล้างคำค้นหา', similar: 'ไม่พบ <b>{0}</b> ตรงตัว รายการที่ใกล้เคียง:', recent: 'เปิดล่าสุด', pin: 'เพิ่ม {0} ในรายการโปรด', open: 'แสดงแอปในหมวด {0}',
       ios: 'ติดตั้งบน iPhone หรือ iPad: แตะแชร์ แล้วเลือกเพิ่มไปยังหน้าจอโฮม', saving: 'กำลังบันทึก {0} จาก {1}…',
       saved: 'บันทึกครบทุกแอปแล้ว เปิดใช้ได้โดยไม่ต้องต่ออินเทอร์เน็ต ภาพใน Pathogen Map จะบันทึกเมื่อเปิดดู',
@@ -630,8 +630,11 @@
   }
 
   // ---- Install, offline ----
-  addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); installer = e; homeTools(); });
-  addEventListener('appinstalled', function () { once('app_install', solo); installer = null; $('solo').hidden = true; homeTools(); });
+  addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); installer = e; homeTools();
+    if (solo && had(solo)) { own(solo, false); offer(solo); installer = e; } // the browser offers it again, so it was removed
+  });
+  addEventListener('appinstalled', function () { once('app_install', solo); own(solo, true); installer = null; $('solo').hidden = true; homeTools(); });
   function standalone() { return matchMedia('(display-mode: standalone)').matches || navigator.standalone; }
   var ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   // Tell Google which app was starred or installed: the action and the app's name and address, nothing else.
@@ -646,10 +649,19 @@
     keep(k, '1');
     if (recall(k)) count(event, app);
   }
+  // Which apps are installed by themselves on this device, as far as this page can tell: it saw the install, or it ran in
+  // the app's own window. The browser does not say, except by offering to install an app again once it has been removed.
+  function had(app) { return listOf('medlib-own').indexOf(app) >= 0; }
+  function own(app, on) {
+    if (!app) return;
+    var list = without(listOf('medlib-own'), app);
+    keepList('medlib-own', on ? list.concat(app) : list);
+  }
+  if (start && standalone()) own(start, true);
   // Show the browser's install box. A yes counts at once, as on a computer the new app then takes over this tab
   function ask() {
     var app = solo;
-    installer.userChoice.then(function (c) { if (c.outcome === 'accepted') once('app_install', app); }).catch(function () {});
+    installer.userChoice.then(function (c) { if (c.outcome === 'accepted') { once('app_install', app); own(app, true); if (app === solo) $('solo').hidden = true; } }).catch(function () {});
     installer.prompt(); installer = null;
   }
   // iPhone and iPad never report an install, so there the first opening from the icon counts
@@ -659,16 +671,20 @@
   function offer(app) {
     var l = document.querySelector('link[rel=manifest]'), url = app ? '/install/' + app.path + '/manifest.webmanifest' : '/manifest.webmanifest';
     solo = app;
-    $('solo').hidden = !app || standalone();
+    $('solo').hidden = !app || (standalone() && !!start) || had(app); // in an app's own window, or installed already
     if (l.getAttribute('href') !== url) { l.setAttribute('href', url); installer = null; }
   }
   // The browser gives no install box (or the app is installed already): say how to do it by hand
-  function how(name) {
-    $('how-title').textContent = w('solo') + ' ' + name;
-    $('how-menu').className = ''; $('how-menu').innerHTML = w(ios ? 'ios' : 'soloMenu'); $('how-chat').textContent = ios ? '' : w('soloChat');
+  // away: the app's own address, for inside the installed library, which has no browser menu to install from
+  function how(name, away) {
+    $('how-title').textContent = w('get') + ' ' + name;
+    $('how-menu').className = ''; $('how-menu').innerHTML = w(away ? 'away' : ios ? 'ios' : 'soloMenu');
+    if (away) $('how-chat').innerHTML = '<a class="pill main" href="' + away + '" target="_blank" rel="noopener">' + w('browser') + '</a>';
+    else $('how-chat').textContent = ios ? '' : w('soloChat');
     $('how').showModal();
   }
   $('solo').addEventListener('click', function () {
+    if (standalone() && !installer) { how(solo.name, '/' + solo.path); return; }
     if (ios) { location.href = '/' + solo.path + '?install'; return; } // Safari installs the page it is on: install.js
     if (!installer) { how(solo.name); return; }
     ask();
