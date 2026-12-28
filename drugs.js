@@ -9,7 +9,7 @@ MED.drugs = {
   adalimumab: 'rheuma-guide genes-finder',
   adenosine: 'anti-arrhythmics ekg-simulator procedures genes-finder',
   albendazole: 'pathogen-map kidney-dose-helper',
-  albumin: 'iv-fluids blood-products procedures diuretics warfarin dili-timeline toxicology-guide cardio-helper rheuma-guide tb-guide dld-guide',
+  albumin: 'iv-fluids blood-products blood-gas procedures diuretics warfarin dili-timeline toxicology-guide cardio-helper rheuma-guide tb-guide dld-guide',
   alendronate: 'kidney-dose-helper',
   alirocumab: 'dld-guide',
   allopurinol: 'rheuma-guide genes-finder kidney-dose-helper warfarin cardio-helper',
