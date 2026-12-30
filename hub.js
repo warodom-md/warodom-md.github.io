@@ -632,9 +632,9 @@
   // ---- Install, offline ----
   addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault(); installer = e; homeTools();
-    if (solo && had(solo)) { own(solo, false); offer(solo); installer = e; } // the browser offers it again, so it was removed
+    if (solo && had(solo)) { installed(solo, false); offer(solo); installer = e; } // the browser offers it again, so it was removed
   });
-  addEventListener('appinstalled', function () { once('app_install', solo); own(solo, true); installer = null; $('solo').hidden = true; homeTools(); });
+  addEventListener('appinstalled', function () { once('app_install', solo); installed(solo, true); installer = null; $('solo').hidden = true; homeTools(); });
   function standalone() { return matchMedia('(display-mode: standalone)').matches || navigator.standalone; }
   var ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   // Tell Google which app was starred or installed: the action and the app's name and address, nothing else.
@@ -652,16 +652,16 @@
   // Which apps are installed by themselves on this device, as far as this page can tell: it saw the install, or it ran in
   // the app's own window. The browser does not say, except by offering to install an app again once it has been removed.
   function had(app) { return listOf('medlib-own').indexOf(app) >= 0; }
-  function own(app, on) {
+  function installed(app, on) {
     if (!app) return;
     var list = without(listOf('medlib-own'), app);
     keepList('medlib-own', on ? list.concat(app) : list);
   }
-  if (start && standalone()) own(start, true);
+  if (start && standalone()) installed(start, true);
   // Show the browser's install box. A yes counts at once, as on a computer the new app then takes over this tab
   function ask() {
     var app = solo;
-    installer.userChoice.then(function (c) { if (c.outcome === 'accepted') { once('app_install', app); own(app, true); if (app === solo) $('solo').hidden = true; } }).catch(function () {});
+    installer.userChoice.then(function (c) { if (c.outcome === 'accepted') { once('app_install', app); installed(app, true); if (app === solo) $('solo').hidden = true; } }).catch(function () {});
     installer.prompt(); installer = null;
   }
   // iPhone and iPad never report an install, so there the first opening from the icon counts
