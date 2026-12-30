@@ -172,6 +172,9 @@ MED.prefs = {
 // Each app keeps its own. Raise the version with each change people can see; one entry a day.
 // The library finds out by itself that a newer version is online (hub.js), so this is only for reading.
 MED.log = [
+  { v: '1.1.4', date: '2026-12-31',
+    en: ['The dark mode and language buttons inside an app are hidden again, as the top bar has them. The top bar also changes the open app again.'],
+    th: ['ซ่อนปุ่มโหมดมืดและปุ่มภาษาภายในแอปอีกครั้ง เพราะมีอยู่ที่แถบด้านบนแล้ว และปุ่มบนแถบด้านบนเปลี่ยนแอปที่เปิดอยู่ได้ตามเดิม'] },
   { v: '1.1.3', date: '2026-12-27',
     en: ['New share button in the top bar of every app: it copies the link to that app, ready to send.',
       'Toxicology Guide opened from its own address now shows the top bar too.',
