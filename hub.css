@@ -301,7 +301,7 @@ dialog::backdrop{background:rgba(15,23,42,.7);backdrop-filter:blur(4px)}
 .inapp #menu,.inapp #home,.inapp #pin,.inapp #share{width:40px;height:40px}
 .inapp #swap{min-height:40px;font-size:15px}
 @media (max-width:920px){.inapp #extra>*{width:36px;padding:0;flex:none}.inapp #extra span{display:none}} /* only the icons */
-@media (max-width:640px){ /* in an app, on a phone: donate, feedback, install and dark mode wait behind the three dots */
+@media (max-width:640px){ /* in an app, on a phone: donate, feedback and dark mode wait behind the three dots */
   .inapp #menu{display:none}
   .inapp #home{margin-left:2px}
   .inapp #bar{gap:6px}
@@ -315,13 +315,6 @@ dialog::backdrop{background:rgba(15,23,42,.7);backdrop-filter:blur(4px)}
   .inapp #extra>*:hover{background:var(--inset)}
   .inapp #extra svg{width:18px;height:18px}
   .inapp #extra span{display:inline}
-}
-@media (min-width:641px){ /* with room for the other buttons, only "Install separate app" waits behind the three dots */
-  .inapp #more{display:inline-flex}
-  .inapp #bar:has(#solo[hidden]) #more{display:none}
-  .inapp #extra #solo{position:absolute;top:calc(100% - 4px);right:10px;width:auto;height:auto;min-height:46px;gap:12px;padding:0 16px;border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.22);font-size:14px;visibility:hidden}
-  .inapp #extra.open #solo{visibility:visible}
-  .inapp #extra #solo span{display:inline}
 }
 @media (max-width:360px){#bar,.inapp #bar,#where,#swap{gap:3px}}
 @media (max-width:480px){#extra>*{width:36px;padding:0;flex:none}#extra span,#view span{display:none}#view{width:36px;padding:0;flex:none}}
