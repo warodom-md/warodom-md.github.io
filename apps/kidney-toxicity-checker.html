@@ -681,11 +681,11 @@ var T={
 en:{title:'Kidney Toxicity Checker',madeBy:'Made by',disc:'Decision support: does not prove a drug caused the kidney injury. Check against the patient.',
  tabLook:'Quick lookup',tabCase:'Case timeline',subCheck:'Check drugs',subBrowse:'Browse list',addDrugs:'Add the patient\u2019s drugs',qLabel:'Generic or brand name',
  clearDrugs:'Clear drugs',browseT:'All drugs in this app',
- bN:'Nephrotoxic in DIRIL',bO:'Non-nephrotoxic in DIRIL',bX:'Not in DIRIL',
+ double:'Two of the three triple-whammy drug groups',asp:'Aspirin counts as an NSAID here, as in the study\u2019s drug list.',bN:'Nephrotoxic in DIRIL',bO:'Non-nephrotoxic in DIRIL',bX:'Not in DIRIL',
  nNote:'FDA DIRIL lists this oral drug as causing drug-induced renal injury. DIRIL does not say how or how often.',
  oNote:'FDA DIRIL lists this oral drug as non-nephrotoxic. That is not proof of safety in a patient with weak kidneys.',
  xNote:'Not in DIRIL (it covers 317 oral drugs). No rating here. Read the US label lines below, if any.',
- label:'US label, kidney lines',noLines:'The US label sections searched have no line on kidney injury. Read the full label:',noLabel:'No US label text found for this name.',labelFrom:'DailyMed label',
+ label:'US label, kidney lines',noLines:'This app\u2019s text search of the US label found no kidney-injury line. Read the full label:',noLabel:'No US label text found for this name.',labelFrom:'DailyMed label',
  triple:'Triple whammy: NSAID + ACE inhibitor or ARB + diuretic',
  tripleT:'Together these three were linked to more acute kidney injury than the blood pressure drugs without the NSAID (rate ratio 1.31, 95% CI 1.12–1.53; 1.82 in the first 30 days) (Lapi, BMJ 2013).',
  doubleT:'Two of the three drugs (NSAID with a diuretic, or with an ACE inhibitor or ARB): no overall rise in acute kidney injury in the same study. Diuretic + NSAID was highest in the first 30 days, not statistically significant.',
@@ -732,19 +732,20 @@ en:{title:'Kidney Toxicity Checker',madeBy:'Made by',disc:'Decision support: doe
  nextNone:'None of the drugs entered is rated nephrotoxic in DIRIL. This does not clear them: check the label lines.',
  srcT:'Sources',
  src:['Connor S, Li T, Qu Y, Roberts RA, Tong W. Generation of a drug-induced renal injury list to facilitate the development of new approach methodologies for nephrotoxicity. Drug Discov Today 2024;29(4):103938. <a href="https://doi.org/10.1016/j.drudis.2024.103938" target="_blank" rel="noopener">doi:10.1016/j.drudis.2024.103938</a> · <a href="https://www.fda.gov/science-research/bioinformatics-tools/drug-induced-renal-injury-list-diril-dataset" target="_blank" rel="noopener">FDA DIRIL dataset</a>',
+  'NephTox (anticancer drugs and the kidney), an outside site whose operator and terms are not stated here and that has not been reviewed for this app: <a href="https://nephtox.com/" target="_blank" rel="noopener">nephtox.com</a>. Linked only for cancer drugs; nothing is copied from it.',
   'KDIGO Clinical Practice Guideline for Acute Kidney Injury. Kidney Int Suppl 2012;2:1–138 (recommendations 3.4.1, 3.8.1–3.8.7). KDIGO 2024 Clinical Practice Guideline for CKD, chapter 4 practice points.  <a href="https://doi.org/10.1159/000339789" target="_blank" rel="noopener">Khwaja A, Nephron Clin Pract 2012</a>',
   'Lapi F, et al. Concurrent use of diuretics, ACE inhibitors, and ARBs with NSAIDs and risk of acute kidney injury. BMJ 2013;346:e8525. <a href="https://doi.org/10.1136/bmj.e8525" target="_blank" rel="noopener">doi:10.1136/bmj.e8525</a>',
-  'US drug labels (FDA, through openFDA and DailyMed), the lines that mention kidney, renal or nephro, copied as written. Label date shown on each drug.'],
- srcNote:'DIRIL covers 317 oral, single-ingredient drugs: it has no gentamicin, amphotericin B, cisplatin, contrast agents or other injectables. A drug missing from DIRIL is not a safe drug. A Thai kidney-injury guideline source is N/A: none was found. Thai text here is a draft for review.',
+  'US drug labels (FDA, through openFDA and DailyMed), sentences that mention kidney injury or nephrotoxicity, shortened (cut at about 260 characters), not the whole label. Label date shown on each drug.'],
+ srcNote:'DIRIL covers 317 drugs listed as oral: it has no gentamicin, amphotericin B, cisplatin or contrast agents. A drug missing from DIRIL is not a safe drug. A Thai kidney-injury guideline source is N/A: none was found. Thai text here is a draft for review.',
  logTitle:'What is new',log:['First version: check a drug list against the FDA DIRIL list, flag NSAID + ACE inhibitor or ARB + diuretic, stage the injury with KDIGO, show drug dates against the creatinine, and list what to do next with the KDIGO advice on drugs (beta).']},
 th:{title:'Kidney Toxicity Checker',madeBy:'จัดทำโดย',disc:'เครื่องมือช่วยตัดสินใจ: ไม่ได้พิสูจน์ว่ายาเป็นสาเหตุของไตบาดเจ็บ ตรวจสอบกับผู้ป่วยเสมอ',
  tabLook:'ค้นหาด่วน',tabCase:'ไทม์ไลน์ผู้ป่วย',subCheck:'ตรวจรายการยา',subBrowse:'ดูรายการทั้งหมด',addDrugs:'เพิ่มยาของผู้ป่วย',qLabel:'ชื่อสามัญหรือชื่อการค้า',
  clearDrugs:'ล้างรายการยา',browseT:'ยาทั้งหมดในแอปนี้',
- bN:'Nephrotoxic ใน DIRIL',bO:'Non-nephrotoxic ใน DIRIL',bX:'ไม่อยู่ใน DIRIL',
+ double:'ยาสองในสามกลุ่มของ triple whammy',asp:'ในที่นี้นับ aspirin เป็น NSAID ตามรายชื่อยาในการศึกษา',bN:'Nephrotoxic ใน DIRIL',bO:'Non-nephrotoxic ใน DIRIL',bX:'ไม่อยู่ใน DIRIL',
  nNote:'FDA DIRIL จัดยารับประทานนี้ว่าทำให้ไตบาดเจ็บจากยา แต่ไม่ได้ระบุกลไกหรือความถี่',
  oNote:'FDA DIRIL จัดยารับประทานนี้ว่าไม่เป็นพิษต่อไต ซึ่งไม่ได้แปลว่าปลอดภัยในผู้ป่วยที่ไตทำงานลดลง',
  xNote:'ไม่อยู่ใน DIRIL (ครอบคลุมยารับประทาน 317 ตัว) จึงไม่มีการจัดระดับ N/A ดูข้อความจากฉลากยาสหรัฐด้านล่างถ้ามี',
- label:'ฉลากยาสหรัฐ ข้อความเกี่ยวกับไต',noLines:'หัวข้อฉลากยาสหรัฐที่ค้นไม่มีข้อความเรื่องไตบาดเจ็บ ดูฉลากฉบับเต็ม:',noLabel:'ไม่พบข้อความฉลากยาสหรัฐสำหรับชื่อนี้',labelFrom:'ฉลากใน DailyMed',
+ label:'ฉลากยาสหรัฐ ข้อความเกี่ยวกับไต',noLines:'การค้นข้อความในฉลากยาสหรัฐของแอปนี้ไม่พบข้อความเรื่องไตบาดเจ็บ ดูฉลากฉบับเต็ม:',noLabel:'ไม่พบข้อความฉลากยาสหรัฐสำหรับชื่อนี้',labelFrom:'ฉลากใน DailyMed',
  triple:'Triple whammy: NSAID + ACE inhibitor หรือ ARB + ยาขับปัสสาวะ',
  tripleT:'ทั้งสามกลุ่มร่วมกันสัมพันธ์กับภาวะไตบาดเจ็บเฉียบพลันมากกว่ากลุ่มยาความดันที่ไม่มี NSAID (rate ratio 1.31, 95% CI 1.12–1.53; 1.82 ใน 30 วันแรก) (Lapi, BMJ 2013)',
  doubleT:'ยาสองในสามกลุ่ม (NSAID กับยาขับปัสสาวะ หรือกับ ACE inhibitor หรือ ARB): ในการศึกษาเดียวกันไม่พบว่าไตบาดเจ็บเพิ่มโดยรวม ส่วน diuretic + NSAID สูงสุดใน 30 วันแรก แต่ไม่มีนัยสำคัญทางสถิติ',
@@ -791,7 +792,7 @@ th:{title:'Kidney Toxicity Checker',madeBy:'จัดทำโดย',disc:'เ�
  nextNone:'ไม่มียาที่ใส่ไว้ตัวใดถูกจัดเป็น nephrotoxic ใน DIRIL ซึ่งไม่ได้แปลว่าปลอดภัย ดูข้อความจากฉลาก',
  srcT:'แหล่งอ้างอิง',
  src:null,
- srcNote:'DIRIL ครอบคลุมยารับประทานตัวเดี่ยว 317 ตัว: ไม่มี gentamicin, amphotericin B, cisplatin, สารทึบรังสี หรือยาฉีดอื่น ยาที่ไม่อยู่ใน DIRIL ไม่ได้แปลว่าปลอดภัย แหล่งอ้างอิงแนวทางไทยเรื่องไตบาดเจ็บจากยา: N/A ไม่พบ ข้อความไทยเป็นฉบับร่างรอตรวจ',
+ srcNote:'DIRIL ครอบคลุมยา 317 ตัวที่จัดเป็นยารับประทาน: ไม่มี gentamicin, amphotericin B, cisplatin หรือสารทึบรังสี ยาที่ไม่อยู่ใน DIRIL ไม่ได้แปลว่าปลอดภัย แหล่งอ้างอิงแนวทางไทยเรื่องไตบาดเจ็บจากยา: N/A ไม่พบ ข้อความไทยเป็นฉบับร่างรอตรวจ',
  logTitle:'มีอะไรใหม่',log:['รุ่นแรก: ตรวจรายการยากับรายชื่อ FDA DIRIL เตือน NSAID + ACE inhibitor หรือ ARB + ยาขับปัสสาวะ กำหนดระยะไตบาดเจ็บตาม KDIGO แสดงวันที่ได้ยาเทียบกับ creatinine และสรุปสิ่งที่ควรทำต่อพร้อมคำแนะนำ KDIGO เรื่องยา (เบต้า)']}
 };
 T.th.src=T.en.src;
@@ -861,7 +862,8 @@ function classes(list){var c={};list.forEach(function(d){if(d.c)c[d.c]=1;});retu
 function flags(list){
   var c=classes(list),n=(c.nsaid?1:0)+(c.raas?1:0)+(c.diur?1:0),h='';
   if(c.nsaid&&c.raas&&c.diur) h+='<div class="alert bad"><b>'+esc(w('triple'))+'</b><span>'+esc(w('tripleT'))+'</span></div>';
-  else if(n===2&&c.nsaid) h+='<div class="alert"><b>'+esc(w('triple').replace('Triple whammy: ','').replace('Triple whammy: ',''))+' (2 of 3)</b><span>'+esc(w('doubleT'))+'</span></div>';
+  else if(n===2&&c.nsaid) h+='<div class="alert"><b>'+esc(w('double'))+'</b><span>'+esc(w('doubleT'))+'</span></div>';
+  if(h&&list.some(function(d){return d.n==='Acetylsalicylic acid';})) h=h.replace(/<\/span><\/div>$/,' '+esc(w('asp'))+'</span></div>');
   return h;
 }
 function renderCheck(){
