@@ -681,6 +681,7 @@ var T={
 en:{title:'Kidney Toxicity Checker',madeBy:'Made by',disc:'Decision support: does not prove a drug caused the kidney injury. Check against the patient.',
  tabLook:'Quick lookup',tabCase:'Case timeline',subCheck:'Check drugs',subBrowse:'Browse list',addDrugs:'Add the patient\u2019s drugs',qLabel:'Generic or brand name',
  clearDrugs:'Clear drugs',browseT:'All drugs in this app',
+ how:'How it injures the kidney (StatPearls)',m_hemo:'changes blood flow inside the glomerulus and so GFR',m_tub:'damages proximal tubule cells',m_ain:'acute interstitial nephritis',m_cin:'chronic interstitial nephritis',m_cryst:'crystals in the kidney',
  double:'Two of the three triple-whammy drug groups',asp:'Aspirin counts as an NSAID here, as in the study\u2019s drug list.',bN:'Nephrotoxic in DIRIL',bO:'Non-nephrotoxic in DIRIL',bX:'Not in DIRIL',
  nNote:'FDA DIRIL lists this oral drug as causing drug-induced renal injury. DIRIL does not say how or how often.',
  oNote:'FDA DIRIL lists this oral drug as non-nephrotoxic. That is not proof of safety in a patient with weak kidneys.',
@@ -733,6 +734,7 @@ en:{title:'Kidney Toxicity Checker',madeBy:'Made by',disc:'Decision support: doe
  srcT:'Sources',
  src:['Connor S, Li T, Qu Y, Roberts RA, Tong W. Generation of a drug-induced renal injury list to facilitate the development of new approach methodologies for nephrotoxicity. Drug Discov Today 2024;29(4):103938. <a href="https://doi.org/10.1016/j.drudis.2024.103938" target="_blank" rel="noopener">doi:10.1016/j.drudis.2024.103938</a> · <a href="https://www.fda.gov/science-research/bioinformatics-tools/drug-induced-renal-injury-list-diril-dataset" target="_blank" rel="noopener">FDA DIRIL dataset</a>',
   'NephTox (anticancer drugs and the kidney), an outside site whose operator and terms are not stated here and that has not been reviewed for this app: <a href="https://nephtox.com/" target="_blank" rel="noopener">nephtox.com</a>. Linked only for cancer drugs; nothing is copied from it.',
+  'Nephrotoxic Medications. StatPearls, NCBI Bookshelf <a href="https://www.ncbi.nlm.nih.gov/books/NBK553144/" target="_blank" rel="noopener">NBK553144</a> (updated 2023, read through a mirror; its drug tables are pictures and were not read). Used only for the "How it injures the kidney" line, for the drugs the text names. Other drugs: N/A.',
   'KDIGO Clinical Practice Guideline for Acute Kidney Injury. Kidney Int Suppl 2012;2:1–138 (recommendations 3.4.1, 3.8.1–3.8.7). KDIGO 2024 Clinical Practice Guideline for CKD, chapter 4 practice points.  <a href="https://doi.org/10.1159/000339789" target="_blank" rel="noopener">Khwaja A, Nephron Clin Pract 2012</a>',
   'Lapi F, et al. Concurrent use of diuretics, ACE inhibitors, and ARBs with NSAIDs and risk of acute kidney injury. BMJ 2013;346:e8525. <a href="https://doi.org/10.1136/bmj.e8525" target="_blank" rel="noopener">doi:10.1136/bmj.e8525</a>',
   'US drug labels (FDA, through openFDA and DailyMed), sentences that mention kidney injury or nephrotoxicity, shortened (cut at about 260 characters), not the whole label. Label date shown on each drug.'],
@@ -741,6 +743,7 @@ en:{title:'Kidney Toxicity Checker',madeBy:'Made by',disc:'Decision support: doe
 th:{title:'Kidney Toxicity Checker',madeBy:'จัดทำโดย',disc:'เครื่องมือช่วยตัดสินใจ: ไม่ได้พิสูจน์ว่ายาเป็นสาเหตุของไตบาดเจ็บ ตรวจสอบกับผู้ป่วยเสมอ',
  tabLook:'ค้นหาด่วน',tabCase:'ไทม์ไลน์ผู้ป่วย',subCheck:'ตรวจรายการยา',subBrowse:'ดูรายการทั้งหมด',addDrugs:'เพิ่มยาของผู้ป่วย',qLabel:'ชื่อสามัญหรือชื่อการค้า',
  clearDrugs:'ล้างรายการยา',browseT:'ยาทั้งหมดในแอปนี้',
+ how:'กลไกที่ทำให้ไตบาดเจ็บ (StatPearls)',m_hemo:'เปลี่ยนการไหลเวียนเลือดในไตส่วน glomerulus จึงเปลี่ยน GFR',m_tub:'ทำลายเซลล์ proximal tubule',m_ain:'acute interstitial nephritis',m_cin:'chronic interstitial nephritis',m_cryst:'ตกผลึกในไต',
  double:'ยาสองในสามกลุ่มของ triple whammy',asp:'ในที่นี้นับ aspirin เป็น NSAID ตามรายชื่อยาในการศึกษา',bN:'Nephrotoxic ใน DIRIL',bO:'Non-nephrotoxic ใน DIRIL',bX:'ไม่อยู่ใน DIRIL',
  nNote:'FDA DIRIL จัดยารับประทานนี้ว่าทำให้ไตบาดเจ็บจากยา แต่ไม่ได้ระบุกลไกหรือความถี่',
  oNote:'FDA DIRIL จัดยารับประทานนี้ว่าไม่เป็นพิษต่อไต ซึ่งไม่ได้แปลว่าปลอดภัยในผู้ป่วยที่ไตทำงานลดลง',
@@ -809,7 +812,14 @@ function cls(n){
   if(/^sacubitril and valsartan/.test(n)) return 'raas';
   return '';
 }
-DB.forEach(function(d){d.c=cls(d.n);d.l=d.n.toLowerCase();});
+/* how a drug injures the kidney: only the drugs the StatPearls chapter names (NBK553144); N/A for the rest */
+var MECH={
+ hemo:['cyclosporine','tacrolimus'], tub:['gentamicin','amikacin','tobramycin','streptomycin','amphotericin b','adefovir dipivoxil','cisplatin','foscarnet'],
+ ain:['rifampin'], cin:['lithium','cyclosporine','tacrolimus'], cryst:['acyclovir','ampicillin']
+};
+var MCLS={hemo:['raas','nsaid'],ain:['nsaid']};
+DB.forEach(function(d){d.c=cls(d.n);d.l=d.n.toLowerCase();d.m=[];
+  ['hemo','tub','ain','cin','cryst'].forEach(function(k){if(MECH[k].indexOf(d.l)>=0||(MCLS[k]&&MCLS[k].indexOf(d.c)>=0))d.m.push(k);});});
 function $(id){return document.getElementById(id);}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 var lang='en',tab='look',sub='check',filt='all';
@@ -856,7 +866,7 @@ function labelHtml(d){
 }
 function card(d,rm){
   return '<div class="card" data-k="'+d.k+'"><div class="card-h"><div><b>'+esc(d.n)+'</b><br>'+badge(d)+'</div>'+(rm?'<button type="button" class="x" data-rm="'+esc(d.n)+'" aria-label="'+esc(w('remove'))+' '+esc(d.n)+'">×</button>':'')+'</div>'+
-   '<p class="note">'+esc(w({n:'nNote',o:'oNote',x:'xNote'}[d.k]))+'</p>'+labelHtml(d)+'</div>';
+   '<p class="note">'+esc(w({n:'nNote',o:'oNote',x:'xNote'}[d.k]))+'</p>'+(d.m.length?'<p class="note"><b>'+esc(w('how'))+':</b> '+esc(d.m.map(function(k){return w('m_'+k);}).join('; '))+'</p>':'')+labelHtml(d)+'</div>';
 }
 function classes(list){var c={};list.forEach(function(d){if(d.c)c[d.c]=1;});return c;}
 function flags(list){
