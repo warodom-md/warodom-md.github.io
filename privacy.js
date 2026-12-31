@@ -2,7 +2,7 @@
 // Keep it true: change it, and its date, when the site or an app starts to collect, store or send something else.
 // The periods for Google Analytics are the ones set there (Admin, Data retention). Both languages need the same parts and lines.
 MED.privacy = {
-  date: '2026-12-26',
+  date: '2026-12-31',
   en: {
     title: 'Privacy',
     short: ['There are no accounts and no ads.',
@@ -12,7 +12,7 @@ MED.privacy = {
     parts: [
       ['Visit counts and cookies', [
         '<p>MED Library asks first. If you choose “Allow”, it uses Google Analytics to see which apps are used and what to improve. If not, Google Analytics is not loaded. It records:</p>',
-        '<ul><li>the pages and apps you open, when and for how long</li><li>scrolling, links to other sites and file downloads</li><li>apps you add to or remove from favourites, or install</li><li>your browser, type of device, screen size and language</li><li>the website or link you came from</li><li>your approximate location, such as city and country. Google works it out from your IP address and says it does not keep that address</li></ul>',
+        '<ul><li>the pages and apps you open, when and for how long</li><li>scrolling, links to other sites and file downloads</li><li>apps you add to or remove from favourites, or install</li><li>your browser, type of device, screen size and language</li><li>whether you use the installed app or the browser</li><li>the website or link you came from</li><li>your approximate location, such as city and country. Google works it out from your IP address and says it does not keep that address</li></ul>',
         '<p>It does not record what you type in the search box or in an app. An app opened by itself, without the MED Library bar at the top, has no visit counting.</p>',
         '<p><b>Cookies:</b> <code>_ga</code> and <code>_ga_CQC2E2FCGH</code> hold a random number that recognises your browser, for up to 2 years. They do not hold your name.</p>',
         '<p><b>Kept for:</b> each recorded action, 2 months. Data linked to the random number, 14 months after your last visit. Totals without that number may be kept longer.</p>',
@@ -47,7 +47,7 @@ MED.privacy = {
     parts: [
       ['การนับการเข้าชมและคุกกี้', [
         '<p>MED Library จะถามคุณก่อน หากคุณเลือก “อนุญาต” จึงจะใช้ Google Analytics เพื่อดูว่ามีการใช้แอปใดบ้างและควรปรับปรุงอะไร หากไม่อนุญาต จะไม่โหลด Google Analytics ข้อมูลที่บันทึกมีดังนี้:</p>',
-        '<ul><li>หน้าและแอปที่คุณเปิด เวลาที่เปิด และระยะเวลาที่ใช้</li><li>การเลื่อนหน้าจอ ลิงก์ไปเว็บไซต์อื่น และการดาวน์โหลดไฟล์</li><li>แอปที่คุณเพิ่มหรือนำออกจากรายการโปรด หรือติดตั้ง</li><li>เบราว์เซอร์ ประเภทอุปกรณ์ ขนาดหน้าจอ และภาษา</li><li>เว็บไซต์หรือลิงก์ที่พาคุณมา</li><li>ตำแหน่งโดยประมาณ เช่น เมืองและประเทศ ซึ่ง Google ประเมินจาก IP address และแจ้งว่าไม่ได้เก็บ IP address นั้นไว้</li></ul>',
+        '<ul><li>หน้าและแอปที่คุณเปิด เวลาที่เปิด และระยะเวลาที่ใช้</li><li>การเลื่อนหน้าจอ ลิงก์ไปเว็บไซต์อื่น และการดาวน์โหลดไฟล์</li><li>แอปที่คุณเพิ่มหรือนำออกจากรายการโปรด หรือติดตั้ง</li><li>เบราว์เซอร์ ประเภทอุปกรณ์ ขนาดหน้าจอ และภาษา</li><li>คุณใช้แอปที่ติดตั้งไว้หรือใช้ผ่านเบราว์เซอร์</li><li>เว็บไซต์หรือลิงก์ที่พาคุณมา</li><li>ตำแหน่งโดยประมาณ เช่น เมืองและประเทศ ซึ่ง Google ประเมินจาก IP address และแจ้งว่าไม่ได้เก็บ IP address นั้นไว้</li></ul>',
         '<p>ไม่มีการบันทึกสิ่งที่คุณพิมพ์ในช่องค้นหาหรือในแอป แอปที่เปิดเดี่ยว ๆ โดยไม่มีแถบ MED Library ด้านบน จะไม่มีการนับการเข้าชม</p>',
         '<p><b>คุกกี้:</b> <code>_ga</code> และ <code>_ga_CQC2E2FCGH</code> เก็บตัวเลขสุ่มที่ใช้จดจำเบราว์เซอร์ของคุณ นานไม่เกิน 2 ปี และไม่มีชื่อของคุณ</p>',
         '<p><b>ระยะเวลาที่เก็บ:</b> การใช้งานแต่ละรายการ 2 เดือน ข้อมูลที่ผูกกับตัวเลขสุ่ม 14 เดือนนับจากการเข้าชมครั้งล่าสุด ส่วนยอดรวมที่ไม่มีตัวเลขนี้อาจเก็บไว้นานกว่า</p>',

@@ -27,7 +27,8 @@ root address, because a service worker covers only the addresses below its own.
 - Google Analytics is loaded by `hub.js` only after the visitor taps Allow in the bar at the bottom (`#ask`); the answer is `medlib-count` on the device,
   and the Privacy page has the button to change it.
 - Google Analytics gets one name per app (`hub.js`): views, and the events `favorite_add`, `favorite_remove`, `app_install` and
-  `app_install_iphone` (the first opening from a Home Screen icon, as iPhone and iPad report no install). Nothing typed in an app is sent.
+  `app_install_iphone` (the first opening from a Home Screen icon, as iPhone and iPad report no install). Each view and event also says
+  “Installed app” or “Browser” (`content_group`, the Content group choice in the Pages report). Nothing typed in an app is sent.
 - `drugs.js`: which apps include each drug, for the search. `node tools/collect.js` writes it too; the drug names it looks for are in
   `tools/drug-index.js`.
 - `privacy.js`: the words of the Privacy page (`#/privacy`), English and Thai. Update it and its date when the site or an app starts to collect,

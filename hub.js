@@ -45,10 +45,16 @@
   // The answer to the bar (#ask) is kept on this device and can be changed on the Privacy page. Until a yes nothing is loaded from Tag Manager
   var tally = recall('medlib-count'), loaded = false;
   function counting() { return tally === 'yes' && !!window.gtag; }
+  // Each view, star and install says whether it is from the installed app or the browser: "Content group" in the Pages report, with
+  // nothing to set up there. Google takes it only with the event itself: put in a gtag('set'), it is dropped
+  function via() { return standalone() ? 'Installed app' : 'Browser'; }
+  function viewed() { gtag('event', 'page_view', { content_group: via() }); }
   function load() { // called after show() has named the page: a link straight to an app then counts once, as that app
     if (!counting() || loaded) return;
     loaded = true;
+    gtag('set', { send_page_view: false }); // Google's own first view carries no label, so viewed() sends it
     gtag('js', new Date());
+    viewed();
     var s = document.createElement('script');
     s.async = true; s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-5WBSD49R';
     document.head.appendChild(s);
@@ -610,8 +616,8 @@
       splash(app, f);
       page.replaceChildren(f);
       // Google does not count a change of the #/ part by itself, so tell it which app was opened (its name and address only)
-      // (not for the first view: Google counts that by itself when it loads, after this)
-      if (counting() && counted) gtag('event', 'page_view');
+      // (not for the first view: load() sends that, after this)
+      if (counting() && counted) viewed();
     } else if (group) {
       page.innerHTML = '<div class="wrap"><h1>' + group.icon + ' ' + esc(group.name) + '</h1><p class="lead count">' + (group.apps.length ? '' : w('noApps')) + '</p>' +
         (group.apps.length || group.building.length ? '<div class="cards">' + card({ tint: group.tint }, group.apps.concat(wip || pending(group) ? group.building : [])) + '</div>' : '') + '</div>';
@@ -640,7 +646,7 @@
   // Tell Google which app was starred or installed: the action and the app's name and address, nothing else.
   // As the name goes in the page title, the Pages report shows these per app without any setting there
   function count(event, app) {
-    if (counting()) gtag('event', event, { page_title: app ? app.name : 'MED Library', page_location: location.origin + '/' + (app ? app.path : '') });
+    if (counting()) gtag('event', event, { content_group: via(), page_title: app ? app.name : 'MED Library', page_location: location.origin + '/' + (app ? app.path : '') });
   }
   // An install counts once for each app on a device (no app: the library)
   function once(event, app) {
