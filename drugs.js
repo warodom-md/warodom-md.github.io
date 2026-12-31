@@ -338,7 +338,7 @@ MED.drugs = {
   pravastatin: 'dld-guide hiv-guide kidney-dose-helper',
   praziquantel: 'pathogen-map',
   prazosin: 'toxicology-guide',
-  prednisolone: 'rheuma-guide tb-guide bronchodilator thyroid-guide pathogen-map hiv-guide',
+  prednisolone: 'rheuma-guide anaphylaxis tb-guide bronchodilator thyroid-guide pathogen-map hiv-guide',
   prednisone: 'rheuma-guide warfarin cardio-helper bronchodilator pathogen-map',
   pregabalin: 'kidney-dose-helper',
   pretomanid: 'tb-guide pathogen-map kidney-dose-helper',

@@ -76,7 +76,9 @@ window.MED = {
     ['forensics', '💀', 'FORENSICS', [
       ['time-of-death', '💀', 'Time of Death', '/Time_of_Death_Guide/time-of-death-guide.html', { en: 'Teaching estimate of time since death', th: 'ประมาณเวลาเสียชีวิต เพื่อการสอน', beta: true }]
     ]],
-    ['emergency', '🚨', 'EMERGENCY', []],
+    ['emergency', '🚨', 'EMERGENCY', [
+      ['anaphylaxis', '🚨', 'Anaphylaxis', 'apps/anaphylaxis.html', { en: 'Adrenaline dose and first steps', th: 'ขนาด adrenaline และการรักษาเบื้องต้น', beta: true }]
+    ]],
     ['toxico', '🧪', 'TOXICO', [
       ['bac-calculator', '🍺', 'BAC Calculator', 'apps/bac-calculator.html', { en: 'Alcohol intake, g/day and blood level', th: 'ปริมาณแอลกอฮอล์ที่ดื่มและระดับในเลือด', at: 'gi' }],
       ['toxicology-guide', '☠️', 'Toxicology Guide', 'apps/toxicology-guide.html', { en: 'Poisonings: antidotes and diagrams', th: 'ภาวะพิษ: ยาต้านพิษและแผนผัง', beta: true }]
@@ -114,6 +116,7 @@ MED.installable = [
   'ncd/adult-dz-screening', 'ncd/osa-guide', 'ncd/ht-guide',
   'endocrine/dm-guide', 'endocrine/dld-guide', 'endocrine/thyroid-guide',
   'gi/dili-timeline', 'gi/bac-calculator',
+  'emergency/anaphylaxis',
   'icu/blood-gas', 'icu/iv-fluids', 'icu/procedures',
   'neuro/gait-simulator',
   'id/adult-vaccine', 'id/pathogen-map', 'id/tb-guide', 'id/hiv-guide', 'id/travel-med-guide',
@@ -149,6 +152,7 @@ MED.prefs = {
   'dili-timeline': ['dili-theme'],
   'bac-calculator': ['bac.theme', 'bac.lang'],
   'blood-gas': ['abg-theme', 'abg-lang'],
+  'anaphylaxis': ['ana-theme', 'ana-lang'],
   'toxicology-guide': ['tox-theme', 'tox-lang'],
   'iv-fluids': ['ivf-theme', 'ivf-lang'],
   'procedures': ['bca.theme', 'bca.lang'],
@@ -175,10 +179,12 @@ MED.log = [
   { v: '1.1.4', date: '2026-12-31',
     en: ['The dark mode and language buttons inside an app are hidden again, as the top bar has them. The top bar also changes the open app again.',
       'Single apps are no longer offered for install. Install on the home page adds MED Library, and goes once it is installed.',
-      'New Share button on the home page: it copies the link to MED Library.'],
+      'New Share button on the home page: it copies the link to MED Library.',
+      'New app in EMERGENCY: Anaphylaxis, a quick card with the adrenaline dose and first steps (beta).'],
     th: ['ซ่อนปุ่มโหมดมืดและปุ่มภาษาภายในแอปอีกครั้ง เพราะมีอยู่ที่แถบด้านบนแล้ว และปุ่มบนแถบด้านบนเปลี่ยนแอปที่เปิดอยู่ได้ตามเดิม',
       'เลิกให้ติดตั้งแยกทีละแอป ปุ่มติดตั้งที่หน้าแรกใช้ติดตั้ง MED Library และจะหายไปเมื่อติดตั้งแล้ว',
-      'ปุ่มแชร์ใหม่ที่หน้าแรก: คัดลอกลิงก์ของ MED Library'] },
+      'ปุ่มแชร์ใหม่ที่หน้าแรก: คัดลอกลิงก์ของ MED Library',
+      'แอปใหม่ในหมวด EMERGENCY: Anaphylaxis การ์ดด่วนขนาด adrenaline และการรักษาเบื้องต้น (เบต้า)'] },
   { v: '1.1.3', date: '2026-12-27',
     en: ['New share button in the top bar of every app: it copies the link to that app, ready to send.',
       'Toxicology Guide opened from its own address now shows the top bar too.',
@@ -295,6 +301,7 @@ MED.words = {
   'dld-guide': 'dyslipidemia statin cholesterol ldl triglyceride atorvastatin stroke คอเลสเตอรอล โรคหลอดเลือดสมอง',
   'thyroid-guide': 'tsh levothyroxine methimazole hyperthyroid hypothyroid graves',
   'dili-timeline': 'hepatitis alt rucam jaundice ตับอักเสบ',
+  'anaphylaxis': 'adrenaline epinephrine allergy allergic reaction anaphylactic shock urticaria antivenom แพ้รุนแรง แพ้ยา ลมพิษ',
   'blood-gas': 'abg vbg arterial venous blood gas acid base acidosis alkalosis winter delta ph pco2 bicarbonate กรดด่าง ก๊าซในเลือด',
   'bac-calculator': 'ethanol blood alcohol standard drink beer driving เหล้า เบียร์ สุรา เมา',
   'toxicology-guide': 'poison poisoning benzodiazepine flumazenil aspirin salicylate carbon monoxide puffer fish tetrodotoxin acid alkali corrosive toilet cleaner bleach detergent shampoo ผงซักฟอก thinner toluene ปลาปักเป้า น้ำยาล้างห้องน้ำ ไฮเตอร์ ทินเนอร์ iron lithium cannabis hyperemesis opioid withdrawal cows glufosinate strychnine phosphorus diethylene glycol butanol djenkol ลูกเนียง กัญชา overdose antidote hydroxocobalamin antivenom snake bite mushroom organophosphate paraquat methanol cyanide tca paracetamol nac colchicine phosphide opioid digoxin rodenticide superwarfarin ergotism serotonin syndrome nms malignant hyperthermia glyphosate 2,4-d propanil pyrethroid ethylene glycol hydrofluoric acid hydrogen sulfide methemoglobinemia lead arsenic mercury jellyfish botulism 1367 beta blocker calcium channel sulfonylurea alcohol withdrawal intoxication yaba cocaine amphetamine cobra krait viper petrol gasoline kerosene radiation xylene phosphine cannabinoid ยาบ้า ยาไอซ์ โคเคน ยาฆ่าหญ้า ยาเบื่อหนู ยานอนหลับ ไซยาไนด์ เมทานอล เหล้าเถื่อน ไกลโฟเซต ตะกั่ว สารหนู ปรอท คาร์บอนมอนอกไซด์ โซดาไฟ น้ำมันก๊าด เบนซิน กาว รังสี งูเห่า งูจงอาง งูสามเหลี่ยม งูทับสมิงคลา งูแมวเซา งูกะปะ งูเขียวหางไหม้ แมงกะพรุน หน่อไม้ปี๊บ มันสำปะหลัง ลงแดง งูกัด เห็ดพิษ ยาฆ่าแมลง พาราควอต กินยาเกินขนาด ยาต้านพิษ เซรุ่ม สารพิษ valproate valproic acid carbamazepine phenytoin barbiturate phenobarbital tramadol dextromethorphan methotrexate leucovorin quinine chloroquine hydroxychloroquine disulfiram clozapine clonidine orphenadrine heparin protamine isoniazid pyridoxine bee wasp hornet sting scorpion centipede spider stingray sea snake ยากันชัก ยาแก้ไอ ยาเลิกเหล้า ลำโพง สบู่ดำ สลัดได มะกล่ำตาหนู ผึ้ง ต่อ แตน แมงป่อง ตะขาบ แมงมุม กระเบน งูทะเล เม่นทะเล แก๊สน้ำตา แก๊สหุงต้ม แอมโมเนีย คลอรีน ฟอร์มาลิน น้ำมันสน แคดเมียม',
@@ -326,6 +333,6 @@ MED.filters = {
 };
 MED.homeOrder = MED.filters.acute.concat(MED.filters.medicine, MED.filters.special); // order of the topic cards on the home page
 MED.kinds = {
-  tool: ['cardio-helper', 'warfarin', 'rr-counter', 'o2-venturi-magic-box', 'dili-timeline', 'bac-calculator', 'genogram-maker', 'opiod-dose', 'kidney-dose-helper', 'time-of-death', 'neuro-localizer', 'blood-gas'],
+  tool: ['anaphylaxis', 'cardio-helper', 'warfarin', 'rr-counter', 'o2-venturi-magic-box', 'dili-timeline', 'bac-calculator', 'genogram-maker', 'opiod-dose', 'kidney-dose-helper', 'time-of-death', 'neuro-localizer', 'blood-gas'],
   sim: ['ekg-simulator', 'icd-simulator', 'gait-simulator', 'pacemaker-simulator', 'ventilator-simulator']
 };

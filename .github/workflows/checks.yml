@@ -27,6 +27,9 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Check
         run: node tools/check.js
+      - name: Anaphylaxis dose test
+        if: ${{ !cancelled() }}
+        run: node tools/test-anaphylaxis.js
       - name: Install pages and sitemap match apps.js
         if: ${{ !cancelled() }}
         run: |

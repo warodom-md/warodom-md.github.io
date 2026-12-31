@@ -1,6 +1,7 @@
 // Written by tools/collect.js from the line <meta name="medlib"> in each app. Do not edit by hand: change that line in the app.
 // The day each app's content last changed
 MED.updated = {
+  'anaphylaxis': '2026-12-31',
   'bac-calculator': '2026-12-23',
   'blood-gas': '2026-12-27',
   'bronchodilator': '2026-12-24',
@@ -24,6 +25,7 @@ MED.updated = {
 // The month each app's content was last checked against its sources. An app that is not here has no such check on record and shows N/A.
 // Genogram Maker shows its own, in its Help tab.
 MED.checked = {
+  'anaphylaxis': '2026-12',
   'adult-dz-screening': '2026-11',
   'adult-vaccine': '2026-11',
   'anti-arrhythmics': '2026-11',
@@ -58,6 +60,7 @@ MED.checked = {
 };
 // Size of each app in KB, for sorting by size
 MED.sizes = {
+  'anaphylaxis': 90,
   'adult-dz-screening': 410,
   'adult-vaccine': 4070,
   'anti-arrhythmics': 1060,
