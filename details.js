@@ -6,6 +6,7 @@ MED.updated = {
   'blood-gas': '2026-12-27',
   'bronchodilator': '2026-12-24',
   'cardio-helper': '2026-12-24',
+  'dili-timeline': '2026-12-30',
   'dld-guide': '2026-12-23',
   'dm-guide': '2026-12-24',
   'ekg-simulator': '2026-12-25',
@@ -25,9 +26,9 @@ MED.updated = {
 // The month each app's content was last checked against its sources. An app that is not here has no such check on record and shows N/A.
 // Genogram Maker shows its own, in its Help tab.
 MED.checked = {
-  'anaphylaxis': '2026-12',
   'adult-dz-screening': '2026-11',
   'adult-vaccine': '2026-11',
+  'anaphylaxis': '2026-12',
   'anti-arrhythmics': '2026-11',
   'bac-calculator': '2026-12',
   'blood-gas': '2026-12',
@@ -60,20 +61,20 @@ MED.checked = {
 };
 // Size of each app in KB, for sorting by size
 MED.sizes = {
-  'anaphylaxis': 90,
   'adult-dz-screening': 410,
   'adult-vaccine': 4070,
+  'anaphylaxis': 90,
   'anti-arrhythmics': 1060,
   'bac-calculator': 160,
   'blood-gas': 110,
   'blood-products': 360,
-  'bronchodilator': 1250,
+  'bronchodilator': 1260,
   'cardio-helper': 1250,
   'cvs-exam': 460,
-  'dili-timeline': 320,
+  'dili-timeline': 680,
   'diuretics': 680,
   'dld-guide': 1040,
-  'dm-guide': 1090,
+  'dm-guide': 1100,
   'ekg-simulator': 870,
   'gait-simulator': 180,
   'genes-finder': 1020,
@@ -85,7 +86,7 @@ MED.sizes = {
   'kidney-dose-helper': 940,
   'o2-venturi-magic-box': 150,
   'ons-guide': 1440,
-  'opiod-dose': 500,
+  'opiod-dose': 470,
   'osa-guide': 420,
   'pathogen-map': 30990,
   'procedures': 540,
@@ -96,5 +97,5 @@ MED.sizes = {
   'time-of-death': 240,
   'toxicology-guide': 1190,
   'travel-med-guide': 660,
-  'warfarin': 590
+  'warfarin': 600
 };
