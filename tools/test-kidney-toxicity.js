@@ -1,0 +1,65 @@
+// Test for apps/kidney-toxicity-checker.html: KDIGO staging at the cut-offs, odd creatinine values, drug classes for the triple-whammy flag.
+// node tools/test-kidney-toxicity.js (needs Playwright)
+const path = require('path'), { chromium } = require('playwright');
+const day = (n) => new Date(Date.UTC(2027, 0, 1 + n)).toISOString().slice(0, 10);
+const cr = (...a) => a.map(([d, mg]) => ({ d: day(d), mg }));
+const STAGE = [ // name, case, expected stage (null: no result)
+  ['no values', { cr: [] }, null],
+  ['same as baseline', { base: '1.0', cr: cr([0, 1.0]) }, 0],
+  ['1.49 x baseline', { base: '1.0', cr: cr([0, 1.49]) }, 0],
+  ['1.5 x baseline', { base: '1.0', cr: cr([0, 1.5]) }, 1],
+  ['1.99 x baseline', { base: '1.0', cr: cr([0, 1.99]) }, 1],
+  ['2.0 x baseline', { base: '1.0', cr: cr([0, 2.0]) }, 2],
+  ['2.99 x baseline', { base: '1.0', cr: cr([0, 2.99]) }, 2],
+  ['3.0 x baseline', { base: '1.0', cr: cr([0, 3.0]) }, 3],
+  ['4.0 mg/dL from 2.0', { base: '2.0', cr: cr([0, 4.0]) }, 3],
+  ['3.9 mg/dL from 1.9', { base: '1.9', cr: cr([0, 3.9]) }, 2],
+  ['rise 0.3 in 1 day, no baseline', { cr: cr([0, 0.8], [1, 1.1]) }, 1],
+  ['rise 0.3 over 3 days, no baseline', { cr: cr([0, 0.8], [3, 1.1]) }, 0],
+  ['rise 0.2 in 1 day', { cr: cr([0, 0.8], [1, 1.0]) }, 0],
+  ['urine output stage 2', { base: '1.0', uo: 2, cr: cr([0, 1.0]) }, 2],
+  ['urine output below creatinine stage', { base: '1.0', uo: 1, cr: cr([0, 2.5]) }, 2],
+  ['dialysis started', { base: '1.0', rrt: true, cr: cr([0, 1.0]) }, 3],
+  ['umol/L entered as 88.4', { unit: 'um', base: '88.4', cr: cr([0, 88.4 / 88.4]) }, 0],
+  ['dates out of order', { base: '1.0', cr: cr([5, 2.0], [0, 1.0]) }, 2]
+];
+const BAD = ['', '0', '-1', 'abc', '1e3', '100', '0.05'];
+(async () => {
+  const browser = await chromium.launch(), page = await browser.newPage(), errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto('file://' + path.join(__dirname, '../apps/kidney-toxicity-checker.html'));
+  let failed = 0, total = 0;
+  const check = (ok, what) => { total++; if (!ok) { failed++; console.log('FAIL ' + what); } };
+  for (const [name, c, want] of STAGE) {
+    const got = await page.evaluate((c) => { KT.set(Object.assign({ unit: 'mg', base: '', uo: 0, rrt: false, ex: [] }, c)); const a = KT.analyse(); return a ? a.stage : null; }, c);
+    check(got === want, `${name}: stage ${got}, wanted ${want}`);
+  }
+  await page.evaluate(() => KT.set({ unit: 'mg', base: '', uo: 0, rrt: false, cr: [], ex: [] }));
+  await page.click('[data-tab=case]');
+  for (const v of BAD) {
+    await page.fill('#cd', day(0)); await page.fill('#cv', v); await page.click('#addCr');
+    check((await page.evaluate(() => KT.S().cr.length)) === 0, `creatinine "${v}" was accepted`);
+  }
+  await page.fill('#cv', '1,2'); await page.click('#addCr');
+  check((await page.evaluate(() => KT.S().cr.length)) === 1, 'comma decimal "1,2" was not accepted');
+  check(!/NaN|Infinity|undefined/.test(await page.textContent('.wrap')), 'NaN, Infinity or undefined on the page');
+  const cls = await page.evaluate(() => { const o = {}; KT.DB.forEach((d) => { (o[d.c || '-'] = o[d.c || '-'] || []).push(d.n); }); return o; });
+  for (const n of ['Ibuprofen', 'Naproxen', 'Diclofenac', 'Ketorolac']) check(cls.nsaid.includes(n), n + ' is not an NSAID');
+  for (const n of ['Lisinopril', 'Captopril', 'Losartan', 'Valsartan', 'Enalapril']) check(cls.raas.includes(n), n + ' is not an ACE inhibitor or ARB');
+  for (const n of ['Furosemide', 'Hydrochlorothiazide', 'Spironolactone']) check(cls.diur.includes(n), n + ' is not a diuretic');
+  check(cls.raas.every((n) => /pril|sartan/i.test(n)), 'a drug is wrongly in the ACE inhibitor or ARB class: ' + cls.raas.filter((n) => !/pril|sartan/i.test(n)));
+  check(!cls.raas.concat(cls.nsaid, cls.diur).includes('Amlodipine'), 'amlodipine in a triple-whammy class');
+  await page.click('[data-tab=look]');
+  const pick = async (q) => { await page.fill('#q', q); await page.click('#sug button'); };
+  await pick('ibuprofen'); await pick('lisinopril');
+  check(await page.$('#alerts .alert:not(.bad)') !== null && await page.$('#alerts .alert.bad') === null, 'two classes: expected the amber note, not the red alert');
+  await pick('furosemide');
+  check(await page.$('#alerts .alert.bad') !== null, 'three classes: red triple-whammy alert missing');
+  await page.fill('#q', 'paracetamol');
+  check((await page.textContent('#sug button')).startsWith('Acetaminophen'), 'paracetamol did not find Acetaminophen first');
+  await page.fill('#q', 'zzzzqq');
+  check(await page.$eval('#sug', (e) => e.hidden), 'suggestions open for a name that does not exist');
+  console.log(`${total - failed} of ${total} kidney checks pass` + (errors.length ? ', page errors: ' + errors : ''));
+  await browser.close();
+  process.exitCode = failed || errors.length ? 1 : 0;
+})();

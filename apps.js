@@ -64,7 +64,8 @@ window.MED = {
       ['rheuma-guide', '🦴', 'RHEUMA Guide', '/Rheum_Care_Planner/rheum-care-planner.html#sle', { en: 'Care planners for rheumatic diseases', th: 'ตัวช่วยวางแผนดูแลโรคข้อและรูมาติก', also: ['/Rheum_Care_Planner/steroid-guide.html'] }]
     ]],
     ['nephro', KIDNEYS, 'NEPHRO', [
-      ['kidney-dose-helper', '💧', 'Kidney Dose Helper', 'apps/kidney-dose-helper.html', { en: 'Drug doses by CrCl, eGFR and dialysis', th: 'ขนาดยาตาม CrCl, eGFR และการฟอกเลือด', beta: true }]
+      ['kidney-dose-helper', '💧', 'Kidney Dose Helper', 'apps/kidney-dose-helper.html', { en: 'Drug doses by CrCl, eGFR and dialysis', th: 'ขนาดยาตาม CrCl, eGFR และการฟอกเลือด', beta: true }],
+      ['kidney-toxicity-checker', '🧪', 'Kidney Toxicity Checker', 'apps/kidney-toxicity-checker.html', { en: 'Is a drug behind the rising creatinine?', th: 'ยาเป็นสาเหตุที่ creatinine สูงขึ้นหรือไม่', beta: true }]
     ]],
     ['genetics', '🧬', 'GENETICS', [
       ['genogram-maker', '🧬', 'Genogram Maker', '/pedigree-drawing-tool/', { en: 'Draw a genogram or pedigree', th: 'วาดแผนผังครอบครัวและพงศาวลี' }],
@@ -163,6 +164,7 @@ MED.prefs = {
   'hiv-guide': ['hiv-theme', 'hiv-lang2'],
   'travel-med-guide': ['travel-medicine-theme'],
   'kidney-dose-helper': ['kd-theme', 'kd-lang'],
+  'kidney-toxicity-checker': ['kt-theme', 'kt-lang'],
   'ons-guide': ['enteral-theme'],
   'blood-products': ['bpg-theme'],
   'rheuma-guide': ['rheum-theme'],
@@ -181,12 +183,14 @@ MED.log = [
       'Single apps are no longer offered for install. Install on the home page adds MED Library, and goes once it is installed.',
       'New Share button on the home page: it copies the link to MED Library.',
       'New app in EMERGENCY: Anaphylaxis, a quick card with the adrenaline dose and first steps (beta).',
-      'If you allow visit counting, it now also notes whether you use the installed app or the browser.'],
+      'If you allow visit counting, it now also notes whether you use the installed app or the browser.',
+      'New app in NEPHRO: Kidney Toxicity Checker, which checks a drug list against the FDA kidney-injury list (DIRIL), stages the injury with KDIGO and puts drug dates against the creatinine (beta).'],
     th: ['ซ่อนปุ่มโหมดมืดและปุ่มภาษาภายในแอปอีกครั้ง เพราะมีอยู่ที่แถบด้านบนแล้ว และปุ่มบนแถบด้านบนเปลี่ยนแอปที่เปิดอยู่ได้ตามเดิม',
       'เลิกให้ติดตั้งแยกทีละแอป ปุ่มติดตั้งที่หน้าแรกใช้ติดตั้ง MED Library และจะหายไปเมื่อติดตั้งแล้ว',
       'ปุ่มแชร์ใหม่ที่หน้าแรก: คัดลอกลิงก์ของ MED Library',
       'แอปใหม่ในหมวด EMERGENCY: Anaphylaxis การ์ดด่วนขนาด adrenaline และการรักษาเบื้องต้น (เบต้า)',
-      'หากคุณอนุญาตให้นับการเข้าชม ระบบจะบันทึกด้วยว่าคุณใช้แอปที่ติดตั้งไว้หรือใช้ผ่านเบราว์เซอร์'] },
+      'หากคุณอนุญาตให้นับการเข้าชม ระบบจะบันทึกด้วยว่าคุณใช้แอปที่ติดตั้งไว้หรือใช้ผ่านเบราว์เซอร์',
+      'แอปใหม่ในหมวด NEPHRO: Kidney Toxicity Checker ตรวจรายการยากับรายชื่อยาที่ทำให้ไตบาดเจ็บของ FDA (DIRIL) กำหนดระยะตาม KDIGO และแสดงวันที่ได้ยาเทียบกับ creatinine (เบต้า)'] },
   { v: '1.1.3', date: '2026-12-27',
     en: ['New share button in the top bar of every app: it copies the link to that app, ready to send.',
       'Toxicology Guide opened from its own address now shows the top bar too.',
@@ -315,6 +319,7 @@ MED.words = {
   'tb-guide': 'tuberculosis rifampicin isoniazid pyrazinamide ethambutol mdr',
   'hiv-guide': 'antiretroviral arv art prep pep aids cd4 opportunistic dolutegravir เอดส์ ยาต้านไวรัส',
   'travel-med-guide': 'malaria yellow fever altitude rabies typhoid diarrhea diarrhoea dengue มาลาเรีย ท้องเสีย',
+  'kidney-toxicity-checker': 'nephrotoxic nephrotoxicity drug induced kidney injury aki creatinine rising diril kdigo triple whammy nsaid ace inhibitor arb diuretic vancomycin gentamicin contrast ยา พิษต่อไต ไตบาดเจ็บเฉียบพลัน ครีเอตินีน',
   'kidney-dose-helper': 'renal dosing dose adjustment creatinine clearance cockcroft-gault egfr ckd ckd-epi hemodialysis haemodialysis dialysis crrt cvvh cvvhd cvvhdf sled antibiotic cefepime co-trimoxazole acyclovir vancomycin digoxin levofloxacin gentamicin nitrofurantoin penicillin sacubitril valsartan entresto lixisenatide glipizide glibenclamide glyburide pioglitazone acarbose gliclazide vildagliptin gemigliptin repaglinide mitiglinide miglitol diabetes tuberculosis tb rifampicin rifampin antifungal antiviral hiv bictegravir biktarvy atovaquone proguanil malarone durlobactam enmetazobactam roxithromycin rifaximin fidaxomicin lincomycin chloramphenicol tetracycline fusidic acid fucidin gemifloxacin ceftibuten cefradine cephradine cefoperazone sultamicillin unasyn temocillin pivmecillinam sulopenem gepotidacin methenamine lefamulin quinupristin dalfopristin rifapentine ethionamide opioid morphine codeine fentanyl oxycodone pethidine meperidine nsaid ibuprofen naproxen diclofenac ketorolac celecoxib etoricoxib methotrexate cyclophosphamide cisplatin carboplatin baclofen pyridostigmine magnesium potassium chloride kcl iron chelator deferasirox deferiprone deferoxamine desferrioxamine nitroprusside procainamide flecainide prothionamide aminosalicylic pas clofazimine amlodipine norvasc metoprolol carvedilol omeprazole losec phenytoin dilantin valproate valproic depakine clopidogrel plavix aspirin asa diuretic furosemide lasix hydrochlorothiazide hctz chlorthalidone chlortalidone indapamide amiloride acetazolamide losartan captopril perindopril hydralazine methyldopa statin simvastatin atorvastatin pravastatin pitavastatin gemfibrozil cetirizine heparin warfarin azathioprine mycophenolate benzbromarone phenobarbital midazolam rocuronium paracetamol acetaminophen วัณโรค เบาหวาน ปรับขนาดยา ไต ไตวาย ไตเรื้อรัง ฟอกเลือด',
   'ons-guide': 'tube feeding malnutrition protein calorie kcal โปรตีน พลังงาน',
   'blood-products': 'transfusion prc lprc ffp platelet cryoprecipitate massive anemia ให้เลือด เกล็ดเลือด',
@@ -335,6 +340,6 @@ MED.filters = {
 };
 MED.homeOrder = MED.filters.acute.concat(MED.filters.medicine, MED.filters.special); // order of the topic cards on the home page
 MED.kinds = {
-  tool: ['anaphylaxis', 'cardio-helper', 'warfarin', 'rr-counter', 'o2-venturi-magic-box', 'dili-timeline', 'bac-calculator', 'genogram-maker', 'opiod-dose', 'kidney-dose-helper', 'time-of-death', 'neuro-localizer', 'blood-gas'],
+  tool: ['anaphylaxis', 'cardio-helper', 'warfarin', 'rr-counter', 'o2-venturi-magic-box', 'dili-timeline', 'bac-calculator', 'genogram-maker', 'opiod-dose', 'kidney-dose-helper', 'kidney-toxicity-checker', 'time-of-death', 'neuro-localizer', 'blood-gas'],
   sim: ['ekg-simulator', 'icd-simulator', 'gait-simulator', 'pacemaker-simulator', 'ventilator-simulator']
 };
