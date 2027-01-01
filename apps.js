@@ -181,8 +181,10 @@ MED.prefs = {
 // The library finds out by itself that a newer version is online (hub.js), so this is only for reading.
 MED.log = [
   { v: '1.1.5', date: '2027-01-01',
-    en: ['New app in CARDIO: QT Drug Checker. It checks a drug list against a published QT-risk table and the wording of US drug labels, corrects the QT by four formulas, and gives the Tisdale risk score and next steps (beta).'],
-    th: ['แอปใหม่ในหมวด CARDIO: QT Drug Checker ตรวจรายการยากับตารางความเสี่ยง QT ที่ตีพิมพ์และถ้อยคำในฉลากยาสหรัฐฯ คำนวณ QTc สี่สูตร และให้ Tisdale risk score พร้อมขั้นต่อไป (เบต้า)'] },
+    en: ['New app in CARDIO: QT Drug Checker. It checks a drug list against a published QT-risk table and the wording of US drug labels, corrects the QT by four formulas, and gives the Tisdale risk score and next steps (beta).',
+      'Warfarin has the language and dark mode buttons in the top bar again, and follows the language chosen there.'],
+    th: ['แอปใหม่ในหมวด CARDIO: QT Drug Checker ตรวจรายการยากับตารางความเสี่ยง QT ที่ตีพิมพ์และถ้อยคำในฉลากยาสหรัฐฯ คำนวณ QTc สี่สูตร และให้ Tisdale risk score พร้อมขั้นต่อไป (เบต้า)',
+      'Warfarin กลับมามีปุ่มภาษาและโหมดมืดที่แถบด้านบน และเปลี่ยนภาษาตามที่เลือกไว้'] },
   { v: '1.1.4', date: '2026-12-31',
     en: ['The dark mode and language buttons inside an app are hidden again, as the top bar has them. The top bar also changes the open app again.',
       'Single apps are no longer offered for install. Install on the home page adds MED Library, and goes once it is installed.',
