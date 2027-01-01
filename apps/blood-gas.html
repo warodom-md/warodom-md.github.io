@@ -1072,3 +1072,56 @@ paint();
 })();
 </script>
 </html>
+<!-- <bedside-tint> -->
+<style id="bedside-tint" data-app="blood-gas">
+@media screen{
+header.mast{background:linear-gradient(135deg,color-mix(in srgb,#1d4ed8 100%,#000),color-mix(in srgb,#1d4ed8 88%,#000))!important;border:0!important;border-radius:20px!important;box-sizing:border-box}
+.bv-dark header.mast{background:linear-gradient(135deg,color-mix(in srgb,#1d4ed8 76%,#000),color-mix(in srgb,#1d4ed8 64%,#000))!important}
+header.mast{padding:14px!important}
+header.mast .mast-top{flex-wrap:wrap}
+header.mast h1{min-width:0;overflow-wrap:break-word}
+header.mast h1>span[class*="bg-"],header.mast h1>.tag{flex:none}
+header.mast h1{display:flex!important;align-items:center;gap:10px}
+header.mast h1::before{content:"";flex:none;width:40px;height:40px;border-radius:12px;background:#fff url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%231d4ed8'%20stroke-width%3D'2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M14.5%202v17.5c0%201.4-1.1%202.5-2.5%202.5s-2.5-1.1-2.5-2.5V2'%2F%3E%3Cpath%20d%3D'M8.5%202h7'%2F%3E%3Cpath%20d%3D'M14.5%2016h-5'%2F%3E%3C%2Fsvg%3E") center/26px no-repeat}
+header.mast h1>svg,header.mast h1>img{display:none}
+header.mast *{-webkit-text-fill-color:currentColor!important}
+[data-bt="on"]{color:#fff!important}
+[data-bt="dark"]{color:#334155!important}
+[data-bt="light"]{color:#e2e8f0!important}
+}
+</style>
+<script id="bedside-tint-paint">(function paint(head, over) {
+  var dot = document.createElement('canvas').getContext('2d', { willReadFrequently: true }), queued = 0;
+  if (window.top !== window) document.documentElement.classList.add('bt-lib');
+  function rgb(c) { dot.clearRect(0, 0, 1, 1); dot.fillStyle = c; dot.fillRect(0, 0, 1, 1); return dot.getImageData(0, 0, 1, 1).data; }
+  function light(c) { var f = function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); }
+  function walk(e, under) {
+    if (e instanceof SVGElement && !(e instanceof SVGSVGElement)) return;
+    var st = getComputedStyle(e), c = e.matches(head) ? null : rgb(st.backgroundColor), want = '';
+    if (c && c[3] > 128) under = light(c);
+    else if (c && st.backgroundImage.indexOf('gradient') >= 0) under = 1;
+    if (under === null) want = 'on';
+    else {
+      var ink = light(rgb(st.color));
+      if ((Math.max(ink, under) + 0.05) / (Math.min(ink, under) + 0.05) < 3) want = under > 0.35 ? 'dark' : 'light';
+    }
+    // a mark that is already there stays unless what is under it changed
+    if (want ? e.getAttribute('data-bt') !== want : e.getAttribute('data-bt') === 'on') want ? e.setAttribute('data-bt', want) : e.removeAttribute('data-bt');
+    if (!(e instanceof SVGElement)) [].forEach.call(e.children, function (k) { walk(k, under); });
+  }
+  function run() {
+    queued = 0;
+    // no room is kept above the title when none of the buttons up there is showing (inside the library they are in the top bar)
+    if (over) document.documentElement.classList.toggle('bt-bare', ![].some.call(document.querySelectorAll(over), function (o) {
+      return [].some.call(o.querySelectorAll('button,a'), function (b) { return b.getClientRects().length; });
+    }));
+    [].forEach.call(document.querySelectorAll(head), function (h) { walk(h, null); });
+  }
+  function later() { if (!queued) queued = setTimeout(run, 60); }
+  new MutationObserver(function (list) {
+    if (list.some(function (m) { return m.attributeName !== 'data-bt' && m.target !== document.documentElement; }) || list.some(function (m) { return m.attributeName === 'data-theme'; })) { later(); setTimeout(run, 450); } // again when colours have finished changing
+  }).observe(document.documentElement, { subtree: true, childList: true, attributes: true });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { setTimeout(run, 450); });
+  run(); setTimeout(run, 500);
+})("header.mast", "")</script>
+<!-- </bedside-tint> -->
