@@ -1,7 +1,7 @@
 // One line icon per app, by its slug in apps.js. An app with no icon here shows its emoji from apps.js instead.
 // Drawn on a 24 x 24 grid. From Lucide (https://lucide.dev, ISC License, Copyright (c) Lucide Icons and Contributors), except thyroid-guide and
 // bronchodilator (an inhaler, after the Seretide Evohaler picture in that app) and dili-timeline
-// (a capsule and a tablet).
+// (an upright two-tone capsule).
 window.MED.icons = {
   'cvs-exam': '<path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/>',
   'ekg-simulator': '<path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/>',
@@ -19,7 +19,7 @@ window.MED.icons = {
   'dm-guide': '<path d="M10 7v10.9"/><path d="M14 6.1V17"/><path d="M16 7V3a1 1 0 0 1 1.707-.707 2.5 2.5 0 0 0 2.152.717 1 1 0 0 1 1.131 1.131 2.5 2.5 0 0 0 .717 2.152A1 1 0 0 1 21 8h-4"/><path d="M16.536 7.465a5 5 0 0 0-7.072 0l-2 2a5 5 0 0 0 0 7.07 5 5 0 0 0 7.072 0l2-2a5 5 0 0 0 0-7.07"/><path d="M8 17v4a1 1 0 0 1-1.707.707 2.5 2.5 0 0 0-2.152-.717 1 1 0 0 1-1.131-1.131 2.5 2.5 0 0 0-.717-2.152A1 1 0 0 1 3 16h4"/>',
   'dld-guide': '<circle cx="11.5" cy="12.5" r="3.5"/><path d="M3 8c0-3.5 2.5-6 6.5-6 5 0 4.83 3 7.5 5s5 2 5 6c0 4.5-2.5 6.5-7 6.5-2.5 0-2.5 2.5-6 2.5s-7-2-7-5.5c0-3 1.5-3 1.5-5C3.5 10 3 9 3 8"/>',
   'thyroid-guide': '<path d="M12 7v11M12 9c-1.5-4-8-6-8.500-2-.4 3.500 2 6 5 6-3 .5-4 3-2.500 5 2 2.300 5 .5 6-3M12 9c1.500-4 8-6 8.500-2 .4 3.500-2 6-5 6 3 .5 4 3 2.500 5-2 2.300-5 .5-6-3M12 7l-2-3M12 7l2-3"/>',
-  'dili-timeline': '<g transform="rotate(-45 8 8.5)"><rect x="4.5" y="1.5" width="7" height="14" rx="3.5"/><path d="M4.5 8.5h7"/></g><circle cx="16.5" cy="16.5" r="5"/><path d="m13 13 7 7"/>',
+  'dili-timeline': '<rect x="7" y="2" width="10" height="20" rx="5"/><path d="M7 12h10v5a5 5 0 0 1-10 0z" fill="currentColor"/>',
   'toxicology-guide': '<path d="m12.5 17-.5-1-.5 1h1z"/><path d="M15 22a1 1 0 0 0 1-1v-1a2 2 0 0 0 1.56-3.25 8 8 0 1 0-11.12 0A2 2 0 0 0 8 20v1a1 1 0 0 0 1 1z"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="12" r="1"/>',
   'anaphylaxis': '<path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/>',
   'blood-gas': '<path d="M14.5 2v17.5c0 1.4-1.1 2.5-2.5 2.5s-2.5-1.1-2.5-2.5V2"/><path d="M8.5 2h7"/><path d="M14.5 16h-5"/>',
