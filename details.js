@@ -73,10 +73,10 @@ MED.sizes = {
   'bronchodilator': 1260,
   'cardio-helper': 1250,
   'cvs-exam': 460,
-  'dili-timeline': 680,
+  'dili-timeline': 980,
   'diuretics': 680,
   'dld-guide': 1040,
-  'dm-guide': 1100,
+  'dm-guide': 1110,
   'ekg-simulator': 870,
   'gait-simulator': 180,
   'genes-finder': 1020,
@@ -86,7 +86,7 @@ MED.sizes = {
   'icd-simulator': 600,
   'iv-fluids': 650,
   'kidney-dose-helper': 940,
-  'kidney-toxicity-checker': 220,
+  'kidney-toxicity-checker': 240,
   'o2-venturi-magic-box': 150,
   'ons-guide': 1440,
   'opiod-dose': 470,
@@ -100,5 +100,5 @@ MED.sizes = {
   'time-of-death': 240,
   'toxicology-guide': 1190,
   'travel-med-guide': 660,
-  'warfarin': 600
+  'warfarin': 610
 };
