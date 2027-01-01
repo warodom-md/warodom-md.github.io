@@ -59,6 +59,14 @@ const BAD = ['', '0', '-1', 'abc', '1e3', '100', '0.05'];
   check(await page.$('#alerts .alert:not(.bad)') !== null && await page.$('#alerts .alert.bad') === null && /no source/.test(await page.textContent('#alerts')), 'aspirin as the only NSAID: expected the amber note with the N/A dose line, not the red alert');
   await pick('ibuprofen');
   check(await page.$('#alerts .alert.bad') !== null, 'aspirin plus ibuprofen: red alert missing');
+  for (const n of ['Ibuprofen', 'Vancomycin', 'Ceftriaxone', 'Metformin']) { await page.click('[data-rm="' + n + '"]').catch(() => {}); }
+  await page.evaluate(() => { document.querySelectorAll('[data-rm]').forEach((b) => b.click()); });
+  await pick('ibuprofen'); await pick('ceftriaxone'); await pick('metformin');
+  const sc = await page.textContent('#cards');
+  check(/Prerenal[^:]*: StatPearls; US label: .{0,40}renal toxicity/i.test(sc), 'ibuprofen: prerenal row with the label sentence missing');
+  check(/Postrenal[^:]*: US label: .{0,60}Urolithiasis/.test(sc), 'ceftriaxone: postrenal row with the label sentence missing');
+  check(/N\/A: no mechanism line/.test(sc), 'metformin: expected N/A for the site of injury');
+  check(!/Prerenal[^:]*: [^.]*metformin/i.test(sc), 'metformin wrongly has a prerenal row');
   await page.fill('#q', 'paracetamol');
   check((await page.textContent('#sug button')).startsWith('Acetaminophen'), 'paracetamol did not find Acetaminophen first');
   await page.fill('#q', 'zzzzqq');
