@@ -764,7 +764,9 @@ footer{font-size:12px;color:var(--ink-3);border-top:1px solid var(--rule);paddin
 .zth:focus-visible{outline:2px solid var(--acc,#33478c);outline-offset:2px}
 .zth svg{width:16px;height:16px;display:block}
 .zth-hidden{display:none!important}
-@media print{.zth{display:none!important}}
+@media print{.zth,.thbtn{display:none!important}}
+.thbtn{height:32px;min-width:40px;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;padding:0 9px;border-radius:999px;border:1px solid var(--rule,#c9ced8);background:var(--surface,#fff);color:var(--ink-2,#4b5164);font-size:12px;font-weight:700;font-family:inherit;cursor:pointer}
+.thbtn:focus-visible{outline:2px solid var(--acc,#33478c);outline-offset:2px}
 </style>
 <style id="bedside-skin">
 /* The shared look of the MED Library apps: slate neutrals, indigo for whatever is switched on, one typeface.
@@ -827,6 +829,7 @@ h1{font-weight:800;letter-spacing:0} h2,h3{letter-spacing:0}
       <p class="by">Made by Warodom Phaenthong, M.D.</p>
     </div>
     <div class="mast-side">
+      <button type="button" class="thbtn" id="langBtn" aria-label="เปลี่ยนเป็นภาษาไทย">ไทย</button>
       <button type="button" class="verbtn" id="verBtn" aria-haspopup="dialog"><span class="led"></span><span id="verLabel">v1.0.0</span></button>
       <div class="themeswitch" role="group" aria-label="Colour theme">
         <button type="button" data-theme-set="auto">Auto</button>
@@ -982,6 +985,376 @@ h1{font-weight:800;letter-spacing:0} h2,h3{letter-spacing:0}
   </div>
 </div>
 
+<script id="app-thai">
+/* Thai for the app's own screens. Static text is swapped from the list below (and swapped back);
+   results and advice are written in both languages in the app script with Q(english, thai).
+   Drug names, diagnosis and pattern names, references and copied or printed plans stay English.
+   A new English sentence needs its Thai here or in Q(), or it simply shows in English. */
+(function(){
+"use strict";
+const KEY="gait-lang", root=document.documentElement;
+const norm=s=>s.replace(/\s+/g," ").trim();
+const T=[
+["Pain & fear of falling","ความปวดและกลัวล้ม"],
+["Higher-level / frontal","สมองระดับสูง / frontal"],
+["Parkinsonian & atypical","Parkinson และกลุ่ม atypical"],
+["Pyramidal (UMN)","Pyramidal (UMN)"],
+["Nerve & muscle (LMN)","เส้นประสาทและกล้ามเนื้อ (LMN)"],
+["Ataxic & vestibular","Ataxia และระบบทรงตัว"],
+["Hyperkinetic & rigid","Hyperkinetic และ rigid"],
+["Physiological","การเดินปกติตามสรีรวิทยา"],
+["Intact neuraxis","ระบบประสาทปกติ"],
+["Smooth, coordinated, symmetric movement. The centre of mass stays centred within a dynamic base of support that the swinging limb keeps replacing.","การเคลื่อนไหวราบรื่น ประสานกันดี และสมมาตร จุดศูนย์ถ่วง (COM) อยู่กลางฐานรองรับที่ขาที่ก้าวคอยย้ายไปรองรับ"],
+["None","ไม่มี"],
+["Normal tone","Tone ปกติ"],
+["Normal (1.0–1.4 m/s)","ปกติ (1.0–1.4 m/s)"],
+["100–115 steps/min","100–115 ก้าว/นาที"],
+["Normal","ปกติ"],
+["Normal base","ฐานปกติ"],
+["Low","ต่ำ"],
+["Symmetric","สมมาตร"],
+["Watch the green COM target in the coronal view: it bobs slightly but stays centred over the base of support throughout.","สังเกตเป้า COM สีเขียวในมุมมองด้านหน้า: ขยับเล็กน้อยแต่อยู่กลางฐานรองรับตลอด"],
+["Normal running. Double stance disappears and is replaced by a flight phase in which both feet leave the ground.","การวิ่งปกติ ช่วงยืนสองขาหายไป แทนด้วยช่วงลอยตัวที่เท้าทั้งสองพ้นพื้น"],
+["High power","กำลังสูง"],
+["Fast (>2.5 m/s)","เร็ว (>2.5 m/s)"],
+["High (>150 steps/min)","สูง (>150 ก้าว/นาที)"],
+["Long","ยาว"],
+["Narrow","แคบ"],
+["Vigorous","แกว่งแรง"],
+["The hip trace on the height plot lifts clear of the floor twice per cycle — that is the double float no walking pattern can produce.","เส้นสะโพกในกราฟความสูงลอยพ้นพื้นสองครั้งต่อรอบ — คือช่วงลอยตัว (double float) ที่การเดินรูปแบบใดก็ทำไม่ได้"],
+["Musculoskeletal / radicular","กระดูกกล้ามเนื้อ / รากประสาท"],
+["Pain avoidance. Stance on the affected right leg is cut short, giving the rhythm its characteristic dot-dash quality.","หลีกเลี่ยงความปวด ช่วงยืนบนขาขวาข้างที่ปวดสั้นลง ทำให้จังหวะเดินสั้น-ยาวสลับกันชัดเจน"],
+["Lateral trunk lean over painful hip","เอียงลำตัวไปเหนือสะโพกข้างที่ปวด"],
+["Avoidance of weight bearing","เลี่ยงการลงน้ำหนัก"],
+["Reduced","ลดลง"],
+["Asymmetric","ไม่สมมาตร"],
+["Shortened on healthy leg","ก้าวของขาข้างดีสั้นลง"],
+["High","สูง"],
+["Moderate","ปานกลาง"],
+["In the coronal view the patient throws the COM over the painful right hip — a deliberate Trendelenburg that unloads the joint.","ในมุมมองด้านหน้า ผู้ป่วยถ่าย COM ไปเหนือสะโพกขวาข้างที่ปวด — เป็น Trendelenburg โดยตั้งใจเพื่อลดแรงกดที่ข้อ"],
+["Multifactorial / fear of falling","หลายปัจจัย / กลัวล้ม"],
+["Walking on ice. Slow, slightly wide based, knees held stiff, arms held a little away from the body for balance.","เดินเหมือนเดินบนน้ำแข็ง ช้า ฐานกว้างเล็กน้อย เข่าเกร็ง แขนกางออกจากลำตัวเล็กน้อยเพื่อทรงตัว"],
+["Instability","ทรงตัวไม่มั่นคง"],
+["None or locking of knee","ไม่มี หรือเข่าล็อก"],
+["Slow","ช้า"],
+["Shortened, low height","สั้น ยกเท้าต่ำ"],
+["Slightly wide","กว้างเล็กน้อย"],
+["Increased","เพิ่มขึ้น"],
+["Very common in the elderly, and it often improves dramatically the moment you offer a hand to hold.","พบบ่อยมากในผู้สูงอายุ และมักดีขึ้นชัดเจนทันทีที่ยื่นมือให้จับ"],
+["Frontal lobe / white matter","สมองส่วนหน้า / white matter"],
+["Frontal gait. Difficulty initiating, magnetic feet, and balance failure disproportionate to any weakness or sensory loss.","การเดินแบบ frontal เริ่มก้าวลำบาก เท้าติดพื้นเหมือนแม่เหล็ก และเสียการทรงตัวมากเกินกว่าอาการอ่อนแรงหรือเสียความรู้สึก"],
+["Visual dependence","พึ่งการมองเห็น"],
+["Inappropriate scaling of muscle activation","กะแรงกล้ามเนื้อไม่เหมาะสม"],
+["Variable","ไม่คงที่"],
+["Short, shuffling","สั้น ลากเท้า"],
+["None to mild","ไม่มีถึงเล็กน้อย"],
+["Normal to wide","ปกติถึงกว้าง"],
+["Freezing of gait","Freezing of gait (ก้าวติด)"],
+["Look for slipping-clutch starts: the feet stick to the floor while the trunk has already committed forward.","สังเกตการออกเดินแบบคลัตช์ลื่น: เท้าติดพื้นขณะที่ลำตัวพุ่งไปข้างหน้าแล้ว"],
+["Ventricular expansion","โพรงสมองขยาย"],
+["Broad based, magnetic, short steps with externally rotated feet — and a preserved arm swing that separates it from Parkinson disease.","ฐานกว้าง เท้าติดพื้น ก้าวสั้น ปลายเท้าแบะออก — แต่ยังแกว่งแขนได้ ซึ่งแยกจาก Parkinson disease"],
+["Wide base, feet externally rotated","ฐานกว้าง ปลายเท้าแบะออก"],
+["Magnetic (glued to floor)","เท้าติดพื้นเหมือนแม่เหล็ก"],
+["Short, reduced height","สั้น ยกเท้าต่ำลง"],
+["Wide","กว้าง"],
+["Preserved","ยังปกติ"],
+["Freezing, hesitation","Freezing, ลังเลก่อนก้าว"],
+["Wobbly, wacky and wet: gait, cognition and continence. Gait is the symptom that responds best to shunting.","Wobbly, wacky and wet: การเดิน ความคิดความจำ และการกลั้นปัสสาวะ การเดินเป็นอาการที่ตอบสนองต่อ shunt ดีที่สุด"],
+["Subcortical white matter","White matter ใต้เปลือกสมอง"],
+["Lower-half parkinsonism. Shuffling, wide-based steps with a relatively mobile and unstooped upper body.","Parkinsonism ครึ่งล่าง ก้าวลากเท้า ฐานกว้าง ขณะที่ลำตัวส่วนบนค่อนข้างคล่องและไม่ค้อม"],
+["Wide base","ฐานกว้าง"],
+["Rigidity primarily in legs","Rigidity เด่นที่ขา"],
+["Increased (shuffling)","เพิ่มขึ้น (ลากเท้า)"],
+["Short","สั้น"],
+["Mild to moderate","เล็กน้อยถึงปานกลาง"],
+["Preserved (unlike PD)","ยังปกติ (ต่างจาก PD)"],
+["Freezing","Freezing"],
+["Stepwise deterioration and heavy vascular risk factors, with legs far more affected than arms.","อาการแย่ลงเป็นขั้นบันได มีปัจจัยเสี่ยงโรคหลอดเลือดมาก ขาเป็นมากกว่าแขนชัดเจน"],
+["Stooped, narrow based, shuffling marche à petits pas with reduced arm swing and a rest tremor in the hands.","ลำตัวค้อม ฐานแคบ ก้าวสั้นลากเท้า (marche à petits pas) แกว่งแขนลดลง และมือสั่นขณะพัก"],
+["Stooped posture","ท่ายืนค้อม"],
+["Rigid, bent knees and hips","เกร็ง เข่าและสะโพกงอ"],
+["Increased (festination)","เพิ่มขึ้น (festination)"],
+["Initially asymmetric","ระยะแรกไม่สมมาตร"],
+["Reduced or absent","ลดลงหรือไม่มี"],
+["The sagittal COM sits ahead of the feet: the short quick steps are the patient chasing their own centre of mass.","ในมุมมองด้านข้าง COM อยู่หน้าเท้า: ก้าวสั้นเร็วคือผู้ป่วยกำลังไล่ตามจุดศูนย์ถ่วงของตัวเอง"],
+["Atypical parkinsonism with early postural instability, episodic freezing, and a base slightly wider than Parkinson disease.","Atypical parkinsonism ที่ทรงตัวเสียตั้งแต่ระยะแรก มี freezing เป็นพักๆ และฐานกว้างกว่า Parkinson disease เล็กน้อย"],
+["Slightly wide base","ฐานกว้างเล็กน้อย"],
+["Rigid","เกร็ง"],
+["Normal to high","ปกติถึงสูง"],
+["Mild","เล็กน้อย"],
+["Normal to slightly wide","ปกติถึงกว้างเล็กน้อย"],
+["Episodic freezing","Freezing เป็นพักๆ"],
+["A poor and short-lived levodopa response is what separates this from idiopathic Parkinson disease.","ตอบสนองต่อ levodopa ไม่ดีและอยู่ไม่นาน ซึ่งแยกจาก idiopathic Parkinson disease"],
+["Mixed cerebellar and parkinsonian gait: wide based and erratic, but carried on rigid, poorly swinging limbs.","การเดินผสมแบบ cerebellar และ parkinsonian: ฐานกว้าง สะเปะสะปะ แต่แขนขาเกร็งและแกว่งน้อย"],
+["Ataxic with rigidity","Ataxia ร่วมกับ rigidity"],
+["Irregular","ไม่สม่ำเสมอ"],
+["Reduced and irregular","ลดลงและไม่สม่ำเสมอ"],
+["Look for prominent dysautonomia — orthostatic hypotension and urinary failure — alongside the mixed ataxia.","หาอาการ dysautonomia ที่เด่น — orthostatic hypotension และระบบปัสสาวะล้มเหลว — ร่วมกับ ataxia แบบผสม"],
+["Asymmetric cortex & basal ganglia","Cortex และ basal ganglia ไม่สมมาตร"],
+["Strikingly asymmetric. One limb is held rigidly flexed and dystonic, and the steps on that side are quite different from the other.","ไม่สมมาตรชัดเจน แขนขาข้างหนึ่งงอเกร็งและ dystonic ก้าวข้างนั้นต่างจากอีกข้างมาก"],
+["Limping appearance","ดูเหมือนเดินกะเผลก"],
+["Unilateral rigidity / apraxia","Rigidity / apraxia ข้างเดียว"],
+["Highly asymmetric","ไม่สมมาตรมาก"],
+["Severe","รุนแรง"],
+["Absent on dystonic side","ไม่แกว่งแขนข้างที่ dystonic"],
+["The alien limb — an arm that acts with a will of its own — is the classic accompaniment.","Alien limb — แขนขยับเองเหมือนมีเจตจำนงของมัน — เป็นอาการร่วมที่เป็นเอกลักษณ์"],
+["Brainstem / basal ganglia","ก้านสมอง / basal ganglia"],
+["Resembles Parkinson disease but with more axial rigidity, earlier falls, and little or no tremor.","คล้าย Parkinson disease แต่ลำตัวเกร็งมากกว่า ล้มเร็วกว่า และสั่นน้อยหรือไม่สั่น"],
+["Truncal stiffness","ลำตัวแข็งเกร็ง"],
+["Occasional freezing","Freezing เป็นครั้งคราว"],
+["Check vertical eye movements: a supranuclear gaze palsy is the hallmark that reframes the whole picture.","ตรวจการกลอกตาแนวตั้ง: supranuclear gaze palsy เป็นลักษณะสำคัญที่เปลี่ยนภาพการวินิจฉัย"],
+["Midbrain / cerebellar peduncle","Midbrain / cerebellar peduncle"],
+["Retrocollis, stiff extended knees, a wide base and reckless pivot turns that end in backward falls.","คอแหงน (retrocollis) เข่าเหยียดเกร็ง ฐานกว้าง หมุนตัวเร็วไม่ระวังจนล้มหงายหลัง"],
+["None (reckless)","ไม่มี (ไม่ระวังตัว)"],
+["Extended knees","เข่าเหยียด"],
+["Variable (reckless)","ไม่คงที่ (ไม่ระวังตัว)"],
+["Short to normal","สั้นถึงปกติ"],
+["Impulsive starts","ออกตัวแบบหุนหัน"],
+["Unlike Parkinson disease the COM is carried backwards, which is why the falls are backwards too.","ต่างจาก Parkinson disease ตรงที่ COM เอนไปด้านหลัง จึงล้มหงายหลัง"],
+["Widespread neurodegeneration","การเสื่อมของระบบประสาทเป็นวงกว้าง"],
+["Severe freezing of gait dominates, without the tremor or limb rigidity of typical parkinsonism.","Freezing of gait รุนแรงเป็นอาการเด่น โดยไม่มีอาการสั่นหรือแขนขาเกร็งแบบ parkinsonism ทั่วไป"],
+["None effective","ไม่มีวิธีที่ได้ผล"],
+["Trembling in place during freeze","ขาสั่นอยู่กับที่ขณะ freeze"],
+["Extremely slow","ช้ามาก"],
+["High during trembling","สูงขณะขาสั่น"],
+["Extremely short","สั้นมาก"],
+["Extreme","รุนแรงมาก"],
+["Normal between freezes","ปกติในช่วงระหว่าง freeze"],
+["Severe freezing","Freezing รุนแรง"],
+["Visual cues — a line on the floor, an inverted walking stick to step over — can break a freeze when nothing else will.","สิ่งชี้นำทางสายตา — เส้นบนพื้น หรือไม้เท้ากลับหัวให้ก้าวข้าม — ช่วยแก้ freeze ได้เมื่อวิธีอื่นไม่ได้ผล"],
+["Tauopathy (PSP spectrum)","Tauopathy (PSP spectrum)"],
+["Isolated severe bradykinesia and freezing with normal tone and no tremor. Forward momentum simply stops.","Bradykinesia และ freezing รุนแรงเพียงอย่างเดียว tone ปกติ ไม่สั่น แรงส่งไปข้างหน้าหยุดหายไป"],
+["Lack of movement initiation","เริ่มเคลื่อนไหวไม่ได้"],
+["Tiny","สั้นจิ๋ว"],
+["High (due to pauses)","สูง (จากการหยุดเป็นช่วง)"],
+["Absent","ไม่มี"],
+["Prominent freezing","Freezing เด่นชัด"],
+["Tone and reflexes can be entirely normal on the couch — the deficit only appears when the patient starts to walk.","ตรวจบนเตียง tone และ reflex อาจปกติทั้งหมด — ความผิดปกติปรากฏเมื่อผู้ป่วยเริ่มเดินเท่านั้น"],
+["Unilateral UMN lesion","รอยโรค UMN ข้างเดียว"],
+["Right arm flexed; right leg stiff, extended and circumducted, with the toe dragging from an unopposed foot drop.","แขนขวางอ ขาขวาเกร็งเหยียดและเหวี่ยงเป็นวง (circumduction) ปลายเท้าลากจาก foot drop"],
+["Circumduction, hip hiking","Circumduction, ยกสะโพก"],
+["Extensor spasticity, foot drop","Extensor spasticity, foot drop"],
+["Absent on affected side","ไม่แกว่งแขนข้างที่เป็น"],
+["In the coronal view the leg swings outward away from the midline: with a stiff knee, circumduction is the only way to clear the floor.","ในมุมมองด้านหน้า ขาเหวี่ยงออกจากแนวกลาง: เมื่อเข่าเกร็ง circumduction เป็นทางเดียวที่จะยกเท้าพ้นพื้น"],
+["Bilateral UMN / cord lesion","รอยโรค UMN / ไขสันหลังสองข้าง"],
+["Bilateral stiffness with adductor hypertonia, so each swinging leg crosses the midline in front of the stance leg.","เกร็งทั้งสองข้างร่วมกับ adductor hypertonia ขาที่ก้าวจึงไขว้ข้ามแนวกลางมาอยู่หน้าขาที่ยืน"],
+["Trunk sway to advance legs","โยกลำตัวเพื่อส่งขาไปข้างหน้า"],
+["Bilateral spasticity, scissoring","Spasticity สองข้าง ขาไขว้"],
+["Very slow","ช้ามาก"],
+["Crossed (scissoring)","ขาไขว้ (scissoring)"],
+["Used for momentum","ใช้ช่วยสร้างแรงส่ง"],
+["Watch the coronal view: the swinging leg swoops around the planted leg and lands across the midline.","สังเกตมุมมองด้านหน้า: ขาที่ก้าวอ้อมรอบขาที่ยืนแล้วลงพื้นข้ามแนวกลาง"],
+["Bilateral UMN degeneration","UMN เสื่อมสองข้าง"],
+["Pure, severe spastic paraparesis. The legs are stiff and extended and scissor hard across the midline.","Spastic paraparesis รุนแรงแบบล้วน ขาเกร็งเหยียดและไขว้ข้ามแนวกลางอย่างมาก"],
+["Trunk sway, circumduction","โยกลำตัว, circumduction"],
+["Severe extensor & adductor spasticity","Extensor และ adductor spasticity รุนแรง"],
+["Unlike ALS there are no lower motor neuron signs — no fasciculations, no wasting — for years.","ต่างจาก ALS คือไม่มีอาการของ lower motor neuron — ไม่มี fasciculation ไม่มีกล้ามเนื้อลีบ — นานหลายปี"],
+["Muscle / neuromuscular junction","กล้ามเนื้อ / neuromuscular junction"],
+["Bilateral Trendelenburg. The trunk swings hard to each side to lift the pelvis over the weak stance hip.","Trendelenburg สองข้าง ลำตัวเหวี่ยงแรงไปแต่ละข้างเพื่อยกเชิงกรานเหนือสะโพกข้างที่อ่อนแรง"],
+["Severe lateral trunk sway","ลำตัวโยกด้านข้างมาก"],
+["Gluteal / proximal weakness","กล้ามเนื้อสะโพก / ต้นขาอ่อนแรง"],
+["Normal to slow","ปกติถึงช้า"],
+["Normal to short","ปกติถึงสั้น"],
+["Exaggerated for balance","แกว่งมากเพื่อทรงตัว"],
+["The COM marker swings like a pendulum between the hips — the trunk is doing the work the abductors cannot.","จุด COM แกว่งเหมือนลูกตุ้มระหว่างสะโพกสองข้าง — ลำตัวทำงานแทนกล้ามเนื้อ abductor ที่ทำไม่ได้"],
+["LMN / peripheral nerve","LMN / เส้นประสาทส่วนปลาย"],
+["Foot drop on the right. Hip and knee flex excessively to lift the dropped toe clear, and the foot slaps down on landing.","Foot drop ข้างขวา งอสะโพกและเข่ามากเพื่อยกปลายเท้าที่ตกให้พ้นพื้น แล้วเท้าตบพื้นขณะลง"],
+["High knee lift (hyperflexion)","ยกเข่าสูง (hyperflexion)"],
+["Foot drop (plantarflexion)","Foot drop (plantarflexion)"],
+["High (if unilateral)","สูง (ถ้าเป็นข้างเดียว)"],
+["The right knee trace towers over the left on the height plot — and you can often make the diagnosis with your eyes shut, from the slap.","เส้นเข่าขวาในกราฟความสูงสูงกว่าซ้ายชัดเจน — และมักวินิจฉัยได้ทั้งที่หลับตา จากเสียงเท้าตบพื้น"],
+["Cerebellum","สมองน้อย (cerebellum)"],
+["Wide based and unsteady with truncal titubation and irregular, dysmetric strides that land unpredictably.","ฐานกว้าง ไม่มั่นคง ลำตัวโคลง ก้าวไม่สม่ำเสมอ (dysmetria) วางเท้าคาดเดาไม่ได้"],
+["Wide base, arms out","ฐานกว้าง กางแขน"],
+["Incoordination, dysmetria","ประสานงานไม่ดี, dysmetria"],
+["Erratic","สะเปะสะปะ"],
+["The COM wanders erratically and the foot is placed to catch it — never quite where the base of support needed it.","COM ส่ายไปมาไม่แน่นอน และเท้าวางลงเพื่อรับไว้ — ไม่เคยตรงกับจุดที่ฐานรองรับควรอยู่"],
+["Dorsal columns / large fibres","Dorsal column / large fibre"],
+["Proprioception is lost, so the patient watches the floor, widens the base and stamps each heel down to feel it land.","เสีย proprioception ผู้ป่วยจึงมองพื้น กางฐานกว้าง และกระแทกส้นเท้าลงเพื่อให้รู้สึกว่าเท้าถึงพื้น"],
+["Looking at feet (visual)","มองเท้า (ใช้สายตา)"],
+["Stomping (heavy heel strike)","เดินกระแทกส้น"],
+["Irregular, high height","ไม่สม่ำเสมอ ยกเท้าสูง"],
+["Normal to exaggerated","ปกติถึงมากเกิน"],
+["Worse in the dark","แย่ลงในที่มืด"],
+["The gaze vector points at the feet. Take vision away — darkness, eyes closed, Romberg — and the patient falls.","สายตาจ้องไปที่เท้า เมื่อไม่ได้ใช้สายตา — ในที่มืด หลับตา Romberg — ผู้ป่วยจะล้ม"],
+["Vestibular system","ระบบการทรงตัว (vestibular)"],
+["A consistent lateral drift toward the side of the lesion (right here), corrected and then repeated.","เซไปด้านรอยโรคอย่างสม่ำเสมอ (ในที่นี้คือขวา) แก้กลับ แล้วเซซ้ำ"],
+["Veering correction","แก้ทิศที่เบี่ยง"],
+["Veering to one side","เดินเบี่ยงไปข้างเดียว"],
+["Used for balance","ใช้ช่วยทรงตัว"],
+["Vertigo triggered","มีอาการเวียนหมุน"],
+["March in place with the eyes closed (Fukuda): the patient rotates toward the lesioned labyrinth.","ให้ย่ำเท้าอยู่กับที่ขณะหลับตา (Fukuda): ผู้ป่วยหมุนไปทาง labyrinth ข้างที่เสีย"],
+["Cerebello-thalamo-cortical circuit","วงจร cerebello-thalamo-cortical"],
+["Prominent bilateral action tremor of the arms with head titubation, stiff lower limbs and mild tandem instability.","แขนสั่นขณะเคลื่อนไหวเด่นทั้งสองข้าง ศีรษะสั่น ขาเกร็ง และเดินต่อเท้าไม่มั่นคงเล็กน้อย"],
+["Decreased / normal","ลดลง / ปกติ"],
+["Normal / increased","ปกติ / เพิ่มขึ้น"],
+["Prominent tremor","สั่นเด่นชัด"],
+["The tremor runs on its own clock — it does not lock to the gait cycle, and it often eases briefly after alcohol.","อาการสั่นมีจังหวะของตัวเอง ไม่ล็อกกับรอบการเดิน และมักเบาลงชั่วคราวหลังดื่มแอลกอฮอล์"],
+["Stiff person syndrome","Stiff person syndrome"],
+["A tin-soldier walk. Hip and knee excursion collapse and the axial skeleton moves en bloc.","เดินแข็งเหมือนทหารตุ๊กตา การเคลื่อนไหวของสะโพกและเข่าหายไป ลำตัวเคลื่อนเป็นท่อนเดียว"],
+["En bloc movements","เคลื่อนไหวทั้งลำตัวเป็นท่อนเดียว"],
+["Severe generalized rigidity","เกร็งทั่วตัวรุนแรง"],
+["Very short","สั้นมาก"],
+["Minimal","น้อยมาก"],
+["Spasms","กล้ามเนื้อกระตุกเกร็ง"],
+["Look for exaggerated lumbar lordosis and a startle response that triggers painful spasms.","มองหา lumbar lordosis ที่แอ่นมาก และการสะดุ้งที่กระตุ้นให้เกร็งปวด"],
+["Striatum","Striatum"],
+["A dancing, prancing walk. Chorea intrudes into every limb and into the trunk, so no two steps are alike.","เดินเหมือนเต้นรำกระโดดโลดเต้น Chorea แทรกทุกแขนขาและลำตัว จึงไม่มีสองก้าวที่เหมือนกัน"],
+["Constant postural corrections","ปรับท่าทางตลอดเวลา"],
+["Jerky, choreic intrusions","การกระตุกแบบ chorea แทรกเข้ามา"],
+["Highly irregular","ไม่สม่ำเสมอมาก"],
+["Constantly shifting","เปลี่ยนตลอดเวลา"],
+["Flailing","สะบัดแขน"],
+["Patients disguise the jerks as semi-purposeful movements — a scratch, a stretch — which is called parakinesia.","ผู้ป่วยมักกลบเกลื่อนการกระตุกให้ดูเหมือนตั้งใจทำ — เกา ยืดตัว — เรียกว่า parakinesia"],
+["Collapse all","ย่อทั้งหมด"],
+["Expand all","ขยายทั้งหมด"],
+["Latest","ล่าสุด"],
+["Compensation","การชดเชย"],
+["Lower limbs","ขา"],
+["Velocity","ความเร็ว"],
+["Cadence","Cadence"],
+["Step length","ความยาวก้าว"],
+["Asymmetry","ความไม่สมมาตร"],
+["Step width","ความกว้างก้าว"],
+["Variability","ความแปรปรวน"],
+["Arm swing","การแกว่งแขน"],
+["Episodic features","อาการเป็นพักๆ"],
+["Pause","หยุด"],
+["Play","เล่น"],
+["Frozen","ก้าวติด"],
+["Flight","ลอยตัว"],
+["Swing","แกว่งขา"],
+["Stance","ยืน"],
+["Momentum has stopped","แรงส่งหยุดลง"],
+["Neither foot is loaded","ไม่มีเท้าใดรับน้ำหนัก"],
+["Limb advancing, toe clearing","ขากำลังก้าว ปลายเท้าพ้นพื้น"],
+["Foot loaded, body passing over","เท้ารับน้ำหนัก ลำตัวเคลื่อนผ่าน"],
+["Observational gait analysis · bedside teaching engine","วิเคราะห์การเดินด้วยการสังเกต · เครื่องมือสอนข้างเตียง"],
+["Twenty-six gait patterns driven by one kinematic engine: change the hip, knee and ankle rules a lesion imposes, and the walk that falls out is the walk you see in clinic. Watch the green centre-of-mass tracer against the base of support — that relationship is what every one of these disorders is really about.","รูปแบบการเดิน 26 แบบจากแบบจำลองการเคลื่อนไหวเดียวกัน: เปลี่ยนกฎของสะโพก เข่า และข้อเท้าตามรอยโรค แล้วจะได้ท่าเดินแบบที่เห็นในคลินิก สังเกตจุดศูนย์ถ่วงสีเขียวเทียบกับฐานรองรับ — ความสัมพันธ์นี้คือหัวใจของความผิดปกติทุกแบบ"],
+["Colour theme","ธีมสี"],
+["Auto","อัตโนมัติ"],
+["Light","สว่าง"],
+["Dark","มืด"],
+["Send feedback (opens a form in a new tab)","ส่งความคิดเห็น (เปิดแบบฟอร์มในแท็บใหม่)"],
+["Feedback","ความคิดเห็น"],
+["Support this app","สนับสนุนแอปนี้"],
+["Donate","สนับสนุน"],
+["Switch to dark mode","เปลี่ยนเป็นโหมดมืด"],
+["Switch to light mode","เปลี่ยนเป็นโหมดสว่าง"],
+["Previous pattern","รูปแบบก่อนหน้า"],
+["Next pattern","รูปแบบถัดไป"],
+["Search pattern or localization","ค้นหารูปแบบหรือตำแหน่งรอยโรค"],
+["Search gait patterns","ค้นหารูปแบบการเดิน"],
+["Base walking speed in metres per second","ความเร็วเดินพื้นฐาน (เมตรต่อวินาที)"],
+["26 patterns","26 รูปแบบ"],
+["No pattern matches that search.","ไม่พบรูปแบบที่ตรงกับคำค้น"],
+["search","ค้นหา"],
+["pattern","รูปแบบ"],
+["play","เล่น"],
+["arcs","เส้นโค้ง"],
+["theme","ธีม"],
+["all groups","ทุกกลุ่ม"],
+["one group","หนึ่งกลุ่ม"],
+["Clinical pearl","ข้อสังเกตทางคลินิก"],
+["Sagittal · side view","Sagittal · มุมมองด้านข้าง"],
+["Floor marks = 0.5 m","ขีดบนพื้น = 0.5 m"],
+["Animated side view of the walking figure","ภาพเคลื่อนไหวคนเดิน มุมมองด้านข้าง"],
+["Coronal · front view","Coronal · มุมมองด้านหน้า"],
+["Base of support","ฐานรองรับ"],
+["Animated front view of the walking figure","ภาพเคลื่อนไหวคนเดิน มุมมองด้านหน้า"],
+["Normal 1.0–1.4","ปกติ 1.0–1.4"],
+["steps/min","ก้าว/นาที"],
+["Normal 100–115","ปกติ 100–115"],
+["Normal 60–75","ปกติ 60–75"],
+["Base width","ความกว้างฐาน"],
+["Normal 8–13","ปกติ 8–13"],
+["Right limb","ขาขวา"],
+["Joint angles, live","มุมข้อต่อแบบเรียลไทม์"],
+["degrees","องศา"],
+["Joint","ข้อ"],
+["Left","ซ้าย"],
+["Right","ขวา"],
+["Hip · flex / ext","สะโพก · งอ / เหยียด"],
+["Knee · flexion","เข่า · งอ"],
+["Ankle · plantar + / dorsi −","ข้อเท้า · plantar + / dorsi −"],
+["Toe clearance","ระยะปลายเท้าพ้นพื้น"],
+["Height trajectories","เส้นทางความสูง"],
+["Rolling plot of ankle, knee and hip height above the floor","กราฟความสูงของข้อเท้า เข่า และสะโพกจากพื้น"],
+["Pathophysiology variables","ตัวแปรทางพยาธิสรีรวิทยา"],
+["Kinematics are a teaching caricature, not a measured gait laboratory record: joint angles, velocity, cadence and step length are generated by the model to make each pattern recognisable, on a 1.75 m figure drawn at 127 px per metre. Use them to teach the pattern, never to grade a real patient.","การเคลื่อนไหวเป็นภาพจำลองเพื่อการสอน ไม่ใช่ค่าที่วัดจากห้องปฏิบัติการการเดิน: มุมข้อต่อ ความเร็ว cadence และความยาวก้าวสร้างโดยแบบจำลองให้จำรูปแบบได้ บนหุ่นสูง 1.75 m วาดที่ 127 px ต่อเมตร ใช้สอนรูปแบบเท่านั้น ห้ามใช้ให้คะแนนผู้ป่วยจริง"],
+["Update log","ประวัติการอัปเดต"],
+["What changed","มีอะไรเปลี่ยน"],
+["Close changelog","ปิดประวัติการอัปเดต"],
+["What's new","มีอะไรใหม่"],
+["Added","เพิ่ม"],
+["Fixed","แก้ไข"],
+["January 1, 2027","1 มกราคม 2027"],
+["Thai screens: a ไทย / EN button turns the buttons, labels, descriptions and teaching notes to Thai.","หน้าจอภาษาไทย: ปุ่ม ไทย / EN เปลี่ยนปุ่ม ป้าย คำอธิบาย และข้อสังเกตเป็นภาษาไทย"],
+["Gait pattern names, medical terms, the words drawn on the animation and older update notes stay in English.","ชื่อรูปแบบการเดิน ศัพท์แพทย์ คำที่วาดบนภาพเคลื่อนไหว และบันทึกการอัปเดตเก่า ยังเป็นภาษาอังกฤษ"]
+];
+const H=new Map([
+["<i style=\"background:var(--limb-l)\"></i>L ankle","<i style=\"background:var(--limb-l)\"></i>ข้อเท้าซ้าย"],
+["<i style=\"background:var(--limb-r)\"></i>R ankle","<i style=\"background:var(--limb-r)\"></i>ข้อเท้าขวา"],
+["<i style=\"background:var(--knee-l)\"></i>L knee","<i style=\"background:var(--knee-l)\"></i>เข่าซ้าย"],
+["<i style=\"background:var(--knee-r)\"></i>R knee","<i style=\"background:var(--knee-r)\"></i>เข่าขวา"],
+["<i style=\"background:var(--hipline)\"></i>Hip","<i style=\"background:var(--hipline)\"></i>สะโพก"]
+]);
+const P=[];
+const MAP=new Map(T.map(x=>[norm(x[0]),x[1]]));
+const ATTRS=["placeholder","title","aria-label"], SKIP="script,style,svg,textarea";
+const EN=new WeakMap(), ENA=new WeakMap(), ENH=new WeakMap(), QEN=new Map();
+let th=false; try{th=localStorage.getItem(KEY)==="th";}catch(e){}
+const find=s=>{const k=norm(s);if(!k)return null;if(MAP.has(k))return MAP.get(k);
+  for(const p of P){const m=k.match(p[0]);if(m)return typeof p[1]==="function"?p[1](m):k.replace(p[0],p[1]);}return null;};
+function text(n){
+  if(!n.parentElement||n.parentElement.closest(SKIP))return;
+  const was=EN.get(n);
+  if(th){ if(was&&n.nodeValue===was.th)return; const t=find(n.nodeValue); if(t==null)return;
+    const v=n.nodeValue.match(/^\s*/)[0]+t+n.nodeValue.match(/\s*$/)[0]; EN.set(n,{en:n.nodeValue,th:v}); n.nodeValue=v; }
+  else if(was){ if(n.nodeValue===was.th)n.nodeValue=was.en; EN.delete(n); }
+}
+function elem(el){
+  if(el.closest(SKIP))return true;
+  for(const a of ATTRS){ if(!el.hasAttribute(a))continue; const m=ENA.get(el)||{}, v=el.getAttribute(a), was=m[a];
+    if(th){ if(was&&v===was.th)continue; const t=find(v); if(t!=null){m[a]={en:v,th:t};ENA.set(el,m);el.setAttribute(a,t);} }
+    else if(was){ if(v===was.th)el.setAttribute(a,was.en); delete m[a]; } }
+  /* a sentence with bold or italic words inside is swapped whole */
+  if(ENH.has(el)){ if(!th){el.innerHTML=ENH.get(el);ENH.delete(el);} return true; }
+  if(th&&el.firstElementChild){ const k=norm(el.innerHTML); if(H.has(k)){ENH.set(el,el.innerHTML);el.innerHTML=H.get(k);return true;} }
+  return false;
+}
+function swap(node){
+  if(node.nodeType===3){text(node);return;}
+  if(node.nodeType!==1||elem(node))return;
+  for(const c of node.childNodes)swap(c);
+}
+/* the English words behind whatever is on screen, for saved fold settings */
+function english(el){
+  if(el.nodeType===3){const w=EN.get(el);return w&&el.nodeValue===w.th?w.en:el.nodeValue;}
+  return [...el.childNodes].map(english).join("");
+}
+function paint(){
+  root.lang=th?"th":"en";
+  const b=document.getElementById("langBtn");
+  if(b){b.textContent=th?"EN":"ไทย";b.setAttribute("aria-label",th?"Switch to English":"เปลี่ยนเป็นภาษาไทย");}
+}
+function apply(){ paint(); if(window.thaiRender)window.thaiRender(); swap(document.body); }
+function set(v){ th=v==="th"; try{localStorage.setItem(KEY,v);}catch(e){} apply(); }
+/* run something with the screen in English (copy and print), then put Thai back */
+let held=false;
+function hold(){ if(!th||held)return; held=true; th=false; apply(); }
+function release(){ if(!held)return; held=false; th=true; apply(); }
+window.Thai={Q:(e,t)=>{if(!th)return e;QEN.set(norm(t.replace(/<[^>]*>/g,"")),norm(e.replace(/<[^>]*>/g,"")));return t;},
+  english:el=>{const s=norm(english(el));return QEN.get(s)||s;},
+  isThai:()=>th, set, hold, release};
+paint(); swap(document.body);
+const b=document.getElementById("langBtn"); if(b)b.addEventListener("click",()=>set(th?"en":"th"));
+new MutationObserver(list=>{ if(!th)return; for(const m of list){
+  if(m.type==="characterData")text(m.target); else if(m.type==="attributes")elem(m.target); else m.addedNodes.forEach(swap); }
+}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTRS});
+window.addEventListener("beforeprint",hold); window.addEventListener("afterprint",release);
+})();
+</script>
 <script>
 (function(){
   "use strict";
@@ -990,6 +1363,7 @@ h1{font-weight:800;letter-spacing:0} h2,h3{letter-spacing:0}
      CHANGELOG  (newest first; bump this on every edit)
   --------------------------------------------------------------- */
   var changelogData = [
+ {"version":"v1.5.3","date":"January 1, 2027","features":["Thai screens: a ไทย / EN button turns the buttons, labels, descriptions and teaching notes to Thai.","Gait pattern names, medical terms, the words drawn on the animation and older update notes stay in English."],"bugs":[]},
  {"version":"v1.5.2","date":"December 24, 2026","features":["The version number is now at the bottom of the page, as on the MED Library home page. Tap it to open this update log.","Same look as the other MED Library apps: colours, typeface, buttons and dark mode. The walking figures and every value are unchanged."],"bugs":[]},
  {"version":"v1.5.1","date":"October 11, 2026","features":["Collapsible blocks: every block starts folded except the main one (history, consult note or case text; in the warfarin planner also Setting & situation and the Simple-mode calculator and schedule). Tap a block’s header to unfold or fold it, or use “Expand all / Collapse all” at the top. The app remembers your choices. Copy and Print always include every block."],"bugs":["On a phone the page scrolled sideways (the joint-angle table and the speed slider were wider than the screen); the table now scrolls inside its own box."]},
     {
@@ -2230,7 +2604,7 @@ paint();
     if(k.parentElement!==b)return null;
     return (k===x||k.children.length<=2)?k:null;   /* heading buried in a content wrapper: leave the block alone */
   }
-  function name(b,h){var t=h.querySelector('h1,h2,h3,h4')||h;return (t.textContent||'').replace(/\s+/g,' ').trim().replace(/^[0-9]+[a-z]?\s+/i,'').slice(0,48);}
+  function name(b,h){var t=h.querySelector('h1,h2,h3,h4')||h;return (window.Thai?window.Thai.english(t):t.textContent||'').replace(/\s+/g,' ').trim().replace(/^[0-9]+[a-z]?\s+/i,'').slice(0,48);}
   function setState(b,closed){
     if(closed)b.setAttribute('data-zf','closed');else b.removeAttribute('data-zf');
     var h=b.querySelector('.zf-head');if(h)h.setAttribute('aria-expanded',String(!closed));
