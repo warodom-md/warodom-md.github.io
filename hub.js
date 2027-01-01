@@ -315,6 +315,7 @@
     return '<section class="channel"><a class="face" target="_blank" rel="noopener" href="https://www.youtube.com/@' + handle + '"><span>' + esc(name.charAt(0)) + '<img src="/assets/' + picture + '" alt="" width="88" height="88" loading="lazy" onerror="this.remove()"></span><b>' + esc(name).replace('_', '_<wbr>') + '</b></a><div class="videos">' + videos.join('') + '</div></section>';
   }
   function ext(url, text, cls) { return '<a' + (cls ? ' class="' + cls + '"' : '') + ' target="_blank" rel="noopener" href="' + url + '">' + text + '</a>'; }
+  var MADE = '<p class="made">Made by Warodom Phaenthong, M.D.</p>'; // at the foot of every page, as in the apps (version.js)
   function home() {
     return '<div class="wrap"><header class="head"><div><div class="title"><h1>MED Library</h1><p class="by">by Mark_Antonee RA54</p></div><p class="lead">' + w('lead') + '</p><p class="care">' + w('care') + '</p></div>' +
       '<div class="tools"><button id="install" class="pill main" hidden>' + w('install') + '</button><button id="send" class="pill">' + w('send') + '</button><button id="save" class="pill" hidden>' + w('save') + '</button><p id="note" role="status"></p></div></header>' +
@@ -335,14 +336,14 @@
         video('PL5-xyqO_aK0RucG9ABVvODi0qYF_zI-_Q', 'Random pearls', 'uNZ7ocThMyk')]) + '</div>' +
       '<footer class="about"><img src="/assets/photo.jpg" alt="Mark_Antonee" width="104" height="104" loading="lazy"><div><h2>Mark_Antonee</h2><p>Warodom Phaenthong, M.D.</p><div class="tools">' +
       ext('https://www.facebook.com/profile.php?id=61595802609997', 'Facebook', 'pill') + ext('https://www.youtube.com/@mark_antonee9592', 'YouTube', 'pill') + '</div></div></footer>' +
-      '<p id="release"><button id="version" class="pill" aria-haspopup="dialog" title="' + w('log') + '">v' + MED.log[0].v + '</button><a id="privacy" class="pill" href="#/privacy">' + w('privacy') + '</a><button id="renew" class="pill main" hidden>' + w('renew') + '</button></p></div>';
+      '<p id="release"><button id="version" class="pill" aria-haspopup="dialog" title="' + w('log') + '">v' + MED.log[0].v + '</button><a id="privacy" class="pill" href="#/privacy">' + w('privacy') + '</a><button id="renew" class="pill main" hidden>' + w('renew') + '</button></p>' + MADE + '</div>';
   }
   function privacy() { // the words are in privacy.js
     var p = MED.privacy[lang];
     return '<div class="wrap legal"><h1>' + p.title + '</h1><p class="lead count">' + w('dated', new Date(MED.privacy.date + 'T00:00').toLocaleDateString(lang === 'th' ? 'th-TH' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' })) + '</p>' +
       '<div id="tally" class="card"><b role="status">' + w(counting() ? 'tallyOn' : 'tallyOff') + '</b><button class="pill">' + w(counting() ? 'turnOff' : 'turnOn') + '</button></div>' +
       '<ul class="card">' + p.short.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' +
-      p.parts.map(function (x) { return '<details class="card"><summary><h2>' + x[0] + '</h2>' + chevron + '</summary>' + x[1].join('') + '</details>'; }).join('') + '</div>';
+      p.parts.map(function (x) { return '<details class="card"><summary><h2>' + x[0] + '</h2>' + chevron + '</summary>' + x[1].join('') + '</details>'; }).join('') + MADE + '</div>';
   }
   function plain() { only = kind = null; live = true; wip = false; } // no filter: every published app
   function fit() { $('topics').style.maxHeight = Math.max(220, innerHeight - $('filter').getBoundingClientRect().bottom - 18) + 'px'; } // keeps its buttons on the screen
