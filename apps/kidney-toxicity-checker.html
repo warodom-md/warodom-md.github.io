@@ -687,6 +687,7 @@ en:{title:'Kidney Toxicity Checker',madeBy:'Made by',disc:'Decision support: doe
  oNote:'FDA DIRIL lists this oral drug as non-nephrotoxic. That is not proof of safety in a patient with weak kidneys.',
  xNote:'Not in DIRIL (it covers 317 oral drugs). No rating here. Read the US label lines below, if any.',
  label:'US label, kidney lines',noLines:'This app\u2019s text search of the US label found no kidney-injury line. Read the full label:',noLabel:'No US label text found for this name.',labelFrom:'DailyMed label',
+ tripleAsp:'Possible triple whammy: aspirin + ACE inhibitor or ARB + diuretic',tripleAspT:'The study\u2019s NSAID list included aspirin without separating doses, and this app does not know the dose. A dose cut-off for low-dose aspirin: N/A, no source. With any other NSAID this would be the red alert.',
  triple:'Triple whammy: NSAID + ACE inhibitor or ARB + diuretic',
  tripleT:'Together these three were linked to more acute kidney injury than the blood pressure drugs without the NSAID (rate ratio 1.31, 95% CI 1.12–1.53; 1.82 in the first 30 days) (Lapi, BMJ 2013).',
  doubleT:'Two of the three drugs (NSAID with a diuretic, or with an ACE inhibitor or ARB): no overall rise in acute kidney injury in the same study. Diuretic + NSAID was highest in the first 30 days, not statistically significant.',
@@ -750,6 +751,7 @@ th:{title:'Kidney Toxicity Checker',madeBy:'จัดทำโดย',disc:'เ�
  oNote:'FDA DIRIL จัดยารับประทานนี้ว่าไม่เป็นพิษต่อไต ซึ่งไม่ได้แปลว่าปลอดภัยในผู้ป่วยที่ไตทำงานลดลง',
  xNote:'ไม่อยู่ใน DIRIL (ครอบคลุมยารับประทาน 317 ตัว) จึงไม่มีการจัดระดับ N/A ดูข้อความจากฉลากยาสหรัฐด้านล่างถ้ามี',
  label:'ฉลากยาสหรัฐ ข้อความเกี่ยวกับไต',noLines:'การค้นข้อความในฉลากยาสหรัฐของแอปนี้ไม่พบข้อความเรื่องไตบาดเจ็บ ดูฉลากฉบับเต็ม:',noLabel:'ไม่พบข้อความฉลากยาสหรัฐสำหรับชื่อนี้',labelFrom:'ฉลากใน DailyMed',
+ tripleAsp:'อาจเป็น triple whammy: aspirin + ACE inhibitor หรือ ARB + ยาขับปัสสาวะ',tripleAspT:'รายชื่อ NSAID ในการศึกษานับ aspirin โดยไม่แยกตามขนาดยา และแอปนี้ไม่ทราบขนาดยา เกณฑ์ขนาดของ aspirin ขนาดต่ำ: N/A ไม่มีแหล่งอ้างอิง ถ้าเป็น NSAID ตัวอื่นจะขึ้นเป็นการเตือนสีแดง',
  triple:'Triple whammy: NSAID + ACE inhibitor หรือ ARB + ยาขับปัสสาวะ',
  tripleT:'ทั้งสามกลุ่มร่วมกันสัมพันธ์กับภาวะไตบาดเจ็บเฉียบพลันมากกว่ากลุ่มยาความดันที่ไม่มี NSAID (rate ratio 1.31, 95% CI 1.12–1.53; 1.82 ใน 30 วันแรก) (Lapi, BMJ 2013)',
  doubleT:'ยาสองในสามกลุ่ม (NSAID กับยาขับปัสสาวะ หรือกับ ACE inhibitor หรือ ARB): ในการศึกษาเดียวกันไม่พบว่าไตบาดเจ็บเพิ่มโดยรวม ส่วน diuretic + NSAID สูงสุดใน 30 วันแรก แต่ไม่มีนัยสำคัญทางสถิติ',
@@ -886,6 +888,8 @@ function card(d,rm){
 function classes(list){var c={};list.forEach(function(d){if(d.c)c[d.c]=1;});return c;}
 function flags(list){
   var c=classes(list),n=(c.nsaid?1:0)+(c.raas?1:0)+(c.diur?1:0),h='';
+  var ns=list.filter(function(d){return d.c==='nsaid';}),aspOnly=ns.length>0&&ns.every(function(d){return d.n==='Acetylsalicylic acid';});
+  if(c.nsaid&&c.raas&&c.diur&&aspOnly) return '<div class="alert"><b>'+esc(w('tripleAsp'))+'</b><span>'+esc(w('tripleAspT'))+'</span></div>';
   if(c.nsaid&&c.raas&&c.diur) h+='<div class="alert bad"><b>'+esc(w('triple'))+'</b><span>'+esc(w('tripleT'))+'</span></div>';
   else if(n===2&&c.nsaid) h+='<div class="alert"><b>'+esc(w('double'))+'</b><span>'+esc(w('doubleT'))+'</span></div>';
   if(h&&list.some(function(d){return d.n==='Acetylsalicylic acid';})) h=h.replace(/<\/span><\/div>$/,' '+esc(w('asp'))+'</span></div>');
