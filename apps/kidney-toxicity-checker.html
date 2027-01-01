@@ -697,7 +697,7 @@ en:{title:'Kidney Toxicity Checker',madeBy:'Made by',disc:'Decision support: doe
  clearDrugs:'Clear drugs',browseT:'All drugs in this app',
  vanNote:'The DIRIL rating is for oral vancomycin. The label lines below are from the injection label, which DIRIL did not rate.',
  sites:'Where it injures the kidney',siteBy:'grouping by Claude',siteNA:'no mechanism line in Table 1, StatPearls or the US label text.',s_pre:'Prerenal (less blood flow to the kidney)',s_atn:'Renal: tubular (ATN)',s_ain:'Renal: interstitial (AIN)',s_oth:'Renal: other (glomerular, vessel or muscle injury)',s_post:'Postrenal (blocked urine flow, crystals, stones)',
- brands:'Brands (US label and FDA NDC directory)',tbl:'Type of kidney damage (Ghane Shahrbaf and Assadi 2015, Table 1)',how:'How it injures the kidney (StatPearls)',m_hemo:'changes blood flow inside the glomerulus and so GFR',m_tub:'damages proximal tubule cells',m_ain:'acute interstitial nephritis',m_cin:'chronic interstitial nephritis',m_cryst:'crystals in the kidney',
+ brands:'Brands (US label and FDA NDC directory)',mims:'Look up in MIMS Thailand (link only, opens mims.com)',tbl:'Type of kidney damage (Ghane Shahrbaf and Assadi 2015, Table 1)',how:'How it injures the kidney (StatPearls)',m_hemo:'changes blood flow inside the glomerulus and so GFR',m_tub:'damages proximal tubule cells',m_ain:'acute interstitial nephritis',m_cin:'chronic interstitial nephritis',m_cryst:'crystals in the kidney',
  double:'Two of the three triple-whammy drug groups',asp:'Aspirin counts as an NSAID here, as in the study\u2019s drug list.',bN:'Nephrotoxic in DIRIL',bO:'Non-nephrotoxic in DIRIL',bX:'Not in DIRIL',
  nNote:'FDA DIRIL lists this oral drug as causing drug-induced renal injury. DIRIL does not say how or how often.',
  oNote:'FDA DIRIL lists this oral drug as non-nephrotoxic. That is not proof of safety in a patient with weak kidneys.',
@@ -778,7 +778,7 @@ th:{title:'Kidney Toxicity Checker',madeBy:'จัดทำโดย',disc:'เ�
  clearDrugs:'ล้างรายการยา',browseT:'ยาทั้งหมดในแอปนี้',
  vanNote:'ระดับใน DIRIL เป็นของ vancomycin ชนิดรับประทาน ข้อความฉลากด้านล่างมาจากฉลากยาฉีด ซึ่ง DIRIL ไม่ได้จัดระดับ',
  sites:'ตำแหน่งที่ทำให้ไตบาดเจ็บ',siteBy:'จัดกลุ่มโดย Claude',siteNA:'ไม่มีข้อความกลไกใน Table 1, StatPearls หรือข้อความฉลากสหรัฐ',s_pre:'ก่อนไต (เลือดไปเลี้ยงไตลดลง)',s_atn:'ที่ไต: หลอดไต (ATN)',s_ain:'ที่ไต: เนื้อเยื่อระหว่างหลอดไต (AIN)',s_oth:'ที่ไต: อื่น ๆ (glomerulus หลอดเลือด หรือกล้ามเนื้อ)',s_post:'หลังไต (ปัสสาวะไหลออกไม่ได้ ผลึก นิ่ว)',
- brands:'ชื่อการค้า (ฉลากสหรัฐฯ และ FDA NDC)',tbl:'ชนิดของการบาดเจ็บต่อไต (Ghane Shahrbaf and Assadi 2015, Table 1)',how:'กลไกที่ทำให้ไตบาดเจ็บ (StatPearls)',m_hemo:'เปลี่ยนการไหลเวียนเลือดในไตส่วน glomerulus จึงเปลี่ยน GFR',m_tub:'ทำลายเซลล์ proximal tubule',m_ain:'acute interstitial nephritis',m_cin:'chronic interstitial nephritis',m_cryst:'ตกผลึกในไต',
+ brands:'ชื่อการค้า (ฉลากสหรัฐฯ และ FDA NDC)',mims:'ค้นใน MIMS Thailand (ลิงก์เท่านั้น เปิด mims.com)',tbl:'ชนิดของการบาดเจ็บต่อไต (Ghane Shahrbaf and Assadi 2015, Table 1)',how:'กลไกที่ทำให้ไตบาดเจ็บ (StatPearls)',m_hemo:'เปลี่ยนการไหลเวียนเลือดในไตส่วน glomerulus จึงเปลี่ยน GFR',m_tub:'ทำลายเซลล์ proximal tubule',m_ain:'acute interstitial nephritis',m_cin:'chronic interstitial nephritis',m_cryst:'ตกผลึกในไต',
  double:'ยาสองในสามกลุ่มของ triple whammy',asp:'ในที่นี้นับ aspirin เป็น NSAID ตามรายชื่อยาในการศึกษา',bN:'Nephrotoxic ใน DIRIL',bO:'Non-nephrotoxic ใน DIRIL',bX:'ไม่อยู่ใน DIRIL',
  nNote:'FDA DIRIL จัดยารับประทานนี้ว่าทำให้ไตบาดเจ็บจากยา แต่ไม่ได้ระบุกลไกหรือความถี่',
  oNote:'FDA DIRIL จัดยารับประทานนี้ว่าไม่เป็นพิษต่อไต ซึ่งไม่ได้แปลว่าปลอดภัยในผู้ป่วยที่ไตทำงานลดลง',
@@ -932,7 +932,7 @@ function sites(d){
 }
 function card(d,rm){
   return '<div class="card" data-k="'+d.k+'"><div class="card-h"><div><b>'+esc(d.n)+'</b>'+(d.b?'<br><small>'+esc(w('brands'))+': '+esc(d.b)+'</small>':'')+'<br>'+badge(d)+'</div>'+(rm?'<button type="button" class="x" data-rm="'+esc(d.n)+'" aria-label="'+esc(w('remove'))+' '+esc(d.n)+'">×</button>':'')+'</div>'+
-   '<p class="note">'+esc(w({n:'nNote',o:'oNote',x:'xNote'}[d.k]))+'</p>'+(d.n==='Vancomycin'?'<p class="note"><b>'+esc(w('vanNote'))+'</b></p>':'')+sites(d)+(d.t.length?'<p class="note"><b>'+esc(w('tbl'))+':</b> '+d.t.map(function(x){return esc((x[0]?x[0]+': ':'')+x[1]);}).join('; ')+'</p>':'')+(d.m.length?'<p class="note"><b>'+esc(w('how'))+':</b> '+esc(d.m.map(function(k){return w('m_'+k);}).join('; '))+'</p>':'')+labelHtml(d)+'</div>';
+   '<p class="note">'+esc(w({n:'nNote',o:'oNote',x:'xNote'}[d.k]))+'</p>'+(d.n==='Vancomycin'?'<p class="note"><b>'+esc(w('vanNote'))+'</b></p>':'')+sites(d)+(d.t.length?'<p class="note"><b>'+esc(w('tbl'))+':</b> '+d.t.map(function(x){return esc((x[0]?x[0]+': ':'')+x[1]);}).join('; ')+'</p>':'')+(d.m.length?'<p class="note"><b>'+esc(w('how'))+':</b> '+esc(d.m.map(function(k){return w('m_'+k);}).join('; '))+'</p>':'')+labelHtml(d)+'<p class="note"><a href="https://www.mims.com/thailand/drug/semanticsearch?q='+encodeURIComponent(d.n)+'" target="_blank" rel="noopener">'+esc(w('mims'))+' \u2197</a></p></div>';
 }
 function classes(list){var c={};list.forEach(function(d){if(d.c)c[d.c]=1;});return c;}
 function flags(list){
