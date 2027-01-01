@@ -14,7 +14,7 @@ const COLOURS = { teal: '#0f766e', emerald: '#047857', rose: '#be123c', sky: '#0
 // lib: rules for inside the library, where the app's buttons are in the top bar.
 const react = (over, up = 40) => ({ head: 'header.mb-3', over, up, wide: 768 });
 const LAYOUT = {
-  'bronchodilator': react('header.mb-3~div.absolute,header.mb-3+*~div.absolute,div.absolute.top-0.right-0'),
+  'bronchodilator': { ...react('header.mb-3~div.absolute,header.mb-3+*~div.absolute,div.absolute.top-0.right-0'), wide: 1024 }, // its long title runs under the buttons below this
   'anti-arrhythmics': react('div.absolute.top-3.right-3,div.absolute[class*="top-3"]'),
   'ht-guide': react('#ht-list-page>div.absolute.top-0'),
   'diuretics': react('#main-app-container>div.absolute.top-0'),
@@ -30,7 +30,7 @@ const LAYOUT = {
   'toxicology-guide': react('div.absolute.top-0.right-0'),
   'genes-finder': react('div.absolute.top-0.right-0'),
   'thyroid-guide': { head: 'header.mast', over: '.topctl', up: 40, wide: 768 },
-  'cvs-exam': { head: 'header.app-header', over: '.top-controls', up: 46 },
+  'cvs-exam': { head: 'header.app-header', over: '.top-controls', up: 46, wide: 640, narrow: 1, css: '@media (min-width:640px){.top-controls{margin-top:16px!important}header.app-header{padding-right:340px!important}.bt-lib header.app-header{padding-right:64px!important}}' },
   'warfarin': { head: '.top>.tp-id', over: '.top>.tp-pills', up: 52, pad: 4, css: '.top>.tp-pills{order:-1;flex:1 0 100%;justify-content:flex-end}', lib: '.top>.tp-pills{display:none!important}' },
   'dld-guide': { head: 'header.mb-3', css: 'header.mb-3{margin:8px 8px 12px!important;width:calc(100% - 16px)!important}' },
   'opiod-dose': { head: 'div.flex.items-start.justify-between:has(>header)' },
@@ -77,7 +77,7 @@ if (!L.own) {
     `${h('h1>svg,h1>img')}{display:none}`);
 }
 if (L.over) rules.push(
-  `${L.over}{z-index:5}`, `${L.over.split(',').map((s) => s + ':not(.absolute):not(.topctl)').join(',')}{position:relative}`,
+  `${L.over}{z-index:5}`, ...(L.narrow ? [`@media (max-width:${L.wide - 1}px){${L.over}{position:relative}}`] : [`${L.over.split(',').map((s) => s + ':not(.absolute):not(.topctl)').join(',')}{position:relative}`]),
   `${H}{margin-top:-${L.up}px!important;padding-top:${L.up + (L.pad === undefined ? 14 : L.pad)}px!important}`,
   `${L.over}{margin-top:8px!important;padding-right:10px!important}`,
   ...(L.wide ? [`@media (min-width:${L.wide}px){${H}{margin-top:0!important;padding-top:14px!important}${L.over}{margin-top:12px!important;padding-right:12px!important}}`] : []),
