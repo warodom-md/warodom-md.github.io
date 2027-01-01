@@ -19,6 +19,7 @@ window.MED = {
       ['warfarin', '💊', 'Warfarin', '/Warfarin_Guide/warfarin-planner.html', { en: 'Warfarin dosing by INR', th: 'ปรับขนาดยา warfarin ตามค่า INR' }],
       ['diuretics', '💊', 'Diuretics', '/Diuretics_Guide/diuretic-guide.html', { en: '24 diuretics at the bedside', th: 'ข้อมูลยาขับปัสสาวะ 24 ชนิด' }],
       ['anti-arrhythmics', '💊', 'Anti-Arrhythmics', '/Antiarrhythmic_Guide/antiarrhythmic-guide.html', { en: '27 antiarrhythmic and related drugs', th: 'ยาหัวใจเต้นผิดจังหวะ 27 ชนิด' }],
+      ['qt-drug-checker', '💊', 'QT Drug Checker', 'apps/qt-drug-checker.html', { en: 'QT-prolonging drugs, QTc and risk score', th: 'ยาที่ทำให้ QT ยาว QTc และคะแนนความเสี่ยง', beta: true }],
       ['ht-guide', '💚', 'HT Guide', '/HT_Guide/ht-guide.html', { en: 'Hypertension, Thai guideline 2024', th: 'ความดันโลหิตสูง แนวทางไทย 2567', at: 'ncd' }]
     ]],
     ['chest', '🫁', 'CHEST', [
@@ -165,6 +166,7 @@ MED.prefs = {
   'travel-med-guide': ['travel-medicine-theme'],
   'kidney-dose-helper': ['kd-theme', 'kd-lang'],
   'kidney-toxicity-checker': ['kt-theme', 'kt-lang'],
+  'qt-drug-checker': ['qt-theme', 'qt-lang'],
   'ons-guide': ['enteral-theme'],
   'blood-products': ['bpg-theme'],
   'rheuma-guide': ['rheum-theme'],
@@ -178,6 +180,9 @@ MED.prefs = {
 // Each app keeps its own. Raise the version with each change people can see; one entry a day.
 // The library finds out by itself that a newer version is online (hub.js), so this is only for reading.
 MED.log = [
+  { v: '1.1.5', date: '2027-01-01',
+    en: ['New app in CARDIO: QT Drug Checker. It checks a drug list against a published QT-risk table and the wording of US drug labels, corrects the QT by four formulas, and gives the Tisdale risk score and next steps (beta).'],
+    th: ['แอปใหม่ในหมวด CARDIO: QT Drug Checker ตรวจรายการยากับตารางความเสี่ยง QT ที่ตีพิมพ์และถ้อยคำในฉลากยาสหรัฐฯ คำนวณ QTc สี่สูตร และให้ Tisdale risk score พร้อมขั้นต่อไป (เบต้า)'] },
   { v: '1.1.4', date: '2026-12-31',
     en: ['The dark mode and language buttons inside an app are hidden again, as the top bar has them. The top bar also changes the open app again.',
       'Single apps are no longer offered for install. Install on the home page adds MED Library, and goes once it is installed.',
@@ -319,6 +324,7 @@ MED.words = {
   'tb-guide': 'tuberculosis rifampicin isoniazid pyrazinamide ethambutol mdr',
   'hiv-guide': 'antiretroviral arv art prep pep aids cd4 opportunistic dolutegravir เอดส์ ยาต้านไวรัส',
   'travel-med-guide': 'malaria yellow fever altitude rabies typhoid diarrhea diarrhoea dengue มาลาเรีย ท้องเสีย',
+  'qt-drug-checker': 'qt interval prolongation qtc torsades torsade de pointes long qt syndrome ecg ekg drug induced haloperidol ondansetron amiodarone sotalol methadone azithromycin citalopram tisdale bazett fridericia ยา คิวทียาว หัวใจเต้นผิดจังหวะ',
   'kidney-toxicity-checker': 'nephrotoxic nephrotoxicity drug induced kidney injury aki creatinine rising diril kdigo triple whammy nsaid ace inhibitor arb diuretic vancomycin gentamicin contrast ยา พิษต่อไต ไตบาดเจ็บเฉียบพลัน ครีเอตินีน',
   'kidney-dose-helper': 'renal dosing dose adjustment creatinine clearance cockcroft-gault egfr ckd ckd-epi hemodialysis haemodialysis dialysis crrt cvvh cvvhd cvvhdf sled antibiotic cefepime co-trimoxazole acyclovir vancomycin digoxin levofloxacin gentamicin nitrofurantoin penicillin sacubitril valsartan entresto lixisenatide glipizide glibenclamide glyburide pioglitazone acarbose gliclazide vildagliptin gemigliptin repaglinide mitiglinide miglitol diabetes tuberculosis tb rifampicin rifampin antifungal antiviral hiv bictegravir biktarvy atovaquone proguanil malarone durlobactam enmetazobactam roxithromycin rifaximin fidaxomicin lincomycin chloramphenicol tetracycline fusidic acid fucidin gemifloxacin ceftibuten cefradine cephradine cefoperazone sultamicillin unasyn temocillin pivmecillinam sulopenem gepotidacin methenamine lefamulin quinupristin dalfopristin rifapentine ethionamide opioid morphine codeine fentanyl oxycodone pethidine meperidine nsaid ibuprofen naproxen diclofenac ketorolac celecoxib etoricoxib methotrexate cyclophosphamide cisplatin carboplatin baclofen pyridostigmine magnesium potassium chloride kcl iron chelator deferasirox deferiprone deferoxamine desferrioxamine nitroprusside procainamide flecainide prothionamide aminosalicylic pas clofazimine amlodipine norvasc metoprolol carvedilol omeprazole losec phenytoin dilantin valproate valproic depakine clopidogrel plavix aspirin asa diuretic furosemide lasix hydrochlorothiazide hctz chlorthalidone chlortalidone indapamide amiloride acetazolamide losartan captopril perindopril hydralazine methyldopa statin simvastatin atorvastatin pravastatin pitavastatin gemfibrozil cetirizine heparin warfarin azathioprine mycophenolate benzbromarone phenobarbital midazolam rocuronium paracetamol acetaminophen วัณโรค เบาหวาน ปรับขนาดยา ไต ไตวาย ไตเรื้อรัง ฟอกเลือด',
   'ons-guide': 'tube feeding malnutrition protein calorie kcal โปรตีน พลังงาน',
@@ -340,6 +346,6 @@ MED.filters = {
 };
 MED.homeOrder = MED.filters.acute.concat(MED.filters.medicine, MED.filters.special); // order of the topic cards on the home page
 MED.kinds = {
-  tool: ['anaphylaxis', 'cardio-helper', 'warfarin', 'rr-counter', 'o2-venturi-magic-box', 'dili-timeline', 'bac-calculator', 'genogram-maker', 'opiod-dose', 'kidney-dose-helper', 'kidney-toxicity-checker', 'time-of-death', 'neuro-localizer', 'blood-gas'],
+  tool: ['qt-drug-checker', 'anaphylaxis', 'cardio-helper', 'warfarin', 'rr-counter', 'o2-venturi-magic-box', 'dili-timeline', 'bac-calculator', 'genogram-maker', 'opiod-dose', 'kidney-dose-helper', 'kidney-toxicity-checker', 'time-of-death', 'neuro-localizer', 'blood-gas'],
   sim: ['ekg-simulator', 'icd-simulator', 'gait-simulator', 'pacemaker-simulator', 'ventilator-simulator']
 };

@@ -33,6 +33,9 @@ jobs:
       - name: Kidney Toxicity Checker test
         if: ${{ !cancelled() }}
         run: node tools/test-kidney-toxicity.js
+      - name: QT Drug Checker test
+        if: ${{ !cancelled() }}
+        run: node tools/test-qt-checker.js
       - name: Install pages and sitemap match apps.js
         if: ${{ !cancelled() }}
         run: |
