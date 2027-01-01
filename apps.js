@@ -113,7 +113,7 @@ window.MED = {
 // Apps that can be installed by themselves, from the Install button shown when they are open.
 // After a change here run: node tools/install-pages.js
 MED.installable = [
-  'cardio/cvs-exam', 'cardio/ekg-simulator', 'cardio/cardio-helper', 'cardio/warfarin', 'cardio/diuretics', 'cardio/anti-arrhythmics',
+  'cardio/cvs-exam', 'cardio/ekg-simulator', 'cardio/cardio-helper', 'cardio/warfarin', 'cardio/diuretics', 'cardio/anti-arrhythmics', 'cardio/qt-drug-checker',
   'chest/bronchodilator', 'chest/rr-counter', 'chest/o2-venturi-magic-box', 'chest/icd-simulator',
   'ncd/adult-dz-screening', 'ncd/osa-guide', 'ncd/ht-guide',
   'endocrine/dm-guide', 'endocrine/dld-guide', 'endocrine/thyroid-guide',
