@@ -14,6 +14,8 @@ root address, because a service worker covers only the addresses below its own.
   address range of an installed one. Keep the page of an app that moves to another group: installed icons still open it.
 - Donate, feedback, language and dark mode are in the top bar. While an app is open there, `hub.js` hides the app's own buttons
   and presses the last two itself. It finds them by their labels ("Support this ...", "Send feedback ...", "Dark mode", "ไทย" / "EN"), so keep such labels in a new app.
+- `tint-install.js`: gives each app's title header the colour of its topic (`MED.tints`) and its icon (`icons.js`). For a new
+  app, or a new colour or icon: `node tint-install.js <app.html> app=<slug>`, also in its source shell; add the slug to `LAYOUT` first.
 - `library.js`, `library-install.js`: people reach the apps only inside the library. Each app carries this script, which sends its own address
   (`/Warfarin_Guide/warfarin-planner.html`) to its page here. For a new app: `node library-install.js <app.html> path=cardio/warfarin`, also in its source shell.
 - `MED.log` in `apps.js` is the version number and update log of the library, shown at the bottom of the home page. Installed apps
