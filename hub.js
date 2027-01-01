@@ -469,9 +469,11 @@
   function own(d) { // find and hide them; again after the app has drawn its header anew
     var o = d.medlib, held = function (b) { return b.isConnected && b.hasAttribute('data-in-bar'); };
     if (o && held(o.theme) && (!o.lang || held(o.lang))) return o;
-    var theme = [].filter.call(d.querySelectorAll('button'), function (b) {
-      return THEME.test(b.getAttribute('aria-label') + ' ' + b.title) && b.textContent.trim().length < 3 && (b.getClientRects().length || held(b));
-    })[0], tongue = null, up, i;
+    var found = [].filter.call(d.querySelectorAll('button'), function (b) {
+      return THEME.test(b.getAttribute('aria-label') + ' ' + b.title) && b.textContent.trim().length < 3;
+    });
+    // one that shows, if there is one; some apps hide their whole row of buttons in here (Warfarin), which can still be pressed
+    var theme = found.filter(function (b) { return b.getClientRects().length || held(b); })[0] || found[0], tongue = null, up, i;
     if (!theme) return null;
     for (up = theme.parentElement, i = 0; up && !tongue && i < 4; up = up.parentElement, i++) // beside it, not a TH chip further down
       tongue = [].filter.call(up.querySelectorAll('button'), function (b) { return TONGUE.test(b.textContent.trim()); })[0] || null;
