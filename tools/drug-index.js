@@ -1,7 +1,9 @@
 // Which apps include each drug, for drugs.js, used by the search in hub.js. tools/collect.js runs this with the text of every app.
-// A drug counts for an app when its name is there at least MIN times. Most mentions first, with less weight in a long app.
+// A drug counts for an app when its name is there at least MIN times. Most mentions first, with less weight in a long app; LAST apps after the rest.
 // Add a name to NAMES to make it searchable.
 const MIN = 3;
+// These list drugs for their side effects and give no dose, so the search shows them after every other app that has the drug.
+const LAST = ['dili-timeline', 'kidney-toxicity-checker', 'qt-drug-checker'];
 
 const NAMES = `
 amlodipine nifedipine felodipine lercanidipine manidipine nicardipine diltiazem verapamil
@@ -43,7 +45,7 @@ module.exports = (texts) => {
   const weight = (s, d) => count[s][d] / Math.sqrt(count[s].all);
   const lines = [], none = [];
   [...new Set(NAMES)].sort().forEach((d) => {
-    const at = slugs.filter((s) => (count[s][d] || 0) >= MIN).sort((a, b) => weight(b, d) - weight(a, d));
+    const at = slugs.filter((s) => (count[s][d] || 0) >= MIN).sort((a, b) => LAST.includes(a) - LAST.includes(b) || weight(b, d) - weight(a, d));
     if (at.length) lines.push(`  ${d}: '${at.join(' ')}'`); else none.push(d);
   });
   return { lines, none };
