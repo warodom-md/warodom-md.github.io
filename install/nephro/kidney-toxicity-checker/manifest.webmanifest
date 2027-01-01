@@ -1,0 +1,33 @@
+{
+  "id": "/nephro/kidney-toxicity-checker",
+  "name": "Kidney Toxicity Checker",
+  "short_name": "Kidney Toxicity Checker",
+  "description": "Is a drug behind the rising creatinine?. From MED Library by Mark_Antonee.",
+  "start_url": "/nephro/kidney-toxicity-checker",
+  "scope": "/nephro/kidney-toxicity-checker",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#ffffff",
+  "categories": [
+    "medical",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

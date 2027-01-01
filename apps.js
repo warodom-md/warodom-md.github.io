@@ -121,7 +121,7 @@ MED.installable = [
   'icu/blood-gas', 'icu/iv-fluids', 'icu/procedures',
   'neuro/gait-simulator',
   'id/adult-vaccine', 'id/pathogen-map', 'id/tb-guide', 'id/hiv-guide', 'id/travel-med-guide',
-  'nephro/kidney-dose-helper',
+  'nephro/kidney-dose-helper', 'nephro/kidney-toxicity-checker',
   'toxico/toxicology-guide',
   'nutrition/ons-guide',
   'hemato/blood-products',
