@@ -1,7 +1,7 @@
 {
   "id": "/gi/dili-timeline",
-  "name": "DILI Timeline",
-  "short_name": "DILI Timeline",
+  "name": "DILI Checker",
+  "short_name": "DILI Checker",
   "description": "Drug-induced liver injury work-up. From MED Library by Mark_Antonee.",
   "start_url": "/gi/dili-timeline",
   "scope": "/gi/dili-timeline",
