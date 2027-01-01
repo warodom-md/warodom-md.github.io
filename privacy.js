@@ -22,7 +22,7 @@ MED.privacy = {
         '<p>Your browser keeps these. They are not sent to MED Library:</p>',
         '<ul><li>your answer about visit counting, language, dark mode, favourites, recent apps and your last 5 searches</li><li>copies of the apps, so they open offline</li><li>settings and saved items in each app</li></ul>',
         '<p>Some apps also keep what you enter, so it is still there next time:</p>',
-        '<ul><li><b>DILI Timeline:</b> the whole case, including the case or patient ID. “Clear case” removes it.</li><li><b>OSA Guide:</b> the answers and measurements. “New patient” removes them.</li><li><b>Genogram Maker:</b> the drawing, until you close the tab. If you turn on “Recover unsaved work”, a copy stays on the device until you save the drawing, or until the app is opened after 7 days.</li></ul>',
+        '<ul><li><b>DILI Checker:</b> the whole case, including the case or patient ID. “Clear case” removes it.</li><li><b>OSA Guide:</b> the answers and measurements. “New patient” removes them.</li><li><b>Genogram Maker:</b> the drawing, until you close the tab. If you turn on “Recover unsaved work”, a copy stays on the device until you save the drawing, or until the app is opened after 7 days.</li></ul>',
         '<p>On a shared computer, clear the case before you leave. To remove everything, clear the data for this site in your browser.</p>']],
       ['Other services', [
         '<p>These receive your IP address and basic browser details when your browser loads something from them:</p>',
@@ -57,7 +57,7 @@ MED.privacy = {
         '<p>เบราว์เซอร์ของคุณเก็บข้อมูลต่อไปนี้ไว้ โดยไม่ส่งมาที่ MED Library:</p>',
         '<ul><li>คำตอบเรื่องการนับการเข้าชม ภาษา โหมดมืด รายการโปรด แอปที่เปิดล่าสุด และคำค้นหา 5 รายการล่าสุด</li><li>สำเนาของแอป เพื่อให้เปิดแบบออฟไลน์ได้</li><li>การตั้งค่าและรายการที่บันทึกไว้ในแต่ละแอป</li></ul>',
         '<p>บางแอปเก็บข้อมูลที่คุณกรอกไว้ด้วย เพื่อให้ใช้ต่อได้ในครั้งถัดไป:</p>',
-        '<ul><li><b>DILI Timeline:</b> ข้อมูลทั้งเคส รวมถึงรหัสเคสหรือรหัสผู้ป่วย กด “Clear case” เพื่อลบ</li><li><b>OSA Guide:</b> คำตอบและค่าที่วัดได้ กด “ผู้ป่วยใหม่” เพื่อลบ</li><li><b>Genogram Maker:</b> แผนผังจะอยู่จนกว่าคุณจะปิดแท็บ หากเปิด “กู้คืนงานที่ยังไม่บันทึก” สำเนาจะอยู่ในเครื่องจนกว่าคุณจะบันทึกแผนผังลงไฟล์ หรือจนกว่าจะเปิดแอปอีกครั้งหลังครบ 7 วัน</li></ul>',
+        '<ul><li><b>DILI Checker:</b> ข้อมูลทั้งเคส รวมถึงรหัสเคสหรือรหัสผู้ป่วย กด “Clear case” เพื่อลบ</li><li><b>OSA Guide:</b> คำตอบและค่าที่วัดได้ กด “ผู้ป่วยใหม่” เพื่อลบ</li><li><b>Genogram Maker:</b> แผนผังจะอยู่จนกว่าคุณจะปิดแท็บ หากเปิด “กู้คืนงานที่ยังไม่บันทึก” สำเนาจะอยู่ในเครื่องจนกว่าคุณจะบันทึกแผนผังลงไฟล์ หรือจนกว่าจะเปิดแอปอีกครั้งหลังครบ 7 วัน</li></ul>',
         '<p>หากใช้คอมพิวเตอร์ร่วมกับผู้อื่น โปรดล้างข้อมูลเคสก่อนออก หากต้องการลบทั้งหมด ให้ล้างข้อมูลของเว็บไซต์นี้ในเบราว์เซอร์</p>']],
       ['บริการอื่นที่เกี่ยวข้อง', [
         '<p>บริการเหล่านี้ได้รับ IP address และข้อมูลพื้นฐานของเบราว์เซอร์ เมื่อเบราว์เซอร์ของคุณโหลดข้อมูลจากบริการนั้น:</p>',

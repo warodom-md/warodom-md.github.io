@@ -211,6 +211,7 @@ h2.sec{margin:28px 2px 12px;font-size:20px}
 #gift img{width:min(100%,280px);height:auto;padding:6px;border:1px solid var(--line);border-radius:12px;background:#fff}
 #donate svg{color:#f43f5e}
 #release{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px}
+.made{color:var(--soft);font-size:12px;font-weight:600;text-align:center;margin-top:10px}
 #version{color:var(--soft);font-size:12px}
 #version::before{content:"";width:7px;height:7px;border-radius:50%;background:#10b981}
 #privacy{color:var(--soft);font-size:12px}

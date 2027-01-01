@@ -1,7 +1,9 @@
 // Which apps include each drug, for drugs.js, used by the search in hub.js. tools/collect.js runs this with the text of every app.
-// A drug counts for an app when its name is there at least MIN times. Most mentions first, with less weight in a long app.
+// A drug counts for an app when its name is there at least MIN times. Most mentions first, with less weight in a long app; LAST apps after the rest.
 // Add a name to NAMES to make it searchable.
 const MIN = 3;
+// These list drugs for their side effects and give no dose, so the search shows them after every other app that has the drug.
+const LAST = ['dili-timeline', 'kidney-toxicity-checker', 'qt-drug-checker'];
 
 const NAMES = `
 amlodipine nifedipine felodipine lercanidipine manidipine nicardipine diltiazem verapamil
@@ -31,6 +33,7 @@ tobramycin plazomicin cloxacillin dicloxacillin nafcillin oxacillin benzathine c
 roxithromycin fidaxomicin lincomycin chloramphenicol tetracycline fusidic gemifloxacin ceftibuten cefradine sultamicillin temocillin pivmecillinam sulopenem gepotidacin methenamine lefamulin quinupristin aminosalicylic
 ketorolac cisplatin carboplatin baclofen pyridostigmine deferasirox deferiprone deferoxamine
 cetirizine benzbromarone
+abiraterone ajmaline albuterol alfuzosin amifampridine amisulpride anagrelide apomorphine aprepitant arsenic asenapine atomoxetine azimilide bicalutamide boceprevir bosutinib brompendol buserelin cabozantinib ceritinib chlorpromazine cibenzoline citalopram clomipramine clozapine crizotinib dasatinib daunorubicin degarelix deutetrabenazine dexmedetomidine dolasetron domperidone doxepin doxorubicin droperidol encorafenib enzalutamide epirubicin eribulin escitalopram fingolimod fluoxetine flutamide fluvoxamine foscarnet fosphenytoin gatifloxacin gilteritinib goserelin halofantrine histrelin hydroquinidine hydroxyzine idarubicin iloperidone imipramine inotuzumab isoflurane ivosidenib ketanserin ketoconazole lapatinib lenvatinib leuprolide levomepromazine lofexidine mesoridazine mifepristone mirtazapine nilotinib nilutamide nortriptyline olanzapine osimertinib oxaliplatin oxytocin ozanimod paliperidone panobinostat paroxetine pasireotide pazopanib pentamidine pimavanserin pimozide piperaquine pitolisant ponatinib quetiapine quinine quizartinib ribociclib romidepsin saquinavir selpercatinib sertindole sertraline sevoflurane sildenafil siponimod sorafenib sparfloxacin spiramycin sulpiride sultopride sunitinib telaprevir telithromycin terlipressin tetrabenazine thioridazine tizanidine tolterodine toremifene triptorelin valbenazine vandetanib vardenafil vemurafenib vinflunine ziprasidone zotepine zuclopentixol
 `.trim().split(/\s+/);
 
 // texts: { app slug: the text of its files }
@@ -43,7 +46,7 @@ module.exports = (texts) => {
   const weight = (s, d) => count[s][d] / Math.sqrt(count[s].all);
   const lines = [], none = [];
   [...new Set(NAMES)].sort().forEach((d) => {
-    const at = slugs.filter((s) => (count[s][d] || 0) >= MIN).sort((a, b) => weight(b, d) - weight(a, d));
+    const at = slugs.filter((s) => (count[s][d] || 0) >= MIN).sort((a, b) => LAST.includes(a) - LAST.includes(b) || weight(b, d) - weight(a, d));
     if (at.length) lines.push(`  ${d}: '${at.join(' ')}'`); else none.push(d);
   });
   return { lines, none };

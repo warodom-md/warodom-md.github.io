@@ -39,7 +39,7 @@ window.MED = {
       ['thyroid-guide', '🟡', 'Thyroid Guide', '/Thyroid_Guide/thyroid-guide.html', { en: 'Read tests, adjust thyroid drugs', th: 'แปลผลตรวจไทรอยด์และปรับยา' }]
     ]],
     ['gi', STOMACH, 'GI', [
-      ['dili-timeline', '💊', 'DILI Timeline', '/DILI_Timeline/dili-timeline.html', { en: 'Drug-induced liver injury work-up', th: 'ประเมินภาวะตับบาดเจ็บจากยา' }]
+      ['dili-timeline', '💊', 'DILI Checker', '/DILI_Timeline/dili-timeline.html', { en: 'Drug-induced liver injury work-up', th: 'ประเมินภาวะตับบาดเจ็บจากยา' }]
     ]],
     ['icu', '📈', 'ICU', [
       ['blood-gas', '🩸', 'Blood Gas', 'apps/blood-gas.html', { en: 'Acid-base disorder and anion gap', th: 'แปลผลกรด-ด่างและ anion gap', beta: true }],
@@ -311,7 +311,7 @@ MED.words = {
   'dm-guide': 'insulin metformin hba1c a1c sglt2 glp-1 hypoglycemia dka อินซูลิน น้ำตาล',
   'dld-guide': 'dyslipidemia statin cholesterol ldl triglyceride atorvastatin stroke คอเลสเตอรอล โรคหลอดเลือดสมอง',
   'thyroid-guide': 'tsh levothyroxine methimazole hyperthyroid hypothyroid graves',
-  'dili-timeline': 'hepatitis alt rucam jaundice ตับอักเสบ',
+  'dili-timeline': 'dili timeline liver injury hepatitis alt rucam jaundice ตับอักเสบ',
   'anaphylaxis': 'adrenaline epinephrine allergy allergic reaction anaphylactic shock urticaria antivenom แพ้รุนแรง แพ้ยา ลมพิษ',
   'blood-gas': 'abg vbg arterial venous blood gas acid base acidosis alkalosis winter delta ph pco2 bicarbonate กรดด่าง ก๊าซในเลือด',
   'bac-calculator': 'ethanol blood alcohol standard drink beer driving เหล้า เบียร์ สุรา เมา',
