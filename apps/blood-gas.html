@@ -571,7 +571,7 @@ input[aria-invalid=true]{border-color:var(--bad);background:var(--bad-wash)}
       <div class="tools">
         <button type="button" class="pill-btn" id="langBtn"></button>
         <button type="button" class="zth" id="themeBtn" aria-label="Dark mode" title="Dark mode"></button>
-        <button type="button" class="zcl-ver" id="verBtn">v1.0.0</button>
+        <button type="button" class="zcl-ver" id="verBtn">v1.0.1</button>
       </div>
     </div>
     <p class="byline"><span data-t="madeBy"></span> <b>Warodom Phaenthong, M.D.</b></p>
@@ -668,7 +668,7 @@ input[aria-invalid=true]{border-color:var(--bad);background:var(--bad-wash)}
 <div class="zcl-modal" id="log" hidden role="dialog" aria-modal="true" aria-labelledby="logTitle">
   <div class="zcl-sheet">
     <header><h2 id="logTitle" data-t="logTitle"></h2><button type="button" class="zth" id="logX" aria-label="Close">✕</button></header>
-    <div class="body"><h3>v1.0.0 · 2026-12-27</h3><ul id="logList"></ul></div>
+    <div class="body"><h3>v1.0.1 · 2027-01-01</h3><ul id="logNew"></ul><h3>v1.0.0 · 2026-12-27</h3><ul id="logList"></ul></div>
   </div>
 </div>
 
@@ -693,7 +693,7 @@ en:{title:'Blood Gas Interpreter',madeBy:'Made by',disc:'Decision support: check
   cvc:'ScvO₂ is from a central line (superior vena cava). It is not the same as mixed venous SvO₂.',
   o2er:'Estimated extraction (SaO₂ − ScvO₂) / SaO₂',o2erNote:'Rough guide only: one perioperative trial aimed below 27%, and another review says ScvO₂ cannot give whole-body extraction.',estAbg:'Estimated ABG range (average differences; one patient can fall outside)',unsure:'No disorder is certain.',example:'Example: metabolic acidosis',example2:'Example: chronic hypercapnia',clear:'Clear',
   working:'Working',causes:'Causes to think about',sources:'Sources',agNormal:'Your lab’s normal anion gap (upper)',logTitle:'Update log',
-  log:['First version: acid-base disorder, compensation, anion gap, albumin correction and delta gap.','ABG / VBG switch: a peripheral venous gas is converted to estimated arterial values.','Shock guide, on its own button: SaO₂, ScvO₂ and CO₂ gap, with a flowchart that lights up the patient’s path.'],
+  logNew:['The title header now has a soft colour for the app’s topic.'],log:['First version: acid-base disorder, compensation, anion gap, albumin correction and delta gap.','ABG / VBG switch: a peripheral venous gas is converted to estimated arterial values.','Shock guide, on its own button: SaO₂, ScvO₂ and CO₂ gap, with a flowchart that lights up the patient’s path.'],
   need:'Enter pH, PaCO₂ and HCO₃⁻.',range:'Check this value: {0} is outside the range that can be read.',
   result:'Result',none:'No acid-base disorder found by these cut-offs.',misfit:'These values do not fit together. Check the sample and the numbers.',
   noAg:'Add Na⁺ and Cl⁻ for the anion gap.',noAlb:'No albumin entered: the anion gap is not corrected.',
@@ -719,7 +719,7 @@ th:{title:'Blood Gas Interpreter',madeBy:'จัดทำโดย',disc:'เป
   cvc:'ScvO₂ ได้จากสายสวนหลอดเลือดดำส่วนกลาง (superior vena cava) ไม่เท่ากับ mixed venous SvO₂',
   o2er:'ค่าการสกัดออกซิเจนโดยประมาณ (SaO₂ − ScvO₂) / SaO₂',o2erNote:'ใช้เป็นแนวทางคร่าว ๆ: การศึกษาช่วงผ่าตัดหนึ่งตั้งเป้าต่ำกว่า 27% แต่บทความอีกฉบับระบุว่า ScvO₂ ใช้คำนวณการสกัดออกซิเจนทั้งร่างกายไม่ได้',estAbg:'ช่วงค่า ABG โดยประมาณ (จากค่าต่างเฉลี่ย ผู้ป่วยบางรายอาจอยู่นอกช่วง)',unsure:'ยังไม่มีความผิดปกติที่แน่ชัด',example:'ตัวอย่าง: metabolic acidosis',example2:'ตัวอย่าง: chronic hypercapnia',clear:'ล้างค่า',
   working:'วิธีคิด',causes:'สาเหตุที่ควรนึกถึง',sources:'แหล่งอ้างอิง',agNormal:'ค่าปกติ anion gap ของห้องแล็บ (ค่าบน)',logTitle:'ประวัติการอัปเดต',
-  log:['เวอร์ชันแรก: ความผิดปกติของกรด-ด่าง การชดเชย anion gap การปรับตาม albumin และ delta gap','ปุ่มสลับ ABG / VBG: แปลงค่าเลือดดำส่วนปลายเป็นค่าประมาณเลือดแดง','แนวทางภาวะช็อก แยกเป็นปุ่มของตัวเอง: SaO₂, ScvO₂ และ CO₂ gap พร้อมแผนผังที่แสดงเส้นทางของผู้ป่วย'],
+  logNew:['หัวข้อแอปมีพื้นสีอ่อนตามหมวดของแอปแล้ว'],log:['เวอร์ชันแรก: ความผิดปกติของกรด-ด่าง การชดเชย anion gap การปรับตาม albumin และ delta gap','ปุ่มสลับ ABG / VBG: แปลงค่าเลือดดำส่วนปลายเป็นค่าประมาณเลือดแดง','แนวทางภาวะช็อก แยกเป็นปุ่มของตัวเอง: SaO₂, ScvO₂ และ CO₂ gap พร้อมแผนผังที่แสดงเส้นทางของผู้ป่วย'],
   need:'กรอก pH, PaCO₂ และ HCO₃⁻',range:'ตรวจสอบค่านี้: {0} อยู่นอกช่วงที่แปลผลได้',
   result:'ผลการแปล',none:'ไม่พบความผิดปกติของกรด-ด่างตามเกณฑ์นี้',misfit:'ค่าที่กรอกไม่สอดคล้องกัน ตรวจสอบตัวอย่างเลือดและตัวเลข',
   noAg:'กรอก Na⁺ และ Cl⁻ เพื่อคำนวณ anion gap',noAlb:'ไม่ได้กรอก albumin: ยังไม่ได้ปรับค่า anion gap',
@@ -1004,6 +1004,7 @@ function paint(){
   document.documentElement.lang=lang;
   [].forEach.call(document.querySelectorAll('[data-t]'),function(el){el.textContent=w(el.dataset.t);});
   $('langBtn').textContent=lang==='th'?'EN':'ไทย';
+  $('logNew').innerHTML=w('logNew').map(function(l){return '<li>'+esc(l)+'</li>';}).join('');
   $('logList').innerHTML=w('log').map(function(l){return '<li>'+esc(l)+'</li>';}).join('');
   $('pco2Label').textContent=vein?'PvCO₂':'PaCO₂';
   $('abg').setAttribute('aria-pressed',String(!vein)); $('vbg').setAttribute('aria-pressed',String(vein));
