@@ -1,7 +1,36 @@
 // Which apps include each drug, for drugs.js, used by the search in hub.js. tools/collect.js runs this with the text of every app.
-// A drug counts for an app when its name is there at least MIN times. Most mentions first, with less weight in a long app; LAST apps after the rest.
+// A drug counts for an app when its name is there at least MIN times. Apps that give its dose first, then most mentions, with less weight in a long app; LAST apps after the rest.
 // Add a name to NAMES to make it searchable.
 const MIN = 3;
+// What an app gives for a drug, shown under its name in the search (the words are in hub.js, WORDS, gives).
+// Each pattern finds the app's own entries: a drug in one gets that text, and a drug the app only mentions shows "Includes".
+// The first that fits counts. A list of names stands for itself. If an app is rebuilt in another form, tools/collect.js says that its pattern finds nothing.
+const GIVES = {
+  'kidney-dose-helper': [['kidney', /\bid:"[^"]+",name:"([^"]+)"/g]],
+  'opiod-dose': [['opioid', /nameEn:`([^`]+)`/g]],
+  'dm-guide': [['dose', /genericName:"([^"]+)"/g]],
+  'dld-guide': [['dose', /genericName:"([^"]+)"/g]],
+  'ht-guide': [['dose', /genericName:"([^"]+)"/g]],
+  'anti-arrhythmics': [['dose', /genericName:"([^"]+)"/g]],
+  'diuretics': [['dose', /\bD\("[^"]+","([^"]+)"/g]],
+  'bronchodilator': [['dose', /substance:"([^"]+)"/g]],
+  'tb-guide': [['dose', /code:"[^"]+",name:"([^"]+)"/g]],
+  'hiv-guide': [['dose', /"id": "[^"]+",\s*"name": "([^"]+)"/g]],
+  'travel-med-guide': [['dose', /name:"([^"]+)",dose:/g]],
+  'sepsis': [['dose', /'([A-Z][^']{3,70}? \d[\d.]* ?m?g IV)/g]],
+  'thyroid-guide': [['dose', /\{n:'([^']+)',s:/g], ['dose', ['levothyroxine']]],
+  'warfarin': [['inr', ['warfarin']], ['warfarin', /\['(?:up|down)','(?!highly improbable)[a-z ]+','([^']+)'/g], ['warfarin', /name:'[^']+',re:\/([^/]+)\//g]],
+  'cardio-helper': [['inr', ['warfarin']], ['dose', /\bn:'([^']+)',s:[\d.]/g], ['dose', ['apixaban', 'rivaroxaban', 'dabigatran', 'edoxaban']],
+    ['warfarin', /\['(?:up|down)','(?!highly improbable)[a-z ]+','([^']+)'/g], ['warfarin', /name:'[^']+',re:\/([^/]+)\//g]],
+  'pathogen-map': [['infection', /\b[fa]:\[((?:'[^']*',?\s*)+)\]/g]],
+  'toxicology-guide': [['poison', /\b(?:name|alt):\[?"([^"]+)"/g]],
+  'genes-finder': [['gene', /synonyms:\[([^\]]+)\]/g]],
+  'dili-timeline': [['liver', /(?:^|[;"`'\n])([A-Z][^|;"]{2,60})\|[A-EX]/g], ['liver', /\bd\("[^"]+","([^"]+)"/g]],
+  'kidney-toxicity-checker': [['aki', /"n":"([^"]+)"/g]],
+  'qt-drug-checker': [['qt', /"n":"([^"]+)"/g]]
+};
+const DOSE = ['kidney', 'dose', 'opioid', 'inr']; // the apps that give a dose for the drug come first
+
 // These list drugs for their side effects and give no dose, so the search shows them after every other app that has the drug.
 const LAST = ['dili-timeline', 'kidney-toxicity-checker', 'qt-drug-checker', 'delirium-helper'];
 
@@ -38,18 +67,27 @@ abiraterone ajmaline albuterol alfuzosin amifampridine amisulpride anagrelide ap
 
 // texts: { app slug: the text of its files }
 module.exports = (texts) => {
-  const count = {}, slugs = Object.keys(texts);
+  const count = {}, kind = {}, gives = {}, lost = [], slugs = Object.keys(texts);
   for (const s of slugs) {
     const n = count[s] = { all: 0 };
-    for (const x of texts[s].replace(/base64,[A-Za-z0-9+/=]+/g, ' ').replace(/\\[nrt]/g, ' ').toLowerCase().match(/[a-z]{5,}/g) || []) { n[x] = (n[x] || 0) + 1; n.all++; }
+    const text = texts[s].replace(/base64,[A-Za-z0-9+/=]+/g, ' '), k = kind[s] = {};
+    for (const x of text.replace(/\\[nrt]/g, ' ').toLowerCase().match(/[a-z]{5,}/g) || []) { n[x] = (n[x] || 0) + 1; n.all++; }
+    for (const [what, where] of GIVES[s] || []) {
+      const names = Array.isArray(where) ? where : [...text.matchAll(where)].flatMap((m) => m[1].toLowerCase().match(/[a-z]{5,}/g) || []);
+      if (!names.length) lost.push(s + ' (' + what + ')');
+      for (const x of names) k[x] = k[x] || what;
+    }
   }
   const weight = (s, d) => count[s][d] / Math.sqrt(count[s].all);
+  const dose = (s, d) => DOSE.includes(kind[s][d]);
   const lines = [], none = [];
   [...new Set(NAMES)].sort().forEach((d) => {
-    const at = slugs.filter((s) => (count[s][d] || 0) >= MIN).sort((a, b) => LAST.includes(a) - LAST.includes(b) || weight(b, d) - weight(a, d));
+    const at = slugs.filter((s) => (count[s][d] || 0) >= MIN).sort((a, b) => dose(b, d) - dose(a, d) || LAST.includes(a) - LAST.includes(b) || weight(b, d) - weight(a, d));
+    for (const s of at) if (kind[s][d]) ((gives[s] = gives[s] || {})[kind[s][d]] = gives[s][kind[s][d]] || []).push(d);
     if (at.length) lines.push(`  ${d}: '${at.join(' ')}'`); else none.push(d);
   });
-  return { lines, none };
+  const more = Object.keys(gives).sort().map((s) => `  '${s}': { ` + Object.keys(gives[s]).map((k) => `${k}: '${gives[s][k].join(' ')}'`).join(', ') + ' }');
+  return { lines, none, more, lost };
 };
 
 if (require.main === module) require('./collect.js'); // the command that writes the files
