@@ -36,6 +36,9 @@ function lists() {
   test('Lists', 'MED.poisons', !MED.poisons.some((p) => MED.drugs[p] && !/toxicology-guide/.test(MED.drugs[p])), 'has a name that drugs.js lists without the Toxicology Guide');
   known('MED.kinds', Object.values(MED.kinds).flat(), making);
   known('drugs.js', [...new Set(Object.values(MED.drugs).join(' ').split(' '))]);
+  known('MED.gives', Object.keys(MED.gives));
+  const hub = fs.readFileSync(path.join(root, 'hub.js'), 'utf8');
+  for (const k of new Set(Object.values(MED.gives).flatMap(Object.keys))) test('Lists', 'MED.gives', hub.split(`gives_${k}: '`).length === 3, `"${k}" has no words in English and Thai in hub.js`);
   MED.installable.forEach((p) => test('Lists', 'MED.installable', apps.some((a) => a.path === p), `"${p}" is not the address of an app`));
   topics.forEach((t) => test('Lists', t, MED.homeOrder.includes(t) && MED.tints[t], 'this topic has no place in MED.filters or no colour in MED.tints'));
   const shape = (p) => [p.short.length, ...p.parts.map((x) => x[1].length)];

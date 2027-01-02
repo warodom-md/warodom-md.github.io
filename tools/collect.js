@@ -61,11 +61,13 @@ function own(slug, html) {
       "// The month each app's content was last checked against its sources. An app that is not here has no such check on record and shows N/A.\n" +
       '// Genogram Maker shows its own, in its Help tab.\nMED.checked = ' + list(now.checked) +
       '// Size of each app in KB, for sorting by size\nMED.sizes = ' + list(now.sizes),
-    'drugs.js': '// Written by tools/collect.js: the apps that include each drug, where it matters most first. Do not edit by hand.\nMED.drugs = {\n' + drugs.lines.join(',\n') + '\n};\n'
+    'drugs.js': '// Written by tools/collect.js: the apps that include each drug, those that give its dose first. Do not edit by hand.\nMED.drugs = {\n' + drugs.lines.join(',\n') + '\n};\n' +
+      '// What an app gives for these drugs (GIVES in tools/drug-index.js). For any other drug it only says that it includes it\nMED.gives = {\n' + drugs.more.join(',\n') + '\n};\n'
   };
 
   for (const k in now) for (const { 0: s } of apps) if (old[k][s] !== now[k][s]) console.log(`${s}: ${k} ${old[k][s] || 'N/A'} -> ${now[k][s] || 'N/A'}`);
   if (without.length) console.log('No medlib line, details kept as they were: ' + without.join(' '));
+  if (drugs.lost.length) console.log('No drug entries found, look at GIVES in tools/drug-index.js: ' + drugs.lost.join(', '));
   const stale = Object.keys(out).filter((f) => read(f) !== out[f]);
   if (!check) {
     stale.forEach((f) => fs.writeFileSync(path.join(ROOT, f), out[f]));

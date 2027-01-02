@@ -16,6 +16,7 @@
       other: 'ไทย', otherHint: 'เปลี่ยนเป็นภาษาไทย', home: 'Home', search: 'Search apps, drugs, poisons', has: 'Includes <b>{0}</b>', menu: 'Menu', all: 'All', swap: 'Switch app', noSwap: 'Apps you star or open are listed here.',
       dark: 'Dark mode', light: 'Light mode', lead: 'Bedside medical apps in one place.', care: 'Decision support for healthcare professionals',
       share: 'Copy the link to {0}', copied: 'Link copied', byHand: 'Copy this link and send it.', privacy: 'Privacy', dated: 'Last updated {0}', log: 'Update log', checked: 'Sources checked: {0}', fresh: 'Updated', newer: 'New version ready', renew: 'Update', more: 'More', form: 'Feedback', formTitle: 'Send feedback (opens a form in a new tab)', send: 'Share', get: 'Install', soloMenu: 'Open the browser menu and choose <b>Install</b> or <b>Add to Home screen</b>.', soloChat: 'Already installed? Open it from its icon. If you came from LINE or Facebook, open this page in Chrome first.', install: 'Install app', save: 'Save for offline (25 MB)', none: 'No app matches.', clear: 'Show all apps', showing: '<b>{0}</b> of <b>{1}</b> apps',
+      gives_kidney: 'Kidney dose: <b>{0}</b>', gives_dose: 'Dose and use: <b>{0}</b>', gives_opioid: 'Opioid dose conversion: <b>{0}</b>', gives_inr: 'Dose by INR: <b>{0}</b>', gives_warfarin: 'Warfarin interaction: <b>{0}</b>', gives_infection: 'Infection treatment: <b>{0}</b>', gives_poison: 'Poisoning pages: <b>{0}</b>', gives_gene: 'Gene and drug response: <b>{0}</b>', gives_liver: 'Liver injury check: <b>{0}</b>', gives_aki: 'Kidney injury check: <b>{0}</b>', gives_qt: 'QT risk check: <b>{0}</b>', // under an app in a drug search (MED.gives)
       soon: 'In construction', noApps: 'Pending apps', pending: 'Pending', fav: 'Favourites', list: 'List', grid: 'Icons', sort: 'Sort apps', filter: 'Filter', show: 'Show', live: 'Current', making: '<b>{0}</b> in construction', unfilter: 'Clear filter', kind: 'Kind of app', guide: 'Guides', tool: 'Calculators and tools', sim: 'Simulators', medicine: 'Internal Medicine', acute: 'Acute care', special: 'Other specialties', wipeAll: 'Clear', see: 'Show {0} apps', seeOne: 'Show 1 app', seeNone: 'Show', topic: 'By topic', most: 'Most apps', tries: 'Try', past: 'Recent searches', forget: 'Clear recent searches', apps: '{0} apps', one: '1 app', az: 'Name A–Z', big: 'Largest first', small: 'Smallest first', wipe: 'Clear search', similar: 'No exact match for <b>{0}</b>. Closest:', recent: 'Recent', pin: 'Add {0} to favourites', open: 'Show {0} apps',
       ios: 'To install on iPhone or iPad: tap Share, then Add to Home Screen.', saving: 'Saving {0} of {1}…',
       saved: 'All apps are saved and open without internet. Pathogen Map pictures are saved as you view them.',
@@ -29,6 +30,7 @@
       other: 'EN', otherHint: 'Switch to English', home: 'หน้าแรก', search: 'ค้นหาแอป ยา หรือสารพิษ', has: 'มี <b>{0}</b>', menu: 'เมนู', all: 'ทั้งหมด', swap: 'สลับแอป', noSwap: 'แอปที่ติดดาวหรือเพิ่งเปิดจะแสดงที่นี่',
       dark: 'โหมดมืด', light: 'โหมดสว่าง', lead: 'รวมแอปทางการแพทย์สำหรับใช้ข้างเตียง', care: 'เครื่องมือช่วยตัดสินใจสำหรับบุคลากรทางการแพทย์',
       share: 'คัดลอกลิงก์ {0}', copied: 'คัดลอกลิงก์แล้ว', byHand: 'คัดลอกลิงก์นี้เพื่อส่งต่อ', privacy: 'ความเป็นส่วนตัว', dated: 'ปรับปรุงล่าสุด {0}', log: 'ประวัติการอัปเดต', checked: 'ตรวจสอบแหล่งอ้างอิงล่าสุด: {0}', fresh: 'เพิ่งอัปเดต', newer: 'มีเวอร์ชันใหม่', renew: 'อัปเดต', more: 'เพิ่มเติม', form: 'ข้อเสนอแนะ', formTitle: 'ส่งข้อเสนอแนะ (เปิดแบบฟอร์มในแท็บใหม่)', send: 'แชร์', get: 'ติดตั้ง', soloHint: 'ติดตั้งเฉพาะแอปนี้', soloMenu: 'เปิดเมนูของเบราว์เซอร์ แล้วเลือก<b>ติดตั้ง</b>หรือ<b>เพิ่มลงในหน้าจอหลัก</b>', soloChat: 'หากติดตั้งแล้ว ให้เปิดจากไอคอน หากเปิดจาก LINE หรือ Facebook ให้เปิดหน้านี้ใน Chrome ก่อน', install: 'ติดตั้งแอป', save: 'บันทึกไว้ใช้ออฟไลน์ (25 MB)', none: 'ไม่พบแอปที่ค้นหา', clear: 'แสดงแอปทั้งหมด', showing: 'แสดง <b>{0}</b> จาก <b>{1}</b> แอป',
+      gives_kidney: 'ขนาดยาตามไต: <b>{0}</b>', gives_dose: 'ขนาดและวิธีใช้ยา: <b>{0}</b>', gives_opioid: 'แปลงขนาดยา opioid: <b>{0}</b>', gives_inr: 'ปรับขนาดตามค่า INR: <b>{0}</b>', gives_warfarin: 'อันตรกิริยากับ warfarin: <b>{0}</b>', gives_infection: 'รักษาการติดเชื้อ: <b>{0}</b>', gives_poison: 'หน้าภาวะพิษ: <b>{0}</b>', gives_gene: 'ยีนที่มีผลต่อยา: <b>{0}</b>', gives_liver: 'ตรวจพิษต่อตับ: <b>{0}</b>', gives_aki: 'ตรวจพิษต่อไต: <b>{0}</b>', gives_qt: 'ตรวจความเสี่ยง QT: <b>{0}</b>', // under an app in a drug search (MED.gives)
       soon: 'กำลังพัฒนา', noApps: 'รอเพิ่มแอป', pending: 'รอเพิ่ม', fav: 'รายการโปรด', list: 'รายการ', grid: 'ไอคอน', sort: 'เรียงลำดับแอป', filter: 'ตัวกรอง', show: 'แสดง', live: 'ใช้งานได้แล้ว', making: 'กำลังพัฒนา <b>{0}</b> แอป', unfilter: 'ล้างตัวกรอง', kind: 'ประเภทแอป', guide: 'คู่มือ', tool: 'เครื่องคำนวณและเครื่องมือ', sim: 'แบบจำลอง', medicine: 'อายุรศาสตร์', acute: 'ภาวะฉุกเฉินและวิกฤต', special: 'สาขาอื่น', wipeAll: 'ล้าง', see: 'แสดง {0} แอป', seeOne: 'แสดง 1 แอป', seeNone: 'แสดง', topic: 'ตามหมวด', most: 'แอปมากสุดก่อน', tries: 'ลองค้นหา', past: 'ค้นหาล่าสุด', forget: 'ล้างประวัติการค้นหา', apps: '{0} แอป', one: '1 แอป', az: 'ชื่อ A–Z', big: 'ใหญ่สุดก่อน', small: 'เล็กสุดก่อน', wipe: 'ล้างคำค้นหา', similar: 'ไม่พบ <b>{0}</b> ตรงตัว รายการที่ใกล้เคียง:', recent: 'เปิดล่าสุด', pin: 'เพิ่ม {0} ในรายการโปรด', open: 'แสดงแอปในหมวด {0}',
       ios: 'ติดตั้งบน iPhone หรือ iPad: แตะแชร์ แล้วเลือกเพิ่มไปยังหน้าจอโฮม', saving: 'กำลังบันทึก {0} จาก {1}…',
       saved: 'บันทึกครบทุกแอปแล้ว เปิดใช้ได้โดยไม่ต้องต่ออินเทอร์เน็ต ภาพใน Pathogen Map จะบันทึกเมื่อเปิดดู',
@@ -197,13 +199,23 @@
   function row(a, bySize, drug, typed) {
     if (a.wip) return making(a);
     return '<li><a class="app t-' + a.tint + '" href="' + goal(a, drug, typed) + '"><span class="ico' + (fresh(a) ? ' new" title="' + w('fresh') : '') + '" aria-hidden="true">' + a.icon + '</span><span class="txt"><strong>' + esc(a.opt.home || a.name) + '</strong>' +
-      (a.opt.beta ? '<span class="tag">BETA</span>' : '') + (fresh(a) ? '<span class="sr"> ' + w('fresh') + '</span>' : '') + (bySize && size(a) ? '<span class="mb">' + (size(a) >= 1000 ? (size(a) / 1000).toFixed(1).replace('.0', '') + ' MB' : size(a) + ' KB') + '</span>' : '') + '<small>' + (drug ? w('has', drug) : esc(a.opt[lang] || '')) + '</small></span></a><button class="star t-' + a.tint + '" data-p="' + a.path + '" aria-pressed="' + (listOf('medlib-fav').indexOf(a) >= 0) + '" aria-label="' + esc(w('pin', a.name)) + '">' + STAR + '</button></li>';
+      (a.opt.beta ? '<span class="tag">BETA</span>' : '') + (fresh(a) ? '<span class="sr"> ' + w('fresh') + '</span>' : '') + (bySize && size(a) ? '<span class="mb">' + (size(a) >= 1000 ? (size(a) / 1000).toFixed(1).replace('.0', '') + ' MB' : size(a) + ' KB') + '</span>' : '') + '<small' + (drug ? ' class="whole"' : '') + '>' + (drug ? given(a, drug) : esc(a.opt[lang] || '')) + '</small></span></a><button class="star t-' + a.tint + '" data-p="' + a.path + '" aria-pressed="' + (listOf('medlib-fav').indexOf(a) >= 0) + '" aria-label="' + esc(w('pin', a.name)) + '">' + STAR + '</button></li>';
+  }
+  function given(a, drug) { // what the app has for this drug: its kidney dose, its liver injury...
+    var kinds = (MED.gives || {})[slugOf(a)] || {};
+    return w(Object.keys(kinds).filter(function (k) { return (' ' + kinds[k] + ' ').indexOf(' ' + drug + ' ') >= 0; }).map(function (k) { return 'gives_' + k; })[0] || 'has', drug);
   }
   function making(b) { // the row of an app being made: not a link
     return '<li><div class="app wip t-' + b.tint + '"><span class="ico" aria-hidden="true">' + b.icon + '</span><span class="txt"><strong>' + esc(b.name) + '</strong><small>' + w('soon') + '</small></span></div></li>';
   }
+  // A topic's heading closes and opens its list, and this device remembers the closed ones. With a filter on, everything found stays in view
+  function shut() { return (recall('medlib-shut') || '').split(' ').filter(Boolean); }
+  function folds(g) { return !!g.path && !g.pending && only === null && !kind; }
+  function folder(g, count) {
+    return '<button class="fold" data-g="' + g.path + '" aria-expanded="' + (shut().indexOf(g.path) < 0) + '"><span class="name"><span aria-hidden="true">' + g.icon + '</span>' + esc(g.name) + '</span><span class="mb' + (count ? ' on' : '') + '">' + w(g.apps.length === 1 ? 'one' : 'apps', g.apps.length) + '</span>' + chevron + '</button>';
+  }
   function card(g, list, bySize, count, found) {
-    return '<section class="card t-' + g.tint + (g.pending ? ' none' : '') + '">' + (g.name ? '<h2>' + link(g) + (g.pending ? '<span class="mb">' + w('noApps') + '</span>' : count ? '<span class="mb">' + w(g.apps.length === 1 ? 'one' : 'apps', g.apps.length) + '</span>' : '') + '</h2>' : '') + '<ul>' + list.map(function (a) { return row(a, bySize, found && found.has[a.path], found && found.typed[a.path]); }).join('') + '</ul></section>';
+    return '<section class="card t-' + g.tint + (g.pending ? ' none' : '') + (folds(g) && shut().indexOf(g.path) >= 0 ? ' shut' : '') + '">' + (g.name ? '<h2>' + (folds(g) ? folder(g, count) : link(g)) + (folds(g) ? '' : g.pending ? '<span class="mb">' + w('noApps') + '</span>' : count ? '<span class="mb">' + w(g.apps.length === 1 ? 'one' : 'apps', g.apps.length) + '</span>' : '') + '</h2>' : '') + '<ul>' + list.map(function (a) { return row(a, bySize, found && found.has[a.path], found && found.typed[a.path]); }).join('') + '</ul></section>';
   }
   // ---- Search: best match first; if nothing matches, the closest spelling ----
   function slugOf(a) { return a.path.split('/').pop(); }
@@ -381,7 +393,16 @@
       query = $('q').value = b.dataset.q; results(); hints(false);
       if (!e.detail) $('q').focus(); // chosen with the keyboard; after a tap the phone's keyboard stays away from the results
     });
-    $('cards').addEventListener('click', function (e) { if (e.target.closest('a.app')) searched(); });
+    $('cards').addEventListener('click', function (e) {
+      if (e.target.closest('a.app')) searched();
+      var b = e.target.closest('.fold');
+      if (!b) return;
+      var g = b.dataset.g, open = b.getAttribute('aria-expanded') === 'true', rest = shut().filter(function (x) { return x !== g; });
+      keep('medlib-shut', (open ? rest.concat(g) : rest).join(' '));
+      b.setAttribute('aria-expanded', !open);
+      b.closest('.card').classList.toggle('shut', open);
+      b.scrollIntoView({ block: 'nearest' }); // on a wide screen the columns are evened out again
+    });
     $('q').addEventListener('keydown', function (e) {
       var a = e.key === 'Enter' && !e.isComposing && query.trim() && $('cards').querySelector('a.app');
       if (a) { searched(); location.hash = a.getAttribute('href'); }
@@ -429,7 +450,7 @@
   // opened app's row is what stays put.
   history.scrollRestoration = 'manual';
   var place = null;
-  function rowTop(path) { var el = page.querySelector('#cards a[href="#/' + path + '"],#cards a[href^="#/' + path + '?"]'); return el ? el.getBoundingClientRect().top + scrollY : null; }
+  function rowTop(path) { var el = page.querySelector('#cards a[href="#/' + path + '"],#cards a[href^="#/' + path + '?"]'); return el && el.getClientRects().length ? el.getBoundingClientRect().top + scrollY : null; }
   function leave(path) { if ($('cards')) place = { y: scrollY, path: path, top: rowTop(path) }; }
   function back() {
     var p = place, now = p && p.y > 0 && p.top !== null ? rowTop(p.path) : null;
