@@ -36,6 +36,9 @@ jobs:
       - name: QT Drug Checker test
         if: ${{ !cancelled() }}
         run: node tools/test-qt-checker.js
+      - name: Delirium Helper test
+        if: ${{ !cancelled() }}
+        run: node tools/test-delirium-helper.js
       - name: Install pages and sitemap match apps.js
         if: ${{ !cancelled() }}
         run: |
