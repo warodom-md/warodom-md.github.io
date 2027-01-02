@@ -1,12 +1,12 @@
 // Written by tools/collect.js from the line <meta name="medlib"> in each app. Do not edit by hand: change that line in the app.
 // The day each app's content last changed
 MED.updated = {
-  'delirium-helper': '2027-01-02',
   'anaphylaxis': '2026-12-31',
   'bac-calculator': '2026-12-23',
   'blood-gas': '2026-12-27',
   'bronchodilator': '2026-12-24',
   'cardio-helper': '2026-12-24',
+  'delirium-helper': '2027-01-02',
   'dili-timeline': '2027-01-02',
   'dld-guide': '2026-12-23',
   'dm-guide': '2026-12-24',
@@ -22,6 +22,7 @@ MED.updated = {
   'qt-drug-checker': '2027-01-01',
   'rheuma-guide': '2026-12-26',
   'rr-counter': '2026-12-16',
+  'sepsis': '2027-01-02',
   'tb-guide': '2026-12-13',
   'toxicology-guide': '2026-12-26',
   'warfarin': '2026-12-24'
@@ -29,7 +30,6 @@ MED.updated = {
 // The month each app's content was last checked against its sources. An app that is not here has no such check on record and shows N/A.
 // Genogram Maker shows its own, in its Help tab.
 MED.checked = {
-  'delirium-helper': '2027-01',
   'adult-dz-screening': '2026-11',
   'adult-vaccine': '2026-11',
   'anaphylaxis': '2026-12',
@@ -39,6 +39,7 @@ MED.checked = {
   'bronchodilator': '2026-12',
   'cardio-helper': '2026-12',
   'cvs-exam': '2026-10',
+  'delirium-helper': '2027-01',
   'dili-timeline': '2026-10',
   'diuretics': '2026-11',
   'dld-guide': '2026-12',
@@ -58,6 +59,7 @@ MED.checked = {
   'qt-drug-checker': '2027-01',
   'rheuma-guide': '2026-12',
   'rr-counter': '2026-12',
+  'sepsis': '2027-01',
   'tb-guide': '2026-12',
   'thyroid-guide': '2026-10',
   'time-of-death': '2026-11',
@@ -67,7 +69,6 @@ MED.checked = {
 };
 // Size of each app in KB, for sorting by size
 MED.sizes = {
-  'delirium-helper': 80,
   'adult-dz-screening': 420,
   'adult-vaccine': 4070,
   'anaphylaxis': 100,
@@ -78,6 +79,7 @@ MED.sizes = {
   'bronchodilator': 1270,
   'cardio-helper': 1280,
   'cvs-exam': 470,
+  'delirium-helper': 130,
   'dili-timeline': 1080,
   'diuretics': 680,
   'dld-guide': 1040,
@@ -101,6 +103,7 @@ MED.sizes = {
   'qt-drug-checker': 290,
   'rheuma-guide': 2570,
   'rr-counter': 160,
+  'sepsis': 120,
   'tb-guide': 890,
   'thyroid-guide': 400,
   'time-of-death': 250,

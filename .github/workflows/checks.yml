@@ -30,6 +30,9 @@ jobs:
       - name: Anaphylaxis dose test
         if: ${{ !cancelled() }}
         run: node tools/test-anaphylaxis.js
+      - name: Sepsis First Hour dose test
+        if: ${{ !cancelled() }}
+        run: node tools/test-sepsis.js
       - name: Kidney Toxicity Checker test
         if: ${{ !cancelled() }}
         run: node tools/test-kidney-toxicity.js
