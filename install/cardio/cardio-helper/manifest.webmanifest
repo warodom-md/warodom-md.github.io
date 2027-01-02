@@ -1,7 +1,7 @@
 {
   "id": "/cardio/cardio-helper",
-  "name": "CARDIO HELPER",
-  "short_name": "CARDIO HELPER",
+  "name": "Cardio Helper",
+  "short_name": "Cardio Helper",
   "description": "AF, HF, HTN, DOAC, warfarin, peri-op. From MED Library by Mark_Antonee.",
   "start_url": "/cardio/cardio-helper",
   "scope": "/cardio/cardio-helper",

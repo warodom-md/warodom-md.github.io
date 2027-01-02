@@ -1,0 +1,33 @@
+{
+  "id": "/genetics/genes-finder",
+  "name": "Genes Finder",
+  "short_name": "Genes Finder",
+  "description": "Genes, genetic diseases and drug genes. From MED Library by Mark_Antonee.",
+  "start_url": "/genetics/genes-finder",
+  "scope": "/genetics/genes-finder",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#ffffff",
+  "categories": [
+    "medical",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

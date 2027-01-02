@@ -3,7 +3,7 @@
 // the network fails or takes longer than WAIT.
 const CACHE = 'med-library-v1'; // same name as in hub.js
 const WAIT = 5000;
-const SHELL = ['./', 'index.html', 'hub.css', 'hub.js', 'motion.js', 'apps.js', 'icons.js', 'manifest.webmanifest', 'assets/logo.png', 'assets/photo.jpg', 'assets/support-qr.jpg', 'assets/yt-mark-antonee.jpg', 'assets/yt-medifluous.jpg', 'icons/icon-192.png', 'icons/favicon-48.png'];
+const SHELL = ['./', 'index.html', 'hub.css', 'hub.js', 'install.js', 'motion.js', 'apps.js', 'details.js', 'drugs.js', 'icons.js', 'privacy.js', 'manifest.webmanifest', 'assets/logo.png', 'assets/photo.jpg', 'assets/support-qr.jpg', 'assets/yt-mark-antonee.jpg', 'assets/yt-medifluous.jpg', 'icons/icon-192.png', 'icons/favicon-48.png'];
 const LIBS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'unpkg.com', 'cdnjs.cloudflare.com', 'cdn.tailwindcss.com']; // fonts and libraries the apps load
 
 self.addEventListener('install', (e) => {
@@ -24,7 +24,8 @@ self.addEventListener('fetch', (e) => {
 
 async function fresh(e, req) {
   const cache = await caches.open(CACHE);
-  const net = fetch(req).then(async (r) => {
+  // Ask the site itself: without no-cache the browser answers from its own store for up to 10 minutes. Pictures may wait
+  const net = (req.cache === 'default' && req.destination !== 'image' ? fetch(req, { cache: 'no-cache' }) : fetch(req)).then(async (r) => {
     if (r.ok && !r.redirected) await cache.put(req, r.clone()).catch(() => {});
     return r;
   });
@@ -51,6 +52,6 @@ async function saved(req) {
 function offline() {
   return new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="color-scheme" content="light dark"><title>Offline</title>' +
     '<body style="font:17px/1.5 system-ui,sans-serif;padding:32px;text-align:center"><p>You are offline and this app is not saved on this device yet.</p>' +
-    '<p>Connect to the internet and open it once, or use “Save all apps for offline use” on the MED Library home page.</p>',
+    '<p>Connect to the internet and open it once, or use “Save for offline” on the MED Library home page (on a phone, in its menu).</p>',
     { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 }

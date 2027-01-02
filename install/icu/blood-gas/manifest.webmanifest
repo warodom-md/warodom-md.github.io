@@ -1,0 +1,33 @@
+{
+  "id": "/icu/blood-gas",
+  "name": "Blood Gas",
+  "short_name": "Blood Gas",
+  "description": "Acid-base disorder and anion gap. From MED Library by Mark_Antonee.",
+  "start_url": "/icu/blood-gas",
+  "scope": "/icu/blood-gas",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#ffffff",
+  "categories": [
+    "medical",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
