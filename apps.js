@@ -86,7 +86,9 @@ window.MED = {
       ['bac-calculator', '🍺', 'BAC Calculator', 'apps/bac-calculator.html', { en: 'Alcohol intake, g/day and blood level', th: 'ปริมาณแอลกอฮอล์ที่ดื่มและระดับในเลือด', at: 'gi' }],
       ['toxicology-guide', '☠️', 'Toxicology Guide', 'apps/toxicology-guide.html', { en: 'Poisonings: antidotes and diagrams', th: 'ภาวะพิษ: ยาต้านพิษและแผนผัง', beta: true }]
     ]],
-    ['geriatrics', '🧓', 'GERIATRICS', []],
+    ['geriatrics', '🧓', 'GERIATRICS', [
+      ['delirium-helper', '🧠', 'Delirium Helper', 'apps/delirium-helper.html', { en: '4AT screen, causes and drug check', th: 'คัดกรอง 4AT หาสาเหตุ และตรวจยา', beta: true }]
+    ]],
     ['onco', '🎗️', 'ONCO', []],
     ['psych', '💭', 'PSYCH', []],
     ['derm', '🧴', 'DERM', []]
@@ -123,7 +125,7 @@ MED.installable = [
   'icu/blood-gas', 'icu/iv-fluids', 'icu/procedures',
   'neuro/gait-simulator',
   'id/adult-vaccine', 'id/pathogen-map', 'id/tb-guide', 'id/hiv-guide', 'id/travel-med-guide',
-  'nephro/kidney-dose-helper', 'nephro/kidney-toxicity-checker',
+  'nephro/kidney-dose-helper', 'nephro/kidney-toxicity-checker', 'geriatrics/delirium-helper',
   'toxico/toxicology-guide',
   'nutrition/ons-guide',
   'hemato/blood-products',
@@ -168,6 +170,7 @@ MED.prefs = {
   'travel-med-guide': ['travel-medicine-theme'],
   'kidney-dose-helper': ['kd-theme', 'kd-lang'],
   'kidney-toxicity-checker': ['kt-theme', 'kt-lang'],
+  'delirium-helper': ['dh-theme', 'dh-lang'],
   'qt-drug-checker': ['qt-theme', 'qt-lang'],
   'ons-guide': ['enteral-theme'],
   'blood-products': ['bpg-theme', 'bpg-lang'],
@@ -183,11 +186,13 @@ MED.prefs = {
 // The library finds out by itself that a newer version is online (hub.js), so this is only for reading.
 MED.log = [
   { v: '1.1.6', date: '2027-01-02',
-    en: ['Thyroid Guide, GAIT Simulator and EKG Simulator can now be used in Thai too, and follow the language chosen in the top bar. Drug names, diagnosis, gait pattern and rhythm names stay in English.',
+    en: ['New app in GERIATRICS: Delirium Helper. The 4AT screen, a cause checklist and a check of the drugs linked to delirium (beta).',
+      'Thyroid Guide, GAIT Simulator and EKG Simulator can now be used in Thai too, and follow the language chosen in the top bar. Drug names, diagnosis, gait pattern and rhythm names stay in English.',
       'Blood Products now opens in English, and shows its original Thai wording when Thai is chosen in the top bar.',
       'RHEUMA Guide now has Thai buttons and forms, and follows the language chosen in the top bar. Its advice stays in English.',
       'New app in EMERGENCY: Sepsis First Hour, a time zero clock and first-hour checklist with fluid volume, norepinephrine pump rate and empirical antibiotics (beta).'],
-    th: ['Thyroid Guide, GAIT Simulator และ EKG Simulator ใช้ภาษาไทยได้แล้ว และเปลี่ยนภาษาตามที่เลือกไว้ที่แถบด้านบน ชื่อยา ชื่อการวินิจฉัย ชื่อรูปแบบการเดิน และชื่อจังหวะหัวใจยังเป็นภาษาอังกฤษ',
+    th: ['แอปใหม่ในหมวด GERIATRICS: Delirium Helper คัดกรองด้วย 4AT รายการสาเหตุ และตรวจยาที่สัมพันธ์กับ delirium (เบต้า)',
+      'Thyroid Guide, GAIT Simulator และ EKG Simulator ใช้ภาษาไทยได้แล้ว และเปลี่ยนภาษาตามที่เลือกไว้ที่แถบด้านบน ชื่อยา ชื่อการวินิจฉัย ชื่อรูปแบบการเดิน และชื่อจังหวะหัวใจยังเป็นภาษาอังกฤษ',
       'Blood Products เปิดเป็นภาษาอังกฤษแล้ว และแสดงข้อความภาษาไทยเดิมเมื่อเลือกภาษาไทยที่แถบด้านบน',
       'RHEUMA Guide มีปุ่มและแบบฟอร์มภาษาไทยแล้ว และเปลี่ยนภาษาตามที่เลือกไว้ที่แถบด้านบน คำแนะนำยังเป็นภาษาอังกฤษ',
       'แอปใหม่ในหมวด EMERGENCY: Sepsis First Hour นาฬิกา time zero และรายการสิ่งที่ต้องทำในชั่วโมงแรก พร้อมปริมาณสารน้ำ อัตราหยด norepinephrine และยาปฏิชีวนะเบื้องต้น (เบต้า)'] },
@@ -310,6 +315,7 @@ MED.tries = ['amiodarone', 'meropenem', 'metformin', 'paraquat', 'gout', 'chest 
 
 // Extra words the search finds an app by, besides its name, its group and its one-line descriptions
 MED.words = {
+  'delirium-helper': 'delirium confusion acute confusional state 4at altered mental status agitation elderly geriatric beers sundowning เพ้อ สับสนเฉียบพลัน ผู้สูงอายุ',
   'cvs-exam': 'murmur heart sound valve jvp เสียงหัวใจ ลิ้นหัวใจ',
   'ekg-simulator': 'ecg electrocardiogram arrhythmia stemi atrial fibrillation heart block tachycardia bradycardia คลื่นไฟฟ้าหัวใจ',
   'cardio-helper': 'atrial fibrillation stroke anticoagulant cha2ds2 has-bled heart failure hypertension blood pressure apixaban rivaroxaban dabigatran edoxaban bridging โรคหลอดเลือดสมอง ยาต้านการแข็งตัวของเลือด หัวใจล้มเหลว',
@@ -362,6 +368,6 @@ MED.filters = {
 };
 MED.homeOrder = MED.filters.acute.concat(MED.filters.medicine, MED.filters.special); // order of the topic cards on the home page
 MED.kinds = {
-  tool: ['qt-drug-checker', 'anaphylaxis', 'sepsis', 'cardio-helper', 'warfarin', 'rr-counter', 'o2-venturi-magic-box', 'dili-timeline', 'bac-calculator', 'genogram-maker', 'opiod-dose', 'kidney-dose-helper', 'kidney-toxicity-checker', 'time-of-death', 'neuro-localizer', 'blood-gas'],
+  tool: ['qt-drug-checker', 'anaphylaxis', 'sepsis', 'cardio-helper', 'warfarin', 'rr-counter', 'o2-venturi-magic-box', 'dili-timeline', 'bac-calculator', 'genogram-maker', 'opiod-dose', 'kidney-dose-helper', 'kidney-toxicity-checker', 'delirium-helper', 'time-of-death', 'neuro-localizer', 'blood-gas'],
   sim: ['ekg-simulator', 'icd-simulator', 'gait-simulator', 'pacemaker-simulator', 'ventilator-simulator']
 };

@@ -3,7 +3,7 @@
 // Add a name to NAMES to make it searchable.
 const MIN = 3;
 // These list drugs for their side effects and give no dose, so the search shows them after every other app that has the drug.
-const LAST = ['dili-timeline', 'kidney-toxicity-checker', 'qt-drug-checker'];
+const LAST = ['dili-timeline', 'kidney-toxicity-checker', 'qt-drug-checker', 'delirium-helper'];
 
 const NAMES = `
 amlodipine nifedipine felodipine lercanidipine manidipine nicardipine diltiazem verapamil

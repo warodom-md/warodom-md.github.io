@@ -258,7 +258,7 @@ MED.drugs = {
   glycopyrronium: 'bronchodilator',
   goserelin: 'dili-timeline',
   halofantrine: 'qt-drug-checker',
-  haloperidol: 'toxicology-guide blood-products qt-drug-checker dili-timeline',
+  haloperidol: 'toxicology-guide blood-products delirium-helper qt-drug-checker dili-timeline',
   heparin: 'toxicology-guide blood-products thyroid-guide warfarin rheuma-guide cardio-helper procedures kidney-dose-helper diuretics genes-finder pathogen-map dili-timeline',
   histrelin: 'dili-timeline',
   hydralazine: 'ht-guide cardio-helper toxicology-guide kidney-dose-helper rheuma-guide genes-finder kidney-toxicity-checker dili-timeline',

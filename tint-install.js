@@ -52,6 +52,7 @@ const LAYOUT = {
   'kidney-toxicity-checker': { head: 'header.mast' },
   'anaphylaxis': { head: 'header.mast' },
   'sepsis': { head: 'header.mast' },
+  'delirium-helper': { head: 'header.mast' },
   'bac-calculator': { head: 'header.mast' },
   'dili-timeline': { head: 'header.masthead', own: 1 }, // has its own tinted header and icon: only the colour changes
 };
