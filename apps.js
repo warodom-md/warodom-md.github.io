@@ -79,7 +79,8 @@ window.MED = {
       ['time-of-death', '💀', 'Time of Death', '/Time_of_Death_Guide/time-of-death-guide.html', { en: 'Teaching estimate of time since death', th: 'ประมาณเวลาเสียชีวิต เพื่อการสอน', beta: true }]
     ]],
     ['emergency', '🚨', 'EMERGENCY', [
-      ['anaphylaxis', '🚨', 'Anaphylaxis', 'apps/anaphylaxis.html', { en: 'Adrenaline dose and first steps', th: 'ขนาด adrenaline และการรักษาเบื้องต้น', beta: true }]
+      ['anaphylaxis', '🚨', 'Anaphylaxis', 'apps/anaphylaxis.html', { en: 'Adrenaline dose and first steps', th: 'ขนาด adrenaline และการรักษาเบื้องต้น', beta: true }],
+      ['sepsis', '⏱️', 'Sepsis First Hour', 'apps/sepsis.html', { en: 'First-hour checklist, fluids and antibiotics', th: 'สิ่งที่ต้องทำในชั่วโมงแรก สารน้ำและยาปฏิชีวนะ', beta: true }]
     ]],
     ['toxico', '🧪', 'TOXICO', [
       ['bac-calculator', '🍺', 'BAC Calculator', 'apps/bac-calculator.html', { en: 'Alcohol intake, g/day and blood level', th: 'ปริมาณแอลกอฮอล์ที่ดื่มและระดับในเลือด', at: 'gi' }],
@@ -118,7 +119,7 @@ MED.installable = [
   'ncd/adult-dz-screening', 'ncd/osa-guide', 'ncd/ht-guide',
   'endocrine/dm-guide', 'endocrine/dld-guide', 'endocrine/thyroid-guide',
   'gi/dili-timeline', 'gi/bac-calculator',
-  'emergency/anaphylaxis',
+  'emergency/anaphylaxis', 'emergency/sepsis',
   'icu/blood-gas', 'icu/iv-fluids', 'icu/procedures',
   'neuro/gait-simulator',
   'id/adult-vaccine', 'id/pathogen-map', 'id/tb-guide', 'id/hiv-guide', 'id/travel-med-guide',
@@ -155,6 +156,7 @@ MED.prefs = {
   'bac-calculator': ['bac.theme', 'bac.lang'],
   'blood-gas': ['abg-theme', 'abg-lang'],
   'anaphylaxis': ['ana-theme', 'ana-lang'],
+  'sepsis': ['sep-theme', 'sep-lang'],
   'toxicology-guide': ['tox-theme', 'tox-lang'],
   'iv-fluids': ['ivf-theme', 'ivf-lang'],
   'procedures': ['bca.theme', 'bca.lang'],
@@ -183,10 +185,12 @@ MED.log = [
   { v: '1.1.6', date: '2027-01-02',
     en: ['Thyroid Guide, GAIT Simulator and EKG Simulator can now be used in Thai too, and follow the language chosen in the top bar. Drug names, diagnosis, gait pattern and rhythm names stay in English.',
       'Blood Products now opens in English, and shows its original Thai wording when Thai is chosen in the top bar.',
-      'RHEUMA Guide now has Thai buttons and forms, and follows the language chosen in the top bar. Its advice stays in English.'],
+      'RHEUMA Guide now has Thai buttons and forms, and follows the language chosen in the top bar. Its advice stays in English.',
+      'New app in EMERGENCY: Sepsis First Hour, a time zero clock and first-hour checklist with fluid volume, norepinephrine pump rate and empirical antibiotics (beta).'],
     th: ['Thyroid Guide, GAIT Simulator และ EKG Simulator ใช้ภาษาไทยได้แล้ว และเปลี่ยนภาษาตามที่เลือกไว้ที่แถบด้านบน ชื่อยา ชื่อการวินิจฉัย ชื่อรูปแบบการเดิน และชื่อจังหวะหัวใจยังเป็นภาษาอังกฤษ',
       'Blood Products เปิดเป็นภาษาอังกฤษแล้ว และแสดงข้อความภาษาไทยเดิมเมื่อเลือกภาษาไทยที่แถบด้านบน',
-      'RHEUMA Guide มีปุ่มและแบบฟอร์มภาษาไทยแล้ว และเปลี่ยนภาษาตามที่เลือกไว้ที่แถบด้านบน คำแนะนำยังเป็นภาษาอังกฤษ'] },
+      'RHEUMA Guide มีปุ่มและแบบฟอร์มภาษาไทยแล้ว และเปลี่ยนภาษาตามที่เลือกไว้ที่แถบด้านบน คำแนะนำยังเป็นภาษาอังกฤษ',
+      'แอปใหม่ในหมวด EMERGENCY: Sepsis First Hour นาฬิกา time zero และรายการสิ่งที่ต้องทำในชั่วโมงแรก พร้อมปริมาณสารน้ำ อัตราหยด norepinephrine และยาปฏิชีวนะเบื้องต้น (เบต้า)'] },
   { v: '1.1.5', date: '2027-01-01',
     en: ['New app in CARDIO: QT Drug Checker. It checks a drug list against a published QT-risk table and the wording of US drug labels, corrects the QT by four formulas, and gives the Tisdale risk score and next steps (beta).',
       'Warfarin has the language and dark mode buttons in the top bar again, and follows the language chosen there.',
@@ -324,6 +328,7 @@ MED.words = {
   'thyroid-guide': 'tsh levothyroxine methimazole hyperthyroid hypothyroid graves',
   'dili-timeline': 'dili timeline liver injury hepatitis alt rucam jaundice ตับอักเสบ',
   'anaphylaxis': 'adrenaline epinephrine allergy allergic reaction anaphylactic shock urticaria antivenom แพ้รุนแรง แพ้ยา ลมพิษ',
+  'sepsis': 'septic shock infection bacteremia qsofa sirs news mews sos lactate fluid bolus norepinephrine empirical antibiotic ติดเชื้อในกระแสเลือด ช็อกจากการติดเชื้อ',
   'blood-gas': 'abg vbg arterial venous blood gas acid base acidosis alkalosis winter delta ph pco2 bicarbonate กรดด่าง ก๊าซในเลือด',
   'bac-calculator': 'ethanol blood alcohol standard drink beer driving เหล้า เบียร์ สุรา เมา',
   'toxicology-guide': 'poison poisoning benzodiazepine flumazenil aspirin salicylate carbon monoxide puffer fish tetrodotoxin acid alkali corrosive toilet cleaner bleach detergent shampoo ผงซักฟอก thinner toluene ปลาปักเป้า น้ำยาล้างห้องน้ำ ไฮเตอร์ ทินเนอร์ iron lithium cannabis hyperemesis opioid withdrawal cows glufosinate strychnine phosphorus diethylene glycol butanol djenkol ลูกเนียง กัญชา overdose antidote hydroxocobalamin antivenom snake bite mushroom organophosphate paraquat methanol cyanide tca paracetamol nac colchicine phosphide opioid digoxin rodenticide superwarfarin ergotism serotonin syndrome nms malignant hyperthermia glyphosate 2,4-d propanil pyrethroid ethylene glycol hydrofluoric acid hydrogen sulfide methemoglobinemia lead arsenic mercury jellyfish botulism 1367 beta blocker calcium channel sulfonylurea alcohol withdrawal intoxication yaba cocaine amphetamine cobra krait viper petrol gasoline kerosene radiation xylene phosphine cannabinoid ยาบ้า ยาไอซ์ โคเคน ยาฆ่าหญ้า ยาเบื่อหนู ยานอนหลับ ไซยาไนด์ เมทานอล เหล้าเถื่อน ไกลโฟเซต ตะกั่ว สารหนู ปรอท คาร์บอนมอนอกไซด์ โซดาไฟ น้ำมันก๊าด เบนซิน กาว รังสี งูเห่า งูจงอาง งูสามเหลี่ยม งูทับสมิงคลา งูแมวเซา งูกะปะ งูเขียวหางไหม้ แมงกะพรุน หน่อไม้ปี๊บ มันสำปะหลัง ลงแดง งูกัด เห็ดพิษ ยาฆ่าแมลง พาราควอต กินยาเกินขนาด ยาต้านพิษ เซรุ่ม สารพิษ valproate valproic acid carbamazepine phenytoin barbiturate phenobarbital tramadol dextromethorphan methotrexate leucovorin quinine chloroquine hydroxychloroquine disulfiram clozapine clonidine orphenadrine heparin protamine isoniazid pyridoxine bee wasp hornet sting scorpion centipede spider stingray sea snake ยากันชัก ยาแก้ไอ ยาเลิกเหล้า ลำโพง สบู่ดำ สลัดได มะกล่ำตาหนู ผึ้ง ต่อ แตน แมงป่อง ตะขาบ แมงมุม กระเบน งูทะเล เม่นทะเล แก๊สน้ำตา แก๊สหุงต้ม แอมโมเนีย คลอรีน ฟอร์มาลิน น้ำมันสน แคดเมียม',
@@ -357,6 +362,6 @@ MED.filters = {
 };
 MED.homeOrder = MED.filters.acute.concat(MED.filters.medicine, MED.filters.special); // order of the topic cards on the home page
 MED.kinds = {
-  tool: ['qt-drug-checker', 'anaphylaxis', 'cardio-helper', 'warfarin', 'rr-counter', 'o2-venturi-magic-box', 'dili-timeline', 'bac-calculator', 'genogram-maker', 'opiod-dose', 'kidney-dose-helper', 'kidney-toxicity-checker', 'time-of-death', 'neuro-localizer', 'blood-gas'],
+  tool: ['qt-drug-checker', 'anaphylaxis', 'sepsis', 'cardio-helper', 'warfarin', 'rr-counter', 'o2-venturi-magic-box', 'dili-timeline', 'bac-calculator', 'genogram-maker', 'opiod-dose', 'kidney-dose-helper', 'kidney-toxicity-checker', 'time-of-death', 'neuro-localizer', 'blood-gas'],
   sim: ['ekg-simulator', 'icd-simulator', 'gait-simulator', 'pacemaker-simulator', 'ventilator-simulator']
 };

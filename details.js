@@ -21,6 +21,7 @@ MED.updated = {
   'qt-drug-checker': '2027-01-01',
   'rheuma-guide': '2026-12-26',
   'rr-counter': '2026-12-16',
+  'sepsis': '2027-01-02',
   'tb-guide': '2026-12-13',
   'toxicology-guide': '2026-12-26',
   'warfarin': '2026-12-24'
@@ -56,6 +57,7 @@ MED.checked = {
   'qt-drug-checker': '2027-01',
   'rheuma-guide': '2026-12',
   'rr-counter': '2026-12',
+  'sepsis': '2027-01',
   'tb-guide': '2026-12',
   'thyroid-guide': '2026-10',
   'time-of-death': '2026-11',
@@ -98,6 +100,7 @@ MED.sizes = {
   'qt-drug-checker': 290,
   'rheuma-guide': 2230,
   'rr-counter': 160,
+  'sepsis': 120,
   'tb-guide': 880,
   'thyroid-guide': 270,
   'time-of-death': 240,
