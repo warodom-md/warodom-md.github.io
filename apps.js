@@ -136,7 +136,7 @@ MED.installable = [
 // The hub writes its choice there when an app opens. No language key: the app has one language or does not save the choice.
 MED.prefs = {
   'cvs-exam': ['cvs-theme', 'cvs-lang'],
-  'ekg-simulator': ['ekg-theme'],
+  'ekg-simulator': ['ekg-theme', 'ekg-lang'],
   'cardio-helper': ['afsuite-theme', 'warfarin-lang'],
   'warfarin': ['warfarin-theme', 'warfarin-lang'],
   'diuretics': ['dg-theme', 'dg-lang'],
@@ -150,7 +150,7 @@ MED.prefs = {
   'ht-guide': ['htg-theme', 'htg-lang'],
   'dm-guide': ['dmg-theme'],
   'dld-guide': ['dld-theme', 'dld-lang'],
-  'thyroid-guide': ['endo-theme'],
+  'thyroid-guide': ['endo-theme', 'endo-lang'],
   'dili-timeline': ['dili-theme', 'dili-lang'],
   'bac-calculator': ['bac.theme', 'bac.lang'],
   'blood-gas': ['abg-theme', 'abg-lang'],
@@ -158,7 +158,7 @@ MED.prefs = {
   'toxicology-guide': ['tox-theme', 'tox-lang'],
   'iv-fluids': ['ivf-theme', 'ivf-lang'],
   'procedures': ['bca.theme', 'bca.lang'],
-  'gait-simulator': ['gait-theme'],
+  'gait-simulator': ['gait-theme', 'gait-lang'],
   'adult-vaccine': ['tavg-theme', 'tavg-lang'],
   'pathogen-map': ['pmap-theme', 'pmap-lang'],
   'tb-guide': ['tb-guide-theme', 'tb-guide-lang'],
@@ -168,8 +168,8 @@ MED.prefs = {
   'kidney-toxicity-checker': ['kt-theme', 'kt-lang'],
   'qt-drug-checker': ['qt-theme', 'qt-lang'],
   'ons-guide': ['enteral-theme'],
-  'blood-products': ['bpg-theme'],
-  'rheuma-guide': ['rheum-theme'],
+  'blood-products': ['bpg-theme', 'bpg-lang'],
+  'rheuma-guide': ['rheum-theme', 'rheum-lang'],
   'genogram-maker': ['bdg-theme', 'ped-lang'],
   'genes-finder': ['gf-theme', 'gf-lang'],
   'opiod-dose': ['palcare_theme', 'palcare_lang'],
@@ -180,6 +180,13 @@ MED.prefs = {
 // Each app keeps its own. Raise the version with each change people can see; one entry a day.
 // The library finds out by itself that a newer version is online (hub.js), so this is only for reading.
 MED.log = [
+  { v: '1.1.6', date: '2027-01-02',
+    en: ['Thyroid Guide, GAIT Simulator and EKG Simulator can now be used in Thai too, and follow the language chosen in the top bar. Drug names, diagnosis, gait pattern and rhythm names stay in English.',
+      'Blood Products now opens in English, and shows its original Thai wording when Thai is chosen in the top bar.',
+      'RHEUMA Guide now has Thai buttons and forms, and follows the language chosen in the top bar. Its advice stays in English.'],
+    th: ['Thyroid Guide, GAIT Simulator และ EKG Simulator ใช้ภาษาไทยได้แล้ว และเปลี่ยนภาษาตามที่เลือกไว้ที่แถบด้านบน ชื่อยา ชื่อการวินิจฉัย ชื่อรูปแบบการเดิน และชื่อจังหวะหัวใจยังเป็นภาษาอังกฤษ',
+      'Blood Products เปิดเป็นภาษาอังกฤษแล้ว และแสดงข้อความภาษาไทยเดิมเมื่อเลือกภาษาไทยที่แถบด้านบน',
+      'RHEUMA Guide มีปุ่มและแบบฟอร์มภาษาไทยแล้ว และเปลี่ยนภาษาตามที่เลือกไว้ที่แถบด้านบน คำแนะนำยังเป็นภาษาอังกฤษ'] },
   { v: '1.1.5', date: '2027-01-01',
     en: ['New app in CARDIO: QT Drug Checker. It checks a drug list against a published QT-risk table and the wording of US drug labels, corrects the QT by four formulas, and gives the Tisdale risk score and next steps (beta).',
       'Warfarin has the language and dark mode buttons in the top bar again, and follows the language chosen there.',
